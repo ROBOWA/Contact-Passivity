@@ -90,5 +90,6 @@
       "sha256": "f758a1e0a0f0dc7585977dc2d6b5765d33bd1174f66dccd0745224ff6e493ff7"
     }
   ],
-  "accepted_tracked_diff_empty": true
+  "accepted_tracked_diff_empty": true,
+  "validated_source_commit": "08cc667ed44f3294ebe8580dc82430374abe16d8"
 }

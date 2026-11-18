@@ -1,0 +1,21 @@
+{
+  "status": "Stage5 finite boundary verification complete; awaiting supervisor review; idle",
+  "accepted_demo_commit": "e2cce534871ed9eff351373757255886e32cd224",
+  "validated_source_commit": "08cc667ed44f3294ebe8580dc82430374abe16d8",
+  "branch": "research/kuka-dual-ledger-stage1-20261118",
+  "worktree": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118",
+  "cases": {
+    "screen": 62,
+    "applied": 24,
+    "applied_finite_pass": 20,
+    "applied_initial_halt": 4,
+    "recovery_components": 4
+  },
+  "full_tests": 469,
+  "focused_tests": 31,
+  "artifact_checks": 168,
+  "code_hashes_verified_against_commit": 17,
+  "preserved_main_arrays_byte_identical": 50,
+  "no_push": true,
+  "no_hardware": true
+}

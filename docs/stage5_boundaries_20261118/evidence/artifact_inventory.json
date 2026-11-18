@@ -1,5 +1,5 @@
 {
-  "scope": "Frozen authoritative Stage5 outputs plus unchanged accepted main artifacts. Development/debug attempts retained on disk but excluded. Inventory itself, later commit receipt and final-test log added after inventory are excluded to avoid self references.",
+  "scope": "Authoritative Stage5 artifacts plus unchanged accepted main; development attempts excluded. Inventory and later commit receipt excluded to avoid self references; final full-test log is included.",
   "files": [
     {
       "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage4b-continuous-attempt6-20261118/config.json",
@@ -3563,8 +3563,8 @@
     },
     {
       "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/case_index.jsonl",
-      "bytes": 441010,
-      "sha256": "152ec2482dff1f32486e313b01759530da4768ddcb1d526227bad181d5bbcb4a"
+      "bytes": 459550,
+      "sha256": "67e9e8731a88e746a0ac0de54fe14ce42e44798fd45de7b9e697bc3c4f76f679"
     },
     {
       "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/failure_categories.json",
@@ -3728,8 +3728,8 @@
     },
     {
       "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/source_manifest.json",
-      "bytes": 3344,
-      "sha256": "6e88bca375753b6c9179f7b284c1ba6aba1067cafdd93ced5eaa86213d200c00"
+      "bytes": 3417,
+      "sha256": "1dcc41540a754d8fd732b03e5664c65d97aa69a4f80b9af08d0c290592884d1a"
     },
     {
       "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/tight_verifier_context/diagnostic.json",
@@ -3840,7 +3840,17 @@
       "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/visuals/summary.json",
       "bytes": 69061,
       "sha256": "f2e6d69495189a99f5259f3c1692d7b4a0b30f8d6b4b014a712dc15bdb27e5d1"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/validation.json",
+      "bytes": 1150,
+      "sha256": "b8c0b58cea9f3880e679e59a61db8ada8268b68c7ad10c4a93f8d851bf7c3fda"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/validation_full.txt",
+      "bytes": 592,
+      "sha256": "b1960e1449f6f242ea090a2ac8b6aeb99878982aad151c85962dd4348b2b163d"
     }
   ],
-  "total_bytes": 1056464873
+  "total_bytes": 1056485228
 }

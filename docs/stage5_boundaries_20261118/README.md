@@ -220,3 +220,7 @@ Final validation: **469 full tests passed in 338.99 s**, **31 Stage5 focused
 tests in 25.65 s**, **168 artifact checks**; video **52/52 frames** decoded.
 Exact commands/log receipts: `evidence/validation.json`. The committed source
 manifest identifies all 17 frozen new executable/test files.
+
+Validated executable/source revision: `08cc667ed44f3294ebe8580dc82430374abe16d8`. All 90 independent
+case-index rows name this revision; it contains exactly the frozen executed
+source hashes. This provenance annotation is a later metadata-only commit.
