@@ -1,0 +1,33 @@
+{
+  "full_suite": {
+    "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q",
+    "result": "469 passed in 338.99s",
+    "log": "validation_full.txt"
+  },
+  "focused": {
+    "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q tests/test_stage5_*.py",
+    "result": "31 passed in 25.65s",
+    "log": "validation_stage5_focused.txt"
+  },
+  "artifact_audit": {
+    "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m kuka_table_sim.stage5_audit --out results/stage5_boundaries_20261118/audit.json",
+    "checks": 168,
+    "passed": true
+  },
+  "visual_QA": {
+    "decoded_frames": 52,
+    "total_frames": 52,
+    "duration_s": 2.6,
+    "width": 1280,
+    "height": 720,
+    "fps": 20
+  },
+  "accepted_main": {
+    "arrays_byte_identical": 50,
+    "accepted_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+    "unchanged": true
+  },
+  "tracked_source_changes": "Only new Stage5 sources/tests/docs; accepted tracked files unchanged",
+  "diff_check": "git diff --cached --check: passed",
+  "scope": "finite deterministic simulation; failures remain in case rows, not universal safety"
+}

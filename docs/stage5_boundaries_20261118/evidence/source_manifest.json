@@ -1,0 +1,94 @@
+{
+  "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+  "branch": "research/kuka-dual-ledger-stage1-20261118",
+  "head_at_execution": "e2cce534871ed9eff351373757255886e32cd224",
+  "note": "Stage5 drivers executed as new uncommitted files over accepted base; SHA256 identifies exact frozen new source. Validation commit later contains these same files. No claim that new commit existed at run time.",
+  "files": [
+    {
+      "path": "kuka_table_sim/stage5_applied.py",
+      "bytes": 30830,
+      "sha256": "1023f565924fd868726352a3a87355f776a9ca3b8eaf7d7f86ae2c653afa968e"
+    },
+    {
+      "path": "kuka_table_sim/stage5_audit.py",
+      "bytes": 6519,
+      "sha256": "160b51d9dea9da19dda1cd5af9495ce64cf551f912a831fd9553ae66110fe760"
+    },
+    {
+      "path": "kuka_table_sim/stage5_feasibility.py",
+      "bytes": 11535,
+      "sha256": "aa9478a49ff57a6e2f9aa0a93df9572ea0de92b3e7a922fd6f9524ae5b27d6fd"
+    },
+    {
+      "path": "kuka_table_sim/stage5_reconstruct.py",
+      "bytes": 11841,
+      "sha256": "923d8eee3e6e2e786d0b6e2a3ccc6bc6da751467827fb394f60578d29f9bfee6"
+    },
+    {
+      "path": "kuka_table_sim/stage5_recovery_boundary.py",
+      "bytes": 17730,
+      "sha256": "39b569c82451b99657f69357f03f81aa937073204e45b19fd1a53fe1b6138686"
+    },
+    {
+      "path": "kuka_table_sim/stage5_screen.py",
+      "bytes": 17577,
+      "sha256": "fa02bb2504d43e089a627eefa614681538ff6214301bae26e55bead0659b2b75"
+    },
+    {
+      "path": "kuka_table_sim/stage5_snapshot_replay.py",
+      "bytes": 8243,
+      "sha256": "a4becd26f6605f085a7a2a9e89f4185fdc0860db9b72673f07fe44f42a7d9ae3"
+    },
+    {
+      "path": "kuka_table_sim/stage5_supplemental.py",
+      "bytes": 2845,
+      "sha256": "91f7e3054eaae1dc600be99c7bd21d8eae041c1a95f24930760a3993a342f1ee"
+    },
+    {
+      "path": "kuka_table_sim/stage5_visuals.py",
+      "bytes": 12133,
+      "sha256": "f7f27749712d4964b7d3141197d25793c28e226c48f89cdc4c3b26be46bbaf1e"
+    },
+    {
+      "path": "kuka_table_sim/stage5_wrench.py",
+      "bytes": 16563,
+      "sha256": "563c44427aa5f974c4ff3359be879873be71dc49ed49e16337e8b5cb51914617"
+    },
+    {
+      "path": "tests/test_stage5_applied.py",
+      "bytes": 2458,
+      "sha256": "0f1cc2ee304390a1acc7c46827146ec0310b1e02a4d0517a64bee94435143940"
+    },
+    {
+      "path": "tests/test_stage5_feasibility.py",
+      "bytes": 4626,
+      "sha256": "ccb83e271b4abe5ec60e11ca09a1087728200def66e5a40b2c60e8563749d4ea"
+    },
+    {
+      "path": "tests/test_stage5_reconstruct.py",
+      "bytes": 1173,
+      "sha256": "dbf635b51cb3f74a33d5064285b99a7e4df0f1f0476a6c98630c358b76f5d47b"
+    },
+    {
+      "path": "tests/test_stage5_recovery_boundary.py",
+      "bytes": 1571,
+      "sha256": "3cef6b3d339b7cd199839d1a606cd509c2b7ccb05d1a7e3c8bee743cf95c9bf8"
+    },
+    {
+      "path": "tests/test_stage5_screen.py",
+      "bytes": 3226,
+      "sha256": "daef63497cfebfd28851ac55c778bcdfa3843390b9a03cf36f1de0b409557e6a"
+    },
+    {
+      "path": "tests/test_stage5_visuals.py",
+      "bytes": 1495,
+      "sha256": "a386950de69ca94aa646f6ad908954709ddf9b26000d181d6c14789af6181a0c"
+    },
+    {
+      "path": "tests/test_stage5_wrench.py",
+      "bytes": 6543,
+      "sha256": "f758a1e0a0f0dc7585977dc2d6b5765d33bd1174f66dccd0745224ff6e493ff7"
+    }
+  ],
+  "accepted_tracked_diff_empty": true
+}

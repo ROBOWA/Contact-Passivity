@@ -1,0 +1,62 @@
+{
+  "scope": "three distinct failure categories; no physical impossibility claim",
+  "cases": [
+    {
+      "case": "late_level2_nonconvergence",
+      "source": "results/stage5_boundaries_20261118/late_level2_reconstruction/problem_02",
+      "original_hard_feasible": true,
+      "phase_one_objective": 0.0,
+      "coarse_conflict_groups": [],
+      "original_status": "level2_solver_failure",
+      "nonlinear_candidate_applied": false,
+      "interpretation": "hard rows feasible; level2maximumiterations atboth30k/300k, not hard infeasibility",
+      "minimum_normalized_soft_slack_cost": 0.2634094279034453
+    },
+    {
+      "case": "genuine_BH0_first_prefix",
+      "source": "results/stage5_boundaries_20261118/bh0_hard_diagnostic",
+      "original_hard_feasible": false,
+      "phase_one_objective": 1.0,
+      "coarse_conflict_groups": [
+        [
+          "account_prefix"
+        ]
+      ],
+      "first_human_debit_J": 1.2572652916805338e-06,
+      "first_human_gradient_J_Nm": 0.0,
+      "actuator_slew_alone_feasible": true,
+      "original_status": "hard_affine_infeasible",
+      "interpretation": "account-prefix alone conflicts atthissample; no torque gradient canremove firstpositive debit"
+    },
+    {
+      "case": "explicit_tighter_nonlinear_verifier",
+      "source": "results/stage5_boundaries_20261118/tight_verifier_context",
+      "original_hard_feasible": true,
+      "phase_one_objective": 0.0,
+      "original_QP_status": "solved",
+      "original_truth_accepted": true,
+      "injected_force_cap_N": 9.0,
+      "observed_original_force_range_N": [
+        10.058578994375505,
+        10.059015515368529
+      ],
+      "injected_verifier_result": {
+        "injection": "verifier force_high_N=9 only; not genuine model/QP failure",
+        "accepted": false,
+        "reasons": [
+          "physical_prefix"
+        ]
+      },
+      "interpretation": "solved originalQP then deliberate stricter nonlinear gate rejection; not hard-QP infeasibility"
+    }
+  ],
+  "artificial_zero_row": {
+    "source": "results/stage5_boundaries_20261118/artificial_zero_row_diagnostic",
+    "coarse_conflict_groups": [
+      [
+        "artificial_injection"
+      ]
+    ],
+    "interpretation": "explicit impossible artificial row, not physical_geometry"
+  }
+}

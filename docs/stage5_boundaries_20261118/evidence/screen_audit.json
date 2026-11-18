@@ -1,0 +1,114 @@
+{
+  "scope": "SCREEN only; original native open nominal prefixes plus SEPARATE hypothetical common backup",
+  "accepted_base_commit": "e2cce534871ed9eff351373757255886e32cd224",
+  "executed_source_sha256": {
+    "kuka_table_sim/stage5_wrench.py": "563c44427aa5f974c4ff3359be879873be71dc49ed49e16337e8b5cb51914617",
+    "kuka_table_sim/stage5_screen.py": "fa02bb2504d43e089a627eefa614681538ff6214301bae26e55bead0659b2b75",
+    "tests/test_stage5_wrench.py": "f758a1e0a0f0dc7585977dc2d6b5765d33bd1174f66dccd0745224ff6e493ff7",
+    "tests/test_stage5_screen.py": "daef63497cfebfd28851ac55c778bcdfa3843390b9a03cf36f1de0b409557e6a"
+  },
+  "source_physics_frozen_through_run": true,
+  "validations": [
+    {
+      "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q tests/test_stage5_wrench.py tests/test_stage5_screen.py -x",
+      "result": "13 passed in 4.35s"
+    }
+  ],
+  "grid_command": "/Users/carl/code/contactPassivity/.venv/bin/python -m kuka_table_sim.stage5_screen --out results/stage5-direct-screen-grid-20261118 --workers 2 --source-cache results/stage5-direct-screen-probe-20261118/sources",
+  "rows": 62,
+  "open_complete": 56,
+  "by_frame": {
+    "world": {
+      "rows": 56,
+      "open_complete": 50,
+      "backup_feasible": 36
+    },
+    "body": {
+      "rows": 6,
+      "open_complete": 6,
+      "backup_feasible": 4
+    }
+  },
+  "first_native_failures": [
+    {
+      "case": "p0_forearm_plusY_world_2N",
+      "first": {
+        "kind": "human_floor",
+        "native_substep": 3,
+        "time_s": 12.172999999994305,
+        "balance_J": -1.6453102066505494e-06
+      },
+      "actually_reached_force_N": 2.0,
+      "commanded_peak_N": 2.0
+    },
+    {
+      "case": "p0_tool_tcp_minusZ_massive_100N",
+      "first": {
+        "kind": "physical_prefix",
+        "row": "force_endpoint_upper_N:0",
+        "native_substep": 2,
+        "time_s": 12.01174999999468,
+        "value": 0.24607324210563064,
+        "tolerance": 1e-07
+      },
+      "actually_reached_force_N": 8.355565579949563,
+      "commanded_peak_N": 100.0
+    },
+    {
+      "case": "p0_tool_tcp_minusZ_massive_500N",
+      "first": {
+        "kind": "physical_prefix",
+        "row": "force_endpoint_upper_N:0",
+        "native_substep": 1,
+        "time_s": 12.006499999994693,
+        "value": 0.3891146390186453,
+        "tolerance": 1e-07
+      },
+      "actually_reached_force_N": 8.026123046822724,
+      "commanded_peak_N": 500.0
+    },
+    {
+      "case": "p0_tool_tcp_plusY_world_2N",
+      "first": {
+        "kind": "human_floor",
+        "native_substep": 2,
+        "time_s": 12.146749999994366,
+        "balance_J": -6.4031761769713485e-06
+      },
+      "actually_reached_force_N": 2.0,
+      "commanded_peak_N": 2.0
+    },
+    {
+      "case": "p1_forearm_minusY_world_2N",
+      "first": {
+        "kind": "human_floor",
+        "native_substep": 1,
+        "time_s": 15.17049999998732,
+        "balance_J": -3.1755487534057496e-06
+      },
+      "actually_reached_force_N": 2.0,
+      "commanded_peak_N": 2.0
+    },
+    {
+      "case": "p1_tool_tcp_minusY_world_2N",
+      "first": {
+        "kind": "human_floor",
+        "native_substep": 1,
+        "time_s": 15.147499999987373,
+        "balance_J": -4.213770311342455e-08
+      },
+      "actually_reached_force_N": 2.0,
+      "commanded_peak_N": 2.0
+    }
+  ],
+  "backup_failure_kinds": {
+    "yield_positive_human_power": 18,
+    "physical_prefix": 2,
+    "human_floor": 2
+  },
+  "max_power_crosscheck_error_W": 2.7755575615628914e-17,
+  "max_global_ledger_closure_J": 1.509903313490213e-14,
+  "max_settlement_replay_error_J": 0.0,
+  "overload_note": "100/500N are requested profile peaks, not reached forces. Runs stop at first original-native resolved endpoint force violation; not backup-only failures or claims of sustaining100/500N.",
+  "backup_note": "Primary grid backup begins at100ms, or last earlier valid full-fast boundary. Additional initialg0 probes in initial_backup_candidates.json are separately labeled, NOTapplied."
+}

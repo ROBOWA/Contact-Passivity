@@ -1,0 +1,152 @@
+{
+  "canonical_ledgers": {
+    "passed": true,
+    "checks": {
+      "matched_trajectory_untouched": true,
+      "mismatch_observer_does_not_change_plant": true,
+      "mismatch_force_error_measurable": true
+    },
+    "matched": {
+      "duration_s": 36.00000000008088,
+      "E_c_initial_J": 50.0,
+      "E_c_final_J": 62.521959641495336,
+      "E_c_min_J": 50.0,
+      "B_H_initial_J": 0.05,
+      "B_H_final_J": 0.05,
+      "completed_cycles": 3,
+      "force_RMS_error_N": 0.022054187317852362,
+      "path_tangential_RMS_error_m": 0.0022430666157293258,
+      "post_first_cycle_slope_J_s": -0.08841094641670001
+    },
+    "mismatched_predictor_force_RMS_error_N": 0.21478980327636552
+  },
+  "canonical_circle": {
+    "passed": true,
+    "checks": {
+      "identical_plant_trajectories": true
+    },
+    "matched": {
+      "duration_s": 30.000000000052232,
+      "completed_turns": 3,
+      "force_RMS_error_N": 0.006063060517966929,
+      "path_RMS_error_m": 0.0015500360262163102,
+      "E_c_initial_J": 20.0,
+      "E_c_final_J": 17.90810090143367,
+      "E_c_min_J": 17.90810090143367,
+      "B_H_initial_J": 0.05,
+      "B_H_final_J": 0.05,
+      "post_entry_turn_mean_slope_J_s": -0.039490943830924614
+    },
+    "mismatched_predictor_force_RMS_error_N": 0.21689314397338677
+  },
+  "canonical_candidates": {
+    "inactive": {
+      "solved": true,
+      "accepted": true
+    },
+    "ramp": {
+      "solved": true,
+      "accepted": true
+    },
+    "active": {
+      "solved": true,
+      "accepted": true
+    },
+    "threshold_jump": {
+      "solved": true,
+      "accepted": true
+    }
+  },
+  "canonical_stage3": {
+    "weak": {
+      "completed": true,
+      "first_failure": null
+    },
+    "medium": {
+      "completed": true,
+      "first_failure": null
+    },
+    "strong": {
+      "completed": true,
+      "first_failure": null
+    },
+    "terminal": {
+      "completed": true,
+      "first_failure": null
+    },
+    "hard": {
+      "completed": true,
+      "first_failure": null
+    },
+    "timeout": {
+      "completed": true,
+      "first_failure": null
+    },
+    "reject": {
+      "completed": true,
+      "first_failure": null
+    },
+    "zero": {
+      "completed": false,
+      "first_failure": {
+        "kind": "human_floor",
+        "phase": "Delay",
+        "time_s": 12.000249999994708,
+        "substep": 0,
+        "balance_J": -1.2572652916805338e-06
+      }
+    }
+  },
+  "canonical_recovery": {
+    "rejoin": {
+      "completed": true,
+      "first_failure": null,
+      "paid_total_J": 0.04777692642920329,
+      "physical_handoff_s": 16.998999999990154,
+      "final_mode": "Track",
+      "maximum_jump_conservation_error_J": 3.552713678800501e-15,
+      "ledger_closure_max_J": 2.2382096176443156e-13
+    },
+    "insufficient": {
+      "completed": true,
+      "first_failure": null,
+      "paid_total_J": 0.0,
+      "physical_handoff_s": null,
+      "final_mode": "TerminalYield",
+      "maximum_jump_conservation_error_J": 0.0,
+      "ledger_closure_max_J": 1.7541523789077473e-14
+    },
+    "recontact_fill": {
+      "completed": true,
+      "first_failure": null,
+      "paid_total_J": 0.004000000000000001,
+      "physical_handoff_s": null,
+      "final_mode": "Yield",
+      "maximum_jump_conservation_error_J": 3.552713678800501e-15,
+      "ledger_closure_max_J": 6.394884621840902e-14
+    },
+    "recontact_connector": {
+      "completed": true,
+      "first_failure": null,
+      "paid_total_J": 0.04777692642920329,
+      "physical_handoff_s": null,
+      "final_mode": "Yield",
+      "maximum_jump_conservation_error_J": 3.552713678800501e-15,
+      "ledger_closure_max_J": 2.4513724383723456e-13
+    }
+  },
+  "canonical_continuous": {
+    "passed": true,
+    "complete_continuous_pass": true,
+    "duration_s": 53.79100000017751,
+    "latch_time_s": 63.22100000021086,
+    "minimum_balances_J": [
+      0.019777186051353368,
+      0.0011124040100673799
+    ],
+    "paid_J": 0.0029443031130303127,
+    "ledger_closure_max_J": 9.059419880941277e-14,
+    "wall_seconds": 969.7053162918892
+  },
+  "scope": "No BH0 pass claim: explicit expected out-of-domain first-prefix failure. Stage4A uses its own financial config, not main parameters."
+}

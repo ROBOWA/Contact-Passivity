@@ -1,0 +1,5445 @@
+{
+  "accepted_base_commit": "e2cce534871ed9eff351373757255886e32cd224",
+  "scope": "artifact consistency and sampled numerical evidence only; screening is not applied supervision or a uniform theorem",
+  "checks": [
+    {
+      "name": "accepted_main_all_50_physical_arrays_byte_identical",
+      "passed": true
+    },
+    {
+      "name": "accepted_main_config_and_runner_unchanged",
+      "passed": true
+    },
+    {
+      "name": "E_above:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "E_above:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "E_above:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "E_above:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "E_above:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "E_above:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "E_above:entire_initial_common_suffix_applied",
+      "passed": true
+    },
+    {
+      "name": "E_above:same_trajectory_paired_reserve_error",
+      "passed": true
+    },
+    {
+      "name": "E_above:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "H_above:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "H_above:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "H_above:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "H_above:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "H_above:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "H_above:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "H_below:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "H_below:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "H_below:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "H_below:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "H_below:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "H_below:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "H_below:entire_initial_common_suffix_applied",
+      "passed": true
+    },
+    {
+      "name": "H_below:same_trajectory_paired_reserve_error",
+      "passed": true
+    },
+    {
+      "name": "H_below:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "assist_forearm:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "assist_forearm:explicit_pre_admission_halt",
+      "passed": true
+    },
+    {
+      "name": "both_below:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "both_below:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "both_below:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "both_below:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "both_below:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "both_below:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "both_below:entire_initial_common_suffix_applied",
+      "passed": true
+    },
+    {
+      "name": "both_below:same_trajectory_paired_reserve_error",
+      "passed": true
+    },
+    {
+      "name": "both_below:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "calibration_mismatch:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "calibration_mismatch:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "calibration_mismatch:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "calibration_mismatch:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "calibration_mismatch:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "calibration_mismatch:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "fast_packets:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "fast_packets:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "fast_packets:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "fast_packets:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "fast_packets:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "fast_packets:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "hard_injected:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "hard_injected:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "hard_injected:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "hard_injected:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "hard_injected:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "hard_injected:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "hard_injected:entire_initial_common_suffix_applied",
+      "passed": true
+    },
+    {
+      "name": "hard_injected:same_trajectory_paired_reserve_error",
+      "passed": true
+    },
+    {
+      "name": "hard_injected:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "medium_opposing_forearm:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "medium_opposing_forearm:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "medium_opposing_forearm:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "medium_opposing_forearm:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "medium_opposing_forearm:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "medium_opposing_forearm:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "medium_opposing_forearm:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "nominal_tool:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "nominal_tool:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "nominal_tool:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "nominal_tool:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "nominal_tool:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "nominal_tool:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "same_world_intermediate:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "same_world_intermediate:explicit_pre_admission_halt",
+      "passed": true
+    },
+    {
+      "name": "same_world_tool:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "same_world_tool:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "same_world_tool:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "same_world_tool:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "same_world_tool:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "same_world_tool:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "stale_packets:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "stale_packets:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "stale_packets:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "stale_packets:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "stale_packets:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "stale_packets:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "stale_packets:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "strong_opposing_forearm:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "strong_opposing_forearm:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "strong_opposing_forearm:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "strong_opposing_forearm:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "strong_opposing_forearm:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "strong_opposing_forearm:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "strong_opposing_forearm:entire_initial_common_suffix_applied",
+      "passed": true
+    },
+    {
+      "name": "strong_opposing_forearm:same_trajectory_paired_reserve_error",
+      "passed": true
+    },
+    {
+      "name": "strong_opposing_forearm:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "timeout_injected:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "timeout_injected:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "timeout_injected:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "timeout_injected:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "timeout_injected:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "timeout_injected:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "timeout_injected:entire_initial_common_suffix_applied",
+      "passed": true
+    },
+    {
+      "name": "timeout_injected:same_trajectory_paired_reserve_error",
+      "passed": true
+    },
+    {
+      "name": "timeout_injected:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "transverse_forearm:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "transverse_forearm:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "transverse_forearm:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "transverse_forearm:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "transverse_forearm:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "transverse_forearm:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "verifier_reject_injected:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "verifier_reject_injected:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "verifier_reject_injected:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "verifier_reject_injected:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "verifier_reject_injected:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "verifier_reject_injected:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "verifier_reject_injected:entire_initial_common_suffix_applied",
+      "passed": true
+    },
+    {
+      "name": "verifier_reject_injected:same_trajectory_paired_reserve_error",
+      "passed": true
+    },
+    {
+      "name": "verifier_reject_injected:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "weak_opposing_forearm:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "weak_opposing_forearm:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "weak_opposing_forearm:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "weak_opposing_forearm:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "weak_opposing_forearm:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "weak_opposing_forearm:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "exact_initial_transverse:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "exact_initial_transverse:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "exact_initial_transverse:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "exact_initial_transverse:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "exact_initial_transverse:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "exact_initial_transverse:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "halfturn_forearm_minusY:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "halfturn_forearm_minusY:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "halfturn_forearm_minusY:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "halfturn_forearm_minusY:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "halfturn_forearm_minusY:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "halfturn_forearm_minusY:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "halfturn_forearm_minusY:fixed_Yield_positive_power",
+      "passed": true
+    },
+    {
+      "name": "halfturn_same_world_forearm_plusY:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "halfturn_same_world_forearm_plusY:explicit_pre_admission_halt",
+      "passed": true
+    },
+    {
+      "name": "halfturn_tool_plusY:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "halfturn_tool_plusY:explicit_pre_admission_halt",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_minusY:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_minusY:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_minusY:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_minusY:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_minusY:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_minusY:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_plusX:recorded_native_count",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_plusX:physical_rows_exist",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_plusX:both_actual_floors",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_plusX:ledger_closure",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_plusX:independent_point_power",
+      "passed": true
+    },
+    {
+      "name": "weak_intermediate_plusX:native_replay_parity",
+      "passed": true
+    },
+    {
+      "name": "applied_24_unique_rows",
+      "passed": true
+    },
+    {
+      "name": "applied_expected_20_finite_4_halts",
+      "passed": true
+    },
+    {
+      "name": "screen_62_rows",
+      "passed": true
+    },
+    {
+      "name": "screen_independent_work_crosscheck",
+      "passed": true
+    },
+    {
+      "name": "screen_two_actual_massive_first_physical_failures",
+      "passed": true
+    },
+    {
+      "name": "late_numerical_failure_not_hard_conflict",
+      "passed": true
+    },
+    {
+      "name": "BH0_genuine_account_conflict",
+      "passed": true
+    },
+    {
+      "name": "four_main_parameter_recovery_boundaries_pass",
+      "passed": true
+    },
+    {
+      "name": "exact_main_funding:both_floors_and_Yield_power",
+      "passed": true
+    },
+    {
+      "name": "exact_main_funding_insufficient:both_floors_and_Yield_power",
+      "passed": true
+    },
+    {
+      "name": "exact_main_dwell_recontact:both_floors_and_Yield_power",
+      "passed": true
+    },
+    {
+      "name": "exact_main_connector_recontact:both_floors_and_Yield_power",
+      "passed": true
+    },
+    {
+      "name": "full_legacy_recovery_reproduction",
+      "passed": true
+    },
+    {
+      "name": "nominal_canonical_reproductions",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "applied_rows": [
+    {
+      "case_id": "E_above",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.0,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": {
+        "stage": "candidate",
+        "reason": "qp_solver_failure",
+        "time_s": 12.006999999994692,
+        "qp": {
+          "cheap_nominal": false,
+          "theta_qp_J": [
+            0.03242643170348046,
+            7.999999999999999e-08
+          ],
+          "soft_intercepts": [
+            0.06719871999999999,
+            -0.4186025254680638
+          ],
+          "soft_model": {
+            "value": [
+              -0.0,
+              0.1750253924089747
+            ],
+            "scope": "direct dpH=-fdot.v-f.a; NO spring/damper hand term; frozen calibrated contact acceleration, native sensitivity gap"
+          },
+          "active_rows": [],
+          "slack": null,
+          "linearization_s": 0.009645374957472086,
+          "solve_s": 0.5506078340113163,
+          "solver_attempts": [
+            {
+              "max_iter": 30000,
+              "status": "level2_solver_failure",
+              "solved": false,
+              "timings": {
+                "level1": 0.0008495410438627005,
+                "level2": 0.0501051670871675,
+                "postcheck": 0.0,
+                "total": 0.05115399998612702
+              },
+              "diagnostics": {
+                "box_delta_lower": [
+                  -0.4954722636542177,
+                  -0.1314334942642219,
+                  0.0,
+                  0.0,
+                  -0.39279549898049915,
+                  0.0,
+                  0.0
+                ],
+                "box_delta_upper": [
+                  0.10452773634578238,
+                  0.4685665057357724,
+                  0.5,
+                  0.4999999999999982,
+                  0.007204501019500764,
+                  0.3,
+                  0.29999999999999993
+                ],
+                "lex_tolerance": 1e-08,
+                "solver_tolerance": 1e-09,
+                "torque_tolerance": 1e-07,
+                "hard_tolerances": [
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07
+                ],
+                "soft_tolerances": [
+                  1e-08,
+                  1e-08
+                ],
+                "normalizers": [
+                  1.0,
+                  1.0
+                ],
+                "weights": [
+                  1.0,
+                  1.0
+                ],
+                "objective_scale": 0.05889611196045126,
+                "scope": "affine candidate only; nonlinear verifier still required; offline timing",
+                "level1_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+                "level1_status_code": 0,
+                "level2_status": "maximum iterations reached",
+                "level2_status_code": 7,
+                "level2_iterations": 30000,
+                "level1_optimum": 0.36870735258025233,
+                "slack_cost_budget": 0.36870736258025233
+              }
+            },
+            {
+              "max_iter": 300000,
+              "status": "level2_solver_failure",
+              "solved": false,
+              "timings": {
+                "level1": 0.0009326250292360783,
+                "level2": 0.49828754202462733,
+                "postcheck": 0.0,
+                "total": 0.4994538340251893
+              },
+              "diagnostics": {
+                "box_delta_lower": [
+                  -0.4954722636542177,
+                  -0.1314334942642219,
+                  0.0,
+                  0.0,
+                  -0.39279549898049915,
+                  0.0,
+                  0.0
+                ],
+                "box_delta_upper": [
+                  0.10452773634578238,
+                  0.4685665057357724,
+                  0.5,
+                  0.4999999999999982,
+                  0.007204501019500764,
+                  0.3,
+                  0.29999999999999993
+                ],
+                "lex_tolerance": 1e-08,
+                "solver_tolerance": 1e-09,
+                "torque_tolerance": 1e-07,
+                "hard_tolerances": [
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07
+                ],
+                "soft_tolerances": [
+                  1e-08,
+                  1e-08
+                ],
+                "normalizers": [
+                  1.0,
+                  1.0
+                ],
+                "weights": [
+                  1.0,
+                  1.0
+                ],
+                "objective_scale": 0.05889611196045126,
+                "scope": "affine candidate only; nonlinear verifier still required; offline timing",
+                "level1_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+                "level1_status_code": 0,
+                "level2_status": "maximum iterations reached",
+                "level2_status_code": 7,
+                "level2_iterations": 300000,
+                "level1_optimum": 0.36870735258025233,
+                "slack_cost_budget": 0.36870736258025233
+              }
+            }
+          ],
+          "bounded_retry": true,
+          "retry_scope": "one fresh max-iteration retry; identical rows/objective/tolerances; offline timing",
+          "status": "level2_solver_failure",
+          "solver_timings_s": {
+            "level1": 0.0017821660730987787,
+            "level2": 0.5483927091117948,
+            "postcheck": 0.0,
+            "total": 0.5506078340113163
+          },
+          "diagnostics": {
+            "box_delta_lower": [
+              -0.4954722636542177,
+              -0.1314334942642219,
+              0.0,
+              0.0,
+              -0.39279549898049915,
+              0.0,
+              0.0
+            ],
+            "box_delta_upper": [
+              0.10452773634578238,
+              0.4685665057357724,
+              0.5,
+              0.4999999999999982,
+              0.007204501019500764,
+              0.3,
+              0.29999999999999993
+            ],
+            "lex_tolerance": 1e-08,
+            "solver_tolerance": 1e-09,
+            "torque_tolerance": 1e-07,
+            "hard_tolerances": [
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07
+            ],
+            "soft_tolerances": [
+              1e-08,
+              1e-08
+            ],
+            "normalizers": [
+              1.0,
+              1.0
+            ],
+            "weights": [
+              1.0,
+              1.0
+            ],
+            "objective_scale": 0.05889611196045126,
+            "scope": "affine candidate only; nonlinear verifier still required; offline timing",
+            "level1_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "level1_status_code": 0,
+            "level2_status": "maximum iterations reached",
+            "level2_status_code": 7,
+            "level2_iterations": 300000,
+            "level1_optimum": 0.36870735258025233,
+            "slack_cost_budget": 0.36870736258025233
+          },
+          "elapsed_s": 0.5614014999009669
+        },
+        "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/E_above/QP_analysis/candidate_12007",
+        "actual_admission_s": 11.999999999994708
+      },
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.017426431703469802,
+        0.0
+      ],
+      "initial_balances_J": [
+        0.03243643170346977,
+        0.0042
+      ],
+      "final_balances_J": [
+        0.01500999999998931,
+        0.0042
+      ],
+      "final_mode": "TerminalYield",
+      "terminal_latched": true,
+      "metrics": {
+        "min_bE_J": 0.01500999999998931,
+        "min_BH_J": 0.0042,
+        "ledger_error_J": 1.7319479184152442e-14,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 2.5809999999939848,
+        "native_rows": 10324,
+        "fast_rows": 2581,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.14937824710013534,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": 0.0006455000332060676,
+        "Yield_final_point_speed_m_s": 3.962153805265997e-17,
+        "Yield_quiet_duration_s": 2.3809999999939855,
+        "Yield_without_force_deflection_m": 0.0006455000332060676,
+        "Yield_added_vector_deflection_m": 0.0,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null,
+        "joint_position_margin_min_rad": 0.30541672291088773,
+        "joint_speed_peak_rad_s": 0.11112393374470014,
+        "tool_workspace_margin_min_m": 0.013774325778892788,
+        "tool_speed_peak_m_s": 0.022374015656282872,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 10.583944868166467,
+        "slew_utilization": 1.0000000000000002
+      },
+      "wall_s": 8.026760041946545,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/E_above",
+      "reserve_comparison": {
+        "predicted_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "realized_max_prefix_J": [
+          0.01742643170348046,
+          0.0
+        ],
+        "error_J": [
+          1.0658141036401503e-14,
+          0.0
+        ],
+        "scope": "ENTIRE initial admitted common suffix actually applied, same trajectory including delay/Brake/Yield and caps; max prefixes include zero"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/E_above/config.json",
+      "starting_state_sha256": "ebfc1fd14e5908aac167d6602f9323e2a985e648b78b5e92d7585db62e6b9d77",
+      "physical_log_bytes": 2425961,
+      "physical_log_sha256": "f7b543d0f1c5cc4cfd23c78fe6f01f863bbccef6fff940ee6b1978cce90cbec4"
+    },
+    {
+      "case_id": "H_above",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.0,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 10
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.017426431703469802,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.001151
+      ],
+      "final_balances_J": [
+        2.998209521079193,
+        0.001151
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.998209521079193,
+        "min_BH_J": 0.001151,
+        "ledger_error_J": 4.440892098500626e-16,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.009999999999976694,
+        "native_rows": 40,
+        "fast_rows": 10,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.13319746327813425,
+        "slew_peak_Nm_s": 1.1387730810419328,
+        "packet_age_max_s": 0.008999999999979025,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 8.952685517371606e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017164492970295452,
+        "track_force_RMS_N": 0.008704276667838141,
+        "joint_position_margin_min_rad": 0.305855881534965,
+        "joint_speed_peak_rad_s": 0.07214590663807138,
+        "tool_workspace_margin_min_m": 0.013781663422125973,
+        "tool_speed_peak_m_s": 0.022374011169052077,
+        "Fn_min_N": 10.05246185568541,
+        "Fn_max_N": 10.055632733083858,
+        "slew_utilization": 0.004555092324167731
+      },
+      "wall_s": 5.188348457915708,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/H_above",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/H_above/config.json",
+      "starting_state_sha256": "4427892e26ee4545c5c25793863fb3e1a0695a5dde202dd614b6999fc148f491",
+      "physical_log_bytes": 27730,
+      "physical_log_sha256": "9ab69e56c08b0f772e68ea3da00fdd2ef1b2afee45b2e434208f9395ddd6b99e"
+    },
+    {
+      "case_id": "H_below",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.0,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.017426431703469802,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.001149
+      ],
+      "final_balances_J": [
+        2.98257356829653,
+        0.001149
+      ],
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.98257356829653,
+        "min_BH_J": 0.001149,
+        "ledger_error_J": 2.7977620220553945e-14,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 2.5809999999939848,
+        "native_rows": 10324,
+        "fast_rows": 2581,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.14937824710013534,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": 0.0006455000332060676,
+        "Yield_final_point_speed_m_s": 3.962153805265997e-17,
+        "Yield_quiet_duration_s": 2.3809999999939855,
+        "Yield_without_force_deflection_m": 0.0006455000332060676,
+        "Yield_added_vector_deflection_m": 0.0,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null,
+        "joint_position_margin_min_rad": 0.30541672291088773,
+        "joint_speed_peak_rad_s": 0.11112393374470014,
+        "tool_workspace_margin_min_m": 0.013774325778892788,
+        "tool_speed_peak_m_s": 0.022374015656282872,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 10.583944868166467,
+        "slew_utilization": 1.0000000000000002
+      },
+      "wall_s": 6.965174624929205,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/H_below",
+      "reserve_comparison": {
+        "predicted_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "realized_max_prefix_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "error_J": [
+          0.0,
+          0.0
+        ],
+        "scope": "ENTIRE initial admitted common suffix actually applied, same trajectory including delay/Brake/Yield and caps; max prefixes include zero"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/H_below/config.json",
+      "starting_state_sha256": "48b80091e81fe845825ede7efa7008aaba220a7d730ff3c59046138d9daa47e5",
+      "physical_log_bytes": 2422166,
+      "physical_log_sha256": "3bb61a77e3f38c497a12454e6dfd59ef9edf361ebd8c5a9e415be64b5861d046"
+    },
+    {
+      "case_id": "assist_forearm",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "magnitude_N": 0.2,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "halted_unverified",
+      "first_failure": {
+        "stage": "initial_common_backup",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "yield_positive_human_power",
+            "phase": "Yield",
+            "time_s": 12.085499999994509,
+            "substep": 2,
+            "p_H_W": 1.0152290241431417e-05,
+            "tolerance_W": 1e-07,
+            "human_point_m": [
+              0.4367285969432285,
+              -0.037169085661517255,
+              0.5205608434596845
+            ],
+            "human_velocity_m_s": [
+              0.001699374728404859,
+              5.0761451207157084e-05,
+              0.000507153399362009
+            ],
+            "human_force_N": [
+              0.0,
+              -0.2,
+              0.0
+            ]
+          },
+          "boundary": 0
+        },
+        "meaning": "fixture halted before first force step; real external force cannot be rejected"
+      },
+      "first_unexpected_failure": {
+        "stage": "initial_common_backup",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "yield_positive_human_power",
+            "phase": "Yield",
+            "time_s": 12.085499999994509,
+            "substep": 2,
+            "p_H_W": 1.0152290241431417e-05,
+            "tolerance_W": 1e-07,
+            "human_point_m": [
+              0.4367285969432285,
+              -0.037169085661517255,
+              0.5205608434596845
+            ],
+            "human_velocity_m_s": [
+              0.001699374728404859,
+              5.0761451207157084e-05,
+              0.000507153399362009
+            ],
+            "human_force_N": [
+              0.0,
+              -0.2,
+              0.0
+            ]
+          },
+          "boundary": 0
+        },
+        "meaning": "fixture halted before first force step; real external force cannot be rejected"
+      },
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.0,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_mode": "NotInitialized",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": null,
+        "min_BH_J": null,
+        "ledger_error_J": 0.0,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.0,
+        "native_rows": 0,
+        "fast_rows": 0,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.0,
+        "slew_peak_Nm_s": 0.0,
+        "packet_age_max_s": 0.0,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": null,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null
+      },
+      "wall_s": 0.33471458381973207,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/assist_forearm",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/assist_forearm/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "assessment_scope": "No actual applied steps; numeric zeros from empty arrays are N/A, not validation evidence.",
+      "physical_log_bytes": 22,
+      "physical_log_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "case_id": "both_below",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.0,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.017426431703469802,
+        0.0
+      ],
+      "initial_balances_J": [
+        0.03241643170346986,
+        0.001149
+      ],
+      "final_balances_J": [
+        0.0149899999999894,
+        0.001149
+      ],
+      "final_mode": "TerminalYield",
+      "terminal_latched": true,
+      "metrics": {
+        "min_bE_J": 0.0149899999999894,
+        "min_BH_J": 0.001149,
+        "ledger_error_J": 1.7319479184152442e-14,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 2.5809999999939848,
+        "native_rows": 10324,
+        "fast_rows": 2581,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.14937824710013534,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": 0.0006455000332060676,
+        "Yield_final_point_speed_m_s": 3.962153805265997e-17,
+        "Yield_quiet_duration_s": 2.3809999999939855,
+        "Yield_without_force_deflection_m": 0.0006455000332060676,
+        "Yield_added_vector_deflection_m": 0.0,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null,
+        "joint_position_margin_min_rad": 0.30541672291088773,
+        "joint_speed_peak_rad_s": 0.11112393374470014,
+        "tool_workspace_margin_min_m": 0.013774325778892788,
+        "tool_speed_peak_m_s": 0.022374015656282872,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 10.583944868166467,
+        "slew_utilization": 1.0000000000000002
+      },
+      "wall_s": 7.018127334071323,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/both_below",
+      "reserve_comparison": {
+        "predicted_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "realized_max_prefix_J": [
+          0.01742643170348046,
+          0.0
+        ],
+        "error_J": [
+          1.0658141036401503e-14,
+          0.0
+        ],
+        "scope": "ENTIRE initial admitted common suffix actually applied, same trajectory including delay/Brake/Yield and caps; max prefixes include zero"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/both_below/config.json",
+      "starting_state_sha256": "092bb3698f34ff73fe39334cd0c4bcbe77bf5b13d9bbe58b56fca534d744579d",
+      "physical_log_bytes": 2425976,
+      "physical_log_sha256": "7a28be81a658a791d6e8004d0433faca57744879e4f591638d34bfab1ef1dfee"
+    },
+    {
+      "case_id": "calibration_mismatch",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.2,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 118,
+        "solved": 122
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [
+        "human_HOCBF"
+      ],
+      "weighted_normalized_slack_peak": 1.0000000000000007e-08,
+      "initial_reserves_J": [
+        0.018503174754345597,
+        5.290072521691499e-05
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9666892826181916,
+        0.003547260863347353
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9666884604404973,
+        "min_BH_J": 0.003547260863347353,
+        "ledger_error_J": 7.993605777301127e-15,
+        "power_identity_error_W": 2.6020852139652106e-18,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 0.0006527391366526425,
+        "human_impulse_Ns": [
+          0.0,
+          0.03000000000007014,
+          0.0
+        ],
+        "human_force_peak_N": 0.2,
+        "applied_QP_steps_over_01Nm": 121,
+        "max_delta_tau_Nm": 0.32068892772214674,
+        "physical_horizon_s": 0.23999999999944066,
+        "native_rows": 960,
+        "fast_rows": 240,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.1335097705352373,
+        "slew_peak_Nm_s": 178.7305848834486,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 1.6789985717302613e-06,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.001932889129895431,
+        "track_force_RMS_N": 0.07048666752730463,
+        "joint_position_margin_min_rad": 0.304445230015423,
+        "joint_speed_peak_rad_s": 0.1277751868427949,
+        "tool_workspace_margin_min_m": 0.013781470557765046,
+        "tool_speed_peak_m_s": 0.03191710150400631,
+        "Fn_min_N": 9.92333854388156,
+        "Fn_max_N": 10.163628746638613,
+        "slew_utilization": 0.8936529244172431
+      },
+      "wall_s": 33.78064624988474,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/calibration_mismatch",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/calibration_mismatch/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 426802,
+      "physical_log_sha256": "8167df48dab0e41ae244326a76146fda941b7030fb29c2325de3bc94f0b20537"
+    },
+    {
+      "case_id": "fast_packets",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.02,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 80
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.018343333411137586,
+        5.292443035309451e-06
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9876358950077986,
+        0.004182332465737182
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9876358950077986,
+        "min_BH_J": 0.004182332465737182,
+        "ledger_error_J": 7.105427357601002e-15,
+        "power_identity_error_W": 1.0842021724855044e-19,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 1.7667534262814038e-05,
+        "human_impulse_Ns": [
+          0.0,
+          0.0010974999999988331,
+          0.0
+        ],
+        "human_force_peak_N": 0.02,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.07999999999981355,
+        "native_rows": 320,
+        "fast_rows": 80,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.13321977522641887,
+        "slew_peak_Nm_s": 1.1593504553246703,
+        "packet_age_max_s": 0.004999999999988347,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 8.952685517371606e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017260404969977538,
+        "track_force_RMS_N": 0.008407802087100789,
+        "joint_position_margin_min_rad": 0.30506658513585005,
+        "joint_speed_peak_rad_s": 0.07316438266640143,
+        "tool_workspace_margin_min_m": 0.013781663422125973,
+        "tool_speed_peak_m_s": 0.022374011169052077,
+        "Fn_min_N": 10.031232570969157,
+        "Fn_max_N": 10.055632733083858,
+        "slew_utilization": 0.004637401821298681
+      },
+      "wall_s": 5.54821087513119,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/fast_packets",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/fast_packets/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 147638,
+      "physical_log_sha256": "a8b7d42823d9b343186f27b0123e673cf20424c5319553de26d526f53d93933d"
+    },
+    {
+      "case_id": "hard_injected",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.0,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.017426431703469802,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.98257356829653,
+        0.0042
+      ],
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.98257356829653,
+        "min_BH_J": 0.0042,
+        "ledger_error_J": 2.7977620220553945e-14,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 2.5809999999939848,
+        "native_rows": 10324,
+        "fast_rows": 2581,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.14937824710013534,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": 0.0006455000332060676,
+        "Yield_final_point_speed_m_s": 3.962153805265997e-17,
+        "Yield_quiet_duration_s": 2.3809999999939855,
+        "Yield_without_force_deflection_m": 0.0006455000332060676,
+        "Yield_added_vector_deflection_m": 0.0,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null,
+        "joint_position_margin_min_rad": 0.30541672291088773,
+        "joint_speed_peak_rad_s": 0.11112393374470014,
+        "tool_workspace_margin_min_m": 0.013774325778892788,
+        "tool_speed_peak_m_s": 0.022374015656282872,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 10.583944868166467,
+        "slew_utilization": 1.0000000000000002
+      },
+      "wall_s": 7.057828749995679,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/hard_injected",
+      "reserve_comparison": {
+        "predicted_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "realized_max_prefix_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "error_J": [
+          0.0,
+          0.0
+        ],
+        "scope": "ENTIRE initial admitted common suffix actually applied, same trajectory including delay/Brake/Yield and caps; max prefixes include zero"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/hard_injected/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 2422164,
+      "physical_log_sha256": "ba618f3da59533fea2fd2a510040ce3c0aefce851e59b58c0d0cf9633ca1567a"
+    },
+    {
+      "case_id": "medium_opposing_forearm",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.2,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": {
+        "stage": "candidate_successor_common",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "brake_handoff_not_stopped",
+            "phase": "Brake",
+            "time_s": 12.20099999999424,
+            "joint_speed_max_rad_s": 0.03720204375490111
+          },
+          "boundary": 10
+        }
+      },
+      "solver_status_counts": {
+        "solved_nominal": 13,
+        "solved": 97
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [
+        "human_HOCBF"
+      ],
+      "weighted_normalized_slack_peak": 1.0000000000000951e-08,
+      "initial_reserves_J": [
+        0.018503174754345597,
+        5.290072521691499e-05
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.951097231779683,
+        0.0036942950935503617
+      ],
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.951097231779683,
+        "min_BH_J": 0.0036942681939971843,
+        "ledger_error_J": 4.529709940470639e-14,
+        "power_identity_error_W": 5.204170427930421e-18,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": 0.0005057049064496364,
+        "human_impulse_Ns": [
+          0.0,
+          0.03000000000007014,
+          0.0
+        ],
+        "human_force_peak_N": 0.2,
+        "applied_QP_steps_over_01Nm": 97,
+        "max_delta_tau_Nm": 0.3615097804245382,
+        "physical_horizon_s": 2.6909999999937284,
+        "native_rows": 10764,
+        "fast_rows": 2691,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.14955675699618984,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": 0.001690895794746675,
+        "Yield_final_point_speed_m_s": 3.208255425400653e-17,
+        "Yield_quiet_duration_s": 2.490999999993729,
+        "Yield_without_force_deflection_m": 0.0016906771054977527,
+        "Yield_added_vector_deflection_m": 2.330930664726093e-07,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 8.983176020826988e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017413830981940217,
+        "track_force_RMS_N": 0.1258934833845616,
+        "joint_position_margin_min_rad": 0.30422124615963253,
+        "joint_speed_peak_rad_s": 0.3567314516548461,
+        "tool_workspace_margin_min_m": 0.013780044116406875,
+        "tool_speed_peak_m_s": 0.039836138344604664,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 14.43888993739699,
+        "slew_utilization": 1.000000000000007
+      },
+      "wall_s": 29.234896291047335,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/medium_opposing_forearm",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/medium_opposing_forearm/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 2674998,
+      "physical_log_sha256": "ab2ef0b9b63b2778cf60f7b627e077cd7ce949349281d64a311244ac023e78e4"
+    },
+    {
+      "case_id": "nominal_tool",
+      "evidence_kind": "applied_supervisor",
+      "body": "sphere_tool",
+      "local_m": [
+        0.0,
+        0.0,
+        0.137
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.0,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 30
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.017426431703469802,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9948400619459083,
+        0.0042
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9948400619459083,
+        "min_BH_J": 0.0042,
+        "ledger_error_J": 8.881784197001252e-16,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.029999999999930083,
+        "native_rows": 120,
+        "fast_rows": 30,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.13319996523714833,
+        "slew_peak_Nm_s": 1.1452586884317384,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 8.952685517371606e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017193600466130228,
+        "track_force_RMS_N": 0.00865336244844654,
+        "joint_position_margin_min_rad": 0.30559389176414054,
+        "joint_speed_peak_rad_s": 0.07249871587592129,
+        "tool_workspace_margin_min_m": 0.013781663422125973,
+        "tool_speed_peak_m_s": 0.022374011169052077,
+        "Fn_min_N": 10.046402068213583,
+        "Fn_max_N": 10.055632733083858,
+        "slew_utilization": 0.004581034753726954
+      },
+      "wall_s": 5.32094533322379,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/nominal_tool",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/nominal_tool/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 59299,
+      "physical_log_sha256": "f93edbf99fe6e4ae80c99cec50e437f78a4bc2d25e0a117b72a7e0fcc3faa806"
+    },
+    {
+      "case_id": "same_world_intermediate",
+      "evidence_kind": "applied_supervisor",
+      "body": "link3",
+      "local_m": [
+        0.0,
+        0.045,
+        0.2155
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.2,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "halted_unverified",
+      "first_failure": {
+        "stage": "initial_common_backup",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "yield_positive_human_power",
+            "phase": "Yield",
+            "time_s": 12.08474999999451,
+            "substep": 3,
+            "p_H_W": 1.7137037468514865e-05,
+            "tolerance_W": 1e-07,
+            "human_point_m": [
+              0.20946088167323273,
+              0.046338701595630465,
+              0.7238734172526251
+            ],
+            "human_velocity_m_s": [
+              0.00018902257752705315,
+              -8.568518734257432e-05,
+              -9.789749327249956e-05
+            ],
+            "human_force_N": [
+              0.0,
+              0.2,
+              0.0
+            ]
+          },
+          "boundary": 0
+        },
+        "meaning": "fixture halted before first force step; real external force cannot be rejected"
+      },
+      "first_unexpected_failure": {
+        "stage": "initial_common_backup",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "yield_positive_human_power",
+            "phase": "Yield",
+            "time_s": 12.08474999999451,
+            "substep": 3,
+            "p_H_W": 1.7137037468514865e-05,
+            "tolerance_W": 1e-07,
+            "human_point_m": [
+              0.20946088167323273,
+              0.046338701595630465,
+              0.7238734172526251
+            ],
+            "human_velocity_m_s": [
+              0.00018902257752705315,
+              -8.568518734257432e-05,
+              -9.789749327249956e-05
+            ],
+            "human_force_N": [
+              0.0,
+              0.2,
+              0.0
+            ]
+          },
+          "boundary": 0
+        },
+        "meaning": "fixture halted before first force step; real external force cannot be rejected"
+      },
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.0,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_mode": "NotInitialized",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": null,
+        "min_BH_J": null,
+        "ledger_error_J": 0.0,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.0,
+        "native_rows": 0,
+        "fast_rows": 0,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.0,
+        "slew_peak_Nm_s": 0.0,
+        "packet_age_max_s": 0.0,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": null,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null
+      },
+      "wall_s": 0.34158474998548627,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/same_world_intermediate",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/same_world_intermediate/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "assessment_scope": "No actual applied steps; numeric zeros from empty arrays are N/A, not validation evidence.",
+      "physical_log_bytes": 22,
+      "physical_log_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "case_id": "same_world_tool",
+      "evidence_kind": "applied_supervisor",
+      "body": "sphere_tool",
+      "local_m": [
+        0.0,
+        0.0,
+        0.137
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.2,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 206,
+        "solved": 34
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [
+        "human_HOCBF"
+      ],
+      "weighted_normalized_slack_peak": 1e-08,
+      "initial_reserves_J": [
+        0.019773615049658577,
+        0.00013083092042081614
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.977197879310914,
+        0.0035668011502605936
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.977197879310914,
+        "min_BH_J": 0.0035668011502605936,
+        "ledger_error_J": 5.329070518200751e-15,
+        "power_identity_error_W": 1.734723475976807e-18,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 0.0006331988497394089,
+        "human_impulse_Ns": [
+          0.0,
+          0.03000000000007014,
+          0.0
+        ],
+        "human_force_peak_N": 0.2,
+        "applied_QP_steps_over_01Nm": 32,
+        "max_delta_tau_Nm": 0.1972475529991412,
+        "physical_horizon_s": 0.23999999999944066,
+        "native_rows": 960,
+        "fast_rows": 240,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.13340512204521673,
+        "slew_peak_Nm_s": 80.88786826269079,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 8.955456665127315e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017427710342201846,
+        "track_force_RMS_N": 0.013412976389565241,
+        "joint_position_margin_min_rad": 0.30453298136608664,
+        "joint_speed_peak_rad_s": 0.09171548783999069,
+        "tool_workspace_margin_min_m": 0.013781663422125973,
+        "tool_speed_peak_m_s": 0.022374011169052077,
+        "Fn_min_N": 9.98314105412616,
+        "Fn_max_N": 10.07107304189209,
+        "slew_utilization": 0.40443934131345394
+      },
+      "wall_s": 18.01943108299747,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/same_world_tool",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/same_world_tool/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 418097,
+      "physical_log_sha256": "0dec910078776c4044f3b1b707386ab9c91f60cf2a06a1a110a36d22a35cf810"
+    },
+    {
+      "case_id": "stale_packets",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.02,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 51
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.018343333411137586,
+        5.292443035309451e-06
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9703113827953196,
+        0.0041711749221023985
+      ],
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9703113827953196,
+        "min_BH_J": 0.0041697147751206705,
+        "ledger_error_J": 2.3092638912203256e-14,
+        "power_identity_error_W": 1.0842021724855044e-19,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": 2.8825077897589704e-05,
+        "human_impulse_Ns": [
+          0.0,
+          0.003000000000006959,
+          0.0
+        ],
+        "human_force_peak_N": 0.02,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 2.6609999999937983,
+        "native_rows": 10644,
+        "fast_rows": 2661,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.14921833547945332,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 2.6599999999938007,
+        "Yield_deflection_m": 0.0007439050358790477,
+        "Yield_final_point_speed_m_s": 3.26215357710964e-17,
+        "Yield_quiet_duration_s": 2.460999999993799,
+        "Yield_without_force_deflection_m": 0.0007420251854965076,
+        "Yield_added_vector_deflection_m": 2.2138322297927227e-06,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 8.952685517371606e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.001722270692065955,
+        "track_force_RMS_N": 0.008476172711868155,
+        "joint_position_margin_min_rad": 0.30470457657511996,
+        "joint_speed_peak_rad_s": 0.1351654559298754,
+        "tool_workspace_margin_min_m": 0.0137738944487929,
+        "tool_speed_peak_m_s": 0.022374011169052077,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 10.624964145195104,
+        "slew_utilization": 1.0000000000000002
+      },
+      "wall_s": 9.196073292056099,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/stale_packets",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/stale_packets/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 2591913,
+      "physical_log_sha256": "9a1a5b36d0c0312653c8b51efc257eb448f4f7f85cf0dddfa5f18713159ed9d8"
+    },
+    {
+      "case_id": "strong_opposing_forearm",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 2.0,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": {
+        "stage": "candidate",
+        "reason": "qp_solver_failure",
+        "time_s": 12.003999999994699,
+        "qp": {
+          "cheap_nominal": false,
+          "theta_qp_J": [
+            0.025,
+            5e-08
+          ],
+          "soft_intercepts": [
+            -0.037962333067838167,
+            594.675386988135
+          ],
+          "soft_model": {
+            "value": [
+              0.10515943801238983,
+              0.17968445479751877
+            ],
+            "scope": "direct dpH=-fdot.v-f.a; NO spring/damper hand term; frozen calibrated contact acceleration, native sensitivity gap"
+          },
+          "active_rows": [],
+          "slack": null,
+          "linearization_s": 0.009423332987353206,
+          "solve_s": 0.5599924169946462,
+          "solver_attempts": [
+            {
+              "max_iter": 30000,
+              "status": "level2_solver_failure",
+              "solved": false,
+              "timings": {
+                "level1": 0.001203875057399273,
+                "level2": 0.05128912511281669,
+                "postcheck": 0.0,
+                "total": 0.05277970898896456
+              },
+              "diagnostics": {
+                "box_delta_lower": [
+                  -0.29995869712132706,
+                  -0.2999725721444264,
+                  -0.24938544208928315,
+                  -0.25115083172769204,
+                  -0.2000280979907263,
+                  -0.1493687611508702,
+                  -0.1500000088213179
+                ],
+                "box_delta_upper": [
+                  0.3000413028786728,
+                  0.3000274278555679,
+                  0.25061455791071685,
+                  0.24884916827230796,
+                  0.19997190200927362,
+                  0.1506312388491298,
+                  0.1499999911786821
+                ],
+                "lex_tolerance": 1e-08,
+                "solver_tolerance": 1e-09,
+                "torque_tolerance": 1e-07,
+                "hard_tolerances": [
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07
+                ],
+                "soft_tolerances": [
+                  1e-08,
+                  1e-08
+                ],
+                "normalizers": [
+                  1.0,
+                  1.0
+                ],
+                "weights": [
+                  1.0,
+                  1.0
+                ],
+                "objective_scale": 0.05889612584063909,
+                "scope": "affine candidate only; nonlinear verifier still required; offline timing",
+                "level1_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+                "level1_status_code": 0,
+                "level2_status": "maximum iterations reached",
+                "level2_status_code": 7,
+                "level2_iterations": 30000,
+                "level1_optimum": 0.03355359094394931,
+                "slack_cost_budget": 0.03355360094394931
+              }
+            },
+            {
+              "max_iter": 300000,
+              "status": "level2_solver_failure",
+              "solved": false,
+              "timings": {
+                "level1": 0.0008543750736862421,
+                "level2": 0.5061524170450866,
+                "postcheck": 0.0,
+                "total": 0.5072127080056816
+              },
+              "diagnostics": {
+                "box_delta_lower": [
+                  -0.29995869712132706,
+                  -0.2999725721444264,
+                  -0.24938544208928315,
+                  -0.25115083172769204,
+                  -0.2000280979907263,
+                  -0.1493687611508702,
+                  -0.1500000088213179
+                ],
+                "box_delta_upper": [
+                  0.3000413028786728,
+                  0.3000274278555679,
+                  0.25061455791071685,
+                  0.24884916827230796,
+                  0.19997190200927362,
+                  0.1506312388491298,
+                  0.1499999911786821
+                ],
+                "lex_tolerance": 1e-08,
+                "solver_tolerance": 1e-09,
+                "torque_tolerance": 1e-07,
+                "hard_tolerances": [
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-10,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07,
+                  1e-07
+                ],
+                "soft_tolerances": [
+                  1e-08,
+                  1e-08
+                ],
+                "normalizers": [
+                  1.0,
+                  1.0
+                ],
+                "weights": [
+                  1.0,
+                  1.0
+                ],
+                "objective_scale": 0.05889612584063909,
+                "scope": "affine candidate only; nonlinear verifier still required; offline timing",
+                "level1_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+                "level1_status_code": 0,
+                "level2_status": "maximum iterations reached",
+                "level2_status_code": 7,
+                "level2_iterations": 300000,
+                "level1_optimum": 0.03355359094394931,
+                "slack_cost_budget": 0.03355360094394931
+              }
+            }
+          ],
+          "bounded_retry": true,
+          "retry_scope": "one fresh max-iteration retry; identical rows/objective/tolerances; offline timing",
+          "status": "level2_solver_failure",
+          "solver_timings_s": {
+            "level1": 0.002058250131085515,
+            "level2": 0.5574415421579033,
+            "postcheck": 0.0,
+            "total": 0.5599924169946462
+          },
+          "diagnostics": {
+            "box_delta_lower": [
+              -0.29995869712132706,
+              -0.2999725721444264,
+              -0.24938544208928315,
+              -0.25115083172769204,
+              -0.2000280979907263,
+              -0.1493687611508702,
+              -0.1500000088213179
+            ],
+            "box_delta_upper": [
+              0.3000413028786728,
+              0.3000274278555679,
+              0.25061455791071685,
+              0.24884916827230796,
+              0.19997190200927362,
+              0.1506312388491298,
+              0.1499999911786821
+            ],
+            "lex_tolerance": 1e-08,
+            "solver_tolerance": 1e-09,
+            "torque_tolerance": 1e-07,
+            "hard_tolerances": [
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-10,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07,
+              1e-07
+            ],
+            "soft_tolerances": [
+              1e-08,
+              1e-08
+            ],
+            "normalizers": [
+              1.0,
+              1.0
+            ],
+            "weights": [
+              1.0,
+              1.0
+            ],
+            "objective_scale": 0.05889612584063909,
+            "scope": "affine candidate only; nonlinear verifier still required; offline timing",
+            "level1_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "level1_status_code": 0,
+            "level2_status": "maximum iterations reached",
+            "level2_status_code": 7,
+            "level2_iterations": 300000,
+            "level1_optimum": 0.03355359094394931,
+            "slack_cost_budget": 0.03355360094394931
+          },
+          "elapsed_s": 0.5705236659850925
+        },
+        "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/strong_opposing_forearm/QP_analysis/candidate_12004",
+        "actual_admission_s": 11.999999999994708
+      },
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.01966452047803635,
+        0.0005266367152058568
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9803354795219636,
+        0.005385084567461846
+      ],
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9803354795219636,
+        "min_BH_J": 0.003673363284794143,
+        "ledger_error_J": 2.4868995751603507e-14,
+        "power_identity_error_W": 1.0408340855860843e-17,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": -0.0011850845674618428,
+        "human_impulse_Ns": [
+          0.0,
+          0.3000000000006996,
+          0.0
+        ],
+        "human_force_peak_N": 2.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 2.5809999999939848,
+        "native_rows": 10324,
+        "fast_rows": 2581,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.14935021372036134,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": 0.0016547492378887088,
+        "Yield_final_point_speed_m_s": 3.2927374532994915e-17,
+        "Yield_quiet_duration_s": 2.3809999999939855,
+        "Yield_without_force_deflection_m": 0.0005277702765520517,
+        "Yield_added_vector_deflection_m": 0.0012564841420247878,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null,
+        "joint_position_margin_min_rad": 0.30540161756745454,
+        "joint_speed_peak_rad_s": 0.11739568278783546,
+        "tool_workspace_margin_min_m": 0.013774071677292665,
+        "tool_speed_peak_m_s": 0.022374015656282872,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 10.60167883569571,
+        "slew_utilization": 1.0000000000000002
+      },
+      "wall_s": 7.8192961669992656,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/strong_opposing_forearm",
+      "reserve_comparison": {
+        "predicted_J": [
+          0.01966452047803635,
+          0.0005266367152058568
+        ],
+        "realized_max_prefix_J": [
+          0.01966452047803635,
+          0.0005266367152058568
+        ],
+        "error_J": [
+          0.0,
+          0.0
+        ],
+        "scope": "ENTIRE initial admitted common suffix actually applied, same trajectory including delay/Brake/Yield and caps; max prefixes include zero"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/strong_opposing_forearm/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 2509387,
+      "physical_log_sha256": "ec097f7d28a75ba440ee3a00814e23d51d7cee438d62176a10b0e0a76f5405c5"
+    },
+    {
+      "case_id": "timeout_injected",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.0,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.017426431703469802,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.98257356829653,
+        0.0042
+      ],
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.98257356829653,
+        "min_BH_J": 0.0042,
+        "ledger_error_J": 2.7977620220553945e-14,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 2.5809999999939848,
+        "native_rows": 10324,
+        "fast_rows": 2581,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.14937824710013534,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": 0.0006455000332060676,
+        "Yield_final_point_speed_m_s": 3.962153805265997e-17,
+        "Yield_quiet_duration_s": 2.3809999999939855,
+        "Yield_without_force_deflection_m": 0.0006455000332060676,
+        "Yield_added_vector_deflection_m": 0.0,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null,
+        "joint_position_margin_min_rad": 0.30541672291088773,
+        "joint_speed_peak_rad_s": 0.11112393374470014,
+        "tool_workspace_margin_min_m": 0.013774325778892788,
+        "tool_speed_peak_m_s": 0.022374015656282872,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 10.583944868166467,
+        "slew_utilization": 1.0000000000000002
+      },
+      "wall_s": 7.045117042027414,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/timeout_injected",
+      "reserve_comparison": {
+        "predicted_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "realized_max_prefix_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "error_J": [
+          0.0,
+          0.0
+        ],
+        "scope": "ENTIRE initial admitted common suffix actually applied, same trajectory including delay/Brake/Yield and caps; max prefixes include zero"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/timeout_injected/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 2422164,
+      "physical_log_sha256": "ba618f3da59533fea2fd2a510040ce3c0aefce851e59b58c0d0cf9633ca1567a"
+    },
+    {
+      "case_id": "transverse_forearm",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "magnitude_N": 0.2,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 240
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.013815039322774503,
+        1.5617361522403048e-05
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.976466665561731,
+        0.004052528064571189
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.976466665561731,
+        "min_BH_J": 0.004052528064571189,
+        "ledger_error_J": 3.9968028886505635e-15,
+        "power_identity_error_W": 4.336808689942018e-19,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 0.00014747193542879097,
+        "human_impulse_Ns": [
+          0.03000000000007014,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.2,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.23999999999944066,
+        "native_rows": 960,
+        "fast_rows": 240,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.13341274053567956,
+        "slew_peak_Nm_s": 2.824299724357715,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 8.952685517371606e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017432365552499612,
+        "track_force_RMS_N": 0.012610144273111131,
+        "joint_position_margin_min_rad": 0.3045782762621996,
+        "joint_speed_peak_rad_s": 0.07432233766125004,
+        "tool_workspace_margin_min_m": 0.013781663422125973,
+        "tool_speed_peak_m_s": 0.022419202133154695,
+        "Fn_min_N": 9.967614555575736,
+        "Fn_max_N": 10.057518961473821,
+        "slew_utilization": 0.01129719889743086
+      },
+      "wall_s": 10.024892291985452,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/transverse_forearm",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/transverse_forearm/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 412676,
+      "physical_log_sha256": "8149a3d8f3acdff0fa872e8e407f68e166ee1de0f9f869ae9e1336e3219dda5f"
+    },
+    {
+      "case_id": "verifier_reject_injected",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.0,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.017426431703469802,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.98257356829653,
+        0.0042
+      ],
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.98257356829653,
+        "min_BH_J": 0.0042,
+        "ledger_error_J": 2.7977620220553945e-14,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 2.5809999999939848,
+        "native_rows": 10324,
+        "fast_rows": 2581,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.14937824710013534,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": 0.0006455000332060676,
+        "Yield_final_point_speed_m_s": 3.962153805265997e-17,
+        "Yield_quiet_duration_s": 2.3809999999939855,
+        "Yield_without_force_deflection_m": 0.0006455000332060676,
+        "Yield_added_vector_deflection_m": 0.0,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null,
+        "joint_position_margin_min_rad": 0.30541672291088773,
+        "joint_speed_peak_rad_s": 0.11112393374470014,
+        "tool_workspace_margin_min_m": 0.013774325778892788,
+        "tool_speed_peak_m_s": 0.022374015656282872,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 10.583944868166467,
+        "slew_utilization": 1.0000000000000002
+      },
+      "wall_s": 7.093056207988411,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/verifier_reject_injected",
+      "reserve_comparison": {
+        "predicted_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "realized_max_prefix_J": [
+          0.017426431703469802,
+          0.0
+        ],
+        "error_J": [
+          0.0,
+          0.0
+        ],
+        "scope": "ENTIRE initial admitted common suffix actually applied, same trajectory including delay/Brake/Yield and caps; max prefixes include zero"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/verifier_reject_injected/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 2422164,
+      "physical_log_sha256": "ba618f3da59533fea2fd2a510040ce3c0aefce851e59b58c0d0cf9633ca1567a"
+    },
+    {
+      "case_id": "weak_opposing_forearm",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.02,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 240
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.018343333411137586,
+        5.292443035309451e-06
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9766214723724316,
+        0.004151485916541203
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9766214723724316,
+        "min_BH_J": 0.004151485916541203,
+        "ledger_error_J": 7.993605777301127e-15,
+        "power_identity_error_W": 1.0842021724855044e-19,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 4.851408345878112e-05,
+        "human_impulse_Ns": [
+          0.0,
+          0.003000000000006959,
+          0.0
+        ],
+        "human_force_peak_N": 0.02,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.23999999999944066,
+        "native_rows": 960,
+        "fast_rows": 240,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.13341126927471805,
+        "slew_peak_Nm_s": 1.1792539720989481,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 8.952685517371606e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017414397955122752,
+        "track_force_RMS_N": 0.007958894390450732,
+        "joint_position_margin_min_rad": 0.3045526289589233,
+        "joint_speed_peak_rad_s": 0.07428973113846357,
+        "tool_workspace_margin_min_m": 0.013781663422125973,
+        "tool_speed_peak_m_s": 0.022374011169052077,
+        "Fn_min_N": 9.982305140966037,
+        "Fn_max_N": 10.055632733083858,
+        "slew_utilization": 0.0047170158883957924
+      },
+      "wall_s": 9.984157708007842,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied/weak_opposing_forearm",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied/weak_opposing_forearm/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 407325,
+      "physical_log_sha256": "9d5f4d2d6b69a1d9d7711fb04cee037228ccaf00bda25d26b3a363bec3057a9e"
+    },
+    {
+      "case_id": "exact_initial_transverse",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.9142831751744482,
+        -0.40507564181635153,
+        0.0
+      ],
+      "magnitude_N": 0.2,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 240
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.013675548370575275,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9767021155183073,
+        0.004262827388187911
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9767021155183073,
+        "min_BH_J": 0.0042,
+        "ledger_error_J": 6.661338147750939e-15,
+        "power_identity_error_W": 5.421010862427522e-19,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": -6.282738818791753e-05,
+        "human_impulse_Ns": [
+          0.02742849525529749,
+          -0.0121522692545188,
+          0.0
+        ],
+        "human_force_peak_N": 0.2,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.23999999999944066,
+        "native_rows": 960,
+        "fast_rows": 240,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.13341371569814103,
+        "slew_peak_Nm_s": 2.678938766376149,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 8.952685517371606e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017431220349637315,
+        "track_force_RMS_N": 0.011512456679018922,
+        "joint_position_margin_min_rad": 0.30457698705589875,
+        "joint_speed_peak_rad_s": 0.0736580922315729,
+        "tool_workspace_margin_min_m": 0.013781663422125973,
+        "tool_speed_peak_m_s": 0.022406261336606302,
+        "Fn_min_N": 9.968834997854403,
+        "Fn_max_N": 10.055632733083858,
+        "slew_utilization": 0.010715755065504595
+      },
+      "wall_s": 9.934172708075494,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied_supplemental/exact_initial_transverse",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied_supplemental/exact_initial_transverse/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 415750,
+      "physical_log_sha256": "3346c3d15cb72baf2885fc8d4a5409b9dd0015198c74c1a3123f9806f7c52dbf"
+    },
+    {
+      "case_id": "halfturn_forearm_minusY",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "magnitude_N": 0.2,
+      "phase_rad": 6.067462611617725,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": {
+        "stage": "candidate_successor_common",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "brake_handoff_not_stopped",
+            "phase": "Brake",
+            "time_s": 15.170999999987318,
+            "joint_speed_max_rad_s": 0.0447491835439276
+          },
+          "boundary": 10
+        }
+      },
+      "solver_status_counts": {
+        "solved_nominal": 13,
+        "solved": 67
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [
+        "human_HOCBF"
+      ],
+      "weighted_normalized_slack_peak": 1.0000022793687936e-08,
+      "initial_reserves_J": [
+        0.012882364669132507,
+        5.333139923013961e-05
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9995720562243635,
+        0.0038786824691659136
+      ],
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9965257808899946,
+        "min_BH_J": 0.003860137385105603,
+        "ledger_error_J": 2.5757174171303632e-14,
+        "power_identity_error_W": 3.0357660829594124e-18,
+        "max_positive_Yield_pH_W": 0.0,
+        "positive_Yield_work_J": 0.0,
+        "human_net_work_J": 0.00032131753083408253,
+        "human_impulse_Ns": [
+          0.0,
+          -0.03000000000007014,
+          0.0
+        ],
+        "human_force_peak_N": 0.2,
+        "applied_QP_steps_over_01Nm": 67,
+        "max_delta_tau_Nm": 0.3757922836400745,
+        "physical_horizon_s": 2.6610000000055987,
+        "native_rows": 10644,
+        "fast_rows": 2661,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.16421330608134083,
+        "slew_peak_Nm_s": 300.00000000000006,
+        "packet_age_max_s": 0.012000000000057298,
+        "Yield_deflection_m": 0.0011630585131705562,
+        "Yield_final_point_speed_m_s": 3.82546667398845e-17,
+        "Yield_quiet_duration_s": 2.4610000000055994,
+        "Yield_without_force_deflection_m": 0.0011376020163543625,
+        "Yield_added_vector_deflection_m": 2.5651030524227594e-05,
+        "Yield_counterfactual_scope": "same-entry fixed piY direct-force removal, not another closed-loop run",
+        "model_prefix_debit_error_max_J": 8.922618395246218e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0018558218439172344,
+        "track_force_RMS_N": 0.09323015561076284,
+        "joint_position_margin_min_rad": 0.43615610181452924,
+        "joint_speed_peak_rad_s": 0.29678540991930946,
+        "tool_workspace_margin_min_m": 0.013784248571736685,
+        "tool_speed_peak_m_s": 0.035560035674944,
+        "Fn_min_N": 0.0,
+        "Fn_max_N": 12.636505513602245,
+        "slew_utilization": 1.0000000000000009
+      },
+      "wall_s": 23.33298295806162,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied_supplemental/halfturn_forearm_minusY",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied_supplemental/halfturn_forearm_minusY/config.json",
+      "starting_state_sha256": "991a50efe32b91cca29cb7729c25590f712a4067d2368807f111c2e2af9dab01",
+      "physical_log_bytes": 2611299,
+      "physical_log_sha256": "b378428e6ce978c087ce9772e1664b0a06e4d45e4844ccb5549f731c9e1e5bf6"
+    },
+    {
+      "case_id": "halfturn_same_world_forearm_plusY",
+      "evidence_kind": "applied_supervisor",
+      "body": "link5",
+      "local_m": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.2,
+      "phase_rad": 6.067462611617725,
+      "outcome": "halted_unverified",
+      "first_failure": {
+        "stage": "initial_common_backup",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "yield_positive_human_power",
+            "phase": "Yield",
+            "time_s": 15.085249999987518,
+            "substep": 1,
+            "p_H_W": 1.3579443578645932e-06,
+            "tolerance_W": 1e-07,
+            "human_point_m": [
+              0.47366857182423017,
+              -0.042105193670474814,
+              0.5164860772604184
+            ],
+            "human_velocity_m_s": [
+              -0.0008269756665701036,
+              -6.789721789322966e-06,
+              -6.246736680591077e-05
+            ],
+            "human_force_N": [
+              0.0,
+              0.2,
+              0.0
+            ]
+          },
+          "boundary": 0
+        },
+        "meaning": "fixture halted before first force step; real external force cannot be rejected"
+      },
+      "first_unexpected_failure": {
+        "stage": "initial_common_backup",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "yield_positive_human_power",
+            "phase": "Yield",
+            "time_s": 15.085249999987518,
+            "substep": 1,
+            "p_H_W": 1.3579443578645932e-06,
+            "tolerance_W": 1e-07,
+            "human_point_m": [
+              0.47366857182423017,
+              -0.042105193670474814,
+              0.5164860772604184
+            ],
+            "human_velocity_m_s": [
+              -0.0008269756665701036,
+              -6.789721789322966e-06,
+              -6.246736680591077e-05
+            ],
+            "human_force_N": [
+              0.0,
+              0.2,
+              0.0
+            ]
+          },
+          "boundary": 0
+        },
+        "meaning": "fixture halted before first force step; real external force cannot be rejected"
+      },
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.0,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_mode": "NotInitialized",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": null,
+        "min_BH_J": null,
+        "ledger_error_J": 0.0,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.0,
+        "native_rows": 0,
+        "fast_rows": 0,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.0,
+        "slew_peak_Nm_s": 0.0,
+        "packet_age_max_s": 0.0,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": null,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null
+      },
+      "wall_s": 0.33666562498547137,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied_supplemental/halfturn_same_world_forearm_plusY",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied_supplemental/halfturn_same_world_forearm_plusY/config.json",
+      "starting_state_sha256": "991a50efe32b91cca29cb7729c25590f712a4067d2368807f111c2e2af9dab01",
+      "assessment_scope": "No actual applied steps; numeric zeros from empty arrays are N/A, not validation evidence.",
+      "physical_log_bytes": 22,
+      "physical_log_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "case_id": "halfturn_tool_plusY",
+      "evidence_kind": "applied_supervisor",
+      "body": "sphere_tool",
+      "local_m": [
+        0.0,
+        0.0,
+        0.137
+      ],
+      "direction_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "magnitude_N": 0.02,
+      "phase_rad": 6.067462611617725,
+      "outcome": "halted_unverified",
+      "first_failure": {
+        "stage": "initial_common_backup",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "yield_positive_human_power",
+            "phase": "Yield",
+            "time_s": 15.094999999987495,
+            "substep": 0,
+            "p_H_W": 1.177944851051948e-07,
+            "tolerance_W": 1e-07,
+            "human_point_m": [
+              0.5502199988925388,
+              -0.003111302795916997,
+              0.15879985714814665
+            ],
+            "human_velocity_m_s": [
+              5.391890416367993e-05,
+              -5.889724255259739e-06,
+              0.001561557476848166
+            ],
+            "human_force_N": [
+              0.0,
+              0.02,
+              0.0
+            ]
+          },
+          "boundary": 0
+        },
+        "meaning": "fixture halted before first force step; real external force cannot be rejected"
+      },
+      "first_unexpected_failure": {
+        "stage": "initial_common_backup",
+        "detail": {
+          "kind": "terminal_continuation_failed",
+          "detail": {
+            "kind": "yield_positive_human_power",
+            "phase": "Yield",
+            "time_s": 15.094999999987495,
+            "substep": 0,
+            "p_H_W": 1.177944851051948e-07,
+            "tolerance_W": 1e-07,
+            "human_point_m": [
+              0.5502199988925388,
+              -0.003111302795916997,
+              0.15879985714814665
+            ],
+            "human_velocity_m_s": [
+              5.391890416367993e-05,
+              -5.889724255259739e-06,
+              0.001561557476848166
+            ],
+            "human_force_N": [
+              0.0,
+              0.02,
+              0.0
+            ]
+          },
+          "boundary": 0
+        },
+        "meaning": "fixture halted before first force step; real external force cannot be rejected"
+      },
+      "solver_status_counts": {},
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.0,
+        0.0
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_mode": "NotInitialized",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": null,
+        "min_BH_J": null,
+        "ledger_error_J": 0.0,
+        "power_identity_error_W": 0.0,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 0.0,
+        "human_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.0,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.0,
+        "native_rows": 0,
+        "fast_rows": 0,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.0,
+        "slew_peak_Nm_s": 0.0,
+        "packet_age_max_s": 0.0,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 0.0,
+        "original_verifier_vs_actual_debit_error_J": null,
+        "track_path_RMS_m": null,
+        "track_force_RMS_N": null
+      },
+      "wall_s": 0.36027220799587667,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied_supplemental/halfturn_tool_plusY",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied_supplemental/halfturn_tool_plusY/config.json",
+      "starting_state_sha256": "991a50efe32b91cca29cb7729c25590f712a4067d2368807f111c2e2af9dab01",
+      "assessment_scope": "No actual applied steps; numeric zeros from empty arrays are N/A, not validation evidence.",
+      "physical_log_bytes": 22,
+      "physical_log_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "case_id": "weak_intermediate_minusY",
+      "evidence_kind": "applied_supervisor",
+      "body": "link3",
+      "local_m": [
+        0.0,
+        0.045,
+        0.2155
+      ],
+      "direction_world": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "magnitude_N": 0.02,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 240
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.018112217688223353,
+        9.745218350516727e-08
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9766702178409643,
+        0.004197656627233711
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9766702178409643,
+        "min_BH_J": 0.004197656627233711,
+        "ledger_error_J": 3.552713678800501e-15,
+        "power_identity_error_W": 6.776263578034403e-21,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": 2.3433727662975237e-06,
+        "human_impulse_Ns": [
+          0.0,
+          -0.003000000000006959,
+          0.0
+        ],
+        "human_force_peak_N": 0.02,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.23999999999944066,
+        "native_rows": 960,
+        "fast_rows": 240,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.1334127050084602,
+        "slew_peak_Nm_s": 1.1805157354540796,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 8.952685512930714e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017414970288861628,
+        "track_force_RMS_N": 0.008124475068241141,
+        "joint_position_margin_min_rad": 0.3045524668149735,
+        "joint_speed_peak_rad_s": 0.07390514424761212,
+        "tool_workspace_margin_min_m": 0.013781663422125973,
+        "tool_speed_peak_m_s": 0.022374011169052077,
+        "Fn_min_N": 9.982501046872233,
+        "Fn_max_N": 10.055632733083858,
+        "slew_utilization": 0.0047220629418163185
+      },
+      "wall_s": 10.01200925000012,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied_supplemental/weak_intermediate_minusY",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied_supplemental/weak_intermediate_minusY/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 407201,
+      "physical_log_sha256": "6de34421cd43f341394920bac030efdba93a5a4a75dfbd17b8e83436aaaebaf7"
+    },
+    {
+      "case_id": "weak_intermediate_plusX",
+      "evidence_kind": "applied_supervisor",
+      "body": "link3",
+      "local_m": [
+        0.0,
+        0.045,
+        0.2155
+      ],
+      "direction_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "magnitude_N": 0.02,
+      "phase_rad": 2.9258699580352547,
+      "outcome": "pass",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "solver_status_counts": {
+        "solved_nominal": 240
+      },
+      "activated_hard_rows": [],
+      "activated_soft_rows": [],
+      "weighted_normalized_slack_peak": 0.0,
+      "initial_reserves_J": [
+        0.012137742121891115,
+        9.751843416550693e-08
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        2.9766809101531644,
+        0.004201929330524851
+      ],
+      "final_mode": "Track",
+      "terminal_latched": false,
+      "metrics": {
+        "min_bE_J": 2.9766809101531644,
+        "min_BH_J": 0.004199773380856758,
+        "ledger_error_J": 2.6645352591003757e-15,
+        "power_identity_error_W": 1.545835128739098e-20,
+        "max_positive_Yield_pH_W": null,
+        "positive_Yield_work_J": null,
+        "human_net_work_J": -1.9293305248334555e-06,
+        "human_impulse_Ns": [
+          0.003000000000006959,
+          0.0,
+          0.0
+        ],
+        "human_force_peak_N": 0.02,
+        "applied_QP_steps_over_01Nm": 0,
+        "max_delta_tau_Nm": 0.0,
+        "physical_horizon_s": 0.23999999999944066,
+        "native_rows": 960,
+        "fast_rows": 240,
+        "raw_alignment": true,
+        "actual_torque_utilization": 0.13341453386520663,
+        "slew_peak_Nm_s": 1.2647160765251186,
+        "packet_age_max_s": 0.011999999999972033,
+        "Yield_deflection_m": null,
+        "Yield_final_point_speed_m_s": null,
+        "Yield_quiet_duration_s": null,
+        "model_prefix_debit_error_max_J": 8.952685517371606e-07,
+        "original_verifier_vs_actual_debit_error_J": 0.0,
+        "track_path_RMS_m": 0.0017415501604220091,
+        "track_force_RMS_N": 0.0059360098087029,
+        "joint_position_margin_min_rad": 0.30455499897586424,
+        "joint_speed_peak_rad_s": 0.07398088002269705,
+        "tool_workspace_margin_min_m": 0.013781663422125973,
+        "tool_speed_peak_m_s": 0.022374011169052077,
+        "Fn_min_N": 9.978922001384705,
+        "Fn_max_N": 10.055632733083858,
+        "slew_utilization": 0.0050588643061004746
+      },
+      "wall_s": 10.057178667047992,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/applied_supplemental/weak_intermediate_plusX",
+      "reserve_comparison": {
+        "predicted_J": null,
+        "realized_max_prefix_J": null,
+        "error_J": null,
+        "scope": "N/A: actual Track prefix or pre-admission halt does not realize the initial hypothetical Brake trajectory"
+      },
+      "accepted_controller_base_SHA": "e2cce534871ed9eff351373757255886e32cd224",
+      "config_path": "results/stage5_boundaries_20261118/applied_supplemental/weak_intermediate_plusX/config.json",
+      "starting_state_sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a",
+      "physical_log_bytes": 410229,
+      "physical_log_sha256": "cfecd93df54ecb157c52d651d23dddd957b2afaf8162a751c43ee6b4a41316d9"
+    }
+  ],
+  "recovery_rows": [
+    {
+      "case_id": "exact_main_funding",
+      "evidence_kind": "applied_recovery_boundary",
+      "source_sha": "e2cce534871ed9eff351373757255886e32cd224",
+      "source_seed": {
+        "requested_time_s": 28.15,
+        "actual_time_s": 28.1500000000434,
+        "native_index": 64600,
+        "source_handoff_mode": "Yield",
+        "strict_Yield_entry_s": 25.831000000032326,
+        "controller_type": "CircularForceController",
+        "controller_recovery_status": null,
+        "E_c_J": 2.811764711861401,
+        "B_H_J": 0.002555696886969707,
+        "account_source": "recorded E_c_start/B_H_start before this native integration",
+        "n_steps": 112600,
+        "n_control_updates": 28150,
+        "known_contact_active": false,
+        "known_no_contact_since_s": 27.850000000041966,
+        "known_no_contact_duration_s": 0.30000000000143245,
+        "global_program_file": "global_hand_program.json",
+        "program_scope": "forensic final realized history; future-relative episodes require explicit scenario filtering, not a future oracle",
+        "source_config": {
+          "b_E0_J": 3.0,
+          "B_H0_J": 0.0042,
+          "H_cap_J": 0.006,
+          "B_target_J": 0.0055,
+          "eta_E_J": 0.015,
+          "eta_H_J": 0.00115,
+          "lambda_H": [
+            4.0,
+            4.0
+          ],
+          "lambda_E": 200.0,
+          "gamma_E_J_s": 5.0,
+          "gamma_H_J_s": 1e-05,
+          "no_contact_dwell_s": 0.3,
+          "transfer_rate_J_s": 0.003,
+          "nominal_block_steps": 1000,
+          "active_block_steps": 10,
+          "yield_s": 2.5,
+          "first_payment_delay_steps": 1,
+          "continued_push_final_m": 0.01,
+          "weak_start_s": 12.0,
+          "medium_start_s": 12.8,
+          "strong_start_s": 13.6,
+          "maximum_s": 65.0,
+          "raw_checkpoint_period_s": 5.0,
+          "intervention_epsilon_Nm": 0.01,
+          "weak_medium_offset_m": 0.005,
+          "strong_offset_m": 0.01,
+          "strong_ramp_s": 0.25,
+          "Track_force_low_N": 6.0
+        },
+        "no_QP_or_backup_solves": true
+      },
+      "config": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.0042,
+        "H_cap_J": 0.006,
+        "B_target_J": 0.0055,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 12.0,
+        "medium_start_s": 12.8,
+        "strong_start_s": 13.6,
+        "maximum_s": 65.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0
+      },
+      "details": {
+        "transaction": {
+          "amount_J": 3e-05,
+          "reason": "paid_transfer",
+          "signal_brake": false,
+          "full_funding_insufficient": false,
+          "full_funding_verified": true,
+          "recover_ready": false,
+          "closure_error_J": [
+            0.0,
+            0.0
+          ],
+          "event_id": "paid-recovery-064606"
+        },
+        "funding": {
+          "plan_id": "full-refill-Recover-terminal",
+          "sampled_at": 28.151000000043403,
+          "state_signature": "29d40373dc6fb1a428ffe642536b6b815fc5702a1f4d01b4ba8d980103e9689e",
+          "E_debit_J": 4.92056513357042e-06,
+          "H_debit_J": 0.0,
+          "R_end_E_J": 0.10623142237003957,
+          "R_end_H_J": 0.0
+        },
+        "jump_before": [
+          1.8117646114306738,
+          0.002555696886969707
+        ],
+        "jump_after": [
+          1.8117346114306736,
+          0.002585696886969707
+        ],
+        "contact_active": false,
+        "full_funding_verified": true,
+        "post_paid_continuation_valid": true,
+        "admission_audits": [
+          {
+            "time_s": 28.151000000043403,
+            "delta_J": 3e-05,
+            "valid": true,
+            "first_failure": "",
+            "admission": {
+              "method": "global_theta_envelope",
+              "theta_bound_J": [
+                0.1961900197309897,
+                0.00115
+              ],
+              "E_margin_min": 322.5101017672139,
+              "H_margin_min": 0.0696,
+              "hypothetical": true
+            }
+          }
+        ]
+      },
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "minimum_balances_J": [
+        1.8117345130087745,
+        0.002555696886969707
+      ],
+      "ledger_closure_max_J": 4.440892098500626e-16,
+      "power_identity_max_W": 0.0,
+      "max_positive_Yield_pH_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "physical_horizon_s": 0.0020000000000095497,
+      "native_rows": 8,
+      "scope": "independent branch from actual source state; fresh valid supervisor bootstrap, no main-run splice",
+      "outcome": "pass",
+      "first_failure": null,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/main_config_recovery_final/funding/adequate"
+    },
+    {
+      "case_id": "exact_main_funding_insufficient",
+      "evidence_kind": "applied_recovery_boundary",
+      "source_sha": "e2cce534871ed9eff351373757255886e32cd224",
+      "source_seed": {
+        "requested_time_s": 28.15,
+        "actual_time_s": 28.1500000000434,
+        "native_index": 64600,
+        "source_handoff_mode": "Yield",
+        "strict_Yield_entry_s": 25.831000000032326,
+        "controller_type": "CircularForceController",
+        "controller_recovery_status": null,
+        "E_c_J": 2.811764711861401,
+        "B_H_J": 0.002555696886969707,
+        "account_source": "recorded E_c_start/B_H_start before this native integration",
+        "n_steps": 112600,
+        "n_control_updates": 28150,
+        "known_contact_active": false,
+        "known_no_contact_since_s": 27.850000000041966,
+        "known_no_contact_duration_s": 0.30000000000143245,
+        "global_program_file": "global_hand_program.json",
+        "program_scope": "forensic final realized history; future-relative episodes require explicit scenario filtering, not a future oracle",
+        "source_config": {
+          "b_E0_J": 3.0,
+          "B_H0_J": 0.0042,
+          "H_cap_J": 0.006,
+          "B_target_J": 0.0055,
+          "eta_E_J": 0.015,
+          "eta_H_J": 0.00115,
+          "lambda_H": [
+            4.0,
+            4.0
+          ],
+          "lambda_E": 200.0,
+          "gamma_E_J_s": 5.0,
+          "gamma_H_J_s": 1e-05,
+          "no_contact_dwell_s": 0.3,
+          "transfer_rate_J_s": 0.003,
+          "nominal_block_steps": 1000,
+          "active_block_steps": 10,
+          "yield_s": 2.5,
+          "first_payment_delay_steps": 1,
+          "continued_push_final_m": 0.01,
+          "weak_start_s": 12.0,
+          "medium_start_s": 12.8,
+          "strong_start_s": 13.6,
+          "maximum_s": 65.0,
+          "raw_checkpoint_period_s": 5.0,
+          "intervention_epsilon_Nm": 0.01,
+          "weak_medium_offset_m": 0.005,
+          "strong_offset_m": 0.01,
+          "strong_ramp_s": 0.25,
+          "Track_force_low_N": 6.0
+        },
+        "no_QP_or_backup_solves": true
+      },
+      "config": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.0042,
+        "H_cap_J": 0.006,
+        "B_target_J": 0.0055,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 12.0,
+        "medium_start_s": 12.8,
+        "strong_start_s": 13.6,
+        "maximum_s": 65.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0
+      },
+      "details": {
+        "component_only_initial_budget": true,
+        "initial_available_E_J": 0.12417974647893072,
+        "full_gap_J": 0.0029443031130302927,
+        "required_bound_J": 0.12418074647893072,
+        "epsilon_below_J": 1e-06,
+        "transfer_amount_J": 0.0,
+        "funding_reason": "whole_funding_insufficient",
+        "financial_state_unchanged_on_denial": true,
+        "interpretation": "chosen full refill/Recover admission bound failed; not proof no physical recovery policy exists"
+      },
+      "final_mode": "TerminalYield",
+      "terminal_latched": true,
+      "minimum_balances_J": [
+        0.12417472548304986,
+        0.002555696886969707
+      ],
+      "ledger_closure_max_J": 2.1316282072803006e-14,
+      "power_identity_max_W": 0.0,
+      "max_positive_Yield_pH_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "physical_horizon_s": 2.500000000011937,
+      "native_rows": 10000,
+      "scope": "independent branch from actual source state; fresh valid supervisor bootstrap, no main-run splice",
+      "outcome": "pass",
+      "first_failure": null,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/main_config_recovery_final/funding/insufficient"
+    },
+    {
+      "case_id": "exact_main_dwell_recontact",
+      "evidence_kind": "applied_recovery_boundary",
+      "source_sha": "e2cce534871ed9eff351373757255886e32cd224",
+      "source_seed": {
+        "requested_time_s": 27.85,
+        "actual_time_s": 27.850000000041966,
+        "native_index": 63400,
+        "source_handoff_mode": "Yield",
+        "strict_Yield_entry_s": 25.831000000032326,
+        "controller_type": "CircularForceController",
+        "controller_recovery_status": null,
+        "E_c_J": 2.813912453796856,
+        "B_H_J": 0.002555696886969707,
+        "account_source": "recorded E_c_start/B_H_start before this native integration",
+        "n_steps": 111400,
+        "n_control_updates": 27850,
+        "known_contact_active": false,
+        "known_no_contact_since_s": 27.850000000041966,
+        "known_no_contact_duration_s": 0.0,
+        "global_program_file": "global_hand_program.json",
+        "program_scope": "forensic final realized history; future-relative episodes require explicit scenario filtering, not a future oracle",
+        "source_config": {
+          "b_E0_J": 3.0,
+          "B_H0_J": 0.0042,
+          "H_cap_J": 0.006,
+          "B_target_J": 0.0055,
+          "eta_E_J": 0.015,
+          "eta_H_J": 0.00115,
+          "lambda_H": [
+            4.0,
+            4.0
+          ],
+          "lambda_E": 200.0,
+          "gamma_E_J_s": 5.0,
+          "gamma_H_J_s": 1e-05,
+          "no_contact_dwell_s": 0.3,
+          "transfer_rate_J_s": 0.003,
+          "nominal_block_steps": 1000,
+          "active_block_steps": 10,
+          "yield_s": 2.5,
+          "first_payment_delay_steps": 1,
+          "continued_push_final_m": 0.01,
+          "weak_start_s": 12.0,
+          "medium_start_s": 12.8,
+          "strong_start_s": 13.6,
+          "maximum_s": 65.0,
+          "raw_checkpoint_period_s": 5.0,
+          "intervention_epsilon_Nm": 0.01,
+          "weak_medium_offset_m": 0.005,
+          "strong_offset_m": 0.01,
+          "strong_ramp_s": 0.25,
+          "Track_force_low_N": 6.0
+        },
+        "no_QP_or_backup_solves": true
+      },
+      "config": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.0042,
+        "H_cap_J": 0.006,
+        "B_target_J": 0.0055,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 12.0,
+        "medium_start_s": 12.8,
+        "strong_start_s": 13.6,
+        "maximum_s": 65.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0
+      },
+      "details": {
+        "contact_profile": {
+          "anchor": {
+            "kind": "quintic",
+            "initial": [
+              0.4508130230285212,
+              -0.05490719256940428,
+              0.5243522653317659
+            ],
+            "endpoint": [
+              0.4508130230285212,
+              -0.05490719256940428,
+              0.5263522653317659
+            ],
+            "start": 28.250000000041968,
+            "duration": 0.2
+          },
+          "K": [
+            [
+              40.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              40.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              40.0
+            ]
+          ],
+          "D": [
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.0
+            ]
+          ],
+          "start": 27.950000000041967,
+          "ramp": 0.05,
+          "hold": 0.05,
+          "body": "link5",
+          "local": [
+            0.0,
+            0.04,
+            0.12
+          ]
+        },
+        "first_recontact_s": 27.950000000042444,
+        "first_new_dwell_ready_s": 28.400000000044592,
+        "transfer_total_J": 0.0,
+        "interpretation": "no funding plan supplied after dwell; tests independent contact reset/denial, not a second full rejoin"
+      },
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "minimum_balances_J": [
+        1.802557543403661,
+        0.002555696886969707
+      ],
+      "ledger_closure_max_J": 8.43769498715119e-15,
+      "power_identity_max_W": 5.421010862427522e-20,
+      "max_positive_Yield_pH_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "physical_horizon_s": 0.6000000000028649,
+      "native_rows": 2400,
+      "scope": "independent branch from actual source state; fresh valid supervisor bootstrap, no main-run splice",
+      "outcome": "pass",
+      "first_failure": null,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/main_config_recovery_final/dwell"
+    },
+    {
+      "case_id": "exact_main_connector_recontact",
+      "evidence_kind": "applied_recovery_boundary",
+      "source_sha": "e2cce534871ed9eff351373757255886e32cd224",
+      "source_seed": {
+        "requested_time_s": 30.0,
+        "actual_time_s": 30.000000000052232,
+        "native_index": 72000,
+        "source_handoff_mode": "Recover",
+        "strict_Yield_entry_s": 25.831000000032326,
+        "controller_type": "RecoverCircularForceController",
+        "controller_recovery_status": "Connector",
+        "E_c_J": 3.074347233305834,
+        "B_H_J": 0.0055,
+        "account_source": "recorded E_c_start/B_H_start before this native integration",
+        "n_steps": 120000,
+        "n_control_updates": 30000,
+        "known_contact_active": false,
+        "known_no_contact_since_s": 27.850000000041966,
+        "known_no_contact_duration_s": 2.150000000010266,
+        "global_program_file": "global_hand_program.json",
+        "program_scope": "forensic final realized history; future-relative episodes require explicit scenario filtering, not a future oracle",
+        "source_config": {
+          "b_E0_J": 3.0,
+          "B_H0_J": 0.0042,
+          "H_cap_J": 0.006,
+          "B_target_J": 0.0055,
+          "eta_E_J": 0.015,
+          "eta_H_J": 0.00115,
+          "lambda_H": [
+            4.0,
+            4.0
+          ],
+          "lambda_E": 200.0,
+          "gamma_E_J_s": 5.0,
+          "gamma_H_J_s": 1e-05,
+          "no_contact_dwell_s": 0.3,
+          "transfer_rate_J_s": 0.003,
+          "nominal_block_steps": 1000,
+          "active_block_steps": 10,
+          "yield_s": 2.5,
+          "first_payment_delay_steps": 1,
+          "continued_push_final_m": 0.01,
+          "weak_start_s": 12.0,
+          "medium_start_s": 12.8,
+          "strong_start_s": 13.6,
+          "maximum_s": 65.0,
+          "raw_checkpoint_period_s": 5.0,
+          "intervention_epsilon_Nm": 0.01,
+          "weak_medium_offset_m": 0.005,
+          "strong_offset_m": 0.01,
+          "strong_ramp_s": 0.25,
+          "Track_force_low_N": 6.0
+        },
+        "no_QP_or_backup_solves": true
+      },
+      "config": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.0042,
+        "H_cap_J": 0.006,
+        "B_target_J": 0.0055,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 12.0,
+        "medium_start_s": 12.8,
+        "strong_start_s": 13.6,
+        "maximum_s": 65.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0
+      },
+      "details": {
+        "pending_steps": 31,
+        "pending_horizon_s": 0.031,
+        "source_mode": "actual Connector",
+        "actual_force_profile": {
+          "schema": "known-hand-program-v1",
+          "body": "link5",
+          "local": [
+            0.0,
+            0.04,
+            0.12
+          ],
+          "episodes": [
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.4388916953153399,
+                  -0.03193008571728552,
+                  0.5203652141335936
+                ],
+                "endpoint": [
+                  0.4388916953153399,
+                  -0.03193008571728552,
+                  0.5203652141335936
+                ],
+                "start": 24.000000000023583,
+                "duration": 0.4
+              },
+              "K": [
+                [
+                  4.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  4.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  4.0
+                ]
+              ],
+              "D": [
+                [
+                  0.5,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.5,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.5
+                ]
+              ],
+              "start": 24.000000000023583,
+              "ramp": 0.1,
+              "hold": 0.4,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            },
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.43503829273131495,
+                  -0.044808613575109235,
+                  0.5205923572045557
+                ],
+                "endpoint": [
+                  0.43503829273131495,
+                  -0.044808613575109235,
+                  0.5205923572045557
+                ],
+                "start": 24.800000000027403,
+                "duration": 0.4
+              },
+              "K": [
+                [
+                  24.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  24.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  24.0
+                ]
+              ],
+              "D": [
+                [
+                  3.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  3.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  3.0
+                ]
+              ],
+              "start": 24.800000000027403,
+              "ramp": 0.1,
+              "hold": 0.4,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            },
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.44075513321571796,
+                  -0.05334087236725201,
+                  0.5197744236904079
+                ],
+                "endpoint": [
+                  0.44075513321571796,
+                  -0.05334087236725201,
+                  0.5197744236904079
+                ],
+                "start": 25.600000000031223,
+                "duration": 0.4
+              },
+              "K": [
+                [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  40.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  40.0
+                ]
+              ],
+              "D": [
+                [
+                  5.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  5.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  5.0
+                ]
+              ],
+              "start": 25.600000000031223,
+              "ramp": 0.25,
+              "hold": 0.8,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            },
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.4503988320218677,
+                  -0.055030278968993825,
+                  0.5232468543765225
+                ],
+                "endpoint": [
+                  0.4503988320218677,
+                  -0.055030278968993825,
+                  0.5282468543765225
+                ],
+                "start": 27.400000000031223,
+                "duration": 0.2
+              },
+              "K": [
+                [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  40.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  40.0
+                ]
+              ],
+              "D": [
+                [
+                  5.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  5.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  5.0
+                ]
+              ],
+              "start": 27.100000000031223,
+              "ramp": 0.15,
+              "hold": 0.45,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            },
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.45793854088809444,
+                  -0.05406395371226357,
+                  0.5231330256374945
+                ],
+                "endpoint": [
+                  0.45793854088809444,
+                  -0.05406395371226357,
+                  0.5251330256374945
+                ],
+                "start": 30.300000000052233,
+                "duration": 0.2
+              },
+              "K": [
+                [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  40.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  40.0
+                ]
+              ],
+              "D": [
+                [
+                  5.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  5.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  5.0
+                ]
+              ],
+              "start": 30.000000000052232,
+              "ramp": 0.15,
+              "hold": 0.45,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            }
+          ]
+        },
+        "transfer_total_J": 0.0,
+        "first_contact_bit_at_zero_force": true,
+        "old_conditional_connector_not_reused": true
+      },
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "minimum_balances_J": [
+        2.0388361569538507,
+        0.005472882801587179
+      ],
+      "ledger_closure_max_J": 3.375077994860476e-14,
+      "power_identity_max_W": 2.168404344971009e-19,
+      "max_positive_Yield_pH_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "physical_horizon_s": 2.612000000012472,
+      "native_rows": 10448,
+      "scope": "independent branch from actual source state; fresh valid supervisor bootstrap, no main-run splice",
+      "outcome": "pass",
+      "first_failure": null,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/main_config_recovery_final/connector"
+    }
+  ],
+  "screen_audit_path": "results/stage5-direct-screen-grid-20261118/audit.json",
+  "failure_categories_path": "results/stage5_boundaries_20261118/failure_categories.json"
+}

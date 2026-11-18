@@ -1,0 +1,875 @@
+{
+  "source_sha": "e2cce534871ed9eff351373757255886e32cd224",
+  "cases": [
+    {
+      "case_id": "exact_main_funding",
+      "evidence_kind": "applied_recovery_boundary",
+      "source_sha": "e2cce534871ed9eff351373757255886e32cd224",
+      "source_seed": {
+        "requested_time_s": 28.15,
+        "actual_time_s": 28.1500000000434,
+        "native_index": 64600,
+        "source_handoff_mode": "Yield",
+        "strict_Yield_entry_s": 25.831000000032326,
+        "controller_type": "CircularForceController",
+        "controller_recovery_status": null,
+        "E_c_J": 2.811764711861401,
+        "B_H_J": 0.002555696886969707,
+        "account_source": "recorded E_c_start/B_H_start before this native integration",
+        "n_steps": 112600,
+        "n_control_updates": 28150,
+        "known_contact_active": false,
+        "known_no_contact_since_s": 27.850000000041966,
+        "known_no_contact_duration_s": 0.30000000000143245,
+        "global_program_file": "global_hand_program.json",
+        "program_scope": "forensic final realized history; future-relative episodes require explicit scenario filtering, not a future oracle",
+        "source_config": {
+          "b_E0_J": 3.0,
+          "B_H0_J": 0.0042,
+          "H_cap_J": 0.006,
+          "B_target_J": 0.0055,
+          "eta_E_J": 0.015,
+          "eta_H_J": 0.00115,
+          "lambda_H": [
+            4.0,
+            4.0
+          ],
+          "lambda_E": 200.0,
+          "gamma_E_J_s": 5.0,
+          "gamma_H_J_s": 1e-05,
+          "no_contact_dwell_s": 0.3,
+          "transfer_rate_J_s": 0.003,
+          "nominal_block_steps": 1000,
+          "active_block_steps": 10,
+          "yield_s": 2.5,
+          "first_payment_delay_steps": 1,
+          "continued_push_final_m": 0.01,
+          "weak_start_s": 12.0,
+          "medium_start_s": 12.8,
+          "strong_start_s": 13.6,
+          "maximum_s": 65.0,
+          "raw_checkpoint_period_s": 5.0,
+          "intervention_epsilon_Nm": 0.01,
+          "weak_medium_offset_m": 0.005,
+          "strong_offset_m": 0.01,
+          "strong_ramp_s": 0.25,
+          "Track_force_low_N": 6.0
+        },
+        "no_QP_or_backup_solves": true
+      },
+      "config": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.0042,
+        "H_cap_J": 0.006,
+        "B_target_J": 0.0055,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 12.0,
+        "medium_start_s": 12.8,
+        "strong_start_s": 13.6,
+        "maximum_s": 65.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0
+      },
+      "details": {
+        "transaction": {
+          "amount_J": 3e-05,
+          "reason": "paid_transfer",
+          "signal_brake": false,
+          "full_funding_insufficient": false,
+          "full_funding_verified": true,
+          "recover_ready": false,
+          "closure_error_J": [
+            0.0,
+            0.0
+          ],
+          "event_id": "paid-recovery-064606"
+        },
+        "funding": {
+          "plan_id": "full-refill-Recover-terminal",
+          "sampled_at": 28.151000000043403,
+          "state_signature": "29d40373dc6fb1a428ffe642536b6b815fc5702a1f4d01b4ba8d980103e9689e",
+          "E_debit_J": 4.92056513357042e-06,
+          "H_debit_J": 0.0,
+          "R_end_E_J": 0.10623142237003957,
+          "R_end_H_J": 0.0
+        },
+        "jump_before": [
+          1.8117646114306738,
+          0.002555696886969707
+        ],
+        "jump_after": [
+          1.8117346114306736,
+          0.002585696886969707
+        ],
+        "contact_active": false,
+        "full_funding_verified": true,
+        "post_paid_continuation_valid": true,
+        "admission_audits": [
+          {
+            "time_s": 28.151000000043403,
+            "delta_J": 3e-05,
+            "valid": true,
+            "first_failure": "",
+            "admission": {
+              "method": "global_theta_envelope",
+              "theta_bound_J": [
+                0.1961900197309897,
+                0.00115
+              ],
+              "E_margin_min": 322.5101017672139,
+              "H_margin_min": 0.0696,
+              "hypothetical": true
+            }
+          }
+        ]
+      },
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "minimum_balances_J": [
+        1.8117345130087745,
+        0.002555696886969707
+      ],
+      "ledger_closure_max_J": 4.440892098500626e-16,
+      "power_identity_max_W": 0.0,
+      "max_positive_Yield_pH_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "physical_horizon_s": 0.0020000000000095497,
+      "native_rows": 8,
+      "scope": "independent branch from actual source state; fresh valid supervisor bootstrap, no main-run splice",
+      "outcome": "pass",
+      "first_failure": null,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/main_config_recovery_final/funding/adequate"
+    },
+    {
+      "case_id": "exact_main_funding_insufficient",
+      "evidence_kind": "applied_recovery_boundary",
+      "source_sha": "e2cce534871ed9eff351373757255886e32cd224",
+      "source_seed": {
+        "requested_time_s": 28.15,
+        "actual_time_s": 28.1500000000434,
+        "native_index": 64600,
+        "source_handoff_mode": "Yield",
+        "strict_Yield_entry_s": 25.831000000032326,
+        "controller_type": "CircularForceController",
+        "controller_recovery_status": null,
+        "E_c_J": 2.811764711861401,
+        "B_H_J": 0.002555696886969707,
+        "account_source": "recorded E_c_start/B_H_start before this native integration",
+        "n_steps": 112600,
+        "n_control_updates": 28150,
+        "known_contact_active": false,
+        "known_no_contact_since_s": 27.850000000041966,
+        "known_no_contact_duration_s": 0.30000000000143245,
+        "global_program_file": "global_hand_program.json",
+        "program_scope": "forensic final realized history; future-relative episodes require explicit scenario filtering, not a future oracle",
+        "source_config": {
+          "b_E0_J": 3.0,
+          "B_H0_J": 0.0042,
+          "H_cap_J": 0.006,
+          "B_target_J": 0.0055,
+          "eta_E_J": 0.015,
+          "eta_H_J": 0.00115,
+          "lambda_H": [
+            4.0,
+            4.0
+          ],
+          "lambda_E": 200.0,
+          "gamma_E_J_s": 5.0,
+          "gamma_H_J_s": 1e-05,
+          "no_contact_dwell_s": 0.3,
+          "transfer_rate_J_s": 0.003,
+          "nominal_block_steps": 1000,
+          "active_block_steps": 10,
+          "yield_s": 2.5,
+          "first_payment_delay_steps": 1,
+          "continued_push_final_m": 0.01,
+          "weak_start_s": 12.0,
+          "medium_start_s": 12.8,
+          "strong_start_s": 13.6,
+          "maximum_s": 65.0,
+          "raw_checkpoint_period_s": 5.0,
+          "intervention_epsilon_Nm": 0.01,
+          "weak_medium_offset_m": 0.005,
+          "strong_offset_m": 0.01,
+          "strong_ramp_s": 0.25,
+          "Track_force_low_N": 6.0
+        },
+        "no_QP_or_backup_solves": true
+      },
+      "config": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.0042,
+        "H_cap_J": 0.006,
+        "B_target_J": 0.0055,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 12.0,
+        "medium_start_s": 12.8,
+        "strong_start_s": 13.6,
+        "maximum_s": 65.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0
+      },
+      "details": {
+        "component_only_initial_budget": true,
+        "initial_available_E_J": 0.12417974647893072,
+        "full_gap_J": 0.0029443031130302927,
+        "required_bound_J": 0.12418074647893072,
+        "epsilon_below_J": 1e-06,
+        "transfer_amount_J": 0.0,
+        "funding_reason": "whole_funding_insufficient",
+        "financial_state_unchanged_on_denial": true,
+        "interpretation": "chosen full refill/Recover admission bound failed; not proof no physical recovery policy exists"
+      },
+      "final_mode": "TerminalYield",
+      "terminal_latched": true,
+      "minimum_balances_J": [
+        0.12417472548304986,
+        0.002555696886969707
+      ],
+      "ledger_closure_max_J": 2.1316282072803006e-14,
+      "power_identity_max_W": 0.0,
+      "max_positive_Yield_pH_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "physical_horizon_s": 2.500000000011937,
+      "native_rows": 10000,
+      "scope": "independent branch from actual source state; fresh valid supervisor bootstrap, no main-run splice",
+      "outcome": "pass",
+      "first_failure": null,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/main_config_recovery_final/funding/insufficient"
+    },
+    {
+      "case_id": "exact_main_dwell_recontact",
+      "evidence_kind": "applied_recovery_boundary",
+      "source_sha": "e2cce534871ed9eff351373757255886e32cd224",
+      "source_seed": {
+        "requested_time_s": 27.85,
+        "actual_time_s": 27.850000000041966,
+        "native_index": 63400,
+        "source_handoff_mode": "Yield",
+        "strict_Yield_entry_s": 25.831000000032326,
+        "controller_type": "CircularForceController",
+        "controller_recovery_status": null,
+        "E_c_J": 2.813912453796856,
+        "B_H_J": 0.002555696886969707,
+        "account_source": "recorded E_c_start/B_H_start before this native integration",
+        "n_steps": 111400,
+        "n_control_updates": 27850,
+        "known_contact_active": false,
+        "known_no_contact_since_s": 27.850000000041966,
+        "known_no_contact_duration_s": 0.0,
+        "global_program_file": "global_hand_program.json",
+        "program_scope": "forensic final realized history; future-relative episodes require explicit scenario filtering, not a future oracle",
+        "source_config": {
+          "b_E0_J": 3.0,
+          "B_H0_J": 0.0042,
+          "H_cap_J": 0.006,
+          "B_target_J": 0.0055,
+          "eta_E_J": 0.015,
+          "eta_H_J": 0.00115,
+          "lambda_H": [
+            4.0,
+            4.0
+          ],
+          "lambda_E": 200.0,
+          "gamma_E_J_s": 5.0,
+          "gamma_H_J_s": 1e-05,
+          "no_contact_dwell_s": 0.3,
+          "transfer_rate_J_s": 0.003,
+          "nominal_block_steps": 1000,
+          "active_block_steps": 10,
+          "yield_s": 2.5,
+          "first_payment_delay_steps": 1,
+          "continued_push_final_m": 0.01,
+          "weak_start_s": 12.0,
+          "medium_start_s": 12.8,
+          "strong_start_s": 13.6,
+          "maximum_s": 65.0,
+          "raw_checkpoint_period_s": 5.0,
+          "intervention_epsilon_Nm": 0.01,
+          "weak_medium_offset_m": 0.005,
+          "strong_offset_m": 0.01,
+          "strong_ramp_s": 0.25,
+          "Track_force_low_N": 6.0
+        },
+        "no_QP_or_backup_solves": true
+      },
+      "config": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.0042,
+        "H_cap_J": 0.006,
+        "B_target_J": 0.0055,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 12.0,
+        "medium_start_s": 12.8,
+        "strong_start_s": 13.6,
+        "maximum_s": 65.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0
+      },
+      "details": {
+        "contact_profile": {
+          "anchor": {
+            "kind": "quintic",
+            "initial": [
+              0.4508130230285212,
+              -0.05490719256940428,
+              0.5243522653317659
+            ],
+            "endpoint": [
+              0.4508130230285212,
+              -0.05490719256940428,
+              0.5263522653317659
+            ],
+            "start": 28.250000000041968,
+            "duration": 0.2
+          },
+          "K": [
+            [
+              40.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              40.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              40.0
+            ]
+          ],
+          "D": [
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.0
+            ]
+          ],
+          "start": 27.950000000041967,
+          "ramp": 0.05,
+          "hold": 0.05,
+          "body": "link5",
+          "local": [
+            0.0,
+            0.04,
+            0.12
+          ]
+        },
+        "first_recontact_s": 27.950000000042444,
+        "first_new_dwell_ready_s": 28.400000000044592,
+        "transfer_total_J": 0.0,
+        "interpretation": "no funding plan supplied after dwell; tests independent contact reset/denial, not a second full rejoin"
+      },
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "minimum_balances_J": [
+        1.802557543403661,
+        0.002555696886969707
+      ],
+      "ledger_closure_max_J": 8.43769498715119e-15,
+      "power_identity_max_W": 5.421010862427522e-20,
+      "max_positive_Yield_pH_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "physical_horizon_s": 0.6000000000028649,
+      "native_rows": 2400,
+      "scope": "independent branch from actual source state; fresh valid supervisor bootstrap, no main-run splice",
+      "outcome": "pass",
+      "first_failure": null,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/main_config_recovery_final/dwell"
+    },
+    {
+      "case_id": "exact_main_connector_recontact",
+      "evidence_kind": "applied_recovery_boundary",
+      "source_sha": "e2cce534871ed9eff351373757255886e32cd224",
+      "source_seed": {
+        "requested_time_s": 30.0,
+        "actual_time_s": 30.000000000052232,
+        "native_index": 72000,
+        "source_handoff_mode": "Recover",
+        "strict_Yield_entry_s": 25.831000000032326,
+        "controller_type": "RecoverCircularForceController",
+        "controller_recovery_status": "Connector",
+        "E_c_J": 3.074347233305834,
+        "B_H_J": 0.0055,
+        "account_source": "recorded E_c_start/B_H_start before this native integration",
+        "n_steps": 120000,
+        "n_control_updates": 30000,
+        "known_contact_active": false,
+        "known_no_contact_since_s": 27.850000000041966,
+        "known_no_contact_duration_s": 2.150000000010266,
+        "global_program_file": "global_hand_program.json",
+        "program_scope": "forensic final realized history; future-relative episodes require explicit scenario filtering, not a future oracle",
+        "source_config": {
+          "b_E0_J": 3.0,
+          "B_H0_J": 0.0042,
+          "H_cap_J": 0.006,
+          "B_target_J": 0.0055,
+          "eta_E_J": 0.015,
+          "eta_H_J": 0.00115,
+          "lambda_H": [
+            4.0,
+            4.0
+          ],
+          "lambda_E": 200.0,
+          "gamma_E_J_s": 5.0,
+          "gamma_H_J_s": 1e-05,
+          "no_contact_dwell_s": 0.3,
+          "transfer_rate_J_s": 0.003,
+          "nominal_block_steps": 1000,
+          "active_block_steps": 10,
+          "yield_s": 2.5,
+          "first_payment_delay_steps": 1,
+          "continued_push_final_m": 0.01,
+          "weak_start_s": 12.0,
+          "medium_start_s": 12.8,
+          "strong_start_s": 13.6,
+          "maximum_s": 65.0,
+          "raw_checkpoint_period_s": 5.0,
+          "intervention_epsilon_Nm": 0.01,
+          "weak_medium_offset_m": 0.005,
+          "strong_offset_m": 0.01,
+          "strong_ramp_s": 0.25,
+          "Track_force_low_N": 6.0
+        },
+        "no_QP_or_backup_solves": true
+      },
+      "config": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.0042,
+        "H_cap_J": 0.006,
+        "B_target_J": 0.0055,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 12.0,
+        "medium_start_s": 12.8,
+        "strong_start_s": 13.6,
+        "maximum_s": 65.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0
+      },
+      "details": {
+        "pending_steps": 31,
+        "pending_horizon_s": 0.031,
+        "source_mode": "actual Connector",
+        "actual_force_profile": {
+          "schema": "known-hand-program-v1",
+          "body": "link5",
+          "local": [
+            0.0,
+            0.04,
+            0.12
+          ],
+          "episodes": [
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.4388916953153399,
+                  -0.03193008571728552,
+                  0.5203652141335936
+                ],
+                "endpoint": [
+                  0.4388916953153399,
+                  -0.03193008571728552,
+                  0.5203652141335936
+                ],
+                "start": 24.000000000023583,
+                "duration": 0.4
+              },
+              "K": [
+                [
+                  4.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  4.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  4.0
+                ]
+              ],
+              "D": [
+                [
+                  0.5,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.5,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.5
+                ]
+              ],
+              "start": 24.000000000023583,
+              "ramp": 0.1,
+              "hold": 0.4,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            },
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.43503829273131495,
+                  -0.044808613575109235,
+                  0.5205923572045557
+                ],
+                "endpoint": [
+                  0.43503829273131495,
+                  -0.044808613575109235,
+                  0.5205923572045557
+                ],
+                "start": 24.800000000027403,
+                "duration": 0.4
+              },
+              "K": [
+                [
+                  24.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  24.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  24.0
+                ]
+              ],
+              "D": [
+                [
+                  3.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  3.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  3.0
+                ]
+              ],
+              "start": 24.800000000027403,
+              "ramp": 0.1,
+              "hold": 0.4,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            },
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.44075513321571796,
+                  -0.05334087236725201,
+                  0.5197744236904079
+                ],
+                "endpoint": [
+                  0.44075513321571796,
+                  -0.05334087236725201,
+                  0.5197744236904079
+                ],
+                "start": 25.600000000031223,
+                "duration": 0.4
+              },
+              "K": [
+                [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  40.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  40.0
+                ]
+              ],
+              "D": [
+                [
+                  5.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  5.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  5.0
+                ]
+              ],
+              "start": 25.600000000031223,
+              "ramp": 0.25,
+              "hold": 0.8,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            },
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.4503988320218677,
+                  -0.055030278968993825,
+                  0.5232468543765225
+                ],
+                "endpoint": [
+                  0.4503988320218677,
+                  -0.055030278968993825,
+                  0.5282468543765225
+                ],
+                "start": 27.400000000031223,
+                "duration": 0.2
+              },
+              "K": [
+                [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  40.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  40.0
+                ]
+              ],
+              "D": [
+                [
+                  5.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  5.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  5.0
+                ]
+              ],
+              "start": 27.100000000031223,
+              "ramp": 0.15,
+              "hold": 0.45,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            },
+            {
+              "anchor": {
+                "kind": "quintic",
+                "initial": [
+                  0.45793854088809444,
+                  -0.05406395371226357,
+                  0.5231330256374945
+                ],
+                "endpoint": [
+                  0.45793854088809444,
+                  -0.05406395371226357,
+                  0.5251330256374945
+                ],
+                "start": 30.300000000052233,
+                "duration": 0.2
+              },
+              "K": [
+                [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  40.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  40.0
+                ]
+              ],
+              "D": [
+                [
+                  5.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  5.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  5.0
+                ]
+              ],
+              "start": 30.000000000052232,
+              "ramp": 0.15,
+              "hold": 0.45,
+              "body": "link5",
+              "local": [
+                0.0,
+                0.04,
+                0.12
+              ]
+            }
+          ]
+        },
+        "transfer_total_J": 0.0,
+        "first_contact_bit_at_zero_force": true,
+        "old_conditional_connector_not_reused": true
+      },
+      "final_mode": "Yield",
+      "terminal_latched": false,
+      "minimum_balances_J": [
+        2.0388361569538507,
+        0.005472882801587179
+      ],
+      "ledger_closure_max_J": 3.375077994860476e-14,
+      "power_identity_max_W": 2.168404344971009e-19,
+      "max_positive_Yield_pH_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "physical_horizon_s": 2.612000000012472,
+      "native_rows": 10448,
+      "scope": "independent branch from actual source state; fresh valid supervisor bootstrap, no main-run splice",
+      "outcome": "pass",
+      "first_failure": null,
+      "artifact_dir": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/main_config_recovery_final/connector"
+    }
+  ],
+  "scope": "independent actual-state branches with exact main parameters; canonical main unchanged"
+}

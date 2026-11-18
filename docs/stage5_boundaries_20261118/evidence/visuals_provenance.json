@@ -1,0 +1,102 @@
+{
+  "scope": "read-only actual saved Stage5 data; not a uniform envelope",
+  "artifacts": {
+    "screening_grid.png": {
+      "bytes": 201339,
+      "sha256": "1166bc4d070856555962b354b613225a8dc4ce590e03e00c4ae809ec9a3ce992"
+    },
+    "applied_results.png": {
+      "bytes": 448637,
+      "sha256": "062e799e23fb9d751daad7b3ee2f19830ca86f02128f329f0ffd57600459c44c"
+    },
+    "applied_coverage.csv": {
+      "bytes": 9490,
+      "sha256": "adac024955e4fc88c8db77696c543298fccaf04bf66e92d35e37d0212bc877cf"
+    },
+    "summary.json": {
+      "bytes": 69061,
+      "sha256": "f2e6d69495189a99f5259f3c1692d7b4a0b30f8d6b4b014a712dc15bdb27e5d1"
+    },
+    "representative_direct_wrench.mp4": {
+      "bytes": 255658,
+      "sha256": "c56c035e8c856e7fd4dd1306117cdb3a8ad2157c8b6fc9f4b50c887724df0c5a"
+    },
+    "representative_direct_wrench.poster.png": {
+      "bytes": 454013,
+      "sha256": "04c9a8368843494b133a862b9febce455dd1b5f91e6cf0e0dcdb94bcf41aa002"
+    },
+    "representative_direct_wrench.json": {
+      "bytes": 4625,
+      "sha256": "b39de50704891824fab8f58dd7bfe2e1d4d335569aee42c63443939e848054c2"
+    },
+    "README.md": {
+      "bytes": 2018,
+      "sha256": "e0453642e6d7ed9d98ce2d6a08a1d0d1c007bf3e112c9a50561d8c599fc98d3e"
+    }
+  },
+  "screening_source_sha256": "3169d2425ef3a6606a6eb85caa001468c5a2b30dadd61bee6f116a61e99e1527",
+  "applied_source_summary_sha256": {
+    "results/stage5_boundaries_20261118/applied/E_above/summary.json": "f27273babcd54dc93dad19bb73a79a8f3534f68deb6422be83c4727299a8d548",
+    "results/stage5_boundaries_20261118/applied/H_above/summary.json": "84a2c9e729189aef2f84d1afaccd94fc3c02ee9e91ccd7607a4fade0ecd1113d",
+    "results/stage5_boundaries_20261118/applied/H_below/summary.json": "e1297d07a5d948555da7bdbacdb9660a2ea6deb7a2d729343c4c891d4b88eb46",
+    "results/stage5_boundaries_20261118/applied/assist_forearm/summary.json": "4c6f9213ea2d972b5f0108f66d148078daea004b7c5d555e658de778551de488",
+    "results/stage5_boundaries_20261118/applied/both_below/summary.json": "a9c14cddf89f504d6f1f4e9a2a88feede97c328658a9cd2265fd636bd9269d2c",
+    "results/stage5_boundaries_20261118/applied/calibration_mismatch/summary.json": "68331135318f64cbae41b3a97c68d941e24bb509552f3a5c8d0c82cca2af5a96",
+    "results/stage5_boundaries_20261118/applied/fast_packets/summary.json": "88066078808dfd8892161b6d811a07ac4f6018ea5b870bd74b2887a8f028a279",
+    "results/stage5_boundaries_20261118/applied/hard_injected/summary.json": "136d97dfa819c5d5df1ad8ff4fd2b44796458cee046d4027144e7cbf36b5e4e2",
+    "results/stage5_boundaries_20261118/applied/medium_opposing_forearm/summary.json": "776ba70edf1483868c84a25f6e447049aaba9bf9d34a302515ccd6e9dcf7d1ac",
+    "results/stage5_boundaries_20261118/applied/nominal_tool/summary.json": "b6646ff567eb684bd4549987eeb4a1e976a77a9d7b7fb663ab2682bce1a9f977",
+    "results/stage5_boundaries_20261118/applied/same_world_intermediate/summary.json": "f11c124ac9d5f29ed9f25ce4d59c2f7df9c25c8e98df7995e15602995534e133",
+    "results/stage5_boundaries_20261118/applied/same_world_tool/summary.json": "8e583c12415e4f3a458cf75ea5f13ad4bdb5ffc16041cff5cc44c64cc667c8c9",
+    "results/stage5_boundaries_20261118/applied/stale_packets/summary.json": "f5851271b985b7576f77f2aa362736020f37de542bfa5426f38ac4dafbc862af",
+    "results/stage5_boundaries_20261118/applied/strong_opposing_forearm/summary.json": "f82bc73c5c59d9f3e34185321396912cd02c303d5821d8df26dfd5cd971bfce8",
+    "results/stage5_boundaries_20261118/applied/timeout_injected/summary.json": "56f88472ebe81999b7e0b135e1b99a560abfea31da57954f573e2dcd586f7e16",
+    "results/stage5_boundaries_20261118/applied/transverse_forearm/summary.json": "19faa88845842ff58b1d88ea2798aba5c573baf0e6a0dcc41550b04700e3360d",
+    "results/stage5_boundaries_20261118/applied/verifier_reject_injected/summary.json": "baccd692838ea156f480a0dd223358d00c929d0ddfb3898531023a63de775c67",
+    "results/stage5_boundaries_20261118/applied/weak_opposing_forearm/summary.json": "70e3c62858d2588837319fa79babc24c6e96eddb135c0bdc7e73fec54b32cd3f",
+    "results/stage5_boundaries_20261118/applied_supplemental/exact_initial_transverse/summary.json": "147eb827c12a9e309b20b781fee29f7796bceab516b317aacc29ba54a42b788a",
+    "results/stage5_boundaries_20261118/applied_supplemental/halfturn_forearm_minusY/summary.json": "4c5258b958e3da29b0f90936609ff0fd017bbfe428db01cecc7f8b37f5ea833a",
+    "results/stage5_boundaries_20261118/applied_supplemental/halfturn_same_world_forearm_plusY/summary.json": "9af5abe1a52a4c71e8769a1375df3e062db149f88b514586ec4ce21a5915bd32",
+    "results/stage5_boundaries_20261118/applied_supplemental/halfturn_tool_plusY/summary.json": "c21f3e2c4f5a7d164211698288256d0eb31fd1a2cb5f9d705ee1887e9dce07c9",
+    "results/stage5_boundaries_20261118/applied_supplemental/weak_intermediate_minusY/summary.json": "93d5fce208e4087a54f2180270513203259889a59b81f87bf9acf3343bdc5dc2",
+    "results/stage5_boundaries_20261118/applied_supplemental/weak_intermediate_plusX/summary.json": "276f7e6fd9574e53448a9b8fdfd4e2c01c659b44f141a90abdd575da985b7767"
+  },
+  "visualization_source_sha256": "f7f27749712d4964b7d3141197d25793c28e226c48f89cdc4c3b26be46bbaf1e",
+  "visualization_tests_sha256": "a386950de69ca94aa646f6ad908954709ddf9b26000d181d6c14789af6181a0c",
+  "native_source_sha256": "8840d3540b1ba61ea1f80219f48f3af350722917220fa233398c14a2d2d66083",
+  "source_npz_sha256": "ec097f7d28a75ba440ee3a00814e23d51d7cee438d62176a10b0e0a76f5405c5",
+  "source_ticks_sha256": "14d6e802745f8d24c8ba6e6df62a056663b813299db7cf6a9adc43f6fac742d4",
+  "video_QA": {
+    "decode_ok": true,
+    "decoded_frames": 52,
+    "decoded_preview_paths": [
+      "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/visuals/representative_direct_wrench.qa/decoded_000000.png",
+      "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/visuals/representative_direct_wrench.qa/decoded_000026.png",
+      "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage5_boundaries_20261118/visuals/representative_direct_wrench.qa/decoded_000051.png"
+    ],
+    "duration_s": 2.6,
+    "fps": 20,
+    "height": 720,
+    "width": 1280
+  },
+  "case_id": "strong_opposing_forearm",
+  "body": "link5",
+  "local_m": [
+    0.0,
+    0.04,
+    0.12
+  ],
+  "poster_selection": {
+    "decoded_video_frame": 2,
+    "actual_recorded_s": 12.099999999994475,
+    "mode": "Yield",
+    "human_force_N": 2.0,
+    "reason": "actual full-amplitude direct-force plateau, copied from decoded MP4; no video/pose change"
+  },
+  "review": "Screen/applied plots and decoded first/middle/last/2N-force-plateau frames visually inspected; full MP4 decode52/52. Executable/test sources frozen; no experiment/controller call.",
+  "tests": "3 visual tests passed; source/test files frozen",
+  "separate_reserve_audit": {
+    "path": "results/stage5_boundaries_20261118/audit.json",
+    "sha256": "54fd0efd7573444e8a4aa337ad5c5c78a20d43ee7e2e36f6ae13c4f23b2d5e19"
+  }
+}

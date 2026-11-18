@@ -1,0 +1,89 @@
+{
+  "actual_source_time_s": 63.210000000210805,
+  "prospective_failure_time_s": 63.212000000210814,
+  "native_steps": 204840,
+  "q_max_error": 0.0,
+  "v_max_error": 0.0,
+  "requested_torque_max_error_Nm": 5.083933274363517e-11,
+  "controller_recovery_reconstructed": true,
+  "reconstruction_seconds": 25.52493204199709,
+  "first_failure": null,
+  "reproduced_failure_time_s": 63.212000000210814,
+  "reproduced_reason": "qp_solver_failure",
+  "expected_soft_intercept_error": 0.0,
+  "expected_theta_error_J": 0.0,
+  "captured_problems": [
+    {
+      "folder": "results/stage5_boundaries_20261118/late_level2_reconstruction/problem_00",
+      "time_s": 63.210000000210805,
+      "status": "solved",
+      "soft_intercepts": [
+        0.07980624000000155,
+        -0.21638669797910615
+      ],
+      "attempts": [
+        {
+          "status": "level2_solver_failure",
+          "max_iter": 30000,
+          "iterations": 30000
+        },
+        {
+          "status": "solved",
+          "max_iter": 300000,
+          "iterations": 51575
+        }
+      ],
+      "hard_feasible": true
+    },
+    {
+      "folder": "results/stage5_boundaries_20261118/late_level2_reconstruction/problem_01",
+      "time_s": 63.21100000021081,
+      "status": "solved",
+      "soft_intercepts": [
+        0.07980608000000156,
+        -0.2652537230952766
+      ],
+      "attempts": [
+        {
+          "status": "level2_solver_failure",
+          "max_iter": 30000,
+          "iterations": 30000
+        },
+        {
+          "status": "solved",
+          "max_iter": 300000,
+          "iterations": 103000
+        }
+      ],
+      "hard_feasible": true
+    },
+    {
+      "folder": "results/stage5_boundaries_20261118/late_level2_reconstruction/problem_02",
+      "time_s": 63.212000000210814,
+      "status": "level2_solver_failure",
+      "soft_intercepts": [
+        0.07980592000000154,
+        -0.31929187872929043
+      ],
+      "attempts": [
+        {
+          "status": "level2_solver_failure",
+          "max_iter": 30000,
+          "iterations": 30000
+        },
+        {
+          "status": "level2_solver_failure",
+          "max_iter": 300000,
+          "iterations": 300000
+        }
+      ],
+      "hard_feasible": true
+    }
+  ],
+  "total_seconds": 26.80513345799409,
+  "driver": "kuka_table_sim/stage5_reconstruct.py",
+  "driver_sha256": "923d8eee3e6e2e786d0b6e2a3ccc6bc6da751467827fb394f60578d29f9bfee6",
+  "driver_status": "preserved successful algorithm with stricter existing1e-10 request stop and known-theta window checks; no additional fullhistory replay",
+  "original_prospective_matrices_not_saved": true,
+  "provenance_limit": "pastq/v bitwise; causalrequests withinoriginalruntime tolerance; failedtheta/intercepts exact; unsaved originalfutureA/H notbitwisecompared"
+}
