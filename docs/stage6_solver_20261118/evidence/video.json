@@ -1,0 +1,103 @@
+{
+  "video": "results/stage6_solver_20261118/visuals/continuous_repaired.mp4",
+  "bytes": 8086075,
+  "sha256": "0f991a28131bf13971d43c5339ee455e390cda1405f68ad883b9915e2c72071e",
+  "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired",
+  "sources": {
+    "physical_log.npz": {
+      "bytes": 73026724,
+      "sha256": "2c94e94d713f0e8608b1c6f6e917d36ef444355ec51f02a2f1aa955f50c27a41"
+    },
+    "ticks.json": {
+      "bytes": 179446868,
+      "sha256": "8be6896a2dcde575e74720d28d81a09dad84beb3c20de68c359b9da8f055bbd4"
+    },
+    "summary.json": {
+      "bytes": 6453,
+      "sha256": "6a8e633d5ccbcca49e0a483d1e32ea7b67c7301f2531c935c6a79292635dc7a3"
+    },
+    "config.json": {
+      "bytes": 1311,
+      "sha256": "fafd4973ff954a7bee6f7b5a81e9984b598192604e5518f401748f78d8ea66f4"
+    },
+    "events.json": {
+      "bytes": 64525230,
+      "sha256": "39e21b02e040a698a3edb7280670604825f33095e3353841a61c98e2e9f914ee"
+    }
+  },
+  "frames": 1077,
+  "fps": 20,
+  "size": [
+    1280,
+    720
+  ],
+  "requested_window_s": [
+    11.999999999994708,
+    65.82100000017151
+  ],
+  "recorded_prefix_s": [
+    11.999999999994708,
+    65.82100000017151
+  ],
+  "completed_source": true,
+  "segmented_digest": false,
+  "segments": [
+    [
+      11.999999999994708,
+      65.82100000017151
+    ]
+  ],
+  "pose_sampling": "recorded left sample; no interpolation, controller, integration or future pose",
+  "playback_rate_simulation_s_per_video_s": 1.0,
+  "encoded_duration_expected_s": 53.85,
+  "QP_execution_statistics": {
+    "scope": "saved executed fast ticks in selected interval(s), not video-frame counts",
+    "intervention_epsilon_Nm": 0.01,
+    "new_Track_QP_steps": 45749,
+    "new_Recover_QP_steps": 2100,
+    "new_Track_intervention_steps": 405,
+    "queued_committed_steps": 10,
+    "queued_nonzero_deviation_steps": 10,
+    "queued_peak_deviation_Nm": 0.6000000041562785
+  },
+  "actual_timestamp_error_max_s": 0.00024999999977382004,
+  "frame_pose_sha256": "7d078d1091da7b0f42ac046f91626185507fd0aa948e31c357b0b0bd1f02693f",
+  "backend": "MuJoCo assets / recorded-pose playback",
+  "native_error": null,
+  "reference_circle": "saved config origin",
+  "force_arrow_scale_m_per_N": 0.3,
+  "force_arrow_max_length_m": 0.18,
+  "force_arrow_minimum_length_m": 0.0,
+  "native_force_arrow_display_offset_m": [
+    0.0,
+    0.0,
+    0.06
+  ],
+  "native_force_arrow_leader": "links raised marker/arrow to exact known human point",
+  "reference_circle_z_display": "planar XY task circle drawn at actual current TCP z; not a normal position target",
+  "encoder": "macOS AVFoundation H.264",
+  "encoder_metadata": {
+    "encoded_frames": 1077,
+    "encoder": "macOS AVFoundation H.264",
+    "fps": 20,
+    "height": 720,
+    "width": 1280
+  },
+  "qa": {
+    "decode_ok": true,
+    "decoded_frames": 1077,
+    "decoded_preview_paths": [
+      "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.qa/decoded_000000.png",
+      "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.qa/decoded_000538.png",
+      "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.qa/decoded_001076.png"
+    ],
+    "duration_s": 53.85,
+    "fps": 20,
+    "height": 720,
+    "width": 1280
+  },
+  "frame_csv": "results/stage6_solver_20261118/visuals/continuous_repaired.frames.csv",
+  "poster": "results/stage6_solver_20261118/visuals/continuous_repaired.poster.png",
+  "render_wall_s": 88.43097495799884,
+  "limitation": "visual playback of saved deterministic evidence; no real-time or final acceptance claim"
+}

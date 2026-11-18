@@ -1,0 +1,31 @@
+{
+  "accepted_base_commit": "ff1f28a036c9542bfaf5122e296c17803f3fc43c",
+  "files": [
+    {
+      "path": "kuka_table_sim/dual_candidate_qp.py",
+      "sha256": "2828433f7136f45df78b157e81b6c7fcf8cb47f7961f6752ea21b8e003e335b8"
+    },
+    {
+      "path": "kuka_table_sim/demo_qp.py",
+      "sha256": "db81e0c3128eff35947a9f4e3b787a033cb26654776a40db8389e7a7bc18430d"
+    },
+    {
+      "path": "kuka_table_sim/lexicographic_recovery.py",
+      "sha256": "c21a616dd44417d64151cd541a9c59c879679aa3cc53018b0046558f7510fecf"
+    },
+    {
+      "path": "kuka_table_sim/continuous_demo.py",
+      "sha256": "d629e6788ac758954b00a7a786f5df47df016ca4bba7bb2d562e72df3e1caaa7"
+    },
+    {
+      "path": "kuka_table_sim/stage6_late_probe.py",
+      "sha256": "04885813ca4e77925763cc09ca22d929f8e667c0c7990ce62d234468268bcc22"
+    }
+  ],
+  "entry_command": "/Users/carl/code/contactPassivity/.venv/bin/python -m kuka_table_sim.continuous_demo --out results/stage6_solver_20261118/continuous_default_repaired",
+  "config_overrides": {},
+  "source_scope": "solver-only edits; legacy runner config.source_base_commit remains historical a36032b but this provenance identifies actual source",
+  "late_anchor_used_in_full_run": false,
+  "validated_source_commit": "3ed4632b9c8845ab9d2272fceb35f32409db9c21",
+  "file_hashes_match_validated_commit": true
+}

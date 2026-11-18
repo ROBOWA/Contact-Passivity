@@ -1,0 +1,9 @@
+{
+  "checks": 3,
+  "passed": true,
+  "checks_named": [
+    "Unicode-width-insensitive values",
+    "numeric signed-zero-bit divergence",
+    "same-block-only QP timing deduplication"
+  ]
+}

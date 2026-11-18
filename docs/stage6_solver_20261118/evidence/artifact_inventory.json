@@ -1,0 +1,568 @@
+{
+  "scope": "Local Stage6 originals, numerical/causal evidence, full run, actual-data exports and source. Inventory and later commit receipt excluded to avoid self references. No redundant raw-log ZIP or network transfer.",
+  "validated_solver_commit": "3ed4632b9c8845ab9d2272fceb35f32409db9c21",
+  "historical_records_verified_unchanged": 770,
+  "files": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/kuka_table_sim/demo_qp.py",
+      "bytes": 5721,
+      "sha256": "db81e0c3128eff35947a9f4e3b787a033cb26654776a40db8389e7a7bc18430d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/kuka_table_sim/dual_candidate_qp.py",
+      "bytes": 14038,
+      "sha256": "2828433f7136f45df78b157e81b6c7fcf8cb47f7961f6752ea21b8e003e335b8"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/kuka_table_sim/lexicographic_recovery.py",
+      "bytes": 4784,
+      "sha256": "c21a616dd44417d64151cd541a9c59c879679aa3cc53018b0046558f7510fecf"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/kuka_table_sim/stage6_evidence.py",
+      "bytes": 23283,
+      "sha256": "4f98ce66ae314785987a394fa1ce0af88850125b8cebfd695513cc0c4b8724aa"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/kuka_table_sim/stage6_late_probe.py",
+      "bytes": 14751,
+      "sha256": "04885813ca4e77925763cc09ca22d929f8e667c0c7990ce62d234468268bcc22"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/attempts.json",
+      "bytes": 10405,
+      "sha256": "b20aea16606c27d03dedacc394e1ae131b11685ccb6cb55a33ad31b80973bcf8"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/blocks.json",
+      "bytes": 79365,
+      "sha256": "00beda5e50b795e2207abf3dd36e34513d3484cab43156e029aa4ec51cd0f242"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/checkpoint.json",
+      "bytes": 276,
+      "sha256": "a54b9789ce6c6f29605bfdb9cd9cbc2f6696965e1efbb8457ef49f50b5871c3e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/config.json",
+      "bytes": 1311,
+      "sha256": "fafd4973ff954a7bee6f7b5a81e9984b598192604e5518f401748f78d8ea66f4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/counterfactual_TerminalYield.npz",
+      "bytes": 2080286,
+      "sha256": "130a58710ba79ee7e04c6e63144b5fb4db59be862ba8bfa52a573db10384b026"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/counterfactual_Yield.npz",
+      "bytes": 3068947,
+      "sha256": "c467d7e65ddcf266b7f80493be60801bf1b08008b29429ee299e1b4e2814f999"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/entry_TerminalYield.json",
+      "bytes": 10391,
+      "sha256": "8cc3e33a114307c115549d6bb53542a0a47dd10aece8362862595c7631986adc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/entry_TerminalYield.npz",
+      "bytes": 1631,
+      "sha256": "2801f380185bf81492125eaf407867b8ef37ef4cc34b71a3e1e944be9b8ccfec"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/entry_Yield.json",
+      "bytes": 8205,
+      "sha256": "e8d2ba4c626f9d3c54597d736afa3caa9a830c6c4887be2dee80bb252c3754f0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/entry_Yield.npz",
+      "bytes": 1676,
+      "sha256": "ebfee1503f9a26cedd707b6548c0ac806ed7ff4fe41408804d426be1775414a6"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/events.json",
+      "bytes": 64525230,
+      "sha256": "39e21b02e040a698a3edb7280670604825f33095e3353841a61c98e2e9f914ee"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/funding_audits.json",
+      "bytes": 34766,
+      "sha256": "b8e7f26fa175b241dcb20ced2210c6e669d9762572e8579b7c2cff9cee2a7f64"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/initial.npz",
+      "bytes": 5460,
+      "sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/inputs.json",
+      "bytes": 1437,
+      "sha256": "845d4d41cfa6ec7ba5b2651bf88616398feb54ee8c37b8aca0fe7e7f0e9b8bd2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/physical_log.npz",
+      "bytes": 73026724,
+      "sha256": "2c94e94d713f0e8608b1c6f6e917d36ef444355ec51f02a2f1aa955f50c27a41"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/recovery_plan_0.json",
+      "bytes": 4464523,
+      "sha256": "d52f35a2f9165db8721b2db25f21c583431cc44c8e47ab88af374ce0412b0cd5"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/recovery_planned_0.npz",
+      "bytes": 3989932,
+      "sha256": "ae764f1d1761217b2134eb52e40a26ea24a247afc050aeb875b8a2ee4b9731e1"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/runner_source.py",
+      "bytes": 46331,
+      "sha256": "d629e6788ac758954b00a7a786f5df47df016ca4bba7bb2d562e72df3e1caaa7"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/source_hashes.json",
+      "bytes": 828,
+      "sha256": "ca36333a01699ec1950e165d2277b1fd30c0343014246c6f55bfce112c22961a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/summary.json",
+      "bytes": 6453,
+      "sha256": "6a8e633d5ccbcca49e0a483d1e32ea7b67c7301f2531c935c6a79292635dc7a3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/ticks.json",
+      "bytes": 179446868,
+      "sha256": "8be6896a2dcde575e74720d28d81a09dad84beb3c20de68c359b9da8f055bbd4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/transfers.json",
+      "bytes": 30609,
+      "sha256": "c2fe539e175d47ff2ac398caba31c38d30914cc200b9faabd5eb36843e36d538"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired/yield_compliance.json",
+      "bytes": 3207,
+      "sha256": "1010e272228714283e4c3f12965727256073f50b98cef233486f44098a1ad00d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired_evidence.json",
+      "bytes": 61054,
+      "sha256": "ba4bcb2c1b9dde7bfe388730a8bcc898562342a538c18e55717ab384af48fd28"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/early_prefix_identity.json",
+      "bytes": 291,
+      "sha256": "cafe0db82c955ee6245edbc382a61586962750f26e81cc5df9069bcc9fe63d45"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/evidence_reader_function_checks.json",
+      "bytes": 189,
+      "sha256": "985bb4f7eb8316ae0cbd5badb9ed6e9502cfbdcb7e977e7553b5e337e99de76a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/evidence_reader_historical_frozencheck.json",
+      "bytes": 56467,
+      "sha256": "38646dd8c2d8ae0343f02715599ca2040c2b23b02b06adbaf532868b908a4926"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/evidence_reader_historical_fullcheck.json",
+      "bytes": 56191,
+      "sha256": "757684391f296ba65a997ede80af436b945fe1c823ace83f70586c09df92d0fd"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/evidence_reader_historical_selfcheck.json",
+      "bytes": 53527,
+      "sha256": "34095cb1a1e97c307475d1fa99c297c2a08e9f90025be04d8e0aa9c2ffbc7453"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/evidence_reader_historical_selfcheck_v2.json",
+      "bytes": 55940,
+      "sha256": "41eee5ca3db2cbfaa380c827f13d5b6b955cb290c4be82b7958414e07cc18f56"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/evidence_reader_historical_verified.json",
+      "bytes": 56574,
+      "sha256": "c0a7da9daac7bd7544b37e7bcf9ac3439279f7a3484e2784b0192f7b7bd3f04d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/executed_sources/continuous_demo.py",
+      "bytes": 46331,
+      "sha256": "d629e6788ac758954b00a7a786f5df47df016ca4bba7bb2d562e72df3e1caaa7"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/executed_sources/demo_qp.py",
+      "bytes": 5721,
+      "sha256": "db81e0c3128eff35947a9f4e3b787a033cb26654776a40db8389e7a7bc18430d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/executed_sources/dual_candidate_qp.py",
+      "bytes": 14038,
+      "sha256": "2828433f7136f45df78b157e81b6c7fcf8cb47f7961f6752ea21b8e003e335b8"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/executed_sources/lexicographic_recovery.py",
+      "bytes": 4784,
+      "sha256": "c21a616dd44417d64151cd541a9c59c879679aa3cc53018b0046558f7510fecf"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/executed_sources/stage6_late_probe.py",
+      "bytes": 14751,
+      "sha256": "04885813ca4e77925763cc09ca22d929f8e667c0c7990ce62d234468268bcc22"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/final_validation.json",
+      "bytes": 584,
+      "sha256": "003e411fb14553f0c1dcbed2d6e37467191664c9f16cb02619fb90f5d8232ff0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/focused_tests.txt",
+      "bytes": 99,
+      "sha256": "c506394a917da2d3142b11c41ef642e39196645939b77dfe28499cd55fdc84f0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/full_run_provenance.json",
+      "bytes": 1338,
+      "sha256": "81f32a621895aa3c76fd6139dc774379676613f197831632297d8870142d6f6d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/full_tests.txt",
+      "bytes": 592,
+      "sha256": "5af4755ad79267c73c3cbab8e348bbb8c09bb555531d647dfa9f6ffa8dd0a681"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/BH0_hard_diagnostic.json",
+      "bytes": 5224,
+      "sha256": "e87a563338f0c161a5ffed8588aa7ddd299d5b983647c4b274d8f27e22ccc02b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/__pycache__/dual_candidate_qp.cpython-313.pyc",
+      "bytes": 22508,
+      "sha256": "42fe6e0e290801a5cbbfbd0d7fd7546c20a34d799d0c12031563bf7cd0065f91"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/__pycache__/stage5_reconstruct.cpython-313.pyc",
+      "bytes": 20817,
+      "sha256": "fc943e80342a5028b79a74fbea0e21719211fbc9f45c6520333e43649efa5a9a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_matrix_comparison.json",
+      "bytes": 1380,
+      "sha256": "8788432a723805e2a24b0dfbc924f1d2f75dc926485874cef50ec90fedf1c8a9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/problem_00/diagnostic.json",
+      "bytes": 4228,
+      "sha256": "4bff0801dba1e78cbd338b77719ce6d3b623f432635b7e272c24e5a59aeedab4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/problem_00/problem.json",
+      "bytes": 8891,
+      "sha256": "ac670f9b2bdd0bb9f4bea23c0cfad4f7a815988834063beb3224bcc9791986e0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/problem_00/problem.npz",
+      "bytes": 9309,
+      "sha256": "47f4e067c51dc4b7eeb8564db2462dacb90709380deeab5335d91eb46031b018"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/problem_01/diagnostic.json",
+      "bytes": 4234,
+      "sha256": "4f6f862892bcfc084f1bde5f30aee88b89c6f870058a709250267a66d35fc86d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/problem_01/problem.json",
+      "bytes": 8890,
+      "sha256": "e0dd9d184355600882370a35eec9a7450b50aabd5d35304dd53ad18f321cb512"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/problem_01/problem.npz",
+      "bytes": 9321,
+      "sha256": "2dcd52b1ad86f5276d45928900dd4fdda4180274b086746a040442f35f8913c9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/problem_02/diagnostic.json",
+      "bytes": 4229,
+      "sha256": "8360d6a6b5029e8af455ee6f846e7f1dcb9bfbd957b9749ba6f9ca2c34a90b12"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/problem_02/problem.json",
+      "bytes": 8891,
+      "sha256": "ee1affc6ed69041a2694be39be9bffb957e5322abef537fa35f641340cb64c31"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/problem_02/problem.npz",
+      "bytes": 9313,
+      "sha256": "effdfd72a8c4842c0e308b73d15ed2439d75fe3242eb515e649f5b6617fcb1a9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/causal_reconstruction/reconstruction.json",
+      "bytes": 2811,
+      "sha256": "2f7cdab0cff2980f020e9cc9237c7ec1fddcfd90655ce94c569ef4f7b201634c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/dual_candidate_qp.py",
+      "bytes": 13352,
+      "sha256": "47d55ee7b82a9dc98e3a588f020cb18df1acc9063460906e79ee2d6907a30c13"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/execution.log",
+      "bytes": 216,
+      "sha256": "64a4365d1ed0e4b2bd101fa0174256bcde82c27e2cc61de1f329b82a4478f1b5"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/frozen_source.json",
+      "bytes": 285,
+      "sha256": "aa8a23ef95a71c4140cb45c484fe069d8918057c8d3ea643758a271ebaad9c99"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/late_hard_diagnostic.json",
+      "bytes": 4229,
+      "sha256": "8360d6a6b5029e8af455ee6f846e7f1dcb9bfbd957b9749ba6f9ca2c34a90b12"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/reproduce_original.py",
+      "bytes": 2074,
+      "sha256": "8db63c5da0b05839d081d283b4b47344ecf1e1f463148612960683c031f04d0e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/saved_matrix_replays.json",
+      "bytes": 16727,
+      "sha256": "1c794bfa6852cee93a9739af4cb59a7a7cde5a5ce17d723710ce3142c42b120b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/stage5_reconstruct.py",
+      "bytes": 11841,
+      "sha256": "923d8eee3e6e2e786d0b6e2a3ccc6bc6da751467827fb394f60578d29f9bfee6"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/summary.json",
+      "bytes": 4817,
+      "sha256": "1bd3c2787e050971e501c0b25c178f6a8616bd1519999235d4484bca42a89dbb"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateA_saved/tight_verifier_qp_replay.json",
+      "bytes": 4025,
+      "sha256": "cc1b2931e1778649e7e2d095f73de240a8ddd6982f898f8faa3ed8652b48d54b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_E_first_quick.json",
+      "bytes": 476,
+      "sha256": "77b4f78e78e079345d37edb02da086994388392d5e2b0227550d13ef36c033c3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/forensic_known_program.json",
+      "bytes": 4990,
+      "sha256": "54f9ddb04977bc1251b00e8b77c002d03bf15baad256d3946011042a0cf0565e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/late_anchor.npz",
+      "bytes": 6801,
+      "sha256": "1a9c104db08f04f8f365915a6c01eb00007f581f15f6aeac4fa081c855c19d30"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/legacy_torque_comparison.json",
+      "bytes": 687,
+      "sha256": "8ae0e2b8acaca2d8456f6af81686b899509623469f9da9c3bbbd0656abfe8a48"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/problem_00/diagnostic.json",
+      "bytes": 4228,
+      "sha256": "4bff0801dba1e78cbd338b77719ce6d3b623f432635b7e272c24e5a59aeedab4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/problem_00/problem.json",
+      "bytes": 8891,
+      "sha256": "ac670f9b2bdd0bb9f4bea23c0cfad4f7a815988834063beb3224bcc9791986e0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/problem_00/problem.npz",
+      "bytes": 9309,
+      "sha256": "47f4e067c51dc4b7eeb8564db2462dacb90709380deeab5335d91eb46031b018"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/problem_01/diagnostic.json",
+      "bytes": 4234,
+      "sha256": "4f6f862892bcfc084f1bde5f30aee88b89c6f870058a709250267a66d35fc86d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/problem_01/problem.json",
+      "bytes": 8890,
+      "sha256": "e0dd9d184355600882370a35eec9a7450b50aabd5d35304dd53ad18f321cb512"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/problem_01/problem.npz",
+      "bytes": 9321,
+      "sha256": "2dcd52b1ad86f5276d45928900dd4fdda4180274b086746a040442f35f8913c9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/problem_02/diagnostic.json",
+      "bytes": 4229,
+      "sha256": "8360d6a6b5029e8af455ee6f846e7f1dcb9bfbd957b9749ba6f9ca2c34a90b12"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/problem_02/problem.json",
+      "bytes": 8891,
+      "sha256": "ee1affc6ed69041a2694be39be9bffb957e5322abef537fa35f641340cb64c31"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/problem_02/problem.npz",
+      "bytes": 9313,
+      "sha256": "effdfd72a8c4842c0e308b73d15ed2439d75fe3242eb515e649f5b6617fcb1a9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/gateB_late_window/summary.json",
+      "bytes": 109966,
+      "sha256": "c82e815495934698d869b1761ceb50eb357071d0045d579034d1bff8a7252464"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/historical_preservation.json",
+      "bytes": 120,
+      "sha256": "72bd27b0c73244e97e43ed1a43d94c5c19ce77b99e14629e3d5ac78ae7c57ef2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/certificates.json",
+      "bytes": 5895,
+      "sha256": "9af08623b99b9229adc59f3c4ff5f7ceaea1ebf3106735809d4f78c14348fc87"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/certify_reference.py",
+      "bytes": 4248,
+      "sha256": "0bca07d87b99bdba55ece94b44d1c4254f6b4987192525470e8db9f449e57e8b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/multioptimum_split_certificate.npz",
+      "bytes": 3255,
+      "sha256": "92c19b42d0e854b516dd74ffa0728ce73a6deb1fa2f95500b73f7fd9e7824218"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/problem_00_certificate.npz",
+      "bytes": 18484,
+      "sha256": "e3b6da3e1fdc4e46c74861e22d20b38704df45301459cb20b9e0f5956f886702"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/problem_00_reference.npz",
+      "bytes": 10199,
+      "sha256": "149fa70885218e908d9b7343f8205fda6437b0c1787eceaee9f78d677aeccf0c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/problem_01_certificate.npz",
+      "bytes": 18523,
+      "sha256": "a041bf462a7b6a2340e2b65f6e6ba3acf550eb581e51817179c69b6935f5bb94"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/problem_01_reference.npz",
+      "bytes": 10222,
+      "sha256": "f1304961d9b55d8e88cc37b65b93e959b8ea51660b3b98b3c4156e83a3330a7b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/problem_02_certificate.npz",
+      "bytes": 18476,
+      "sha256": "eaec6500bd003c063c4c67e5d828ea3057b9add148da3f52ff9c34eb5d2585f4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/problem_02_reference.npz",
+      "bytes": 10189,
+      "sha256": "85257d8d2c91a604e267f8cc727022425ffe713aed94aba9b7f567fca010ff93"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/reference.py",
+      "bytes": 4277,
+      "sha256": "24689549ad1743a13b9d3133f05994e175d6a62231fef0d12ee88b12f0ec4d0f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/stdout.json",
+      "bytes": 6805,
+      "sha256": "e2dfbc643b2e77940cc389574f8da4e0784100ee1bad00f844f41d60bf342a39"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/numerical_reference/summary.json",
+      "bytes": 10443,
+      "sha256": "3658039a4b32dcb230841dd9debcc1e5fc662007756140376d1a2b5d46e62924"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/repaired_saved_v2/summary.json",
+      "bytes": 16277,
+      "sha256": "2c3f8d3c862d3b88076f0f1810ff95cf54d1f4df48b2dc3022dda1538251a08d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.frames.csv",
+      "bytes": 158287,
+      "sha256": "1351c93d69cdeb291374e98daa7d847634f02ee7a8dd6d264ea639ac2017e393"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.json",
+      "bytes": 3862,
+      "sha256": "ef24122df4bae524e0639ca1bb42973b526bd117a22fd6904582c1af9b762192"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.mp4",
+      "bytes": 8086075,
+      "sha256": "0f991a28131bf13971d43c5339ee455e390cda1405f68ad883b9915e2c72071e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.poster.png",
+      "bytes": 207553,
+      "sha256": "82f7536f1bbc4395c651295d392ccd0d0ee3b90f53d76344dbf592169bdf42a6"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.qa/decoded_000000.png",
+      "bytes": 409728,
+      "sha256": "e4311260afb63f1d4812a1fdab5fb25edba0de9510aed73ab006804af759005e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.qa/decoded_000538.png",
+      "bytes": 453842,
+      "sha256": "25293349f9e4983203aa961085f473557064c8ed9c8a7a5cdbeae55e5cb27777"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/continuous_repaired.qa/decoded_001076.png",
+      "bytes": 471025,
+      "sha256": "6f864ead39c6478083a443636be2e2d7d915072d55073e4d4a21dc07c415f295"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/diagnostics/diagnostics.json",
+      "bytes": 15245,
+      "sha256": "a2ffe3dd150e55c5aaf49f0d35262af4b2911b6f2321cc706d281fcbce3c44ce"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/diagnostics/diagnostics.png",
+      "bytes": 963748,
+      "sha256": "f765d8f6db0cec8d0ed6a50a6c191a097efeccbd37b03da33c9f7bba969a73de"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/event_qa/decoded_000260.png",
+      "bytes": 440681,
+      "sha256": "92e3d082b163c7f7eda9bcea9fd0252d50c7efc9f5a74d523e2d42e871430abc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/event_qa/decoded_000290.png",
+      "bytes": 444607,
+      "sha256": "44751d9db71749f1ab98561e23df3bfa2e2c0334d8f5d21db770ce3d51cad890"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/event_qa/decoded_001025.png",
+      "bytes": 470891,
+      "sha256": "43328057288553affeea8890d5afaae096ffc9743f72cf58007a176d4a9daf04"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/event_qa/decoded_001045.png",
+      "bytes": 472517,
+      "sha256": "59bcdb9dfed20ad7e71d7ff38f88ad713165a1167202605413366229a62d1b3a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/event_qa/receipt.json",
+      "bytes": 1080,
+      "sha256": "75bd116df27c87d015bd127f68020f3a0a783a491f842606d0f043ab9f701937"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/extract_event_frames.swift",
+      "bytes": 4511,
+      "sha256": "c212b280fdeff635bad16f3d5c6205bc464e3d494b6f9e86c167930a6460ee20"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/tests/test_stage6_lexicographic.py",
+      "bytes": 4854,
+      "sha256": "1473581d4b482620a53603a7a2b630bea9fa7251bf961c81064fc51889537ae6"
+    }
+  ],
+  "total_bytes": 344449666
+}

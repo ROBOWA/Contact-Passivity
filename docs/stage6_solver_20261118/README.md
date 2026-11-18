@@ -97,8 +97,8 @@ Full-run source hashes, actual accepted base, and unchanged initialization:
 the Stage6 provenance identifies the actual source, avoiding a false claim
 that this new run executed at that old commit.
 
-Status and final measured acceptance are recorded in `progress.json` and the
-final evidence receipt; no pending full-run condition is claimed passed here.
+Final measured acceptance is recorded in `progress.json` and
+`evidence/continuous_evidence.json`: **31/31 gates pass**.
 The existing renderer and diagnostic tools read only actual saved logs:
 
 ```sh
@@ -132,3 +132,6 @@ robust arbitrary-human recursive feasibility, realtime deadline or hardware
 readiness follows. Known finite modeled input, verified physical prefixes and
 shared fixed piY envelope continue to delimit the study. TerminalYield keeps
 the agreed permanent latch, with no refill/rejoin. No hardware or push occurs.
+
+Final measured result and artifact paths: **[result.md](result.md)**. The default
+run passes the stricter E-first gate with no rejected-proposal fallback.

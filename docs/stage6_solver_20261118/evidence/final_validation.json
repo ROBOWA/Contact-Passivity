@@ -1,0 +1,18 @@
+{
+  "full_tests": "478 passed in368.75s",
+  "focused_initial": "29 passed in1.19s",
+  "focused_final": "29 passed in 1.18s",
+  "reader_function_checks": 3,
+  "artifact_gates": 31,
+  "all_artifact_gates_passed": true,
+  "video_decoded_frames": 1077,
+  "video_frames": 1077,
+  "manual_event_frames": [
+    260,
+    290,
+    1025,
+    1045
+  ],
+  "solver_source_commit": "3ed4632b9c8845ab9d2272fceb35f32409db9c21",
+  "full_command": "/Users/carl/code/contactPassivity/.venv/bin/python -m kuka_table_sim.continuous_demo --out results/stage6_solver_20261118/continuous_default_repaired"
+}

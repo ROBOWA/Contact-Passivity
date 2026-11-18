@@ -1,0 +1,23 @@
+{
+  "decode_ok": true,
+  "decoded_frames": 1077,
+  "decoded_preview_paths": [
+    "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/event_qa/decoded_000260.png",
+    "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/event_qa/decoded_000290.png",
+    "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/event_qa/decoded_001025.png",
+    "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/visuals/event_qa/decoded_001045.png"
+  ],
+  "duration_s": 53.85,
+  "fps": 20,
+  "height": 720,
+  "width": 1280,
+  "manually_inspected_event_frames": [
+    260,
+    290,
+    1025,
+    1045
+  ],
+  "diagnostic_readability_inspected": true,
+  "video_sha256": "0f991a28131bf13971d43c5339ee455e390cda1405f68ad883b9915e2c72071e",
+  "scope": "decoded actual encoded frames, no interpolation/data modification"
+}
