@@ -1,0 +1,84 @@
+{
+  "base_commit": "10ad57b2334b0bcfa1e5066a0814c69f3cb92321",
+  "branch": "research/kuka-dual-ledger-stage1-20261118",
+  "versions": {
+    "python": "3.13.5",
+    "mujoco": "3.15.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "osqp": "1.1.3"
+  },
+  "sources": [
+    {
+      "path": "kuka_table_sim/common_brake.py",
+      "bytes": 19344,
+      "sha256": "182b854c99d9310968f9077acdfd820e7a41a1e0ed409a7b3abe3133530091a4"
+    },
+    {
+      "path": "kuka_table_sim/common_brake_probe.py",
+      "bytes": 7963,
+      "sha256": "65b205b16bd9d200b013381f4289934a2a2f8d0b1c52fcaa6f282cb64e3f7ae3"
+    },
+    {
+      "path": "kuka_table_sim/compliant_yield.py",
+      "bytes": 12083,
+      "sha256": "624362ba361defbe6910cd5ba4d453a99c2856d5de2dae2c251e8fb17e192f81"
+    },
+    {
+      "path": "kuka_table_sim/dual_fast_step.py",
+      "bytes": 15382,
+      "sha256": "cb4896b3fc6f7ea98701a79af23fd47c2a13792997112ae182377181faada6e9"
+    },
+    {
+      "path": "kuka_table_sim/dual_supervisor.py",
+      "bytes": 22179,
+      "sha256": "41a0af13bdb582f38189a09669206cf287e830e235c1ec44cf8edb4504e87234"
+    },
+    {
+      "path": "kuka_table_sim/stage3_evidence.py",
+      "bytes": 5389,
+      "sha256": "094c5aa5bd3fe8a24632106f598bafbba529f40393d87533e471913413bfb96d"
+    },
+    {
+      "path": "kuka_table_sim/stage3_supervised_study.py",
+      "bytes": 25621,
+      "sha256": "daded3bfe547b1de591be625d288ed98a71032a4acf11e29539b0b0cebf28fad"
+    },
+    {
+      "path": "kuka_table_sim/stage3_supervisor_plots.py",
+      "bytes": 9686,
+      "sha256": "811b171edcb4c52442fccf3fcf8e03cd5725aa838e51f5a5f267e74c8f8635b6"
+    },
+    {
+      "path": "tests/test_common_brake.py",
+      "bytes": 11573,
+      "sha256": "7e3e258603a602f707508a32878737cbadb7292526000203396518efa4d777ee"
+    },
+    {
+      "path": "tests/test_compliant_yield.py",
+      "bytes": 4383,
+      "sha256": "b2b14182be2e1f723e50bd40b97fe23ed26884507535dc78362cf0ff5b696871"
+    },
+    {
+      "path": "tests/test_dual_fast_step.py",
+      "bytes": 14400,
+      "sha256": "c285fb1cc8be190cb633c7dfb8750b68df166f37ca059d00cd440cd354a56ae1"
+    },
+    {
+      "path": "tests/test_dual_supervisor.py",
+      "bytes": 13150,
+      "sha256": "236a132cb1803c1ba29ed39f6e25cc9817d17e139fb683854ee8bf7230552078"
+    },
+    {
+      "path": "tests/test_stage3_supervised_study.py",
+      "bytes": 3904,
+      "sha256": "8e522ce83d273591c7f8b7cec06e7564153e82a66f5c362b65a0ab7e7ebeb940"
+    }
+  ],
+  "plot": {
+    "path": "results/stage3-supervisor-validated-20261118/strong_terminal.png",
+    "bytes": 371679,
+    "sha256": "b20483b945dc3eb3d09322ac0da476a3bab3d00028e055f680b9820190be6e8b"
+  },
+  "randomness": "No random channels or RNG seed; deterministic saved native state and scripted anchor."
+}

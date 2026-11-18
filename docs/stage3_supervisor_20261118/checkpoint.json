@@ -1,0 +1,33 @@
+{
+  "stage": 3,
+  "status": "stage3_locally_validated_awaiting_supervisor_review",
+  "base_commit": "10ad57b2334b0bcfa1e5066a0814c69f3cb92321",
+  "branch": "research/kuka-dual-ledger-stage1-20261118",
+  "worktree": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118",
+  "receipt": "230c018d-d331-465b-b086-0f2b543b8f79",
+  "results": "results/stage3-supervisor-validated-20261118",
+  "preserved_pilots": [
+    "results/stage3-integrated-pilot-20261118",
+    "results/stage3-supervisor-final-20261118"
+  ],
+  "next_stage": "Recover/refill and integrated multi-push; not authorized in this increment",
+  "history": [
+    {
+      "event": "component_and_pilot_validation",
+      "details": "Weak/medium Track, human guard Brake/Yield, terminal latch and three backup fault cases pass; BH0=0 rejected. Terminal no-hand pilot budget gap retained; final initial budget increased without in-run reset."
+    },
+    {
+      "event": "final_validation_complete",
+      "details": "219 full/71 focused passed; all19 evidence checks passed; final terminal hand and nohand floors nonnegative; pilot failure retained; no Recover/refill integration."
+    },
+    {
+      "event": "local_commit_prepared",
+      "details": "Validated sources, compact docs, exact raw artifact hashes and regression logs staged for a local-only commit; source baseline and prior evidence retained."
+    }
+  ],
+  "full_tests": 219,
+  "focused_tests": 71,
+  "evidence_checks": 19,
+  "updated_utc": "2026-11-18T08:43:20.084809+00:00",
+  "commit_ref": "HEAD after the Stage3 local commit; base recorded explicitly"
+}

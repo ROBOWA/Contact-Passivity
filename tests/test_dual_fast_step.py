@@ -86,6 +86,22 @@ def test_scripted_hand_force_and_work_match_actual_commit(circular_state):
     assert a['B_H'][-1]<s.B_H
 
 
+def test_held_candidate_records_its_own_requested_torque(circular_state):
+    f=circular_state;s=f['snapshot'];tau=f['nominal'].copy()
+    checked=FastReplay(f['sim'],sim_truth=True).replay(s,tau)
+    assert checked.accepted,checked.reasons
+    actual=counterpart(f)
+    original=actual.controller
+    stale_request=tau+.123
+    original.tau_cmd=stale_request.copy()
+    execute_verified_candidate(actual,s,tau,checked)
+    recorded=actual.power_observer.arrays()
+    np.testing.assert_array_equal(recorded['tau_requested'],np.broadcast_to(tau,recorded['tau_a'].shape))
+    np.testing.assert_array_equal(recorded['tau_a'],checked.trace['tau_a'])
+    assert actual.controller is original
+    np.testing.assert_array_equal(original.tau_cmd,stale_request)
+
+
 def test_mild_predictor_mismatch_changes_force_and_debit_not_plant(circular_state):
     f=circular_state;s=f['snapshot'];state=integration_state(f['sim'].model,f['sim'].data)
     params=f['sim'].model.pair_solref.copy()

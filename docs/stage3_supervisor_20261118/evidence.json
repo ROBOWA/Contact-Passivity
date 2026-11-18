@@ -1,0 +1,848 @@
+{
+  "passed": true,
+  "checks": {
+    "all_seven_in_domain_cases_complete": true,
+    "weak_zero_correction_track": true,
+    "medium_applied_intervention_without_brake": true,
+    "stronger_physical_hand": true,
+    "strong_intervention_then_human_guard": true,
+    "terminal_controller_guard_permanent_latch": true,
+    "both_variants_strict_yield_power": true,
+    "both_variants_coast_subtracted_deflection": true,
+    "same_entry_nohand_counterparts_keep_floors": true,
+    "release_and_quiet_settling": true,
+    "actual_checks_all_pass": true,
+    "hard_distinct_verified_backup": true,
+    "hard_discarded_candidate_not_applied": true,
+    "timeout_distinct_verified_backup": true,
+    "timeout_discarded_candidate_not_applied": true,
+    "reject_distinct_verified_backup": true,
+    "reject_discarded_candidate_not_applied": true,
+    "zero_BH_explicit_failure_without_apply": true,
+    "nonzero_scheduled_latency": true
+  },
+  "cases": {
+    "weak": {
+      "completed": true,
+      "initial_ledger": {
+        "E_c0": 20.0,
+        "E_min": 1.0,
+        "B_H0": 0.05,
+        "E_cap": null,
+        "H_cap": 0.1
+      },
+      "initial_reserves_J": [
+        0.016565114340021836,
+        1.869394742454178e-05
+      ],
+      "first_failure": null,
+      "track_steps": 6,
+      "physical_duration_s": 0.0059999999999860165,
+      "final_mode": "Track",
+      "latch_time_s": null,
+      "yield_entry_time_s": null,
+      "minimum_balances_J": [
+        18.99891696432744,
+        0.04999696744791247
+      ],
+      "E_c_final_J": 19.99891696432744,
+      "B_H_final_J": 0.04999696744791247,
+      "qp_statuses": [
+        "solved_nominal",
+        "solved_nominal",
+        "solved_nominal",
+        "solved_nominal",
+        "solved_nominal",
+        "solved_nominal"
+      ],
+      "intervention_fraction": 0.0,
+      "qp_delta_peak_Nm": 0.0,
+      "track_path_RMS_m": 0.0017158510074753554,
+      "track_force_RMS_N": 0.009125671841733336,
+      "actual_vs_verified_prefix_error_max_J": 0.0,
+      "model_prefix_debit_error_max_J": 8.952660905947596e-07,
+      "ledger_closure_max_J": 7.105427357601002e-15,
+      "slew_peak_Nm_s": 1.1592950389758272,
+      "wall_seconds": 11.64059383305721
+    },
+    "medium": {
+      "completed": true,
+      "initial_ledger": {
+        "E_c0": 20.0,
+        "E_min": 1.0,
+        "B_H0": 0.00035,
+        "E_cap": null,
+        "H_cap": 0.1
+      },
+      "initial_reserves_J": [
+        0.015770558348144448,
+        0.00010981558014491798
+      ],
+      "first_failure": null,
+      "track_steps": 6,
+      "physical_duration_s": 0.0059999999999860165,
+      "final_mode": "Track",
+      "latch_time_s": null,
+      "yield_entry_time_s": null,
+      "minimum_balances_J": [
+        18.99894235216637,
+        0.000332416130611254
+      ],
+      "E_c_final_J": 19.99894235216637,
+      "B_H_final_J": 0.000332416130611254,
+      "qp_statuses": [
+        "solved",
+        "solved",
+        "solved",
+        "solved",
+        "solved",
+        "solved"
+      ],
+      "intervention_fraction": 1.0,
+      "qp_delta_peak_Nm": 0.14860163484486444,
+      "track_path_RMS_m": 0.0017158404703014707,
+      "track_force_RMS_N": 0.0034303905646295737,
+      "actual_vs_verified_prefix_error_max_J": 0.0,
+      "model_prefix_debit_error_max_J": 8.950632874871189e-07,
+      "ledger_closure_max_J": 7.105427357601002e-15,
+      "slew_peak_Nm_s": 110.10369890901484,
+      "wall_seconds": 11.874298417009413
+    },
+    "strong": {
+      "completed": true,
+      "initial_ledger": {
+        "E_c0": 20.0,
+        "E_min": 1.0,
+        "B_H0": 0.000234921577930855,
+        "E_cap": null,
+        "H_cap": 0.1
+      },
+      "initial_reserves_J": [
+        0.015256866108025235,
+        0.00017992157793088285
+      ],
+      "first_failure": null,
+      "track_steps": 2,
+      "physical_duration_s": 2.58299999999398,
+      "final_mode": "Yield",
+      "latch_time_s": null,
+      "yield_entry_time_s": 12.082999999994515,
+      "minimum_balances_J": [
+        18.98376919459245,
+        8.459904855403182e-05
+      ],
+      "E_c_final_J": 20.00865697165638,
+      "B_H_final_J": 0.0022230735707967305,
+      "qp_statuses": [
+        "solved",
+        "solved"
+      ],
+      "intervention_fraction": 1.0,
+      "qp_delta_peak_Nm": 0.1596974214648902,
+      "track_path_RMS_m": 0.0017152449150112422,
+      "track_force_RMS_N": 0.003414147945154998,
+      "actual_vs_verified_prefix_error_max_J": 0.0,
+      "model_prefix_debit_error_max_J": 8.949855860862499e-07,
+      "ledger_closure_max_J": 1.2434497875801753e-13,
+      "slew_peak_Nm_s": 300.00000000000006,
+      "wall_seconds": 43.915312041994184,
+      "yield": {
+        "max_positive_p_H_W": 0.0,
+        "positive_human_work_J": 0.0,
+        "actual_deflection_m": 0.005575248078674543,
+        "coast_subtracted_deflection_m": 0.004850433494962584,
+        "threshold_m": 0.001,
+        "nohand": {
+          "duration_s": 2.5,
+          "first_piY_time_s": 12.082999999994515,
+          "max_positive_p_H_W": 0.0,
+          "positive_human_work_J": 0.0,
+          "outgoing_human_work_J": 0.0,
+          "max_material_point_deflection_m": 0.0007795874836643304,
+          "final_material_point_m": [
+            0.43736768783946944,
+            -0.036516947108254524,
+            0.5208855772974308
+          ],
+          "initial_material_point_m": [
+            0.43681783137407015,
+            -0.03698879199045757,
+            0.5205978675143447
+          ],
+          "E_c_initial_J": 19.99781769703821,
+          "E_c_final_J": 19.982048401043784,
+          "E_c_min_J": 19.982048401043784,
+          "B_H_initial_J": 8.740432857430876e-05,
+          "B_H_final_J": 8.740432857430876e-05,
+          "B_H_min_J": 8.740432857430876e-05,
+          "applied_torque_peak_utilization": 0.14944835364326253,
+          "applied_slew_peak_Nm_s": 300.00000000000006,
+          "ledger_error_J": 2.5579538487363607e-13,
+          "robot_energy_residual_J": 7.609669350250401e-05,
+          "final_joint_speed_rad_s": 2.2656840980811086e-16,
+          "force_peak_N": 9.423482633709009,
+          "human_force_peak_N": 0.0,
+          "no_floor_crossing": true,
+          "checks": {
+            "joint_position": true,
+            "joint_speed": true,
+            "tool_workspace": true,
+            "contact_force": true,
+            "no_unexpected_contacts": true,
+            "torque_magnitude": true,
+            "torque_slew": true,
+            "nonnegative_balances": true
+          },
+          "scope": "Finite original native-model replay of shared fixed piY from physical entry; not an indefinite power theorem"
+        },
+        "final_hand_force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quiet_tail_duration_s": 0.7829999999939794
+      }
+    },
+    "terminal": {
+      "completed": true,
+      "initial_ledger": {
+        "E_c0": 1.0172568661080252,
+        "E_min": 1.0,
+        "B_H0": 0.05,
+        "E_cap": null,
+        "H_cap": 0.1
+      },
+      "initial_reserves_J": [
+        0.01525686610807342,
+        0.0001799215779308555
+      ],
+      "first_failure": null,
+      "track_steps": 0,
+      "physical_duration_s": 2.5809999999939848,
+      "final_mode": "TerminalYield",
+      "latch_time_s": 11.999999999994708,
+      "yield_entry_time_s": 12.08099999999452,
+      "minimum_balances_J": [
+        0.001999999999951818,
+        0.04982007842206915
+      ],
+      "E_c_final_J": 1.0267471742977925,
+      "B_H_final_J": 0.051998853397786336,
+      "qp_statuses": [],
+      "intervention_fraction": 0.0,
+      "qp_delta_peak_Nm": 0.0,
+      "track_path_RMS_m": null,
+      "track_force_RMS_N": null,
+      "actual_vs_verified_prefix_error_max_J": 0.0,
+      "model_prefix_debit_error_max_J": 0.0,
+      "ledger_closure_max_J": 6.217248937900877e-15,
+      "slew_peak_Nm_s": 300.00000000000006,
+      "wall_seconds": 40.528622624929994,
+      "yield": {
+        "max_positive_p_H_W": 0.0,
+        "positive_human_work_J": 0.0,
+        "actual_deflection_m": 0.005588942605375476,
+        "coast_subtracted_deflection_m": 0.004921667169703793,
+        "threshold_m": 0.001,
+        "nohand": {
+          "duration_s": 2.5,
+          "first_piY_time_s": 12.08099999999452,
+          "max_positive_p_H_W": 0.0,
+          "positive_human_work_J": 0.0,
+          "outgoing_human_work_J": 0.0,
+          "max_material_point_deflection_m": 0.0007230805440564469,
+          "final_material_point_m": [
+            0.4372755419001082,
+            -0.036644040079627724,
+            0.5208390653630895
+          ],
+          "initial_material_point_m": [
+            0.4367575522437708,
+            -0.037068390293321034,
+            0.5205661934421109
+          ],
+          "E_c_initial_J": 1.0158101439615475,
+          "E_c_final_J": 1.000387297335359,
+          "E_c_min_J": 1.000387297335359,
+          "B_H_initial_J": 0.04982236957729084,
+          "B_H_final_J": 0.04982236957729084,
+          "B_H_min_J": 0.04982236957729084,
+          "applied_torque_peak_utilization": 0.14942759884576035,
+          "applied_slew_peak_Nm_s": 300.00000000000006,
+          "ledger_error_J": 2.1094237467877974e-14,
+          "robot_energy_residual_J": 7.219772964850869e-05,
+          "final_joint_speed_rad_s": 2.306015898317679e-16,
+          "force_peak_N": 9.32041134680856,
+          "human_force_peak_N": 0.0,
+          "no_floor_crossing": true,
+          "checks": {
+            "joint_position": true,
+            "joint_speed": true,
+            "tool_workspace": true,
+            "contact_force": true,
+            "no_unexpected_contacts": true,
+            "torque_magnitude": true,
+            "torque_slew": true,
+            "nonnegative_balances": true
+          },
+          "scope": "Finite original native-model replay of shared fixed piY from physical entry; not an indefinite power theorem"
+        },
+        "final_hand_force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quiet_tail_duration_s": 0.7809999999939841
+      }
+    },
+    "hard": {
+      "completed": true,
+      "initial_ledger": {
+        "E_c0": 20.0,
+        "E_min": 1.0,
+        "B_H0": 0.05,
+        "E_cap": null,
+        "H_cap": 0.1
+      },
+      "initial_reserves_J": [
+        0.015256866108025235,
+        0.0001799215779308555
+      ],
+      "first_failure": null,
+      "track_steps": 1,
+      "physical_duration_s": 2.5819999999939824,
+      "final_mode": "Yield",
+      "latch_time_s": null,
+      "yield_entry_time_s": 12.081999999994517,
+      "minimum_balances_J": [
+        18.984585696187366,
+        0.04981527447539599
+      ],
+      "E_c_final_J": 20.00935905006609,
+      "B_H_final_J": 0.0519988921045681,
+      "qp_statuses": [
+        "solved_nominal",
+        "hard_affine_infeasible"
+      ],
+      "intervention_fraction": 0.0,
+      "qp_delta_peak_Nm": 0.0,
+      "track_path_RMS_m": 0.001715095707848415,
+      "track_force_RMS_N": 0.019192949453342933,
+      "actual_vs_verified_prefix_error_max_J": 0.0,
+      "model_prefix_debit_error_max_J": 8.952439252141176e-07,
+      "ledger_closure_max_J": 1.5987211554602254e-13,
+      "slew_peak_Nm_s": 300.00000000000006,
+      "wall_seconds": 42.24606174998917,
+      "yield": {
+        "max_positive_p_H_W": 0.0,
+        "positive_human_work_J": 0.0,
+        "actual_deflection_m": 0.005593970776223614,
+        "coast_subtracted_deflection_m": 0.0049266425658191166,
+        "threshold_m": 0.001,
+        "nohand": {
+          "duration_s": 2.5,
+          "first_piY_time_s": 12.081999999994517,
+          "max_positive_p_H_W": 0.0,
+          "positive_human_work_J": 0.0,
+          "outgoing_human_work_J": 0.0,
+          "max_material_point_deflection_m": 0.0007231181712597525,
+          "final_material_point_m": [
+            0.43727009754607987,
+            -0.036658515853415286,
+            0.5208397721361204
+          ],
+          "initial_material_point_m": [
+            0.4367521546932832,
+            -0.037082953423420814,
+            0.5205668475311275
+          ],
+          "E_c_initial_J": 19.998402199582006,
+          "E_c_final_J": 19.982970848494162,
+          "E_c_min_J": 19.982970848494162,
+          "B_H_initial_J": 0.04981757493797925,
+          "B_H_final_J": 0.04981757493797925,
+          "B_H_min_J": 0.04981757493797925,
+          "applied_torque_peak_utilization": 0.14942597799587964,
+          "applied_slew_peak_Nm_s": 300.00000000000006,
+          "ledger_error_J": 2.5934809855243657e-13,
+          "robot_energy_residual_J": 7.2228807499174e-05,
+          "final_joint_speed_rad_s": 2.2784566995128536e-16,
+          "force_peak_N": 9.321270512515277,
+          "human_force_peak_N": 0.0,
+          "no_floor_crossing": true,
+          "checks": {
+            "joint_position": true,
+            "joint_speed": true,
+            "tool_workspace": true,
+            "contact_force": true,
+            "no_unexpected_contacts": true,
+            "torque_magnitude": true,
+            "torque_slew": true,
+            "nonnegative_balances": true
+          },
+          "scope": "Finite original native-model replay of shared fixed piY from physical entry; not an indefinite power theorem"
+        },
+        "final_hand_force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quiet_tail_duration_s": 0.7819999999939817
+      }
+    },
+    "timeout": {
+      "completed": true,
+      "initial_ledger": {
+        "E_c0": 20.0,
+        "E_min": 1.0,
+        "B_H0": 0.05,
+        "E_cap": null,
+        "H_cap": 0.1
+      },
+      "initial_reserves_J": [
+        0.015256866108025235,
+        0.0001799215779308555
+      ],
+      "first_failure": null,
+      "track_steps": 1,
+      "physical_duration_s": 2.5819999999939824,
+      "final_mode": "Yield",
+      "latch_time_s": null,
+      "yield_entry_time_s": 12.081999999994517,
+      "minimum_balances_J": [
+        18.984585696187366,
+        0.04981527447539599
+      ],
+      "E_c_final_J": 20.00935905006609,
+      "B_H_final_J": 0.0519988921045681,
+      "qp_statuses": [
+        "solved_nominal",
+        "solved_nominal"
+      ],
+      "intervention_fraction": 0.0,
+      "qp_delta_peak_Nm": 0.0,
+      "track_path_RMS_m": 0.001715095707848415,
+      "track_force_RMS_N": 0.019192949453342933,
+      "actual_vs_verified_prefix_error_max_J": 0.0,
+      "model_prefix_debit_error_max_J": 8.952439252141176e-07,
+      "ledger_closure_max_J": 1.5987211554602254e-13,
+      "slew_peak_Nm_s": 300.00000000000006,
+      "wall_seconds": 41.46761470800266,
+      "yield": {
+        "max_positive_p_H_W": 0.0,
+        "positive_human_work_J": 0.0,
+        "actual_deflection_m": 0.005593970776223614,
+        "coast_subtracted_deflection_m": 0.0049266425658191166,
+        "threshold_m": 0.001,
+        "nohand": {
+          "duration_s": 2.5,
+          "first_piY_time_s": 12.081999999994517,
+          "max_positive_p_H_W": 0.0,
+          "positive_human_work_J": 0.0,
+          "outgoing_human_work_J": 0.0,
+          "max_material_point_deflection_m": 0.0007231181712597525,
+          "final_material_point_m": [
+            0.43727009754607987,
+            -0.036658515853415286,
+            0.5208397721361204
+          ],
+          "initial_material_point_m": [
+            0.4367521546932832,
+            -0.037082953423420814,
+            0.5205668475311275
+          ],
+          "E_c_initial_J": 19.998402199582006,
+          "E_c_final_J": 19.982970848494162,
+          "E_c_min_J": 19.982970848494162,
+          "B_H_initial_J": 0.04981757493797925,
+          "B_H_final_J": 0.04981757493797925,
+          "B_H_min_J": 0.04981757493797925,
+          "applied_torque_peak_utilization": 0.14942597799587964,
+          "applied_slew_peak_Nm_s": 300.00000000000006,
+          "ledger_error_J": 2.5934809855243657e-13,
+          "robot_energy_residual_J": 7.2228807499174e-05,
+          "final_joint_speed_rad_s": 2.2784566995128536e-16,
+          "force_peak_N": 9.321270512515277,
+          "human_force_peak_N": 0.0,
+          "no_floor_crossing": true,
+          "checks": {
+            "joint_position": true,
+            "joint_speed": true,
+            "tool_workspace": true,
+            "contact_force": true,
+            "no_unexpected_contacts": true,
+            "torque_magnitude": true,
+            "torque_slew": true,
+            "nonnegative_balances": true
+          },
+          "scope": "Finite original native-model replay of shared fixed piY from physical entry; not an indefinite power theorem"
+        },
+        "final_hand_force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quiet_tail_duration_s": 0.7819999999939817
+      }
+    },
+    "reject": {
+      "completed": true,
+      "initial_ledger": {
+        "E_c0": 20.0,
+        "E_min": 1.0,
+        "B_H0": 0.05,
+        "E_cap": null,
+        "H_cap": 0.1
+      },
+      "initial_reserves_J": [
+        0.015256866108025235,
+        0.0001799215779308555
+      ],
+      "first_failure": null,
+      "track_steps": 1,
+      "physical_duration_s": 2.5819999999939824,
+      "final_mode": "Yield",
+      "latch_time_s": null,
+      "yield_entry_time_s": 12.081999999994517,
+      "minimum_balances_J": [
+        18.984585696187366,
+        0.04981527447539599
+      ],
+      "E_c_final_J": 20.00935905006609,
+      "B_H_final_J": 0.0519988921045681,
+      "qp_statuses": [
+        "solved_nominal",
+        "solved_nominal"
+      ],
+      "intervention_fraction": 0.0,
+      "qp_delta_peak_Nm": 0.0,
+      "track_path_RMS_m": 0.001715095707848415,
+      "track_force_RMS_N": 0.019192949453342933,
+      "actual_vs_verified_prefix_error_max_J": 0.0,
+      "model_prefix_debit_error_max_J": 8.952439252141176e-07,
+      "ledger_closure_max_J": 1.5987211554602254e-13,
+      "slew_peak_Nm_s": 300.00000000000006,
+      "wall_seconds": 41.60323004191741,
+      "yield": {
+        "max_positive_p_H_W": 0.0,
+        "positive_human_work_J": 0.0,
+        "actual_deflection_m": 0.005593970776223614,
+        "coast_subtracted_deflection_m": 0.0049266425658191166,
+        "threshold_m": 0.001,
+        "nohand": {
+          "duration_s": 2.5,
+          "first_piY_time_s": 12.081999999994517,
+          "max_positive_p_H_W": 0.0,
+          "positive_human_work_J": 0.0,
+          "outgoing_human_work_J": 0.0,
+          "max_material_point_deflection_m": 0.0007231181712597525,
+          "final_material_point_m": [
+            0.43727009754607987,
+            -0.036658515853415286,
+            0.5208397721361204
+          ],
+          "initial_material_point_m": [
+            0.4367521546932832,
+            -0.037082953423420814,
+            0.5205668475311275
+          ],
+          "E_c_initial_J": 19.998402199582006,
+          "E_c_final_J": 19.982970848494162,
+          "E_c_min_J": 19.982970848494162,
+          "B_H_initial_J": 0.04981757493797925,
+          "B_H_final_J": 0.04981757493797925,
+          "B_H_min_J": 0.04981757493797925,
+          "applied_torque_peak_utilization": 0.14942597799587964,
+          "applied_slew_peak_Nm_s": 300.00000000000006,
+          "ledger_error_J": 2.5934809855243657e-13,
+          "robot_energy_residual_J": 7.2228807499174e-05,
+          "final_joint_speed_rad_s": 2.2784566995128536e-16,
+          "force_peak_N": 9.321270512515277,
+          "human_force_peak_N": 0.0,
+          "no_floor_crossing": true,
+          "checks": {
+            "joint_position": true,
+            "joint_speed": true,
+            "tool_workspace": true,
+            "contact_force": true,
+            "no_unexpected_contacts": true,
+            "torque_magnitude": true,
+            "torque_slew": true,
+            "nonnegative_balances": true
+          },
+          "scope": "Finite original native-model replay of shared fixed piY from physical entry; not an indefinite power theorem"
+        },
+        "final_hand_force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quiet_tail_duration_s": 0.7819999999939817
+      }
+    },
+    "zero": {
+      "completed": false,
+      "initial_ledger": {
+        "E_c0": 20.0,
+        "E_min": 1.0,
+        "B_H0": 0.0,
+        "E_cap": null,
+        "H_cap": 0.1
+      },
+      "initial_reserves_J": [
+        0.000182143393722356,
+        5.027075634274794e-06
+      ],
+      "first_failure": {
+        "kind": "human_floor",
+        "phase": "Delay",
+        "time_s": 12.000249999994708,
+        "substep": 0,
+        "balance_J": -1.2572652916805338e-06
+      },
+      "wall_seconds": 0.14879662496969104
+    }
+  },
+  "artifacts": [
+    {
+      "path": "results/stage3-supervisor-validated-20261118/weak/initial.npz",
+      "bytes": 4867,
+      "sha256": "139f2d984baaddfd684949db2104cd271380fc782f41cc09cce02febb68a0be7"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/weak/summary.json",
+      "bytes": 4128,
+      "sha256": "7da6266b94aa3e2b07758f1c6755474f8ee87d23a053fe4ee1ec96a11fa97f61"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/weak/physical_log.npz",
+      "bytes": 20573,
+      "sha256": "1afaf62c10ccb7d88c0d05fa6c3dfc7845ba38897602915c5115ee40f1833ed4"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/weak/ticks.json",
+      "bytes": 13829,
+      "sha256": "83f0fe95644a108b9476b88866504333ac5f4da85db72137471b948a4f93620b"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/weak/events.json",
+      "bytes": 8724,
+      "sha256": "284af511adcbaa9770d5da276a3c25c609373f31d2d265117a0812a1b66915f4"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/medium/initial.npz",
+      "bytes": 4870,
+      "sha256": "20dda03f2ed70fae3c3fdac6dde6df194d8ec1424f7777c3f771f182de01d708"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/medium/summary.json",
+      "bytes": 4107,
+      "sha256": "fbd146116a122579d77086f5faf0747492e02afc060a8fd625ce73ffafa2ed24"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/medium/physical_log.npz",
+      "bytes": 20837,
+      "sha256": "a7c8dc12390f4f0d28d47418a2694a008b3f25b39dee1d528b11876d4f6a01d3"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/medium/ticks.json",
+      "bytes": 41797,
+      "sha256": "7320c1ffc6797ea284e0a322c042648c0f3d322da30a905bc17f3b60a34a2672"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/medium/events.json",
+      "bytes": 8853,
+      "sha256": "403da3f4a1730e44378bec5293f7f13341f411de61c447cc40750de7c8fce506"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/strong/initial.npz",
+      "bytes": 4870,
+      "sha256": "2e23980a04b27bb0c8309eea0a44afbeff6d0a8c0b6b672878036ba0a4f1b643"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/strong/summary.json",
+      "bytes": 6016,
+      "sha256": "fbb556333c650a3561e828a8ac55176ee2c49dc5aae5980482626e0a7335a295"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/strong/physical_log.npz",
+      "bytes": 3436711,
+      "sha256": "955aebc7e14575ebc46c080240cc34739dafef457417dd8bb31c920180899aa6"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/strong/ticks.json",
+      "bytes": 1842526,
+      "sha256": "722bb7ffc770128905303ae3b1288097d03ba391cdffd814dd77447829705467"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/strong/events.json",
+      "bytes": 3069358,
+      "sha256": "54fda35f059ce570a5e94f27473a17f0a6f37c24f2612bcf3d3d673bdb1c0fd4"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/strong/yield_entry.npz",
+      "bytes": 950,
+      "sha256": "c9d2fa6e28857c410bd8ebdcb4b4c7965fa5db6bcdbee43e73690a8de1c4ab96"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/strong/yield_nohand_counterpart.npz",
+      "bytes": 2086075,
+      "sha256": "0daa2e3c83d6b970a4354d8f01adc87c03441ddd4c54f191b58a758fe1fbc256"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/terminal/initial.npz",
+      "bytes": 4871,
+      "sha256": "d872d38c7e62f45976556be013fc498a87f1ee8c3244e5f5b114bc3447496d9b"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/terminal/summary.json",
+      "bytes": 5965,
+      "sha256": "43ebe78d3713d694d2e8b38578af891d71c58be43903e90eb2594ea0f9d1495d"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/terminal/physical_log.npz",
+      "bytes": 3416605,
+      "sha256": "9b848f909e3207d1242ec152a0f6512c917b2e4ab479cb4482a7da424297d5a4"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/terminal/ticks.json",
+      "bytes": 1859408,
+      "sha256": "5d99eb9620e53b0f0c3fc376ba51d6b3b07ad04cf8936e49bae6dc666498d6a6"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/terminal/events.json",
+      "bytes": 3332695,
+      "sha256": "55361ea5b1495c9cfefd383388562f73a97ec683a89fa22564767957f5e06f5a"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/terminal/yield_entry.npz",
+      "bytes": 951,
+      "sha256": "6c1312704e89b6771ae5ba55208b4b26d74fb43dbb553e44747777f28b262f5a"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/terminal/yield_nohand_counterpart.npz",
+      "bytes": 2102345,
+      "sha256": "e6bfd7f1461931456b73a11e402ff5db0e1e99ffe540e7ae9a05b2f2cc3e8119"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/hard/initial.npz",
+      "bytes": 4867,
+      "sha256": "139f2d984baaddfd684949db2104cd271380fc782f41cc09cce02febb68a0be7"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/hard/summary.json",
+      "bytes": 5976,
+      "sha256": "cd10e7a75afa26720c6b5fceb07d5c2bd2d5a921da2a6a1d39edae3a1f7c4032"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/hard/physical_log.npz",
+      "bytes": 3395638,
+      "sha256": "29e762232ddc5c79c55fd1f5810a1d9de2daa54c247af29ca35a72dde0a8fcbb"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/hard/ticks.json",
+      "bytes": 1823896,
+      "sha256": "5d69d42e95e0a5c326870a956df86da84d3cbfc8c2e4b456e9b9e6ed755651ec"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/hard/events.json",
+      "bytes": 3030490,
+      "sha256": "0f08052c930f52e341fca9be41e0c87ec81e211ea00b731f7070b5eb5a31a112"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/hard/yield_entry.npz",
+      "bytes": 949,
+      "sha256": "b4b1b4715258cd7908640df21e86f787c4e789096e8fc7396b8112f5fa914445"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/hard/yield_nohand_counterpart.npz",
+      "bytes": 2091765,
+      "sha256": "277e6d3b80c52c6128056f7f9313827238db5a05c124fe0f4ebf64423927dbf7"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/timeout/initial.npz",
+      "bytes": 4867,
+      "sha256": "139f2d984baaddfd684949db2104cd271380fc782f41cc09cce02febb68a0be7"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/timeout/summary.json",
+      "bytes": 5971,
+      "sha256": "a8d74812f525dcea12469aa97c297fed355f6339f408b04efda4e3f644ab61d9"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/timeout/physical_log.npz",
+      "bytes": 3395638,
+      "sha256": "29e762232ddc5c79c55fd1f5810a1d9de2daa54c247af29ca35a72dde0a8fcbb"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/timeout/ticks.json",
+      "bytes": 1831898,
+      "sha256": "147bf7a3794a15d2a759dcedf05a90a8f4b835d3626a864f3bcfe92fe9e7932f"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/timeout/events.json",
+      "bytes": 3079290,
+      "sha256": "0a06554198d43f29335b138e7de2e3bd3a629e1165dacee0bf0ae0d3357ec84a"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/timeout/yield_entry.npz",
+      "bytes": 949,
+      "sha256": "b4b1b4715258cd7908640df21e86f787c4e789096e8fc7396b8112f5fa914445"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/timeout/yield_nohand_counterpart.npz",
+      "bytes": 2091765,
+      "sha256": "277e6d3b80c52c6128056f7f9313827238db5a05c124fe0f4ebf64423927dbf7"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/reject/initial.npz",
+      "bytes": 4867,
+      "sha256": "139f2d984baaddfd684949db2104cd271380fc782f41cc09cce02febb68a0be7"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/reject/summary.json",
+      "bytes": 5970,
+      "sha256": "ae732503fbf9c9d917fce154b717afb15104813ec9fa200ace95e7219e7f922a"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/reject/physical_log.npz",
+      "bytes": 3395638,
+      "sha256": "29e762232ddc5c79c55fd1f5810a1d9de2daa54c247af29ca35a72dde0a8fcbb"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/reject/ticks.json",
+      "bytes": 1829871,
+      "sha256": "9d37beddae8bbd1f5b146b1ff2bc33dd7f0d8c0257b2ba04bdc68951b100baa1"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/reject/events.json",
+      "bytes": 3063034,
+      "sha256": "af573596261708e5b1eb9f086193a9048e9705f5a488a1d69c9a8dd86df750c0"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/reject/yield_entry.npz",
+      "bytes": 949,
+      "sha256": "b4b1b4715258cd7908640df21e86f787c4e789096e8fc7396b8112f5fa914445"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/reject/yield_nohand_counterpart.npz",
+      "bytes": 2091765,
+      "sha256": "277e6d3b80c52c6128056f7f9313827238db5a05c124fe0f4ebf64423927dbf7"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/zero/initial.npz",
+      "bytes": 4864,
+      "sha256": "5caf8066bff49ab3b1a05e25352bd16870e12640bacf6382e2fa2c5a14e0cbd5"
+    },
+    {
+      "path": "results/stage3-supervisor-validated-20261118/zero/summary.json",
+      "bytes": 2770,
+      "sha256": "c8fd7127cc9a87f296ac2335c5f76fe682ddcf5d44263d4e350252454488375c"
+    }
+  ],
+  "evidence_scope": "Finite resolved 0.25ms original-model deterministic simulation checks, not continuous/robust/indefinite certification",
+  "source_base_commit": "10ad57b2334b0bcfa1e5066a0814c69f3cb92321",
+  "thresholds": "raw paired guards before QP; eta_E/H empirical; no uniform mismatch/latency bound proof",
+  "preserved_counterexample": "Pilot terminal surplus0.5mJ: nohand piY comparison Ec_min0.998887297J<Emin1J; final independent initialization surplus2mJ, etaE3mJ. No in-run reset.",
+  "remaining_scope": "Recover/refill/rejoin and integrated multi-push are subsequent stage"
+}

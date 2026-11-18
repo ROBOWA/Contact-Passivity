@@ -1,0 +1,16 @@
+CASE weak
+{"name": "weak", "completed": true, "failure": null, "track_steps": 6, "mode": "Track"}
+CASE medium
+{"name": "medium", "completed": true, "failure": null, "track_steps": 6, "mode": "Track"}
+CASE strong
+{"name": "strong", "completed": true, "failure": null, "track_steps": 2, "mode": "Yield"}
+CASE terminal
+{"name": "terminal", "completed": true, "failure": null, "track_steps": 0, "mode": "TerminalYield"}
+CASE hard
+{"name": "hard", "completed": true, "failure": null, "track_steps": 1, "mode": "Yield"}
+CASE timeout
+{"name": "timeout", "completed": true, "failure": null, "track_steps": 1, "mode": "Yield"}
+CASE reject
+{"name": "reject", "completed": true, "failure": null, "track_steps": 1, "mode": "Yield"}
+CASE zero
+{"name": "zero", "completed": false, "failure": {"kind": "human_floor", "phase": "Delay", "time_s": 12.000249999994708, "substep": 0, "balance_J": -1.2572652916805338e-06}, "track_steps": null, "mode": null}

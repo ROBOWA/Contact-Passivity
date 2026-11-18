@@ -1,0 +1,12 @@
+Executed in current KUKA research worktree.
+/Users/carl/code/contactPassivity/.venv/bin/python -m kuka_table_sim.common_brake_probe --out results/stage3-brake-long-probe-final-20261118
+exit status: 0
+{"command_count": 2581, "common_plan_wall_s": 1.649720582878217, "feasible": true, "first_failure": null, "max_positive_p_H_Yield_W": 0.0, "native_samples": 10324, "positive_human_work_Yield_J": 0.0, "reserves_J": [0.015256866108025235, 0.0001799215779308555], "terminal_net_debits_J": [-0.009490308189985086, -0.0019988533977863335]}
+No full suite run for this documentation/probe addition.
+
+Post-probe membership-fix validation (original probe record above preserved):
+/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q tests/test_common_brake.py
+exit status: 0
+16 passed in 6.01s
+Original probe artifact hashes reverified; original long probe not rerun.
+Current source hashes: evidence.json:post_probe_membership_validation.

@@ -1,0 +1,170 @@
+{
+  "policy": "piY=bias-20 M(q) v, identical normal/terminal; no posture/QP",
+  "horizon_s": 2.5,
+  "hand_point": "link5 local (0,.04,.12)m",
+  "K_N_m": 40.0,
+  "D_Ns_m": 5.0,
+  "hand_window_relative_s": {
+    "start": 0.3,
+    "ramp": 0.2,
+    "hold": 1.2,
+    "release_end": 1.9
+  },
+  "extra_anchor_motion_relative_s": [
+    0.9,
+    1.3
+  ],
+  "anchor_offsets_world_z_m": [
+    0.005,
+    0.01
+  ],
+  "quiet_settling_relative_s": [
+    1.9,
+    2.5
+  ],
+  "power_tolerance_W": 1e-07,
+  "deflection_threshold_m": 0.001,
+  "same_entry_max_hand_minus_no_hand_deflection_m": 0.002404836860653813,
+  "cases": {
+    "no_hand": {
+      "duration_s": 2.5,
+      "first_piY_time_s": 11.999999999994708,
+      "max_positive_p_H_W": 0.0,
+      "positive_human_work_J": 0.0,
+      "outgoing_human_work_J": 0.0,
+      "max_material_point_deflection_m": 0.000978481516904835,
+      "final_material_point_m": [
+        0.4368413097779333,
+        -0.03737391371748327,
+        0.520866691548343
+      ],
+      "initial_material_point_m": [
+        0.4369722048144896,
+        -0.036474447309338576,
+        0.5205044033357986
+      ],
+      "E_c_initial_J": 18.62113364604453,
+      "E_c_final_J": 18.594638488837308,
+      "E_c_min_J": 18.594638488837308,
+      "B_H_initial_J": 0.05,
+      "B_H_final_J": 0.05,
+      "B_H_min_J": 0.05,
+      "applied_torque_peak_utilization": 0.1492473175818135,
+      "applied_slew_peak_Nm_s": 300.00000000000006,
+      "ledger_error_J": 2.3803181647963356e-13,
+      "robot_energy_residual_J": 4.6528441594706656e-05,
+      "final_joint_speed_rad_s": 2.145278421188135e-16,
+      "force_peak_N": 9.489544288001051,
+      "human_force_peak_N": 0.0,
+      "no_floor_crossing": true,
+      "checks": {
+        "joint_position": true,
+        "joint_speed": true,
+        "tool_workspace": true,
+        "contact_force": true,
+        "no_unexpected_contacts": true,
+        "torque_magnitude": true,
+        "torque_slew": true,
+        "nonnegative_balances": true
+      },
+      "scope": "Finite original native-model replay of shared fixed piY from physical entry; not an indefinite power theorem",
+      "fixed_yield_power_ok": true
+    },
+    "movable_hand": {
+      "duration_s": 2.5,
+      "first_piY_time_s": 11.999999999994708,
+      "max_positive_p_H_W": 0.0,
+      "positive_human_work_J": 0.0,
+      "outgoing_human_work_J": -0.0005946240762415263,
+      "max_material_point_deflection_m": 0.0026676912349633767,
+      "final_material_point_m": [
+        0.43765419359525604,
+        -0.03681753668401603,
+        0.5230605249113487
+      ],
+      "initial_material_point_m": [
+        0.4369722048144896,
+        -0.036474447309338576,
+        0.5205044033357986
+      ],
+      "E_c_initial_J": 18.62113364604453,
+      "E_c_final_J": 18.4255810069731,
+      "E_c_min_J": 18.4255810069731,
+      "B_H_initial_J": 0.05,
+      "B_H_final_J": 0.0505946240762416,
+      "B_H_min_J": 0.05,
+      "applied_torque_peak_utilization": 0.14924294664834947,
+      "applied_slew_peak_Nm_s": 300.00000000000006,
+      "ledger_error_J": 1.7053025658242404e-13,
+      "robot_energy_residual_J": 4.6528441594706656e-05,
+      "final_joint_speed_rad_s": 1.427378256761209e-08,
+      "force_peak_N": 9.489544288001051,
+      "human_force_peak_N": 0.390900268821633,
+      "no_floor_crossing": true,
+      "checks": {
+        "joint_position": true,
+        "joint_speed": true,
+        "tool_workspace": true,
+        "contact_force": true,
+        "no_unexpected_contacts": true,
+        "torque_magnitude": true,
+        "torque_slew": true,
+        "nonnegative_balances": true
+      },
+      "scope": "Finite original native-model replay of shared fixed piY from physical entry; not an indefinite power theorem",
+      "fixed_yield_power_ok": true
+    },
+    "unsafe_active_entry": {
+      "duration_s": 2.5,
+      "first_piY_time_s": 11.999999999994708,
+      "max_positive_p_H_W": 0.005152098458310734,
+      "positive_human_work_J": 0.00019170564472005615,
+      "outgoing_human_work_J": -0.00024309702863250642,
+      "max_material_point_deflection_m": 0.002209554354952499,
+      "final_material_point_m": [
+        0.4381968730366201,
+        -0.034795349330906646,
+        0.5212547020576549
+      ],
+      "initial_material_point_m": [
+        0.4369722048144896,
+        -0.036474447309338576,
+        0.5205044033357986
+      ],
+      "E_c_initial_J": 18.62113364604453,
+      "E_c_final_J": 18.610097535254347,
+      "E_c_min_J": 18.59666636052387,
+      "B_H_initial_J": 0.05,
+      "B_H_final_J": 0.05024309702863257,
+      "B_H_min_J": 0.049808294355279885,
+      "applied_torque_peak_utilization": 0.14950823775101993,
+      "applied_slew_peak_Nm_s": 300.00000000000006,
+      "ledger_error_J": 1.0658141036401503e-13,
+      "robot_energy_residual_J": 4.5923895375291936e-05,
+      "final_joint_speed_rad_s": 0.005605162499774674,
+      "force_peak_N": 9.479281135216455,
+      "human_force_peak_N": 0.2912275859815181,
+      "no_floor_crossing": true,
+      "checks": {
+        "joint_position": true,
+        "joint_speed": true,
+        "tool_workspace": true,
+        "contact_force": true,
+        "no_unexpected_contacts": true,
+        "torque_magnitude": true,
+        "torque_slew": true,
+        "nonnegative_balances": true
+      },
+      "scope": "Finite original native-model replay of shared fixed piY from physical entry; not an indefinite power theorem",
+      "fixed_yield_power_ok": false
+    }
+  },
+  "checks": {
+    "valid_hand_power": true,
+    "valid_hand_domain": true,
+    "same_entry_coast_isolated": true,
+    "unsafe_active_entry_identified": true
+  },
+  "passed": true,
+  "limitation": "Validated delayed +z push finite envelope only. Opposing active hand at natural circle entry fails pH sign and is not safe handoff. No indefinite or arbitrary-user claim."
+}

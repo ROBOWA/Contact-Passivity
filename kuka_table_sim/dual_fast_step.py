@@ -270,6 +270,9 @@ def execute_verified_candidate(sim,snapshot,torque,verification,hand=None):
     from .dual_ledger import KnownHumanForce
     original,disturbance=sim.controller,sim.disturbance
     class Held:
+        # The power observer must record this held motor request, rather than
+        # delegating tau_cmd to the unrelated nominal controller state.
+        tau_cmd=tau.copy()
         def compute(self,data):return tau.copy()
         def __getattr__(self,name):return getattr(original,name)
     channel=observer.human

@@ -1,0 +1,242 @@
+{
+  "case": "opposing_5_to_15mm_common_brake_long_yield",
+  "feasible": true,
+  "first_failure": null,
+  "stage2_accepted_base_sha": "10ad57b2334b0bcfa1e5066a0814c69f3cb92321",
+  "source_commit": "10ad57b2334b0bcfa1e5066a0814c69f3cb92321",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.5.4",
+    "mujoco": "3.15.0"
+  },
+  "setup": {
+    "ledger": {
+      "E_c0": 20.0,
+      "E_min": 1.0,
+      "B_H0": 0.05,
+      "E_cap": 20.0,
+      "H_cap": 0.1
+    },
+    "brake": {
+      "brake_duration_s": 0.08,
+      "yield_duration_s": 2.5,
+      "initial_delay_steps": 1,
+      "kp_joint_s2": 400.0,
+      "kd_joint_s": 40.0,
+      "active_entry_speed_m_s": 0.001,
+      "joint_stop_speed_rad_s": 0.03,
+      "yield_pH_tolerance_W": 1e-07,
+      "limits": {
+        "joint_margin_rad": 0.01,
+        "joint_speed_rad_s": 2.0,
+        "tool_low_m": [
+          0.35,
+          -0.35,
+          0.145
+        ],
+        "tool_high_m": [
+          0.95,
+          0.35,
+          0.35
+        ],
+        "tool_speed_m_s": 0.2,
+        "force_low_N": 0.0,
+        "force_high_N": 15.0,
+        "slew_Nm_s": [
+          300.0,
+          300.0,
+          250.0,
+          250.0,
+          200.0,
+          150.0,
+          150.0
+        ],
+        "energy_tolerance_J": 1e-10,
+        "geometry_tolerance": 1e-07,
+        "torque_tolerance_Nm": 1e-07
+      }
+    },
+    "fixed_yield": {
+      "damping_s_inv": 20.0
+    },
+    "circle_warmup_s": 12.0,
+    "t0_s": 11.999999999994708,
+    "native_step_s": 0.00025,
+    "fast_step_s": 0.001,
+    "hand_body": "link5",
+    "hand_local_m": [
+      0.0,
+      0.04,
+      0.12
+    ],
+    "initial_point_world_m": [
+      0.4369722048144896,
+      -0.036474447309338576,
+      0.5205044033357986
+    ],
+    "initial_velocity_world_m_s": [
+      -0.0070835045664054035,
+      -0.015987411875517582,
+      0.0005218732101237996
+    ],
+    "anchor_direction": [
+      -0.4049067512013127,
+      -0.9138712260219672,
+      0.02983127688692366
+    ],
+    "anchor_start_world_m": [
+      0.4389967385704962,
+      -0.03190509117922874,
+      0.520355246951364
+    ],
+    "anchor_end_world_m": [
+      0.4430458060825093,
+      -0.022766378919009067,
+      0.5200569341824948
+    ],
+    "K_N_m": 40.0,
+    "D_Ns_m": 5.0,
+    "hand_start_s": 10.999999999994708,
+    "hand_ramp_s": 0.2,
+    "hand_hold_s": 2.4,
+    "hand_release_start_s": 13.599999999994708,
+    "hand_end_s": 13.799999999994709,
+    "extra_anchor_move_start_s": 12.399999999994709,
+    "extra_anchor_move_end_s": 12.799999999994709
+  },
+  "entry_E_c_J": 18.62113364604453,
+  "entry_B_H_J": 0.05,
+  "reserves_J": [
+    0.015256866108025235,
+    0.0001799215779308555
+  ],
+  "command_count": 2581,
+  "native_samples": 10324,
+  "metadata": {
+    "policy": "joint C2 quintic inverse-dynamics Brake -> same fixed compliant Yield",
+    "captured_time_s": 11.999999999994708,
+    "task_mode": "Track",
+    "contact_mode": "known-smooth",
+    "task_phase_rad": 2.9258699580352547,
+    "frozen_task_phase": true,
+    "human_anchor_phase": "active opposing; extra move then release",
+    "brake_duration_s": 0.08,
+    "yield_duration_s": 2.5,
+    "yield_entry_time_s": 12.08099999999452,
+    "pending_commands_count": 1,
+    "brake_initial_qdd_rad_s2": [
+      0.007473064816953945,
+      0.061119544069255516,
+      0.09900197237555583,
+      0.103633556923468,
+      -0.2789729249595374,
+      0.07512057934605378,
+      0.2781666524615464
+    ],
+    "brake_final_reference_q": [
+      0.006228549614634126,
+      0.5229959051124622,
+      0.0006926797370762851,
+      -1.7788962043252683,
+      0.00021083592610648854,
+      0.8408832551785888,
+      0.006590825610022507
+    ],
+    "brake_final_reference_velocity": [
+      0.0014111130516217339,
+      0.0005992300521540761,
+      0.0009899483160400301,
+      0.001088745993987534,
+      -0.0001431623396375265,
+      0.0,
+      0.0
+    ],
+    "brake_end_time_s": 12.08099999999452,
+    "handoff_joint_speed_max_rad_s": 0.003971907224179266,
+    "handoff_point_speed_m_s": 0.0011429616286684153,
+    "full_horizon_completed": true,
+    "snapshot_sha256": "88d2cb92ab5f7552cde076bd5a77c6f1950c3343c21339d567ef3db8a92b802c",
+    "sim_truth": true,
+    "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+    "normal_time_scale": 1.0,
+    "terminal_net_debits_J": [
+      -0.009490308189985086,
+      -0.0019988533977863335
+    ],
+    "lower_floors_clipped": false,
+    "scope": "finite deterministic original-model rollout; no uniform backup proof",
+    "minimum_balances_J": [
+      17.605876779936505,
+      0.04982007842206915
+    ],
+    "max_positive_p_H_Yield_W": 0.0,
+    "positive_human_work_Yield_J": 0.0,
+    "positive_human_work_Brake_J": 0.0001799215779308828,
+    "ledger_closure_max_J": 7.105427357601002e-15,
+    "actual_delay_s": 0.001
+  },
+  "timing_s": {
+    "circle_warmup": 4.835387208033353,
+    "common_plan": 1.649720582878217,
+    "total_before_writing_summary": 6.772240291116759
+  },
+  "evidence_scope": "discrete finite deterministic sim-truth rollout; no uniform or indefinite proof",
+  "source_file_sha256": {
+    "common_brake_probe.py": "65b205b16bd9d200b013381f4289934a2a2f8d0b1c52fcaa6f282cb64e3f7ae3",
+    "common_brake.py": "4b297ab15ba5254431dc183b615283c5f44ff8731e1d18bddeed77fa656a0bf1",
+    "compliant_yield.py": "624362ba361defbe6910cd5ba4d453a99c2856d5de2dae2c251e8fb17e192f81",
+    "dual_fast_step.py": "60e614380e2b49fae850c4983d5b9cabac067bfc72f15f720859472414da21ce",
+    "spring_hand.py": "033a82a109c627c42c37a15d523609b72e5fabb6a3aa9663228e832a95f7fbe9",
+    "dual_ledger.py": "212b0b3864181967e94b294f979bb8ab9703ce3e7fd79aa1f82b80fe48dc9843",
+    "circular_reference.py": "73930509fd6e0bd7db9fac5dd8cddd3794598f11d1344220afd54ea384d32916"
+  },
+  "final_E_c_J": 18.630623954234515,
+  "final_B_H_J": 0.051998853397786336,
+  "minimum_E_c_J": 18.605876779936505,
+  "minimum_B_H_J": 0.04982007842206915,
+  "motor_work_J": -0.009490308189769548,
+  "human_outgoing_net_work_J": -0.0019988533977867,
+  "upper_spill_J": [
+    0.0,
+    0.0
+  ],
+  "maximum_actual_slew_Nm_s": 300.00000000000006,
+  "maximum_force_N": 0.6409500010225934,
+  "normal_force_range_N": [
+    0.0,
+    10.545559080215671
+  ],
+  "last_human_force_N": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "sampled_Yield_deflection_from_first_Yield_point_m": 0.005588942605375476,
+  "raw_output_directory": "results/stage3-brake-long-probe-final-20261118",
+  "post_probe_membership_validation": {
+    "recorded_utc": "2026-11-18T08:41:14.038912+00:00",
+    "source_scope": "Current source after Brake-to-Yield replay membership fix; original probe source hashes above remain historical and unchanged.",
+    "changed_since_probe": [
+      "common_brake.py",
+      "dual_fast_step.py"
+    ],
+    "current_source_file_sha256": {
+      "kuka_table_sim/common_brake_probe.py": "65b205b16bd9d200b013381f4289934a2a2f8d0b1c52fcaa6f282cb64e3f7ae3",
+      "kuka_table_sim/common_brake.py": "182b854c99d9310968f9077acdfd820e7a41a1e0ed409a7b3abe3133530091a4",
+      "kuka_table_sim/compliant_yield.py": "624362ba361defbe6910cd5ba4d453a99c2856d5de2dae2c251e8fb17e192f81",
+      "kuka_table_sim/dual_fast_step.py": "cb4896b3fc6f7ea98701a79af23fd47c2a13792997112ae182377181faada6e9",
+      "kuka_table_sim/spring_hand.py": "033a82a109c627c42c37a15d523609b72e5fabb6a3aa9663228e832a95f7fbe9",
+      "kuka_table_sim/dual_ledger.py": "212b0b3864181967e94b294f979bb8ab9703ce3e7fd79aa1f82b80fe48dc9843",
+      "kuka_table_sim/circular_reference.py": "73930509fd6e0bd7db9fac5dd8cddd3794598f11d1344220afd54ea384d32916",
+      "tests/test_common_brake.py": "7e3e258603a602f707508a32878737cbadb7292526000203396518efa4d777ee"
+    },
+    "validation_command": "/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q tests/test_common_brake.py",
+    "result": "16 passed in 6.01s",
+    "exit_status": 0,
+    "regression": "Changed-state suffix with correctly recomputed piY is rejected before first Yield if joint-stop membership fails; ongoing all-Yield coverage retains prior valid entry and full physical/power/account checks.",
+    "original_probe_artifact_manifest_reverified": true,
+    "long_probe_rerun": false,
+    "notes": "Original raw probe results and artifacts.json were preserved. Current focused tests also exercise the changed dual_fast_step implementation. No controller gains, policy, initial budgets or long-probe numbers were changed.",
+    "format_only_after_validation": "Removed one extra EOF blank line from the test; no executable change."
+  }
+}
