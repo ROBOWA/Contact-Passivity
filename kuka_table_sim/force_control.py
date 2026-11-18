@@ -414,6 +414,23 @@ class ForceApproachController:
                 self.stroke.start(t) if first else self.stroke.resume(t)
 
     # ------------------------------------------------------------------ control law
+    def _tangential_reference(self, t: float):
+        """Vector task-reference seam; the legacy stroke arithmetic is unchanged."""
+        self.s_d, self.sd_dot, self.sd_ddot = self.stroke.eval(t)
+        return (self.s_d * self.slide_dir, self.sd_dot * self.slide_dir,
+                self.sd_ddot * self.slide_dir)
+
+    def _tangential_feedforward(self, f_n: float, in_contact_phase: bool):
+        """Return the physical feedforward wrench force for the active reference."""
+        cfg = self.cfg
+        self.f_friction_ff = 0.0
+        if in_contact_phase and self.sd_dot != 0.0:
+            if cfg.friction_ff > 0:
+                self.f_friction_ff += cfg.friction_ff * max(f_n, 0.0) * float(np.tanh(self.sd_dot / cfg.friction_ff_speed))
+            if cfg.friction_viscous_ff > 0:
+                self.f_friction_ff += cfg.friction_viscous_ff * self.sd_dot
+        return self.f_friction_ff * self.slide_dir
+
     def compute(self, data: mujoco.MjData) -> np.ndarray:
         m, arm, cfg = self.model, self.arm, self.cfg
         t = float(data.time)
@@ -461,11 +478,9 @@ class ForceApproachController:
             self.z_d, self.zd_dot, self.zd_ddot = z_ref, v_tr * self._rate, a_tr * self._rate ** 2 + v_tr * self._rate_dot
         elif normal_active:
             self.z_d, self.zd_dot, self.zd_ddot = self.normal_traj(t)
-        self.s_d, self.sd_dot, self.sd_ddot = self.stroke.eval(t)
+        displacement, xd_dot, xd_ddot = self._tangential_reference(t)
         x_plane = self.x_ref - (self.x_ref @ n) * n
-        x_d = x_plane + self.s_d * self.slide_dir
-        xd_dot = self.sd_dot * self.slide_dir
-        xd_ddot = self.sd_ddot * self.slide_dir
+        x_d = x_plane + displacement
         if normal_active:
             x_d = x_d + self.z_d * n
             xd_dot = xd_dot + self.zd_dot * n
@@ -531,13 +546,7 @@ class ForceApproachController:
         wrench_tan = lam @ np.concatenate((a_tan, a_o + a_o_int))
 
         # nominal friction feedforward along the commanded tangential velocity
-        self.f_friction_ff = 0.0
-        if in_contact_phase and self.sd_dot != 0.0:
-            if cfg.friction_ff > 0:
-                self.f_friction_ff += cfg.friction_ff * max(f_n, 0.0) * float(np.tanh(self.sd_dot / cfg.friction_ff_speed))
-            if cfg.friction_viscous_ff > 0:
-                self.f_friction_ff += cfg.friction_viscous_ff * self.sd_dot
-        wrench_tan[:3] = wrench_tan[:3] + self.f_friction_ff * self.slide_dir
+        wrench_tan[:3] = wrench_tan[:3] + self._tangential_feedforward(f_n, in_contact_phase)
 
         # --- normal force law (force-control mode) -------------------------------------------------------------------
         if in_contact_phase:

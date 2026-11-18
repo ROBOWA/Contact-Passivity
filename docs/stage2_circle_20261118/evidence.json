@@ -1,0 +1,286 @@
+{
+  "matched": {
+    "circle": {
+      "radius_m": 0.02,
+      "period_s": 6.0,
+      "entry_ramp_s": 1.0,
+      "orientation_rad": 0.0,
+      "force_amplitude_N": 0.3
+    },
+    "ledger": {
+      "E_c0": 20.0,
+      "E_min": 1.0,
+      "B_H0": 0.05,
+      "E_cap": 20.0,
+      "H_cap": 0.1
+    },
+    "duration_s": 30.000000000052232,
+    "entry_time_s": 8.705000000002387,
+    "turns": 3.465666666674973,
+    "completed_turns": 3,
+    "normal_target_range_N": [
+      9.7,
+      10.3
+    ],
+    "force_RMS_error_N": 0.006063060517966929,
+    "force_peak_N": 10.299770888459502,
+    "path_RMS_error_m": 0.0015500360262163102,
+    "path_max_error_m": 0.0018721734580185389,
+    "phase_rate_nominal_rad_s": 1.0471975511965976,
+    "torque_peak_utilization": 0.16658476995667168,
+    "actual_vs_ctrl_max_Nm": 0.0,
+    "joint_slew_peak_Nm_s": [
+      11.220035336721164,
+      4411.807382852458,
+      38.349188520484745,
+      2047.2481382145843,
+      9.389593364925286,
+      4.9209909507666705,
+      0.0003183527751978323
+    ],
+    "slew_audit": "joint_slew_peak uses physics-step jump/dt; joint_control_slew uses actual control-tick jump/Tf. Measured baseline only; no new slew limit imposed on nominal circle",
+    "E_c_initial_J": 20.0,
+    "E_c_final_J": 17.90810090143367,
+    "E_c_min_J": 17.90810090143367,
+    "B_H_initial_J": 0.05,
+    "B_H_final_J": 0.05,
+    "B_H_min_J": 0.05,
+    "upper_spill_E_J": 11.423725754943604,
+    "upper_spill_H_J": 0.0,
+    "robot_closure_max_J": 0.0010042905034657323,
+    "predictor_normal_time_scale": 1.0,
+    "plant_solref": [
+      0.02,
+      1.0
+    ],
+    "predictor_solref": [
+      0.02,
+      1.0
+    ],
+    "predictor_force_RMS_error_N": 0.0,
+    "trajectory_sha256": "fe12fcb60d79eeeda0619a0b6a87576862a38c8340b6e202ba2683f47354176b",
+    "cycles": [
+      {
+        "turn": 1,
+        "t_start_s": 8.706000000002385,
+        "t_end_s": 15.205999999987236,
+        "duration_s": 6.499999999984851,
+        "delta_Ec_J": -0.2070355586510111,
+        "slope_J_s": -0.031851624407922094
+      },
+      {
+        "turn": 2,
+        "t_start_s": 15.205999999987236,
+        "t_end_s": 21.205000000010237,
+        "duration_s": 5.999000000023001,
+        "delta_Ec_J": -0.23709000227936627,
+        "slope_J_s": -0.039521587310961365
+      },
+      {
+        "turn": 3,
+        "t_start_s": 21.205000000010237,
+        "t_end_s": 27.205000000038886,
+        "duration_s": 6.000000000028649,
+        "delta_Ec_J": -0.2367618327499379,
+        "slope_J_s": -0.039460305458134566
+      }
+    ],
+    "checks": {
+      "turns_at_least_three": true,
+      "force_RMS_below_0p25_N": true,
+      "path_RMS_below_5mm": true,
+      "no_unexpected_contacts": true,
+      "no_saturation": true,
+      "actual_ctrl_match": true,
+      "nonnegative_accounts": true,
+      "BH_exact_flat": true,
+      "ledger_closure": true,
+      "robot_energy_closure": true
+    },
+    "scope": "Nominal circle and exogenous varying force reference only; no QP or energy supervisor; zero credits",
+    "mujoco": "3.15.0",
+    "post_entry_turn_mean_slope_J_s": -0.039490943830924614,
+    "joint_control_slew_peak_Nm_s": [
+      2.805008834180291,
+      1102.9518457131146,
+      9.587297130121186,
+      511.8120345536461,
+      2.3473983412313215,
+      1.2302477376916676,
+      7.958819379945807e-05
+    ],
+    "requested_clip_count": 0,
+    "reference_entry_xy_m": [
+      0.5486063531982613,
+      3.522604543461037e-18
+    ],
+    "reference_center_xy_m": [
+      0.5286063531982613,
+      3.522604543461037e-18
+    ],
+    "reference_xy_bounds_m": [
+      [
+        0.5086063531982613,
+        -0.019999999999999997
+      ],
+      [
+        0.5486063531982613,
+        0.020000000000000004
+      ]
+    ],
+    "actual_xy_bounds_m": [
+      [
+        0.5067414110356661,
+        -0.021253771190326818
+      ],
+      [
+        0.5504573858606354,
+        0.021513846540895745
+      ]
+    ]
+  },
+  "mild_mismatch": {
+    "circle": {
+      "radius_m": 0.02,
+      "period_s": 6.0,
+      "entry_ramp_s": 1.0,
+      "orientation_rad": 0.0,
+      "force_amplitude_N": 0.3
+    },
+    "ledger": {
+      "E_c0": 20.0,
+      "E_min": 1.0,
+      "B_H0": 0.05,
+      "E_cap": 20.0,
+      "H_cap": 0.1
+    },
+    "duration_s": 30.000000000052232,
+    "entry_time_s": 8.705000000002387,
+    "turns": 3.465666666674973,
+    "completed_turns": 3,
+    "normal_target_range_N": [
+      9.7,
+      10.3
+    ],
+    "force_RMS_error_N": 0.006063060517966929,
+    "force_peak_N": 10.299770888459502,
+    "path_RMS_error_m": 0.0015500360262163102,
+    "path_max_error_m": 0.0018721734580185389,
+    "phase_rate_nominal_rad_s": 1.0471975511965976,
+    "torque_peak_utilization": 0.16658476995667168,
+    "actual_vs_ctrl_max_Nm": 0.0,
+    "joint_slew_peak_Nm_s": [
+      11.220035336721164,
+      4411.807382852458,
+      38.349188520484745,
+      2047.2481382145843,
+      9.389593364925286,
+      4.9209909507666705,
+      0.0003183527751978323
+    ],
+    "slew_audit": "joint_slew_peak uses physics-step jump/dt; joint_control_slew uses actual control-tick jump/Tf. Measured baseline only; no new slew limit imposed on nominal circle",
+    "E_c_initial_J": 20.0,
+    "E_c_final_J": 17.90810090143367,
+    "E_c_min_J": 17.90810090143367,
+    "B_H_initial_J": 0.05,
+    "B_H_final_J": 0.05,
+    "B_H_min_J": 0.05,
+    "upper_spill_E_J": 11.423725754943604,
+    "upper_spill_H_J": 0.0,
+    "robot_closure_max_J": 0.0010042905034657323,
+    "predictor_normal_time_scale": 1.05,
+    "plant_solref": [
+      0.02,
+      1.0
+    ],
+    "predictor_solref": [
+      0.021,
+      1.0
+    ],
+    "predictor_force_RMS_error_N": 0.21689314397338677,
+    "trajectory_sha256": "fe12fcb60d79eeeda0619a0b6a87576862a38c8340b6e202ba2683f47354176b",
+    "cycles": [
+      {
+        "turn": 1,
+        "t_start_s": 8.706000000002385,
+        "t_end_s": 15.205999999987236,
+        "duration_s": 6.499999999984851,
+        "delta_Ec_J": -0.2070355586510111,
+        "slope_J_s": -0.031851624407922094
+      },
+      {
+        "turn": 2,
+        "t_start_s": 15.205999999987236,
+        "t_end_s": 21.205000000010237,
+        "duration_s": 5.999000000023001,
+        "delta_Ec_J": -0.23709000227936627,
+        "slope_J_s": -0.039521587310961365
+      },
+      {
+        "turn": 3,
+        "t_start_s": 21.205000000010237,
+        "t_end_s": 27.205000000038886,
+        "duration_s": 6.000000000028649,
+        "delta_Ec_J": -0.2367618327499379,
+        "slope_J_s": -0.039460305458134566
+      }
+    ],
+    "checks": {
+      "turns_at_least_three": true,
+      "force_RMS_below_0p25_N": true,
+      "path_RMS_below_5mm": true,
+      "no_unexpected_contacts": true,
+      "no_saturation": true,
+      "actual_ctrl_match": true,
+      "nonnegative_accounts": true,
+      "BH_exact_flat": true,
+      "ledger_closure": true,
+      "robot_energy_closure": true
+    },
+    "scope": "Nominal circle and exogenous varying force reference only; no QP or energy supervisor; zero credits",
+    "mujoco": "3.15.0",
+    "post_entry_turn_mean_slope_J_s": -0.039490943830924614,
+    "joint_control_slew_peak_Nm_s": [
+      2.805008834180291,
+      1102.9518457131146,
+      9.587297130121186,
+      511.8120345536461,
+      2.3473983412313215,
+      1.2302477376916676,
+      7.958819379945807e-05
+    ],
+    "requested_clip_count": 0,
+    "reference_entry_xy_m": [
+      0.5486063531982613,
+      3.522604543461037e-18
+    ],
+    "reference_center_xy_m": [
+      0.5286063531982613,
+      3.522604543461037e-18
+    ],
+    "reference_xy_bounds_m": [
+      [
+        0.5086063531982613,
+        -0.019999999999999997
+      ],
+      [
+        0.5486063531982613,
+        0.020000000000000004
+      ]
+    ],
+    "actual_xy_bounds_m": [
+      [
+        0.5067414110356661,
+        -0.021253771190326818
+      ],
+      [
+        0.5504573858606354,
+        0.021513846540895745
+      ]
+    ]
+  },
+  "checks": {
+    "identical_plant_trajectories": true
+  },
+  "passed": true
+}

@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "path": "results/stage2-circle-20261118/matched/baseline_recorder.npz",
+      "bytes": 29867947,
+      "sha256": "efcf6b5c4a95bae5176a116d74db89dc0706316a4a6366e1b0d74c14679dd9dc"
+    },
+    {
+      "path": "results/stage2-circle-20261118/matched/circle_control.npz",
+      "bytes": 17239781,
+      "sha256": "10882e8c466cc40eb94f78e144f840df643f5b80c2d9c12b907c353675cc9d8e"
+    },
+    {
+      "path": "results/stage2-circle-20261118/matched/circle_profiles.png",
+      "bytes": 192022,
+      "sha256": "4a80a6fbdffe403fc5f247fa43d788ee79f4b4f98aab807a754da39b39c5f688"
+    },
+    {
+      "path": "results/stage2-circle-20261118/matched/physical_ledger.npz",
+      "bytes": 34322712,
+      "sha256": "be05b7ba851a0bc1b0f300864cfd5c125f0860a9119afc5088dceecfa9cbb081"
+    },
+    {
+      "path": "results/stage2-circle-20261118/matched/summary.json",
+      "bytes": 3624,
+      "sha256": "b3350e1066b9b9fa3ddd03c205bd1c6e3b7b07148d9ae86dd3c6f8bc7acc7061"
+    },
+    {
+      "path": "results/stage2-circle-20261118/mild_mismatch/baseline_recorder.npz",
+      "bytes": 29867947,
+      "sha256": "efcf6b5c4a95bae5176a116d74db89dc0706316a4a6366e1b0d74c14679dd9dc"
+    },
+    {
+      "path": "results/stage2-circle-20261118/mild_mismatch/circle_control.npz",
+      "bytes": 17239781,
+      "sha256": "10882e8c466cc40eb94f78e144f840df643f5b80c2d9c12b907c353675cc9d8e"
+    },
+    {
+      "path": "results/stage2-circle-20261118/mild_mismatch/circle_profiles.png",
+      "bytes": 192022,
+      "sha256": "4a80a6fbdffe403fc5f247fa43d788ee79f4b4f98aab807a754da39b39c5f688"
+    },
+    {
+      "path": "results/stage2-circle-20261118/mild_mismatch/physical_ledger.npz",
+      "bytes": 34321549,
+      "sha256": "cc008eabc71b55b2874a3ea3f7c08eccd9222c8d5827cceaaa37358243e6ee44"
+    },
+    {
+      "path": "results/stage2-circle-20261118/mild_mismatch/summary.json",
+      "bytes": 3642,
+      "sha256": "91dbfbd493d4ded011ccc4386c305dfd8c088c8c46493a647270e6d00d63da2b"
+    },
+    {
+      "path": "results/stage2-circle-20261118/summary.json",
+      "bytes": 7937,
+      "sha256": "8a28553879ce3ee1d63e69d8c012de03c83dce24fd75d0fa4667328d965d60ab"
+    }
+  ]
+}
