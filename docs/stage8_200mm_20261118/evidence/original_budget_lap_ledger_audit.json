@@ -1,0 +1,767 @@
+{
+  "scope": "Counterfactual ledger-only settlement of saved actual100mmnominal-lap work, original3Javailable/4JabsoluteEc cap; no dynamics rerun, payment, state insertion, or closed-loop claim",
+  "source": "results/stage8_200mm_20261118/lap_r100_center_original/lap_native.npz",
+  "source_bytes": 49436583,
+  "source_sha256": "aab10a6cf91239e757d7430c0e271225e126b4d9c422edbc22c81b16e74aa3cc",
+  "initial_available_J": 3.0,
+  "initial_absolute_Ec_J": 4.0,
+  "Emin_J": 1.0,
+  "absolute_Ecap_J": 4.0,
+  "initial_BH_J": 0.0042,
+  "Hcap_J": 0.006,
+  "zero_credits": true,
+  "human_inactive": true,
+  "native_samples": 120000,
+  "duration_s": 30.000000000143245,
+  "net_measured_actuator_work_J": 1.017983021756236,
+  "final_available_J": -3.78705466755574,
+  "minimum_available_J": -3.78705466755574,
+  "upper_spill_J": 5.769071645799434,
+  "BH_final_J": 0.0042,
+  "first_floor_failure": {
+    "index": 90987,
+    "time_s": 45.92675000012828,
+    "balance_J": -3.257374509335609e-05
+  },
+  "ledger_closure_J": [
+    -1.3100631690576847e-13,
+    0.0
+  ],
+  "one_lap_original_budget_passes": false,
+  "phase_grid_scope": "120circular shifts of one measured work stream only; lowerrequiredcapitaldiagnostic does not prove reachable alternativeinitialstate or future backup",
+  "sampled_best_phase": {
+    "native_start_index": 94000,
+    "phase_shift_rad": 4.9218284906240095,
+    "required_initial_available_J": 3.5137072579271793,
+    "minimum_available_at_3J": -0.5137072579271793
+  },
+  "sampled_worst_phase": {
+    "native_start_index": 29000,
+    "phase_shift_rad": 1.5184364492350666,
+    "required_initial_available_J": 6.922523786726839,
+    "minimum_available_at_3J": -3.922523786726839
+  },
+  "phase_grid": [
+    {
+      "native_start_index": 0,
+      "phase_shift_rad": 0.0,
+      "required_initial_available_J": 6.787054667555637,
+      "minimum_available_at_3J": -3.787054667555637
+    },
+    {
+      "native_start_index": 1000,
+      "phase_shift_rad": 0.05235987755982988,
+      "required_initial_available_J": 6.831194406832721,
+      "minimum_available_at_3J": -3.8311944068327213
+    },
+    {
+      "native_start_index": 2000,
+      "phase_shift_rad": 0.10471975511965977,
+      "required_initial_available_J": 6.86687734737304,
+      "minimum_available_at_3J": -3.8668773473730402
+    },
+    {
+      "native_start_index": 3000,
+      "phase_shift_rad": 0.15707963267948966,
+      "required_initial_available_J": 6.893903539318337,
+      "minimum_available_at_3J": -3.8939035393183374
+    },
+    {
+      "native_start_index": 4000,
+      "phase_shift_rad": 0.20943951023931953,
+      "required_initial_available_J": 6.912097513553457,
+      "minimum_available_at_3J": -3.912097513553457
+    },
+    {
+      "native_start_index": 5000,
+      "phase_shift_rad": 0.2617993877991494,
+      "required_initial_available_J": 6.921315002206651,
+      "minimum_available_at_3J": -3.9213150022066507
+    },
+    {
+      "native_start_index": 6000,
+      "phase_shift_rad": 0.3141592653589793,
+      "required_initial_available_J": 6.922523786726748,
+      "minimum_available_at_3J": -3.9225237867267477
+    },
+    {
+      "native_start_index": 7000,
+      "phase_shift_rad": 0.3665191429188092,
+      "required_initial_available_J": 6.922523786726747,
+      "minimum_available_at_3J": -3.922523786726747
+    },
+    {
+      "native_start_index": 8000,
+      "phase_shift_rad": 0.41887902047863906,
+      "required_initial_available_J": 6.922523786726744,
+      "minimum_available_at_3J": -3.922523786726744
+    },
+    {
+      "native_start_index": 9000,
+      "phase_shift_rad": 0.47123889803846897,
+      "required_initial_available_J": 6.922523786726738,
+      "minimum_available_at_3J": -3.922523786726738
+    },
+    {
+      "native_start_index": 10000,
+      "phase_shift_rad": 0.5235987755982988,
+      "required_initial_available_J": 6.92252378672674,
+      "minimum_available_at_3J": -3.9225237867267397
+    },
+    {
+      "native_start_index": 11000,
+      "phase_shift_rad": 0.5759586531581287,
+      "required_initial_available_J": 6.922523786726748,
+      "minimum_available_at_3J": -3.9225237867267477
+    },
+    {
+      "native_start_index": 12000,
+      "phase_shift_rad": 0.6283185307179586,
+      "required_initial_available_J": 6.922523786726754,
+      "minimum_available_at_3J": -3.922523786726754
+    },
+    {
+      "native_start_index": 13000,
+      "phase_shift_rad": 0.6806784082777886,
+      "required_initial_available_J": 6.9225237867267495,
+      "minimum_available_at_3J": -3.9225237867267495
+    },
+    {
+      "native_start_index": 14000,
+      "phase_shift_rad": 0.7330382858376184,
+      "required_initial_available_J": 6.922523786726757,
+      "minimum_available_at_3J": -3.9225237867267566
+    },
+    {
+      "native_start_index": 15000,
+      "phase_shift_rad": 0.7853981633974483,
+      "required_initial_available_J": 6.9225237867267575,
+      "minimum_available_at_3J": -3.9225237867267575
+    },
+    {
+      "native_start_index": 16000,
+      "phase_shift_rad": 0.8377580409572781,
+      "required_initial_available_J": 6.922523786726754,
+      "minimum_available_at_3J": -3.922523786726754
+    },
+    {
+      "native_start_index": 17000,
+      "phase_shift_rad": 0.890117918517108,
+      "required_initial_available_J": 6.9225237867267495,
+      "minimum_available_at_3J": -3.9225237867267495
+    },
+    {
+      "native_start_index": 18000,
+      "phase_shift_rad": 0.9424777960769379,
+      "required_initial_available_J": 6.922523786726738,
+      "minimum_available_at_3J": -3.922523786726738
+    },
+    {
+      "native_start_index": 19000,
+      "phase_shift_rad": 0.9948376736367678,
+      "required_initial_available_J": 6.9225237867267415,
+      "minimum_available_at_3J": -3.9225237867267415
+    },
+    {
+      "native_start_index": 20000,
+      "phase_shift_rad": 1.0471975511965976,
+      "required_initial_available_J": 6.92252378672673,
+      "minimum_available_at_3J": -3.92252378672673
+    },
+    {
+      "native_start_index": 21000,
+      "phase_shift_rad": 1.0995574287564276,
+      "required_initial_available_J": 6.922523786726734,
+      "minimum_available_at_3J": -3.9225237867267344
+    },
+    {
+      "native_start_index": 22000,
+      "phase_shift_rad": 1.1519173063162573,
+      "required_initial_available_J": 6.922523786726726,
+      "minimum_available_at_3J": -3.9225237867267264
+    },
+    {
+      "native_start_index": 23000,
+      "phase_shift_rad": 1.2042771838760875,
+      "required_initial_available_J": 6.9225237867267655,
+      "minimum_available_at_3J": -3.9225237867267655
+    },
+    {
+      "native_start_index": 24000,
+      "phase_shift_rad": 1.2566370614359172,
+      "required_initial_available_J": 6.92252378672678,
+      "minimum_available_at_3J": -3.9225237867267797
+    },
+    {
+      "native_start_index": 25000,
+      "phase_shift_rad": 1.3089969389957472,
+      "required_initial_available_J": 6.922523786726789,
+      "minimum_available_at_3J": -3.9225237867267886
+    },
+    {
+      "native_start_index": 26000,
+      "phase_shift_rad": 1.3613568165555772,
+      "required_initial_available_J": 6.922523786726821,
+      "minimum_available_at_3J": -3.9225237867268206
+    },
+    {
+      "native_start_index": 27000,
+      "phase_shift_rad": 1.413716694115407,
+      "required_initial_available_J": 6.922523786726805,
+      "minimum_available_at_3J": -3.9225237867268046
+    },
+    {
+      "native_start_index": 28000,
+      "phase_shift_rad": 1.4660765716752369,
+      "required_initial_available_J": 6.922523786726826,
+      "minimum_available_at_3J": -3.922523786726826
+    },
+    {
+      "native_start_index": 29000,
+      "phase_shift_rad": 1.5184364492350666,
+      "required_initial_available_J": 6.922523786726839,
+      "minimum_available_at_3J": -3.922523786726839
+    },
+    {
+      "native_start_index": 30000,
+      "phase_shift_rad": 1.5707963267948966,
+      "required_initial_available_J": 6.922523786726833,
+      "minimum_available_at_3J": -3.922523786726833
+    },
+    {
+      "native_start_index": 31000,
+      "phase_shift_rad": 1.6231562043547265,
+      "required_initial_available_J": 6.922523786726826,
+      "minimum_available_at_3J": -3.922523786726826
+    },
+    {
+      "native_start_index": 32000,
+      "phase_shift_rad": 1.6755160819145563,
+      "required_initial_available_J": 6.922523786726828,
+      "minimum_available_at_3J": -3.9225237867268277
+    },
+    {
+      "native_start_index": 33000,
+      "phase_shift_rad": 1.7278759594743864,
+      "required_initial_available_J": 6.922523786726822,
+      "minimum_available_at_3J": -3.9225237867268223
+    },
+    {
+      "native_start_index": 34000,
+      "phase_shift_rad": 1.780235837034216,
+      "required_initial_available_J": 6.922523786726821,
+      "minimum_available_at_3J": -3.9225237867268206
+    },
+    {
+      "native_start_index": 35000,
+      "phase_shift_rad": 1.8325957145940461,
+      "required_initial_available_J": 6.922523786726828,
+      "minimum_available_at_3J": -3.9225237867268277
+    },
+    {
+      "native_start_index": 36000,
+      "phase_shift_rad": 1.8849555921538759,
+      "required_initial_available_J": 6.922523786726838,
+      "minimum_available_at_3J": -3.9225237867268383
+    },
+    {
+      "native_start_index": 37000,
+      "phase_shift_rad": 1.9373154697137058,
+      "required_initial_available_J": 6.922523786726833,
+      "minimum_available_at_3J": -3.922523786726833
+    },
+    {
+      "native_start_index": 38000,
+      "phase_shift_rad": 1.9896753472735356,
+      "required_initial_available_J": 6.922523786726826,
+      "minimum_available_at_3J": -3.922523786726826
+    },
+    {
+      "native_start_index": 39000,
+      "phase_shift_rad": 2.0420352248333655,
+      "required_initial_available_J": 6.922523786726828,
+      "minimum_available_at_3J": -3.9225237867268277
+    },
+    {
+      "native_start_index": 40000,
+      "phase_shift_rad": 2.0943951023931953,
+      "required_initial_available_J": 6.922523786726822,
+      "minimum_available_at_3J": -3.9225237867268223
+    },
+    {
+      "native_start_index": 41000,
+      "phase_shift_rad": 2.1467549799530254,
+      "required_initial_available_J": 6.922523786726819,
+      "minimum_available_at_3J": -3.922523786726819
+    },
+    {
+      "native_start_index": 42000,
+      "phase_shift_rad": 2.199114857512855,
+      "required_initial_available_J": 6.922523786726817,
+      "minimum_available_at_3J": -3.922523786726817
+    },
+    {
+      "native_start_index": 43000,
+      "phase_shift_rad": 2.251474735072685,
+      "required_initial_available_J": 6.9225237867268286,
+      "minimum_available_at_3J": -3.9225237867268286
+    },
+    {
+      "native_start_index": 44000,
+      "phase_shift_rad": 2.3038346126325147,
+      "required_initial_available_J": 6.922523786726819,
+      "minimum_available_at_3J": -3.922523786726819
+    },
+    {
+      "native_start_index": 45000,
+      "phase_shift_rad": 2.356194490192345,
+      "required_initial_available_J": 6.922523786726825,
+      "minimum_available_at_3J": -3.922523786726825
+    },
+    {
+      "native_start_index": 46000,
+      "phase_shift_rad": 2.408554367752175,
+      "required_initial_available_J": 6.922523786726806,
+      "minimum_available_at_3J": -3.9225237867268063
+    },
+    {
+      "native_start_index": 47000,
+      "phase_shift_rad": 2.4609142453120048,
+      "required_initial_available_J": 6.922523786726817,
+      "minimum_available_at_3J": -3.922523786726817
+    },
+    {
+      "native_start_index": 48000,
+      "phase_shift_rad": 2.5132741228718345,
+      "required_initial_available_J": 6.922523786726828,
+      "minimum_available_at_3J": -3.9225237867268277
+    },
+    {
+      "native_start_index": 49000,
+      "phase_shift_rad": 2.5656340004316642,
+      "required_initial_available_J": 6.922523786726819,
+      "minimum_available_at_3J": -3.922523786726819
+    },
+    {
+      "native_start_index": 50000,
+      "phase_shift_rad": 2.6179938779914944,
+      "required_initial_available_J": 6.922523786726812,
+      "minimum_available_at_3J": -3.9225237867268117
+    },
+    {
+      "native_start_index": 51000,
+      "phase_shift_rad": 2.670353755551324,
+      "required_initial_available_J": 6.922523786726808,
+      "minimum_available_at_3J": -3.922523786726808
+    },
+    {
+      "native_start_index": 52000,
+      "phase_shift_rad": 2.7227136331111543,
+      "required_initial_available_J": 6.922523786726808,
+      "minimum_available_at_3J": -3.922523786726808
+    },
+    {
+      "native_start_index": 53000,
+      "phase_shift_rad": 2.7750735106709836,
+      "required_initial_available_J": 6.922523786726807,
+      "minimum_available_at_3J": -3.9225237867268072
+    },
+    {
+      "native_start_index": 54000,
+      "phase_shift_rad": 2.827433388230814,
+      "required_initial_available_J": 6.922523786726795,
+      "minimum_available_at_3J": -3.922523786726795
+    },
+    {
+      "native_start_index": 55000,
+      "phase_shift_rad": 2.8797932657906435,
+      "required_initial_available_J": 6.922523786726802,
+      "minimum_available_at_3J": -3.922523786726802
+    },
+    {
+      "native_start_index": 56000,
+      "phase_shift_rad": 2.9321531433504737,
+      "required_initial_available_J": 6.922523786726778,
+      "minimum_available_at_3J": -3.922523786726778
+    },
+    {
+      "native_start_index": 57000,
+      "phase_shift_rad": 2.9845130209103035,
+      "required_initial_available_J": 6.922523786726763,
+      "minimum_available_at_3J": -3.922523786726763
+    },
+    {
+      "native_start_index": 58000,
+      "phase_shift_rad": 3.036872898470133,
+      "required_initial_available_J": 6.922523786726763,
+      "minimum_available_at_3J": -3.922523786726763
+    },
+    {
+      "native_start_index": 59000,
+      "phase_shift_rad": 3.089232776029963,
+      "required_initial_available_J": 6.922523786726767,
+      "minimum_available_at_3J": -3.9225237867267673
+    },
+    {
+      "native_start_index": 60000,
+      "phase_shift_rad": 3.141592653589793,
+      "required_initial_available_J": 6.922523786726766,
+      "minimum_available_at_3J": -3.9225237867267664
+    },
+    {
+      "native_start_index": 61000,
+      "phase_shift_rad": 3.193952531149623,
+      "required_initial_available_J": 6.92252378672676,
+      "minimum_available_at_3J": -3.92252378672676
+    },
+    {
+      "native_start_index": 62000,
+      "phase_shift_rad": 3.246312408709453,
+      "required_initial_available_J": 6.922523786726766,
+      "minimum_available_at_3J": -3.9225237867267664
+    },
+    {
+      "native_start_index": 63000,
+      "phase_shift_rad": 3.2986722862692828,
+      "required_initial_available_J": 6.922523786726768,
+      "minimum_available_at_3J": -3.922523786726768
+    },
+    {
+      "native_start_index": 64000,
+      "phase_shift_rad": 3.3510321638291125,
+      "required_initial_available_J": 6.9191959655359,
+      "minimum_available_at_3J": -3.9191959655359003
+    },
+    {
+      "native_start_index": 65000,
+      "phase_shift_rad": 3.4033920413889422,
+      "required_initial_available_J": 6.906370179132317,
+      "minimum_available_at_3J": -3.906370179132317
+    },
+    {
+      "native_start_index": 66000,
+      "phase_shift_rad": 3.455751918948773,
+      "required_initial_available_J": 6.883928369443144,
+      "minimum_available_at_3J": -3.8839283694431437
+    },
+    {
+      "native_start_index": 67000,
+      "phase_shift_rad": 3.5081117965086026,
+      "required_initial_available_J": 6.851930627331406,
+      "minimum_available_at_3J": -3.851930627331406
+    },
+    {
+      "native_start_index": 68000,
+      "phase_shift_rad": 3.560471674068432,
+      "required_initial_available_J": 6.810477768162514,
+      "minimum_available_at_3J": -3.8104777681625137
+    },
+    {
+      "native_start_index": 69000,
+      "phase_shift_rad": 3.6128315516282616,
+      "required_initial_available_J": 6.759710262832815,
+      "minimum_available_at_3J": -3.759710262832815
+    },
+    {
+      "native_start_index": 70000,
+      "phase_shift_rad": 3.6651914291880923,
+      "required_initial_available_J": 6.699806741357593,
+      "minimum_available_at_3J": -3.699806741357593
+    },
+    {
+      "native_start_index": 71000,
+      "phase_shift_rad": 3.717551306747922,
+      "required_initial_available_J": 6.630982108367094,
+      "minimum_available_at_3J": -3.6309821083670943
+    },
+    {
+      "native_start_index": 72000,
+      "phase_shift_rad": 3.7699111843077517,
+      "required_initial_available_J": 6.5534853188120845,
+      "minimum_available_at_3J": -3.5534853188120845
+    },
+    {
+      "native_start_index": 73000,
+      "phase_shift_rad": 3.8222710618675815,
+      "required_initial_available_J": 6.467596869087497,
+      "minimum_available_at_3J": -3.4675968690874974
+    },
+    {
+      "native_start_index": 74000,
+      "phase_shift_rad": 3.8746309394274117,
+      "required_initial_available_J": 6.373626063457282,
+      "minimum_available_at_3J": -3.373626063457282
+    },
+    {
+      "native_start_index": 75000,
+      "phase_shift_rad": 3.9269908169872414,
+      "required_initial_available_J": 6.271908118058901,
+      "minimum_available_at_3J": -3.271908118058901
+    },
+    {
+      "native_start_index": 76000,
+      "phase_shift_rad": 3.979350694547071,
+      "required_initial_available_J": 6.162801164941287,
+      "minimum_available_at_3J": -3.1628011649412873
+    },
+    {
+      "native_start_index": 77000,
+      "phase_shift_rad": 4.031710572106902,
+      "required_initial_available_J": 6.046683216725139,
+      "minimum_available_at_3J": -3.046683216725139
+    },
+    {
+      "native_start_index": 78000,
+      "phase_shift_rad": 4.084070449666731,
+      "required_initial_available_J": 5.923949148830426,
+      "minimum_available_at_3J": -2.9239491488304257
+    },
+    {
+      "native_start_index": 79000,
+      "phase_shift_rad": 4.136430327226561,
+      "required_initial_available_J": 5.795007751108514,
+      "minimum_available_at_3J": -2.795007751108514
+    },
+    {
+      "native_start_index": 80000,
+      "phase_shift_rad": 4.1887902047863905,
+      "required_initial_available_J": 5.660278894486503,
+      "minimum_available_at_3J": -2.6602788944865026
+    },
+    {
+      "native_start_index": 81000,
+      "phase_shift_rad": 4.241150082346221,
+      "required_initial_available_J": 5.52019085124688,
+      "minimum_available_at_3J": -2.5201908512468796
+    },
+    {
+      "native_start_index": 82000,
+      "phase_shift_rad": 4.293509959906051,
+      "required_initial_available_J": 5.37517780014658,
+      "minimum_available_at_3J": -2.37517780014658
+    },
+    {
+      "native_start_index": 83000,
+      "phase_shift_rad": 4.34586983746588,
+      "required_initial_available_J": 5.225677540042849,
+      "minimum_available_at_3J": -2.225677540042849
+    },
+    {
+      "native_start_index": 84000,
+      "phase_shift_rad": 4.39822971502571,
+      "required_initial_available_J": 5.072129428299325,
+      "minimum_available_at_3J": -2.0721294282993252
+    },
+    {
+      "native_start_index": 85000,
+      "phase_shift_rad": 4.4505895925855405,
+      "required_initial_available_J": 4.914972553198306,
+      "minimum_available_at_3J": -1.9149725531983064
+    },
+    {
+      "native_start_index": 86000,
+      "phase_shift_rad": 4.50294947014537,
+      "required_initial_available_J": 4.754644143067758,
+      "minimum_available_at_3J": -1.7546441430677584
+    },
+    {
+      "native_start_index": 87000,
+      "phase_shift_rad": 4.5553093477052,
+      "required_initial_available_J": 4.591578208943711,
+      "minimum_available_at_3J": -1.5915782089437114
+    },
+    {
+      "native_start_index": 88000,
+      "phase_shift_rad": 4.607669225265029,
+      "required_initial_available_J": 4.426204412412727,
+      "minimum_available_at_3J": -1.4262044124127273
+    },
+    {
+      "native_start_index": 89000,
+      "phase_shift_rad": 4.66002910282486,
+      "required_initial_available_J": 4.258947145870082,
+      "minimum_available_at_3J": -1.2589471458700823
+    },
+    {
+      "native_start_index": 90000,
+      "phase_shift_rad": 4.71238898038469,
+      "required_initial_available_J": 4.090224808785908,
+      "minimum_available_at_3J": -1.0902248087859077
+    },
+    {
+      "native_start_index": 91000,
+      "phase_shift_rad": 4.764748857944519,
+      "required_initial_available_J": 3.9204492607104973,
+      "minimum_available_at_3J": -0.9204492607104973
+    },
+    {
+      "native_start_index": 92000,
+      "phase_shift_rad": 4.81710873550435,
+      "required_initial_available_J": 3.7500254296591287,
+      "minimum_available_at_3J": -0.7500254296591287
+    },
+    {
+      "native_start_index": 93000,
+      "phase_shift_rad": 4.869468613064179,
+      "required_initial_available_J": 3.5793510531768318,
+      "minimum_available_at_3J": -0.5793510531768318
+    },
+    {
+      "native_start_index": 94000,
+      "phase_shift_rad": 4.9218284906240095,
+      "required_initial_available_J": 3.5137072579271793,
+      "minimum_available_at_3J": -0.5137072579271793
+    },
+    {
+      "native_start_index": 95000,
+      "phase_shift_rad": 4.974188368183839,
+      "required_initial_available_J": 3.6837189359550493,
+      "minimum_available_at_3J": -0.6837189359550493
+    },
+    {
+      "native_start_index": 96000,
+      "phase_shift_rad": 5.026548245743669,
+      "required_initial_available_J": 3.852832175951014,
+      "minimum_available_at_3J": -0.852832175951014
+    },
+    {
+      "native_start_index": 97000,
+      "phase_shift_rad": 5.078908123303499,
+      "required_initial_available_J": 4.020678744677049,
+      "minimum_available_at_3J": -1.020678744677049
+    },
+    {
+      "native_start_index": 98000,
+      "phase_shift_rad": 5.1312680008633285,
+      "required_initial_available_J": 4.1868976981001635,
+      "minimum_available_at_3J": -1.1868976981001635
+    },
+    {
+      "native_start_index": 99000,
+      "phase_shift_rad": 5.183627878423159,
+      "required_initial_available_J": 4.351135302216247,
+      "minimum_available_at_3J": -1.351135302216247
+    },
+    {
+      "native_start_index": 100000,
+      "phase_shift_rad": 5.235987755982989,
+      "required_initial_available_J": 4.513044955364868,
+      "minimum_available_at_3J": -1.513044955364868
+    },
+    {
+      "native_start_index": 101000,
+      "phase_shift_rad": 5.288347633542818,
+      "required_initial_available_J": 4.672287119088374,
+      "minimum_available_at_3J": -1.6722871190883737
+    },
+    {
+      "native_start_index": 102000,
+      "phase_shift_rad": 5.340707511102648,
+      "required_initial_available_J": 4.828529259729155,
+      "minimum_available_at_3J": -1.8285292597291551
+    },
+    {
+      "native_start_index": 103000,
+      "phase_shift_rad": 5.393067388662478,
+      "required_initial_available_J": 4.9814457978001645,
+      "minimum_available_at_3J": -1.9814457978001645
+    },
+    {
+      "native_start_index": 104000,
+      "phase_shift_rad": 5.445427266222309,
+      "required_initial_available_J": 5.130718056991567,
+      "minimum_available_at_3J": -2.130718056991567
+    },
+    {
+      "native_start_index": 105000,
+      "phase_shift_rad": 5.497787143782138,
+      "required_initial_available_J": 5.276034199871182,
+      "minimum_available_at_3J": -2.276034199871182
+    },
+    {
+      "native_start_index": 106000,
+      "phase_shift_rad": 5.550147021341967,
+      "required_initial_available_J": 5.417089133394757,
+      "minimum_available_at_3J": -2.4170891333947573
+    },
+    {
+      "native_start_index": 107000,
+      "phase_shift_rad": 5.602506898901798,
+      "required_initial_available_J": 5.553584364873224,
+      "minimum_available_at_3J": -2.553584364873224
+    },
+    {
+      "native_start_index": 108000,
+      "phase_shift_rad": 5.654866776461628,
+      "required_initial_available_J": 5.6852277887479605,
+      "minimum_available_at_3J": -2.6852277887479605
+    },
+    {
+      "native_start_index": 109000,
+      "phase_shift_rad": 5.707226654021458,
+      "required_initial_available_J": 5.811733387160092,
+      "minimum_available_at_3J": -2.811733387160092
+    },
+    {
+      "native_start_index": 110000,
+      "phase_shift_rad": 5.759586531581287,
+      "required_initial_available_J": 5.932820833595779,
+      "minimum_available_at_3J": -2.9328208335957786
+    },
+    {
+      "native_start_index": 111000,
+      "phase_shift_rad": 5.811946409141117,
+      "required_initial_available_J": 6.048214999476992,
+      "minimum_available_at_3J": -3.0482149994769916
+    },
+    {
+      "native_start_index": 112000,
+      "phase_shift_rad": 5.8643062867009474,
+      "required_initial_available_J": 6.157645378790748,
+      "minimum_available_at_3J": -3.1576453787907477
+    },
+    {
+      "native_start_index": 113000,
+      "phase_shift_rad": 5.916666164260777,
+      "required_initial_available_J": 6.26084546567618,
+      "minimum_available_at_3J": -3.26084546567618
+    },
+    {
+      "native_start_index": 114000,
+      "phase_shift_rad": 5.969026041820607,
+      "required_initial_available_J": 6.357552143681696,
+      "minimum_available_at_3J": -3.357552143681696
+    },
+    {
+      "native_start_index": 115000,
+      "phase_shift_rad": 6.021385919380437,
+      "required_initial_available_J": 6.447505171838552,
+      "minimum_available_at_3J": -3.447505171838552
+    },
+    {
+      "native_start_index": 116000,
+      "phase_shift_rad": 6.073745796940266,
+      "required_initial_available_J": 6.53044687965262,
+      "minimum_available_at_3J": -3.5304468796526196
+    },
+    {
+      "native_start_index": 117000,
+      "phase_shift_rad": 6.126105674500097,
+      "required_initial_available_J": 6.6061222076933035,
+      "minimum_available_at_3J": -3.6061222076933035
+    },
+    {
+      "native_start_index": 118000,
+      "phase_shift_rad": 6.178465552059926,
+      "required_initial_available_J": 6.67427924908613,
+      "minimum_available_at_3J": -3.67427924908613
+    },
+    {
+      "native_start_index": 119000,
+      "phase_shift_rad": 6.230825429619757,
+      "required_initial_available_J": 6.734670455784617,
+      "minimum_available_at_3J": -3.7346704557846166
+    }
+  ],
+  "seconds": 0.25884629180654883
+}

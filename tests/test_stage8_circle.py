@@ -3,7 +3,8 @@ import pytest
 
 from kuka_table_sim.circular_reference import CircleConfig, circle_phase, circular_offset
 from kuka_table_sim.stage8_circle import (enlarged_circle, make_enlarged_sim,
-    phase_aligned_offset, tool_footprint_margin, TOOL_COLLISION_GEOMS, footprint_geom_order)
+    phase_aligned_offset, tool_footprint_margin, TOOL_COLLISION_GEOMS, footprint_geom_order,
+    _elapsed_for_phase)
 
 
 def test_enlarged_radius_preserves_speed_and_legacy_default():
@@ -55,3 +56,25 @@ def test_whole_tool_footprint_uses_geom_support_and_table_frame():
     np.testing.assert_allclose(margins[3], expected, atol=1e-15)
     # Checking the TCP alone would strictly overstate available edge clearance.
     assert np.all(margins[3] < sim.model.geom_size[table,:2]-abs(local[:2]))
+
+
+def test_declared_center_shift_keeps_exact_100mm_radius_and_c2_physical_entry():
+    shift = np.array([-.0336063531982613, 0.])
+    sim = make_enlarged_sim(5., center_xy_shift_m=shift)
+    c = sim.controller; q = sim.data.qpos.copy()
+    assert c.circle.radius_m == .100 and c.circle.period_s == 30.
+    np.testing.assert_allclose((c.x_ref-np.array([.100,0,0]))[:2],
+        (c.legacy_origin-np.array([.020,0,0]))[:2]+shift, atol=1e-15)
+    p, v, a = c._tangential_reference(0.)
+    np.testing.assert_allclose(c.x_ref+p, c.legacy_origin, atol=1e-15)
+    np.testing.assert_array_equal(v, np.zeros(3)); np.testing.assert_array_equal(a, np.zeros(3))
+    np.testing.assert_array_equal(sim.data.qpos, q)
+    with pytest.raises(ValueError): make_enlarged_sim(5., center_xy_shift_m=(0,))
+
+
+def test_requested_phase_is_reached_by_clock_inverse_not_state_assignment():
+    c = enlarged_circle(5.)
+    for phase in [0., .001, .05, .105, 2.925869958, 7.8]:
+        elapsed = _elapsed_for_phase(phase, c)
+        assert circle_phase(elapsed, c)[0] == pytest.approx(phase, abs=1e-14)
+    with pytest.raises(ValueError): _elapsed_for_phase(-1, c)

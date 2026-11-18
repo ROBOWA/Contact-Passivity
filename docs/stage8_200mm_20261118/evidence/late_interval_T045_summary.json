@@ -1,0 +1,140 @@
+{
+  "duration_family_s": [
+    0.08,
+    0.12,
+    0.16,
+    0.24,
+    0.32,
+    0.05,
+    0.045
+  ],
+  "feasible": false,
+  "first_failure": {
+    "stage": "joint_brake_candidate_search_exhausted",
+    "trials": [
+      {
+        "brake_duration_s": 0.08,
+        "accepted": false,
+        "first_failure": {
+          "stage": "pre_continued_push_brake",
+          "first_failure": {
+            "kind": "physical_prefix",
+            "row": "joint_speed_plus:6",
+            "phase": "Brake",
+            "time_s": 45.71950000012729,
+            "substep": 1,
+            "residual": 0.0035665083646478912,
+            "tolerance": 1e-07
+          }
+        }
+      },
+      {
+        "brake_duration_s": 0.12,
+        "accepted": false,
+        "first_failure": {
+          "stage": "pre_continued_push_brake",
+          "first_failure": {
+            "kind": "physical_prefix",
+            "row": "joint_speed_plus:6",
+            "phase": "Brake",
+            "time_s": 45.71900000012729,
+            "substep": 3,
+            "residual": 0.04025204871175703,
+            "tolerance": 1e-07
+          }
+        }
+      },
+      {
+        "brake_duration_s": 0.16,
+        "accepted": false,
+        "first_failure": {
+          "stage": "pre_continued_push_brake",
+          "first_failure": {
+            "kind": "physical_prefix",
+            "row": "joint_speed_plus:6",
+            "phase": "Brake",
+            "time_s": 45.718500000127285,
+            "substep": 1,
+            "residual": 0.0002830188729370242,
+            "tolerance": 1e-07
+          }
+        }
+      },
+      {
+        "brake_duration_s": 0.24,
+        "accepted": false,
+        "first_failure": {
+          "stage": "pre_continued_push_brake",
+          "first_failure": {
+            "kind": "physical_prefix",
+            "row": "joint_speed_plus:6",
+            "phase": "Brake",
+            "time_s": 45.718500000127285,
+            "substep": 1,
+            "residual": 0.04698353888739826,
+            "tolerance": 1e-07
+          }
+        }
+      },
+      {
+        "brake_duration_s": 0.32,
+        "accepted": false,
+        "first_failure": {
+          "stage": "pre_continued_push_brake",
+          "first_failure": {
+            "kind": "physical_prefix",
+            "row": "joint_speed_plus:6",
+            "phase": "Brake",
+            "time_s": 45.718250000127284,
+            "substep": 0,
+            "residual": 0.01895162988941257,
+            "tolerance": 1e-07
+          }
+        }
+      },
+      {
+        "brake_duration_s": 0.05,
+        "accepted": false,
+        "first_failure": {
+          "stage": "pre_continued_push_brake",
+          "first_failure": {
+            "kind": "physical_prefix",
+            "row": "joint_speed_plus:6",
+            "phase": "Brake",
+            "time_s": 45.722750000127306,
+            "substep": 2,
+            "residual": 0.006300698436511265,
+            "tolerance": 1e-07
+          }
+        }
+      },
+      {
+        "brake_duration_s": 0.045,
+        "accepted": false,
+        "first_failure": {
+          "stage": "pre_continued_push_brake",
+          "first_failure": {
+            "kind": "brake_handoff_not_stopped",
+            "phase": "Brake",
+            "time_s": 45.756000000127464,
+            "joint_speed_max_rad_s": 0.045507870418112766
+          }
+        }
+      }
+    ],
+    "first_failure": {
+      "stage": "pre_continued_push_brake",
+      "first_failure": {
+        "kind": "physical_prefix",
+        "row": "joint_speed_plus:6",
+        "phase": "Brake",
+        "time_s": 45.71950000012729,
+        "substep": 1,
+        "residual": 0.0035665083646478912,
+        "tolerance": 1e-07
+      }
+    }
+  },
+  "source_unchanged": true,
+  "seconds": 0.20393929188139737
+}

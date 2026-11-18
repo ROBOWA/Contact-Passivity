@@ -1,0 +1,66 @@
+[
+  {
+    "sample_time_s": 45.69000000012715,
+    "T_s": 0.08,
+    "banks_J": [
+      0.16092750356791674,
+      0.0042
+    ],
+    "feasible": true,
+    "first_failure": null,
+    "original_packet": {
+      "order": 2251,
+      "sampled_at": 45.69000000012715,
+      "available_at": 45.69300000012715
+    },
+    "actual_nominal_balance_at_receipt_J": 0.1588951235024909,
+    "R_J": [
+      0.1325268264284214,
+      0.0
+    ],
+    "theta_raw_J": [
+      0.1475268264284214,
+      0.00115
+    ],
+    "guard_margins_J": [
+      0.013400677139495332,
+      0.0030499999999999998
+    ],
+    "joint_stop_v": 0.010895415153272,
+    "guard_margin_at_receipt_J": 0.0113682970740695,
+    "first_archived_actual_trace_crossing_s": 45.710250000127246,
+    "post_45700_trace_scope": "archived stored-fallback Brake, not a hypothetical continued nominal or changed-120ms-policy trajectory"
+  },
+  {
+    "sample_time_s": 45.69000000012715,
+    "T_s": 0.12,
+    "banks_J": [
+      0.16092750356791674,
+      0.0042
+    ],
+    "feasible": true,
+    "first_failure": null,
+    "original_packet": {
+      "order": 2251,
+      "sampled_at": 45.69000000012715,
+      "available_at": 45.69300000012715
+    },
+    "actual_nominal_balance_at_receipt_J": 0.1588951235024909,
+    "R_J": [
+      0.1389624489060044,
+      0.0
+    ],
+    "theta_raw_J": [
+      0.1539624489060044,
+      0.00115
+    ],
+    "guard_margins_J": [
+      0.006965054661912329,
+      0.0030499999999999998
+    ],
+    "joint_stop_v": 0.007418826570562017,
+    "guard_margin_at_receipt_J": 0.004932674596486497,
+    "first_archived_actual_trace_crossing_s": 45.7005000001272,
+    "post_45700_trace_scope": "archived stored-fallback Brake, not a hypothetical continued nominal or changed-120ms-policy trajectory"
+  }
+]

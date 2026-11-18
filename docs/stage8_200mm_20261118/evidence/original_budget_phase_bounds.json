@@ -1,0 +1,18 @@
+{
+  "scope": "Exhaustive ledger-only native-phase cyclic-work-stream diagnostic; no physicalstate/work replay, no guarantee alternative warmup reproduces this cyclic work stream",
+  "source": "results/stage8_200mm_20261118/lap_r100_center_original/lap_native.npz",
+  "source_sha256": "aab10a6cf91239e757d7430c0e271225e126b4d9c422edbc22c81b16e74aa3cc",
+  "phase_count": 120000,
+  "original_available_budget_J": 3.0,
+  "best_native_index": 93692,
+  "best_logged_time_s": 46.60300000013151,
+  "best_logged_phase_rad": 7.83178104591616,
+  "minimum_required_available_J": 3.461303093215802,
+  "deficit_even_best_cyclic_phase_J": 0.4613030932158022,
+  "best_minimum_at_3J": -0.4613030932158022,
+  "worst_native_index": 5515,
+  "maximum_required_available_J": 6.922523786726746,
+  "net_measured_work_J": 1.017983021756236,
+  "requires_additional_authorized_planttrajectory_change_for_main_budget": true,
+  "seconds": 0.14818120887503028
+}

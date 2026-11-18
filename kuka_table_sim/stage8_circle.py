@@ -15,7 +15,7 @@ from time import perf_counter
 import mujoco
 import numpy as np
 
-from .circular_reference import CircleConfig, CircularForceController, make_circle_sim
+from .circular_reference import CircleConfig, CircularForceController, make_circle_sim, circle_phase
 from .compliant_yield import apply_torque_limits
 from .dual_fast_step import FastLimits
 from .dual_ledger import DualLedgerObserver, LedgerConfig
@@ -27,10 +27,14 @@ from .scene import ArmIndex, TimingConfig, load_model
 
 class CenteredCircularForceController(CircularForceController):
     """Shift the entry point continuously while retaining the old circle centre."""
-    def __init__(self, *args, legacy_radius_m=.02, entry_shift_s=2., **kwargs):
+    def __init__(self, *args, legacy_radius_m=.02, entry_shift_s=2.,
+                 center_xy_shift_m=(0., 0.), **kwargs):
         self.legacy_radius_m = float(legacy_radius_m)
         self.entry_shift_s = float(entry_shift_s)
-        if self.entry_shift_s <= 0:
+        self.center_xy_shift_m = np.asarray(center_xy_shift_m, float)
+        if self.center_xy_shift_m.shape != (2,) or not np.all(np.isfinite(self.center_xy_shift_m)):
+            raise ValueError('finite two-vector centre shift required')
+        if not np.isfinite(self.entry_shift_s) or self.entry_shift_s <= 0:
             raise ValueError('positive controlled entry duration required')
         super().__init__(*args, **kwargs)
 
@@ -39,6 +43,7 @@ class CenteredCircularForceController(CircularForceController):
         self.legacy_origin = self.x_ref.copy()
         self.origin_shift = (self.circle.radius_m-self.legacy_radius_m)*np.array([
             np.cos(self.circle.orientation_rad), np.sin(self.circle.orientation_rad), 0.])
+        self.origin_shift += np.r_[self.center_xy_shift_m, 0.]
         # x_ref is the final reference origin.  The offset below cancels this
         # shift at t=0 and has zero velocity/acceleration at both boundaries.
         self.x_ref += self.origin_shift
@@ -76,17 +81,33 @@ def enlarged_circle(scale=1.25):
     return replace(old, radius_m=old.radius_m*scale, period_s=old.period_s*scale)
 
 
-def make_enlarged_sim(scale=1.25):
+def make_enlarged_sim(scale=1.25, *, center_xy_shift_m=(0.,0.), entry_shift_s=2.):
     timing = TimingConfig()
     model = load_model(timing)
     ctl = CenteredCircularForceController(model, ArmIndex.from_model(model),
-        timing.control_period, circle=enlarged_circle(scale))
+        timing.control_period, circle=enlarged_circle(scale),
+        center_xy_shift_m=center_xy_shift_m, entry_shift_s=entry_shift_s)
     sim = Simulation(model, timing, ctl)
     sim.oracle = _WarmupSlew(sim)
     return sim
 
 
-def prepare_enlarged_entry(scale=1.25):
+def _elapsed_for_phase(phase, circle):
+    if not np.isfinite(phase) or phase < 0:
+        raise ValueError('finite nonnegative entry phase required')
+    w = 2*np.pi/circle.period_s
+    if phase >= .5*w*circle.entry_ramp_s:
+        return .5*circle.entry_ramp_s+phase/w
+    lo, hi = 0., circle.entry_ramp_s
+    for _ in range(50):
+        mid = .5*(lo+hi)
+        if circle_phase(mid, circle)[0] < phase: lo = mid
+        else: hi = mid
+    return .5*(lo+hi)
+
+
+def prepare_enlarged_entry(scale=1.25, *, center_xy_shift_m=(0.,0.),
+                           target_phase_rad=None, entry_shift_s=2.):
     """Same API as Stage3 prepare_entry, same phase to nearest fast tick.
 
     Reproduces the legacy 12s warmup solely to measure its entry phase; it does
@@ -96,8 +117,10 @@ def prepare_enlarged_entry(scale=1.25):
     from .stage3_supervised_study import prepare_entry
     legacy, _, _ = prepare_entry()
     phase = float(legacy.controller.circle_phase)
+    target_phase = phase if target_phase_rad is None else float(target_phase_rad)
+    _elapsed_for_phase(target_phase, enlarged_circle(scale))
     old_omega = 2*np.pi/legacy.controller.circle.period_s
-    sim = make_enlarged_sim(scale)
+    sim = make_enlarged_sim(scale, center_xy_shift_m=center_xy_shift_m, entry_shift_s=entry_shift_s)
     obs = GeometryObserver(sim, LedgerConfig(20., 1., .05, 20., .1))
     sim.power_observer = obs
     while sim.controller.circle_start is None:
@@ -106,7 +129,7 @@ def prepare_enlarged_entry(scale=1.25):
             raise RuntimeError('enlarged circle did not acquire nominal contact')
     omega = 2*np.pi/sim.controller.circle.period_s
     # The controller's last computed reference is at physical time t-Tf.
-    target = sim.controller.circle_start+.5*sim.controller.circle.entry_ramp_s+phase/omega
+    target = sim.controller.circle_start+_elapsed_for_phase(target_phase, sim.controller.circle)
     n = int(round((target+sim.timing.control_period-sim.data.time)/sim.timing.control_period))
     sim.advance(n*sim.timing.control_interval)
     sim.oracle = None  # subsequent runner applies exactly the same actuator path
@@ -115,6 +138,7 @@ def prepare_enlarged_entry(scale=1.25):
         new_entry_time_s=float(sim.data.time), old_entry_phase_rad=phase,
         new_entry_phase_rad=float(sim.controller.circle_phase), old_omega_rad_s=old_omega,
         new_omega_rad_s=omega, controlled_origin_shift_m=sim.controller.origin_shift.tolist(),
+        center_xy_shift_m=sim.controller.center_xy_shift_m.tolist(), target_entry_phase_rad=target_phase,
         origin_shift_duration_s=sim.controller.entry_shift_s,
         old_center_m=(legacy.controller.x_ref-np.array([.02,0,0])).tolist(),
         new_center_m=(sim.controller.x_ref-np.array([sim.controller.circle.radius_m,0,0])).tolist(),
@@ -129,9 +153,9 @@ def phase_aligned_offset(metadata, old_offset_s):
              -metadata['new_entry_phase_rad'])/metadata['new_omega_rad_s'])
 
 
-def phase_aligned_offsets(scale=1.25, old_offsets=(12., 12.8, 13.6)):
+def phase_aligned_offsets(scale=1.25, old_offsets=(12., 12.8, 13.6), **entry_kwargs):
     """Measure entry once and return exact phase-based onset offsets plus audit."""
-    sim, _, _ = prepare_enlarged_entry(scale)
+    sim, _, _ = prepare_enlarged_entry(scale, **entry_kwargs)
     meta = sim.stage8_circle_metadata
     return tuple(phase_aligned_offset(meta, v) for v in old_offsets), meta
 
@@ -210,10 +234,10 @@ class GeometryObserver(DualLedgerObserver):
             circle_rate=float(c.circle_phase_rate))
 
 
-def run_lap(out, scale=1.25):
+def run_lap(out, scale=1.25, **entry_kwargs):
     out = Path(out); out.mkdir(parents=True, exist_ok=False)
     start = perf_counter()
-    sim, _, warm = prepare_enlarged_entry(scale)
+    sim, _, warm = prepare_enlarged_entry(scale, **entry_kwargs)
     metadata = sim.stage8_circle_metadata
     obs = GeometryObserver(sim, LedgerConfig(20., 1., .05, None, .1),
                            predictor_normal_time_scale=1.05)
@@ -233,7 +257,7 @@ def run_lap(out, scale=1.25):
     limits = FastLimits()
     checks = dict(one_complete_turn=float(a['circle_phase'][-1]-a['circle_phase'][0]) >= 2*np.pi-.002,
         same_linear_reference_speed=bool(np.max(abs(requested_speed-.02*2*np.pi/6)) < 1e-12),
-        same_center=bool(np.max(abs(np.array(metadata['old_center_m'])[:2]-np.array(metadata['new_center_m'])[:2])) < 1e-12),
+        same_declared_center=bool(np.max(abs(np.array(metadata['old_center_m'])[:2]+np.array(metadata['center_xy_shift_m'])-np.array(metadata['new_center_m'])[:2])) < 1e-12),
         whole_tool_footprint_inside_table=bool(a['footprint_margin_m'].min() > 0),
         force_cap=bool(force.max() <= limits.force_high_N+limits.geometry_tolerance),
         force_floor=bool(force.min() >= 6.-limits.geometry_tolerance),
@@ -296,6 +320,14 @@ def plot_comparison(lap, old_run, out=None):
     lap, old_run = Path(lap), Path(old_run)
     out = Path(out) if out else lap
     out.mkdir(parents=True, exist_ok=True)
+    lap_summary = json.loads((lap/'summary.json').read_text())
+    radius_mm = lap_summary['commanded_radius_mm']
+    scale = lap_summary['metadata']['scale']
+    old_center = np.asarray(lap_summary['metadata']['old_center_m'])[:2]
+    new_center = np.asarray(lap_summary['metadata']['new_center_m'])[:2]
+    center_delta_mm = (new_center-old_center)*1000
+    center_label = ('Same centre' if np.max(abs(center_delta_mm)) < 1e-9 else
+                    f'Centre shift ({center_delta_mm[0]:.3f}, {center_delta_mm[1]:.3f}) mm')
     new = np.load(lap/'lap_native.npz', allow_pickle=False)
     source = old_run/'physical_log.npz'
     old = np.load(source, allow_pickle=False)
@@ -318,9 +350,9 @@ def plot_comparison(lap, old_run, out=None):
     fig, ax = plt.subplots(figsize=(8,7), constrained_layout=True)
     ax.plot(old_ref[:,0]*1000, old_ref[:,1]*1000, '--', color='tab:blue', label='Old prescribed: r=20 mm')
     ax.plot(xy[:,0]*1000, xy[:,1]*1000, color='tab:blue', alpha=.8, label='Old measured: accepted Stage 7 prefix')
-    ax.plot(new['reference'][:,0]*1000, new['reference'][:,1]*1000, '--', color='tab:orange', label='New prescribed: r=25 mm')
+    ax.plot(new['reference'][:,0]*1000, new['reference'][:,1]*1000, '--', color='tab:orange', label=f'New prescribed: r={radius_mm:g} mm')
     ax.plot(new['tcp'][:,0]*1000, new['tcp'][:,1]*1000, color='tab:orange', alpha=.8, label='New measured: native enlarged lap')
-    ax.set(xlabel='World x [mm]', ylabel='World y [mm]', title='Same centre; +25% physical circle; same prescribed linear speed')
+    ax.set(xlabel='World x [mm]', ylabel='World y [mm]', title=f'Diameter {2*radius_mm:g} mm (+{(scale-1)*100:g}%); same prescribed linear speed\n{center_label}')
     ax.axis('equal'); ax.grid(alpha=.25); ax.legend(fontsize=9)
     fig.savefig(out/'old_new_xy.png', dpi=150); plt.close(fig)
     result = dict(old_run=str(old_run), old_native_source=str(source),
@@ -329,7 +361,8 @@ def plot_comparison(lap, old_run, out=None):
         old_measured_xy_diameter_mm=(np.ptp(xy,axis=0)*1000).tolist(),
         new_measured_xy_diameter_mm=(np.ptp(new['tcp'][:,:2],axis=0)*1000).tolist(),
         old_commanded_radius_mm=ctl.circle.radius_m*1000,
-        new_commanded_radius_mm=json.loads((lap/'summary.json').read_text())['commanded_radius_mm'],
+        new_commanded_radius_mm=radius_mm,
+        old_center_xy_m=old_center.tolist(), new_center_xy_m=new_center.tolist(),
         scope='Kinematics from saved actual native q; no rerun, interpolation, alignment scaling or dynamics modification; identical XY millimetre axes.')
     (out/'old_new_xy.json').write_text(json.dumps(result, indent=2)+'\n')
     return result
@@ -339,7 +372,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out', type=Path, required=True); p.add_argument('--scale', type=float, default=1.25)
     p.add_argument('--old-run', type=Path)
-    args = p.parse_args(); s = run_lap(args.out, args.scale)
+    p.add_argument('--center-shift-x', type=float, default=0.)
+    p.add_argument('--center-shift-y', type=float, default=0.)
+    p.add_argument('--target-phase', type=float)
+    p.add_argument('--entry-shift-s', type=float, default=2.)
+    args = p.parse_args(); s = run_lap(args.out, args.scale,
+        center_xy_shift_m=(args.center_shift_x, args.center_shift_y),
+        target_phase_rad=args.target_phase, entry_shift_s=args.entry_shift_s)
     if args.old_run: plot_comparison(args.out, args.old_run)
     print(json.dumps(s, indent=2)); return 0 if s['passed'] else 2
 

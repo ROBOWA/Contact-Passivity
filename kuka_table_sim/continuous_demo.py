@@ -68,6 +68,7 @@ class DemoConfig:
     Track_force_low_N: float = 6.
     circle_scale: float = 1.
     recovery_policy: str = 'legacy'
+    brake_durations_s: tuple = (.08,)
 
 
 def state(sim):return FastSnapshot.capture(sim,sim.power_observer.ledger)
@@ -203,7 +204,7 @@ def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,
 
 
 class ContinuationCache:
-    def __init__(self):self.values={};self.hits=0;self.misses=0
+    def __init__(self):self.values={};self.hits=0;self.misses=0;self.history=[]
     def build(self,sim,base,commands,config,*,reference='Track'):
         s=state(sim);queue=np.asarray(commands,float).reshape(-1,7)
         key=(snapshot_signature(s),controller_state_hash(sim.controller),base.fingerprint(),
@@ -218,29 +219,47 @@ class ContinuationCache:
             r=replay.replay(source,tau)
             if not r.accepted:return None,dict(stage='queued_prefix',reasons=r.reasons)
             b=r.trace['balances'][-1];source=FastSnapshot(r.final_state,float(b[0]+source.E_min),float(b[1]),source.E_min,source.E_cap,source.H_cap,r.trace['tau_a'][-1])
+        from .verified_brake_candidates import brake_candidate_configs
         t=float(sim.data.time)+len(queue)*.001
-        entry=t+.081
-        last_end=max([episode.end for episode in base.episodes],default=-1e6)
-        up_start=max(entry+.5,last_end+.2)
-        preview_duration=max(.501,np.ceil((up_start-entry+.001)/.001)*.001)
-        preview=CommonBrakeRollout(sim,hand=base,config=BrakeConfig(yield_duration_s=preview_duration))
-        p=preview.plan(AugmentedBrakeState(source,t,task_mode=reference,task_phase_rad=float(sim.controller.circle_phase)))
-        if not p.feasible:return None,dict(stage='pre_continued_push_brake',first_failure=p.first_failure)
-        if up_start+.75>entry+config.yield_s+1e-8:
-            return None,dict(stage='continued_push_outside_horizon',up_start_s=up_start,entry_s=entry)
-        j=int(np.argmin(abs(p.trace['t']-up_start)));point=p.trace['human_point'][j]
-        up=SmoothHandAnchor(QuinticAnchor(point+[0,0,.005],point+[0,0,config.continued_push_final_m],up_start+.3,.2),40.,5.,start=up_start,ramp=.15,hold=.45)
-        program=base.with_episode(up)
-        common=CommonBrakeRollout(sim,hand=program,config=BrakeConfig(yield_duration_s=config.yield_s))
-        identity=RouteIdentity.capture(common,hand_trace_id=program.fingerprint(),reference_id=reference+'-'+key[1],pending_id=key[3])
-        cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',ledger_independent_policy=True)
-        if not cert.feasible:return None,dict(stage='joint_prefix_termination',first_failure=cert.first_failure)
-        result=(dict(cert=cert,program=program,up_episode=up,seconds=perf_counter()-started),None)
-        self.values[key]=result
-        # Bound memory: immutable accepted queue snapshots remain owned by the
-        # current certificate, not an unbounded history of hypothetical tails.
-        if len(self.values)>3:self.values.pop(next(iter(self.values)))
-        return result
+        trials=[]
+        configurations=brake_candidate_configs(BrakeConfig(yield_duration_s=config.yield_s),
+            getattr(config,'brake_durations_s',(.08,)),fast_period_s=sim.timing.control_period)
+        for brake_config in configurations:
+            # The same selected duration is used for the preview, conditional
+            # hand timing and ORIGINAL complete prefix+Brake+fixed-Yield gate.
+            entry=t+brake_config.initial_delay_steps*sim.timing.control_period+brake_config.brake_duration_s
+            last_end=max([episode.end for episode in base.episodes],default=-1e6)
+            up_start=max(entry+.5,last_end+.2)
+            preview_duration=max(.501,np.ceil((up_start-entry+.001)/.001)*.001)
+            preview=CommonBrakeRollout(sim,hand=base,config=replace(brake_config,yield_duration_s=preview_duration))
+            plan=preview.plan(AugmentedBrakeState(source,t,task_mode=reference,task_phase_rad=float(sim.controller.circle_phase)))
+            failure=None
+            if not plan.feasible:failure=dict(stage='pre_continued_push_brake',first_failure=plan.first_failure)
+            elif up_start+.75>entry+config.yield_s+1e-8:
+                failure=dict(stage='continued_push_outside_horizon',up_start_s=up_start,entry_s=entry)
+            if failure is None:
+                j=int(np.argmin(abs(plan.trace['t']-up_start)));point=plan.trace['human_point'][j]
+                up=SmoothHandAnchor(QuinticAnchor(point+[0,0,.005],point+[0,0,config.continued_push_final_m],up_start+.3,.2),40.,5.,start=up_start,ramp=.15,hold=.45)
+                program=base.with_episode(up)
+                common=CommonBrakeRollout(sim,hand=program,config=brake_config)
+                identity=RouteIdentity.capture(common,hand_trace_id=program.fingerprint(),reference_id=reference+'-'+key[1],pending_id=key[3])
+                cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',ledger_independent_policy=True)
+                if not cert.feasible:failure=dict(stage='joint_prefix_termination',first_failure=cert.first_failure)
+            trials.append(dict(brake_duration_s=brake_config.brake_duration_s,accepted=failure is None,first_failure=failure))
+            if failure is not None:continue
+            self.history.append(dict(time_s=float(sim.data.time),snapshot_sha256=key[0],queued_steps=len(queue),
+                reference=reference,selected_duration_s=brake_config.brake_duration_s,trials=trials))
+            result=(dict(cert=cert,program=program,up_episode=up,seconds=perf_counter()-started,
+                selected_brake_duration_s=brake_config.brake_duration_s,brake_candidate_trials=trials),None)
+            self.values[key]=result
+            # Bound only cached certificates; compact trial outcomes remain logged.
+            if len(self.values)>3:self.values.pop(next(iter(self.values)))
+            return result
+        self.history.append(dict(time_s=float(sim.data.time),snapshot_sha256=key[0],queued_steps=len(queue),
+            reference=reference,selected_duration_s=None,trials=trials))
+        if len(trials)==1:return None,trials[0]['first_failure']
+        return None,dict(stage='joint_brake_candidate_search_exhausted',trials=trials,
+            first_failure=trials[0]['first_failure'])
 
 
 def activate_hand(sim,program):
@@ -567,6 +586,7 @@ def run(out,config=DemoConfig(),*,stop_after_recovery=False):
     write(out/'ticks.json',rows);write(out/'events.json',manager.events);write(out/'blocks.json',blocks)
     write(out/'inputs.json',inputs);write(out/'attempts.json',attempts);write(out/'transfers.json',paid_jumps)
     write(out/'funding_audits.json',funding_audits)
+    write(out/'brake_search.json',cache.history)
     if not rows:
         summary=dict(passed=False,complete_continuous_pass=False,prefix_verified=False,
             first_failure=failure or dict(stage='no_applied_steps'),

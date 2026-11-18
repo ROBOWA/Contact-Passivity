@@ -1,0 +1,466 @@
+[
+  {
+    "T_s": 0.08,
+    "initial": {
+      "q": [
+        0.02722088162036399,
+        0.6241013416760328,
+        0.20879022428197283,
+        -1.6190073147436732,
+        -0.15366121201777716,
+        0.9132074311775575,
+        0.29162590812442846
+      ],
+      "v": [
+        0.010391050775641538,
+        -0.03019474585290029,
+        -0.0084920104259663,
+        -0.05086830112237493,
+        0.02635607847803611,
+        -0.00947016401707043,
+        0.22219364840635059
+      ],
+      "a": [
+        2.614768639384353,
+        1.741769045406624,
+        -3.7478352440382667,
+        4.007735225228119,
+        3.7627569976845634,
+        5.886559430775773,
+        225.73089519737647
+      ],
+      "tau": [
+        0.47463625698583134,
+        -45.937422708383274,
+        1.6567070919125206,
+        16.79298142745999,
+        -0.3605934635009259,
+        1.0559507592541777,
+        0.2999117640403093
+      ]
+    },
+    "feasible": false,
+    "first_failure": {
+      "kind": "physical_prefix",
+      "row": "joint_speed_plus:6",
+      "phase": "Brake",
+      "time_s": 45.71950000012729,
+      "substep": 1,
+      "residual": 0.0035665083646478912,
+      "tolerance": 1e-07
+    },
+    "metadata": {
+      "policy": "joint C2 quintic inverse-dynamics Brake -> same fixed compliant Yield",
+      "captured_time_s": 45.710000000127245,
+      "task_mode": "Track",
+      "contact_mode": "known-smooth",
+      "task_phase_rad": null,
+      "frozen_task_phase": true,
+      "human_anchor_phase": "scripted",
+      "brake_duration_s": 0.08,
+      "yield_duration_s": 2.5,
+      "yield_entry_time_s": null,
+      "pending_commands_count": 1,
+      "brake_initial_qdd_rad_s2": [
+        2.617529496119217,
+        1.7472345411965589,
+        -3.7527951572498752,
+        3.988884508662508,
+        3.759947981352787,
+        5.84703731607265,
+        225.73323483894183
+      ],
+      "brake_final_reference_q": [
+        0.029149198380959827,
+        0.6238660585215382,
+        0.20628822823171622,
+        -1.6188029846019578,
+        -0.15042248731929347,
+        0.916176110307589,
+        0.4302972589132325
+      ],
+      "brake_final_reference_velocity": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "full_horizon_completed": false,
+      "snapshot_sha256": "b00c41e0ab2454bd4dbc28e00ab3b2bb5e2f5a84004d2db749a0fa50ee79625c",
+      "sim_truth": true,
+      "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "normal_time_scale": 1.0,
+      "terminal_net_debits_J": [
+        0.007192143612831936,
+        0.0
+      ],
+      "lower_floors_clipped": false,
+      "scope": "finite deterministic original-model rollout; no uniform backup proof",
+      "minimum_balances_J": [
+        0.14067676249216587,
+        0.0042
+      ],
+      "max_positive_p_H_Yield_W": null,
+      "positive_human_work_Yield_J": 0.0,
+      "positive_human_work_Brake_J": 0.0,
+      "ledger_closure_max_J": 2.220446049250313e-16,
+      "actual_delay_s": 0.001
+    },
+    "reserves_J": [
+      0.007192143612831936,
+      0.0
+    ],
+    "seconds": 0.007181708002462983
+  },
+  {
+    "T_s": 0.06,
+    "initial": {
+      "q": [
+        0.02722088162036399,
+        0.6241013416760328,
+        0.20879022428197283,
+        -1.6190073147436732,
+        -0.15366121201777716,
+        0.9132074311775575,
+        0.29162590812442846
+      ],
+      "v": [
+        0.010391050775641538,
+        -0.03019474585290029,
+        -0.0084920104259663,
+        -0.05086830112237493,
+        0.02635607847803611,
+        -0.00947016401707043,
+        0.22219364840635059
+      ],
+      "a": [
+        2.614768639384353,
+        1.741769045406624,
+        -3.7478352440382667,
+        4.007735225228119,
+        3.7627569976845634,
+        5.886559430775773,
+        225.73089519737647
+      ],
+      "tau": [
+        0.47463625698583134,
+        -45.937422708383274,
+        1.6567070919125206,
+        16.79298142745999,
+        -0.3605934635009259,
+        1.0559507592541777,
+        0.2999117640403093
+      ]
+    },
+    "feasible": false,
+    "first_failure": {
+      "kind": "physical_prefix",
+      "row": "joint_speed_plus:6",
+      "phase": "Brake",
+      "time_s": 45.720750000127296,
+      "substep": 2,
+      "residual": 0.013305105037660692,
+      "tolerance": 1e-07
+    },
+    "metadata": {
+      "policy": "joint C2 quintic inverse-dynamics Brake -> same fixed compliant Yield",
+      "captured_time_s": 45.710000000127245,
+      "task_mode": "Track",
+      "contact_mode": "known-smooth",
+      "task_phase_rad": null,
+      "frozen_task_phase": true,
+      "human_anchor_phase": "scripted",
+      "brake_duration_s": 0.06,
+      "yield_duration_s": 2.5,
+      "yield_entry_time_s": null,
+      "pending_commands_count": 1,
+      "brake_initial_qdd_rad_s2": [
+        2.617529496119217,
+        1.7472345411965589,
+        -3.7527951572498752,
+        3.988884508662508,
+        3.759947981352787,
+        5.84703731607265,
+        225.73323483894183
+      ],
+      "brake_final_reference_q": [
+        0.02840837267281959,
+        0.6237428795369593,
+        0.2072862979585538,
+        -1.6192650472009027,
+        -0.15160098644995218,
+        0.9148477874634134,
+        0.37314691668660505
+      ],
+      "brake_final_reference_velocity": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "full_horizon_completed": false,
+      "snapshot_sha256": "b00c41e0ab2454bd4dbc28e00ab3b2bb5e2f5a84004d2db749a0fa50ee79625c",
+      "sim_truth": true,
+      "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "normal_time_scale": 1.0,
+      "terminal_net_debits_J": [
+        0.00743906207323719,
+        0.0
+      ],
+      "lower_floors_clipped": false,
+      "scope": "finite deterministic original-model rollout; no uniform backup proof",
+      "minimum_balances_J": [
+        0.14042984403176062,
+        0.0042
+      ],
+      "max_positive_p_H_Yield_W": null,
+      "positive_human_work_Yield_J": 0.0,
+      "positive_human_work_Brake_J": 0.0,
+      "ledger_closure_max_J": 2.220446049250313e-16,
+      "actual_delay_s": 0.001
+    },
+    "reserves_J": [
+      0.00743906207323719,
+      0.0
+    ],
+    "seconds": 0.007744499947875738
+  },
+  {
+    "T_s": 0.04,
+    "initial": {
+      "q": [
+        0.02722088162036399,
+        0.6241013416760328,
+        0.20879022428197283,
+        -1.6190073147436732,
+        -0.15366121201777716,
+        0.9132074311775575,
+        0.29162590812442846
+      ],
+      "v": [
+        0.010391050775641538,
+        -0.03019474585290029,
+        -0.0084920104259663,
+        -0.05086830112237493,
+        0.02635607847803611,
+        -0.00947016401707043,
+        0.22219364840635059
+      ],
+      "a": [
+        2.614768639384353,
+        1.741769045406624,
+        -3.7478352440382667,
+        4.007735225228119,
+        3.7627569976845634,
+        5.886559430775773,
+        225.73089519737647
+      ],
+      "tau": [
+        0.47463625698583134,
+        -45.937422708383274,
+        1.6567070919125206,
+        16.79298142745999,
+        -0.3605934635009259,
+        1.0559507592541777,
+        0.2999117640403093
+      ]
+    },
+    "feasible": false,
+    "first_failure": {
+      "kind": "brake_handoff_not_stopped",
+      "phase": "Brake",
+      "time_s": 45.75100000012744,
+      "joint_speed_max_rad_s": 0.04935166849871766
+    },
+    "metadata": {
+      "policy": "joint C2 quintic inverse-dynamics Brake -> same fixed compliant Yield",
+      "captured_time_s": 45.710000000127245,
+      "task_mode": "Track",
+      "contact_mode": "known-smooth",
+      "task_phase_rad": null,
+      "frozen_task_phase": true,
+      "human_anchor_phase": "scripted",
+      "brake_duration_s": 0.04,
+      "yield_duration_s": 2.5,
+      "yield_entry_time_s": null,
+      "pending_commands_count": 1,
+      "brake_initial_qdd_rad_s2": [
+        2.617529496119217,
+        1.7472345411965589,
+        -3.7527951572498752,
+        3.988884508662508,
+        3.759947981352787,
+        5.84703731607265,
+        225.73323483894183
+      ],
+      "brake_final_reference_q": [
+        0.027842048931087295,
+        0.6237361828551268,
+        0.20803418134157475,
+        -1.619461184165937,
+        -0.15252882238185403,
+        0.913909267106976,
+        0.33104545678257374
+      ],
+      "brake_final_reference_velocity": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "brake_end_time_s": 45.75100000012744,
+      "handoff_joint_speed_max_rad_s": 0.04935166849871766,
+      "handoff_point_speed_m_s": 0.0004401363793810398,
+      "full_horizon_completed": false,
+      "snapshot_sha256": "b00c41e0ab2454bd4dbc28e00ab3b2bb5e2f5a84004d2db749a0fa50ee79625c",
+      "sim_truth": true,
+      "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "normal_time_scale": 1.0,
+      "terminal_net_debits_J": [
+        0.005354382660484491,
+        0.0
+      ],
+      "lower_floors_clipped": false,
+      "scope": "finite deterministic original-model rollout; no uniform backup proof",
+      "minimum_balances_J": [
+        0.13992719832112255,
+        0.0042
+      ],
+      "max_positive_p_H_Yield_W": null,
+      "positive_human_work_Yield_J": 0.0,
+      "positive_human_work_Brake_J": 0.0,
+      "ledger_closure_max_J": 2.220446049250313e-16,
+      "actual_delay_s": 0.001
+    },
+    "reserves_J": [
+      0.007941707783875263,
+      0.0
+    ],
+    "seconds": 0.028849999886006117
+  },
+  {
+    "T_s": 0.02,
+    "initial": {
+      "q": [
+        0.02722088162036399,
+        0.6241013416760328,
+        0.20879022428197283,
+        -1.6190073147436732,
+        -0.15366121201777716,
+        0.9132074311775575,
+        0.29162590812442846
+      ],
+      "v": [
+        0.010391050775641538,
+        -0.03019474585290029,
+        -0.0084920104259663,
+        -0.05086830112237493,
+        0.02635607847803611,
+        -0.00947016401707043,
+        0.22219364840635059
+      ],
+      "a": [
+        2.614768639384353,
+        1.741769045406624,
+        -3.7478352440382667,
+        4.007735225228119,
+        3.7627569976845634,
+        5.886559430775773,
+        225.73089519737647
+      ],
+      "tau": [
+        0.47463625698583134,
+        -45.937422708383274,
+        1.6567070919125206,
+        16.79298142745999,
+        -0.3605934635009259,
+        1.0559507592541777,
+        0.2999117640403093
+      ]
+    },
+    "feasible": false,
+    "first_failure": {
+      "kind": "brake_handoff_not_stopped",
+      "phase": "Brake",
+      "time_s": 45.731000000127345,
+      "joint_speed_max_rad_s": 0.06634961296913393
+    },
+    "metadata": {
+      "policy": "joint C2 quintic inverse-dynamics Brake -> same fixed compliant Yield",
+      "captured_time_s": 45.710000000127245,
+      "task_mode": "Track",
+      "contact_mode": "known-smooth",
+      "task_phase_rad": null,
+      "frozen_task_phase": true,
+      "human_anchor_phase": "scripted",
+      "brake_duration_s": 0.02,
+      "yield_duration_s": 2.5,
+      "yield_entry_time_s": null,
+      "pending_commands_count": 1,
+      "brake_initial_qdd_rad_s2": [
+        2.617529496119217,
+        1.7472345411965589,
+        -3.7527951572498752,
+        3.988884508662508,
+        3.759947981352787,
+        5.84703731607265,
+        225.73323483894183
+      ],
+      "brake_final_reference_q": [
+        0.027450227155762952,
+        0.6238459684760409,
+        0.208531878380779,
+        -1.61939139549706,
+        -0.15320599511499905,
+        0.9133605492382767,
+        0.3039928792011385
+      ],
+      "brake_final_reference_velocity": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "brake_end_time_s": 45.731000000127345,
+      "handoff_joint_speed_max_rad_s": 0.06634961296913393,
+      "handoff_point_speed_m_s": 0.0009822188352423035,
+      "full_horizon_completed": false,
+      "snapshot_sha256": "b00c41e0ab2454bd4dbc28e00ab3b2bb5e2f5a84004d2db749a0fa50ee79625c",
+      "sim_truth": true,
+      "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "normal_time_scale": 1.0,
+      "terminal_net_debits_J": [
+        0.0035980415207665928,
+        0.0
+      ],
+      "lower_floors_clipped": false,
+      "scope": "finite deterministic original-model rollout; no uniform backup proof",
+      "minimum_balances_J": [
+        0.14347956228774428,
+        0.0042
+      ],
+      "max_positive_p_H_Yield_W": null,
+      "positive_human_work_Yield_J": 0.0,
+      "positive_human_work_Brake_J": 0.0,
+      "ledger_closure_max_J": 2.220446049250313e-16,
+      "actual_delay_s": 0.001
+    },
+    "reserves_J": [
+      0.004389343817253533,
+      0.0
+    ],
+    "seconds": 0.014808041043579578
+  }
+]

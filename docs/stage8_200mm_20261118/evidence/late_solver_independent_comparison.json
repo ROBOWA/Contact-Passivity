@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "status": "solved",
+  "problem": "results/stage8_200mm_20261118/late_solver_failure_causal/problem_04",
+  "reference_sha256": "2de0db2e85fae53bf9391ae465939b9f3c43f1a9045e29178c4ab64689b4906c",
+  "demo_qp_sha256": "d0c81e6c73751791e9c2cb7e8575b16c153a8249e14b9e880223a883d013019e",
+  "level1_reference_lower": 0.34263887988127983,
+  "level1_reference_upper": 0.34263887988127983,
+  "level1_actual": 0.3426388798812798,
+  "weighted_slack_actual": 0.3426388898811577,
+  "slack_budget": 0.34263888988127983,
+  "slack_budget_excess": -1.2212453270876722e-13,
+  "inactive_human_sigma": 0.0,
+  "actual_tracking_cost": 0.002675237081406419,
+  "reference_tracking_cost": 0.0026752370814060607,
+  "reference_dual_tracking_lower": 0.002675237081406041,
+  "tracking_difference": 3.5822039778921066e-16,
+  "delta_reference_difference_inf_Nm": 2.006173005497658e-12,
+  "original_hard_max_violation": 0.0,
+  "original_hard_violation_above_tolerance": 0.0,
+  "actual_amplitude_slew_violation_Nm": 2.0060619831951954e-12,
+  "independent_actual_candidate_KKT_stationarity": 8.093230404425389e-17,
+  "independent_actual_candidate_tracking_dual_lower": 0.002675237081406024,
+  "independent_actual_candidate_duality_gap": 3.950832716537178e-16,
+  "attempts": [
+    {
+      "formulation": "augmented",
+      "max_iter": 30000,
+      "status": "level2_solver_failure",
+      "level2_status": "primal infeasible inaccurate",
+      "level2_iterations": 30000,
+      "timings": {
+        "level1": 0.0014267500955611467,
+        "level2": 0.04789645900018513,
+        "postcheck": 0.0,
+        "total": 0.04982966696843505
+      }
+    },
+    {
+      "formulation": "augmented",
+      "max_iter": 300000,
+      "status": "level2_solver_failure",
+      "level2_status": "primal infeasible inaccurate",
+      "level2_iterations": 300000,
+      "timings": {
+        "level1": 0.0008803750388324261,
+        "level2": 0.4763608749490231,
+        "postcheck": 0.0,
+        "total": 0.4775473331101239
+      }
+    },
+    {
+      "formulation": "torque_only",
+      "max_iter": 30000,
+      "status": "solved",
+      "level2_status": "solved torque-only certified",
+      "level2_iterations": 2,
+      "timings": {
+        "level1": 0.0009187920950353146,
+        "level2": 0.0011525829322636127,
+        "postcheck": 1.4625024050474167e-05,
+        "total": 0.002320250030606985
+      }
+    }
+  ],
+  "historical_first_run_source": {
+    "all_archive_copies_match": true,
+    "all_control_archive_hashes_match": true,
+    "live_control_match": false,
+    "interpretation": "Live solver change is intentionally separate; historical archived sources stillmatch, firstactualrunstill has45.700fallback and45.711EguardfromBrake"
+  },
+  "scope": "Independent saved affine candidate comparison only; corrected true plant and joint successor remain separate acceptance gates"
+}

@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "error": null,
+  "source_unchanged": true,
+  "seconds": 2.9796821670606732,
+  "keys": [
+    "cert",
+    "program",
+    "up_episode",
+    "seconds",
+    "selected_brake_duration_s",
+    "brake_candidate_trials"
+  ],
+  "metadata": {
+    "scope": "exact finite deterministic prefix plus joint terminal continuation",
+    "native_step_s": 0.00025,
+    "fast_step_s": 0.001,
+    "prefix_steps": 10,
+    "full_prefix_completed": true,
+    "immediate_brake_boundaries": [],
+    "immediate_brake_not_implied_at_other_boundaries": true,
+    "arbitrary_recontact_covered": false,
+    "approximate_predictor_used": false,
+    "lower_floors_clipped": false,
+    "terminal_horizon_renewed": false,
+    "auxiliary_boundary_state_ids_required": false,
+    "ledger_independent_policy_declared": true,
+    "credits_zero": true,
+    "trace_revision_is_caller_contract": true
+  },
+  "terminal_metadata": {
+    "policy": "joint C2 quintic inverse-dynamics Brake -> same fixed compliant Yield",
+    "captured_time_s": 29.848000000051506,
+    "task_mode": "Track",
+    "contact_mode": "known-smooth",
+    "task_phase_rad": null,
+    "frozen_task_phase": true,
+    "human_anchor_phase": "scripted",
+    "brake_duration_s": 0.12,
+    "yield_duration_s": 2.5,
+    "yield_entry_time_s": 29.969000000052084,
+    "pending_commands_count": 1,
+    "brake_initial_qdd_rad_s2": [
+      1.9073758465771546,
+      0.10593535196485132,
+      -2.021501778062331,
+      0.2775023304954796,
+      2.938120744019807,
+      0.1993623410427006,
+      -1.6502503837448133
+    ],
+    "brake_final_reference_q": [
+      0.03625332069216877,
+      0.5661368898405016,
+      -0.11503823976277186,
+      -1.7082192349404217,
+      0.09487655761381145,
+      0.866261582754433,
+      -0.12234471414358722
+    ],
+    "brake_final_reference_velocity": [
+      0.00015266931694108338,
+      -0.0020568121837322337,
+      -6.648269394625756e-05,
+      -0.003287592635722566,
+      0.00043070392386568794,
+      0.0,
+      0.0
+    ],
+    "brake_end_time_s": 29.969000000052084,
+    "handoff_joint_speed_max_rad_s": 0.00887780157128215,
+    "handoff_point_speed_m_s": 0.0009134284429535123,
+    "full_horizon_completed": true,
+    "snapshot_sha256": "6a8bce9b176f1539ae9ee95461a6e312aa8a0a9b40b851bd366aee843dabb482",
+    "sim_truth": true,
+    "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+    "normal_time_scale": 1.0,
+    "terminal_net_debits_J": [
+      0.0864814463670549,
+      -0.0010800953555172748
+    ],
+    "lower_floors_clipped": false,
+    "scope": "finite deterministic original-model rollout; no uniform backup proof",
+    "minimum_balances_J": [
+      1.6103086306641146,
+      0.001495064871011215
+    ],
+    "max_positive_p_H_Yield_W": 1.2800759501396068e-10,
+    "positive_human_work_Yield_J": 6.831948236161923e-13,
+    "positive_human_work_Brake_J": 0.00018599648921098716,
+    "ledger_closure_max_J": 8.881784197001252e-16,
+    "actual_delay_s": 0.001
+  },
+  "selected_config_brake_duration_s": 0.12,
+  "phase_brake_steps": 120,
+  "actual_yield_entry_s": 29.969000000052084,
+  "minima_J": [
+    1.6103086306641146,
+    0.001495064871011215
+  ],
+  "reserves_J": [
+    0.08291520837486388,
+    0.00021153641145454948
+  ],
+  "max_positive_yield_pH_W": 1.2800759501396068e-10,
+  "secondary_start_s": 31.199000000050795,
+  "secondary_end_s": 31.949000000050795,
+  "independent_actual_cache_test": {
+    "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m pytest tests/test_stage8_brake_cache_regression.py -q",
+    "passed": 1,
+    "seconds": 3.67,
+    "asserted_trial_order_s": [
+      0.08,
+      0.12
+    ],
+    "first_rejected_trial": {
+      "stage": "pre_continued_push_brake",
+      "kind": "brake_handoff_not_stopped",
+      "joint_speed_max_rad_s": 0.04816144906477871
+    },
+    "second_trial_fully_accepted": true,
+    "cache_hit_reuses_exact_same_proof": true,
+    "trusted_fixture": "tests/fixtures/stage8_brake_candidates/provenance.json"
+  }
+}

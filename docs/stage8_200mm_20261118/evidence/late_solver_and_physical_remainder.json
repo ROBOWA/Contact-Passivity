@@ -1,0 +1,207 @@
+{
+  "causal": {
+    "actual_source_time_s": 45.7000000001272,
+    "prospective_failure_time_s": 45.70900000012724,
+    "native_steps": 90080,
+    "q_v_bitwise_match": true,
+    "requested_torque_max_error_Nm": 0.0,
+    "first_failure": {
+      "index": 9,
+      "unapplied_prospective_time_s": 45.70900000012724,
+      "reason": "qp_solver_failure",
+      "raw_guard_before_QP": null
+    },
+    "failed_intercept_max_error": 0.0,
+    "actual_source_unchanged": true,
+    "total_seconds": 10.449469375191256
+  },
+  "baseline_solver_frozen_reproduced": {
+    "q_v_bitwise_match": true,
+    "first_failure": {
+      "index": 9,
+      "unapplied_prospective_time_s": 45.70900000012724,
+      "reason": "qp_solver_failure",
+      "raw_guard_before_QP": null
+    },
+    "intercept_error": 0.0,
+    "solver_source_sha256": {
+      "demo_qp": "ef5ca32f7bb2d30a9b7e0264b2a598285505224355e78f571f3cc1e2e4ffe47f",
+      "dual_candidate_qp": "17439761ec3ac15b98eaba3db94e45514c20c1ec42bec5839feb0acd90df24d6"
+    }
+  },
+  "matrices": [
+    {
+      "folder": "problem_00",
+      "time_s": 45.70500000012722,
+      "status": "solved",
+      "hard_feasible": true,
+      "attempt_codes": [
+        1
+      ],
+      "level1_objective_from_diagnostics": 0.0
+    },
+    {
+      "folder": "problem_01",
+      "time_s": 45.706000000127226,
+      "status": "solved",
+      "hard_feasible": true,
+      "attempt_codes": [
+        7,
+        2
+      ],
+      "level1_objective_from_diagnostics": 0.08104595569358289
+    },
+    {
+      "folder": "problem_02",
+      "time_s": 45.70700000012723,
+      "status": "solved",
+      "hard_feasible": true,
+      "attempt_codes": [
+        7,
+        7,
+        1
+      ],
+      "level1_objective_from_diagnostics": 0.17316372952543072
+    },
+    {
+      "folder": "problem_03",
+      "time_s": 45.708000000127235,
+      "status": "solved",
+      "hard_feasible": true,
+      "attempt_codes": [
+        7,
+        1
+      ],
+      "level1_objective_from_diagnostics": 0.25065108804929853
+    },
+    {
+      "folder": "problem_04",
+      "time_s": 45.70900000012724,
+      "status": "level2_solver_failure",
+      "hard_feasible": true,
+      "attempt_codes": [
+        4
+      ],
+      "level1_objective_from_diagnostics": 0.3426388798812798
+    }
+  ],
+  "repaired": {
+    "passed": false,
+    "previous_nine_accepted_torques_bit_identical": true,
+    "repaired_truth_accepted": true,
+    "all_native_prefixes_accepted": true,
+    "known_raw_guard_stop": {
+      "time_s": 45.71100000012725,
+      "index": 11,
+      "guard": "controller",
+      "provisional_settled_balances_J": [
+        0.1473655737978612,
+        0.0042
+      ],
+      "raw_theta_J": [
+        0.14754066273426847,
+        0.00115
+      ],
+      "scope": "known queued reserve packet and provisional settled prefix; no QP at this node"
+    },
+    "first_failure": {
+      "stage": "joint_brake_candidate_search_exhausted",
+      "trials": [
+        {
+          "brake_duration_s": 0.08,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "joint_speed_plus:6",
+              "phase": "Brake",
+              "time_s": 45.71950000012729,
+              "substep": 1,
+              "residual": 0.0035665083646478912,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.12,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "joint_speed_plus:6",
+              "phase": "Brake",
+              "time_s": 45.71900000012729,
+              "substep": 3,
+              "residual": 0.04025204871175703,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.16,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "joint_speed_plus:6",
+              "phase": "Brake",
+              "time_s": 45.718500000127285,
+              "substep": 1,
+              "residual": 0.0002830188729370242,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.24,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "joint_speed_plus:6",
+              "phase": "Brake",
+              "time_s": 45.718500000127285,
+              "substep": 1,
+              "residual": 0.04698353888739826,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.32,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "joint_speed_plus:6",
+              "phase": "Brake",
+              "time_s": 45.718250000127284,
+              "substep": 0,
+              "residual": 0.01895162988941257,
+              "tolerance": 1e-07
+            }
+          }
+        }
+      ],
+      "first_failure": {
+        "stage": "pre_continued_push_brake",
+        "first_failure": {
+          "kind": "physical_prefix",
+          "row": "joint_speed_plus:6",
+          "phase": "Brake",
+          "time_s": 45.71950000012729,
+          "substep": 1,
+          "residual": 0.0035665083646478912,
+          "tolerance": 1e-07
+        }
+      }
+    },
+    "actual_source_unchanged": true,
+    "total_seconds": 2.4652326670475304
+  }
+}

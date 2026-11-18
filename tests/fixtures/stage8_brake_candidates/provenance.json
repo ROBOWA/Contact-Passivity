@@ -1,0 +1,33 @@
+{
+  "schema": "trusted-local-simulation-fixture-v1",
+  "source_run": "results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2",
+  "causal_diagnostic": "results/stage8_recovery_circle_20261118/backup_diagnostic_1p25_verified",
+  "source_time_s": 29.83800000005146,
+  "successor_time_s": 29.848000000051506,
+  "native_history_steps": 68560,
+  "native_q_v_bitwise_match": true,
+  "requested_torque_error_Nm": 0.0,
+  "legacy_failure": {
+    "time_s": 29.929000000051893,
+    "joint_speed_max_rad_s": 0.04816144906477871
+  },
+  "scope": "trusted local controller pickle plus original native snapshot/actual banks; component fixture, never a continuous-run reset",
+  "files": {
+    "actual_source_anchor.npz": {
+      "bytes": 5615,
+      "sha256": "bed6e0b3c1ac8fcfc6d1f7b467070f91c5f20c0ebcc8204bb1eff450b959b7f1"
+    },
+    "candidate_commands.npz": {
+      "bytes": 794,
+      "sha256": "8c178286a3a371d3032ce6536a627f6d265d25fca89bcce47acf8eeb10905d27"
+    },
+    "config.json": {
+      "bytes": 1422,
+      "sha256": "ee2f445fcb0d422292cb146c14c9e6c6880831735421f7f9af4a9a550af12cc4"
+    },
+    "known_main_program.json": {
+      "bytes": 3038,
+      "sha256": "e88b0665a9afd5f2aabd240e83d63e8d398d513bca4d0866acac88ce70682b03"
+    }
+  }
+}

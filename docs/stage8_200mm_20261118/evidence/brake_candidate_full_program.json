@@ -1,0 +1,164 @@
+{
+  "family_id": "joint-quintic-duration-candidates-v1",
+  "source": "results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2",
+  "causal_diagnostic": "results/stage8_recovery_circle_20261118/backup_diagnostic_1p25_verified",
+  "causal_anchor_sha256": "bed6e0b3c1ac8fcfc6d1f7b467070f91c5f20c0ebcc8204bb1eff450b959b7f1",
+  "source_time_s": 29.83800000005146,
+  "candidate_successor_time_s": 29.848000000051506,
+  "pending_candidate_steps": 10,
+  "declared_durations_s": [
+    0.08,
+    0.12,
+    0.16,
+    0.24,
+    0.32
+  ],
+  "known_main_only": {
+    "feasible": true,
+    "selected_duration_s": 0.12,
+    "trials": [
+      {
+        "index": 0,
+        "brake_duration_s": 0.08,
+        "feasible": false,
+        "first_failure": {
+          "kind": "brake_handoff_not_stopped",
+          "phase": "Brake",
+          "time_s": 29.929000000051893,
+          "joint_speed_max_rad_s": 0.04816144906477871
+        },
+        "full_horizon_completed": false,
+        "paired_reserves_J": [
+          0.0,
+          0.00010896508929778329
+        ],
+        "handoff_joint_speed_max_rad_s": 0.04816144906477871,
+        "yield_entry_time_s": null,
+        "minimum_balances_J": [
+          1.6968724504901345,
+          0.001572096270924419
+        ],
+        "max_positive_p_H_Yield_W": null,
+        "positive_human_work_Yield_J": 0.0,
+        "seconds": 0.06603766698390245
+      },
+      {
+        "index": 1,
+        "brake_duration_s": 0.12,
+        "feasible": true,
+        "first_failure": null,
+        "full_horizon_completed": true,
+        "paired_reserves_J": [
+          0.0,
+          0.00018599648921098738
+        ],
+        "handoff_joint_speed_max_rad_s": 0.00887780157128215,
+        "yield_entry_time_s": 29.969000000052084,
+        "minimum_balances_J": [
+          1.6968724504901345,
+          0.001495064871011215
+        ],
+        "max_positive_p_H_Yield_W": 0.0,
+        "positive_human_work_Yield_J": 0.0,
+        "seconds": 1.7136905000079423
+      }
+    ],
+    "seconds": 1.819156790850684,
+    "scope": "known three main pushes only, before additional reactive Yield push"
+  },
+  "legacy_fixed80_preserved": true,
+  "full_reactive_program_feasible": true,
+  "trials": [
+    {
+      "brake_duration_s": 0.08,
+      "predicted_yield_entry_s": 29.929000000051506,
+      "preview_valid": false,
+      "preview_first_failure": {
+        "kind": "brake_handoff_not_stopped",
+        "phase": "Brake",
+        "time_s": 29.929000000051893,
+        "joint_speed_max_rad_s": 0.04816144906477871
+      },
+      "preview_seconds": 0.06651987507939339,
+      "full_reactive_program_valid": false
+    },
+    {
+      "brake_duration_s": 0.12,
+      "predicted_yield_entry_s": 29.96900000005151,
+      "preview_valid": true,
+      "preview_first_failure": null,
+      "preview_seconds": 1.085151958046481,
+      "full_reactive_program_valid": true,
+      "full_certificate_first_failure": null,
+      "full_certificate_seconds": 1.8282015421427786,
+      "secondary_start_s": 31.199000000050795,
+      "secondary_end_s": 31.949000000050795,
+      "original_physical_limits": {
+        "joint_margin_rad": 0.01,
+        "joint_speed_rad_s": 2.0,
+        "tool_low_m": [
+          0.35,
+          -0.35,
+          0.145
+        ],
+        "tool_high_m": [
+          0.95,
+          0.35,
+          0.35
+        ],
+        "tool_speed_m_s": 0.2,
+        "force_low_N": 0.0,
+        "force_high_N": 15.0,
+        "slew_Nm_s": [
+          300.0,
+          300.0,
+          250.0,
+          250.0,
+          200.0,
+          150.0,
+          150.0
+        ],
+        "energy_tolerance_J": 1e-10,
+        "geometry_tolerance": 1e-07,
+        "torque_tolerance_Nm": 1e-07
+      },
+      "stopped_entry_limit_rad_s": 0.03
+    }
+  ],
+  "selected_duration_s": 0.12,
+  "source_unchanged": true,
+  "scope": "isolated original archived candidate prefix plus same joint-quintic family and exact shared fixed piY; finite native samples",
+  "seconds": 5.076003582915291,
+  "prefix_and_terminal_paired_reserves_J": [
+    0.08291520837486388,
+    0.00021153641145454948
+  ],
+  "terminal_paired_reserves_J": [
+    0.0864814463670549,
+    0.00018599648921098738
+  ],
+  "minimum_balances_J": [
+    1.6103086306641146,
+    0.001495064871011215
+  ],
+  "force_peak_N": 6.748299118935121,
+  "force_endpoint_peak_N": 6.7470341607711,
+  "stopped_entry_joint_speed_rad_s": 0.00887780157128215,
+  "strict_yield_entry_s": 29.969000000052084,
+  "actual_delay_s": 0.001,
+  "max_positive_yield_pH_W": 1.2800759501396068e-10,
+  "positive_yield_work_J": 6.831948236161923e-13,
+  "ledger_closure_max_J": 8.881784197001252e-16,
+  "native_steps": 10524,
+  "end_time_s": 32.46900000006402,
+  "max_fast_slew_Nm_s": [
+    300.00000000000006,
+    299.99999999999716,
+    250.0,
+    250.0,
+    197.50200530485873,
+    150.0,
+    0.011104050845871669
+  ],
+  "all_hard_floors_clipped": false
+}

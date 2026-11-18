@@ -1,7 +1,8 @@
 """Preserved bounded retry, then opt-in exact level-2 numerical recovery.
 
 Original successful decisions use the unchanged augmented OSQP attempts. Only
-continued maximum-iteration failure enables torque-only subset elimination
+continued maximum-iteration failure, or inaccurate infeasibility contradicted
+by a successful finite level-1 optimum, enables torque-only subset elimination
 with a primal/dual optimality certificate. Neither hard rows, objective,
 lex budget nor physical tolerances change. Timings are offline measurements.
 This module never applies a torque or admits a successor fallback.
@@ -28,12 +29,22 @@ def solve_with_retry(*args,retry_max_iter=300000,numerical_recovery=False,**kwar
             timings=copy.deepcopy(result.timings),diagnostics=copy.deepcopy(result.diagnostics)))
         return result
     result=solve(first_limit)
+    def recoverable_failure(value):
+        if value.solved or value.status!='level2_solver_failure':return False
+        code=value.diagnostics.get('level2_status_code')
+        if code==7:return True
+        # OSQP's inaccurate infeasibility is not a hard-row LP certificate.
+        # This extra route is opt-in and requires a finite successful level1;
+        # the existing recovery additionally certifies its original-unit LP
+        # witness, convex optimality, all rows and the identical lex budget.
+        return bool(numerical_recovery and code==4 and
+            value.diagnostics.get('level1_status_code')==0 and
+            np.isfinite(value.diagnostics.get('level1_optimum',np.nan)) and
+            np.isfinite(value.diagnostics.get('slack_cost_budget',np.nan)))
     if (retry_max_iter is not None and retry_max_iter>first_limit and not result.solved
-        and result.status=='level2_solver_failure'
-        and result.diagnostics.get('level2_status_code')==7):
+        and recoverable_failure(result)):
         result=solve(retry_max_iter)
-    if (numerical_recovery and not result.solved and result.status=='level2_solver_failure'
-        and result.diagnostics.get('level2_status_code')==7):
+    if numerical_recovery and recoverable_failure(result):
         result=solve(first_limit,'torque_only')
     return result,attempts
 

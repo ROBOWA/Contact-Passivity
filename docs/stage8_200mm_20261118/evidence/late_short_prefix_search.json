@@ -1,0 +1,33 @@
+{
+  "trials": [
+    {
+      "prefix_steps": 9,
+      "feasible": true,
+      "first_failure": null,
+      "seconds": 2.3478456661105156,
+      "selected_duration_s": 0.08,
+      "trials": [
+        {
+          "brake_duration_s": 0.08,
+          "accepted": true,
+          "first_failure": null
+        }
+      ],
+      "minimum_banks_J": [
+        0.02836308752767569,
+        0.0042
+      ],
+      "paired_reserves_J": [
+        0.1257892394564868,
+        0.0
+      ],
+      "force_peak_N": 10.305086683250646,
+      "positive_Yield_power_W": 0.0,
+      "joint_stop_speed_max_rad_s": 0.01883928662688461,
+      "strict_Yield_entry_s": 45.79000000012763
+    }
+  ],
+  "largest_tested_safe_prefix_steps": 9,
+  "source_unchanged": true,
+  "known_raw_guard_scope": "same already queued original packet; no new actual work/dispatch"
+}

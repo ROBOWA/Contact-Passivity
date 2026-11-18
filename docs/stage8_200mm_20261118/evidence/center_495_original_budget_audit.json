@@ -1,0 +1,31 @@
+{
+  "source": "results/stage8_200mm_20261118/lap_r100_center_495/lap_native.npz",
+  "scope": "Original3Javailable/4JabsoluteEc cap ledger-only settlement ofsavednativecircle495; cyclicphaseboundisnotalternativephysicalrun",
+  "net_work_J": 1.0326128441057563,
+  "initial_available_J": 3.0,
+  "final_available_J": -2.9833120375594393,
+  "min_available_J": -2.9833120375594393,
+  "spill_J": 4.950699193453577,
+  "first_floor_failure": {
+    "index": 93681,
+    "time_s": 46.59925000013149,
+    "balance_J": -6.733811615544649e-05
+  },
+  "ledger_closure_J": [
+    -1.1857181902996672e-13,
+    0.0
+  ],
+  "best_cyclic_native_index": 94162,
+  "best_cyclic_logged_phase_rad": 7.856285468614276,
+  "best_cyclic_required_available_J": 3.0720140800100317,
+  "best_cyclic_3J_minimum_J": -0.07201408001003173,
+  "canonical_phase_required_available_J": 5.983312037559396,
+  "through_equivalent_weak_phase_required_J_at_least": 5.983312037559396,
+  "note": "Forperiodicrecordedstreamonefullturnbeforeold-equivalentweakphasecontainsentirecanonicalphaselap;bestcyclicphasealoneisnotsufficientforscheduledmain",
+  "physical_nominal_passed": false,
+  "failed_physical_checks": [
+    "force_floor",
+    "joint_position"
+  ],
+  "use": "diagnostic failed physical trajectory only; cannot establish permissible alternategeometry"
+}

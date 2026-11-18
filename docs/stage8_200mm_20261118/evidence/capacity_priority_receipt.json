@@ -1,0 +1,18 @@
+{
+  "receipt": "b8f43103-48ce-4fa0-bb59-a34e97bb39b3",
+  "stopped_owned_pids": [
+    35285
+  ],
+  "superseded_original_cap_checkpoint": {
+    "time_s": 29.180000000048317,
+    "mode": "Track",
+    "balances_J": [
+      3.0,
+      0.0042
+    ],
+    "accepted_blocks": 6,
+    "raw_saved_through_s": 28.18000000004354,
+    "status": "running_verified_prefix; full native checkpoint every 5 simulated seconds"
+  },
+  "status": "diagnostic incomplete; preserved; no completed run inferred"
+}
