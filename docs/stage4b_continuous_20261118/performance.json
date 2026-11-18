@@ -1,0 +1,47 @@
+{
+  "native_harness_wall_s": 928.4821338751353,
+  "actual_sim_duration_s": 53.79100000017751,
+  "sim_seconds_per_wall_second": 0.05793434040100923,
+  "blocks": 311,
+  "tail_cache_hits": 0,
+  "tail_unique_builds": 144,
+  "applied_new_QP_interventions_over_.01Nm": 395,
+  "noncheap_candidate_rows_applied": 406,
+  "pending_fast_ticks": 6,
+  "sample_batch_runtime_fields": {
+    "prepare": 0.038705374812707305,
+    "private_native": 0.7068518749438226,
+    "commit_total": 0.7587932080496103
+  },
+  "scope": "offline warmup/planning/verification/I-O; wall excludes subsequent visualization and same-entry counterfactual analysis",
+  "FD_timing_s": {
+    "mean": 0.011312566429211442,
+    "max": 0.02054758300073445,
+    "n": 406
+  },
+  "truth_verification_timing_s": {
+    "mean": 0.0007918801168989151,
+    "max": 0.003978790948167443,
+    "n": 406
+  },
+  "solver_timing_s": {
+    "mean": 0.004130378582863495,
+    "max": 0.39351124898530543,
+    "n": 406
+  },
+  "rejected_proposals": [
+    {
+      "admission_s": 63.210000000210805,
+      "future_tick_s": 63.212000000210814,
+      "reason": "qp_solver_failure",
+      "statuses": [
+        "level2_solver_failure",
+        "level2_solver_failure"
+      ],
+      "max_iters": [
+        30000,
+        300000
+      ]
+    }
+  ]
+}

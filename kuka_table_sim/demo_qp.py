@@ -1,0 +1,85 @@
+"""Optional bounded level-2 retry, with unchanged QP and nonlinear admission.
+
+Only OSQP maximum-iteration failure permits one fresh solve with a larger
+iteration cap. Rows, objectives, lexicographic budget, units and tolerances
+remain identical. All timings are measured offline, without a wall deadline.
+This module never applies a torque or admits a successor fallback.
+"""
+import copy
+from time import perf_counter
+
+import numpy as np
+
+from .dual_candidate_qp import solve_candidate,tracking_hessian
+from .stage3_supervised_study import candidate as original_candidate
+
+
+def solve_with_retry(*args,retry_max_iter=300000,**kwargs):
+    first_limit=kwargs.get('max_iter',30000)
+    if retry_max_iter is not None and (not isinstance(retry_max_iter,int) or retry_max_iter<first_limit):
+        raise ValueError('retry iteration cap must be an integer at least the first cap')
+    attempts=[]
+    def solve(limit):
+        options=dict(kwargs,max_iter=limit)
+        result=solve_candidate(*args,**options)
+        attempts.append(dict(max_iter=limit,status=result.status,solved=result.solved,
+            timings=copy.deepcopy(result.timings),diagnostics=copy.deepcopy(result.diagnostics)))
+        return result
+    result=solve(first_limit)
+    if (retry_max_iter is not None and retry_max_iter>first_limit and not result.solved
+        and result.status=='level2_solver_failure'
+        and result.diagnostics.get('level2_status_code')==7):
+        result=solve(retry_max_iter)
+    return result,attempts
+
+
+def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry_max_iter=300000):
+    if fault is not None:
+        # Existing explicit watchdog/infeasibility/rejection injections retain
+        # their accepted semantics and never exercise this optional retry.
+        return original_candidate(sim,snapshot,nominal,hand,theta,predictor,truth,fault=fault)
+    started=perf_counter();center=predictor.replay(snapshot,nominal)
+    soft_A,soft_upper,info=predictor.local_power_rows(snapshot,nominal,theta)
+    within_slew=np.all(abs(nominal-snapshot.previous)<=
+        np.asarray(predictor.limits.slew_Nm_s)*sim.timing.control_period+1e-7)
+    cheap=center.accepted and within_slew and np.all(soft_upper>=-1e-8)
+    row=dict(cheap_nominal=bool(cheap),theta_qp_J=theta,soft_intercepts=soft_upper,
+        soft_model=info,active_rows=[],slack=[0.,0.],linearization_s=0.,solve_s=0.,
+        solver_attempts=[],bounded_retry=False,
+        retry_scope='one fresh max-iteration retry; identical rows/objective/tolerances; offline timing')
+    if cheap:torque=np.asarray(nominal).copy();row['status']='solved_nominal'
+    else:
+        linear=predictor.linearize(snapshot,nominal)
+        H=tracking_hessian(np.diag(1./sim.arm.torque_limit**2),linear['Jlin'],
+                           linear['Jang'],linear['L'],10.*np.eye(3),.1)
+        sol,attempts=solve_with_retry(nominal,snapshot.previous,sim.arm.torque_limit,
+            np.asarray(predictor.limits.slew_Nm_s),sim.timing.control_period,
+            linear['hard_A'],linear['hard_upper'],soft_A,soft_upper,
+            np.ones(2),np.ones(2),H,hard_tolerances=linear['hard_tolerances'],
+            soft_tolerances=np.array([1e-8,1e-8]),retry_max_iter=retry_max_iter)
+        total={key:sum(a['timings'].get(key,0.) for a in attempts)
+               for key in ('level1','level2','postcheck','total')}
+        row.update(status=sol.status,slack=sol.sigma,linearization_s=linear['seconds'],
+            solver_timings_s=total,solve_s=total['total'],diagnostics=sol.diagnostics,
+            solver_attempts=attempts,bounded_retry=len(attempts)>1)
+        if not sol.solved:
+            row['elapsed_s']=perf_counter()-started
+            return None,row,'qp_hard_infeasible' if sol.status=='hard_affine_infeasible' else 'qp_solver_failure'
+        torque=sol.torque;residual=linear['hard_A']@sol.delta-linear['hard_upper']
+        row['active_rows']=[name for name,r in zip(linear['hard_names'],residual) if r>=-1e-7]
+    row.update(delta_peak_Nm=float(abs(torque-nominal).max()),torque_Nm=torque,
+        slew_peak_Nm_s=float((abs(torque-snapshot.previous)/sim.timing.control_period).max()))
+    delta=torque-nominal;soft_margin=soft_upper+np.asarray(row['slack'])-soft_A@delta
+    row.update(nominal_Nm=nominal,delta_Nm=delta,soft_row_margins=soft_margin,
+        active_soft_rows=[name for name,margin in zip(('human_HOCBF','controller_rate'),soft_margin) if margin<=1e-7],
+        affine_soft_A=soft_A)
+    verified=truth.replay(snapshot,torque);predicted=predictor.replay(snapshot,torque)
+    row.update(truth_accepted=verified.accepted,truth_reasons=verified.reasons,
+        verification_s=verified.seconds,
+        model_prefix_debit_error_J=float(abs(predicted.trace['debit']-verified.trace['debit']).max()))
+    residual,names,tolerance,raw=truth.hard_values(snapshot,verified.trace);limiting=int(np.argmax(residual))
+    row['verifier_limiting_row']=dict(name=names[limiting],raw_residual=float(raw[limiting]),
+        tolerance=float(tolerance[limiting]),margin=float(-residual[limiting]))
+    row['elapsed_s']=perf_counter()-started
+    if not verified.accepted:return None,row,'qp_solved_rejected'
+    return verified,row,None

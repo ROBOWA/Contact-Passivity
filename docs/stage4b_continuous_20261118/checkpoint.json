@@ -1,0 +1,58 @@
+{
+  "stage": "4B",
+  "status": "awaiting_supervisor_review",
+  "base_commit": "a36032b53ac404fe3662c56741aa28010867140f",
+  "worktree": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118",
+  "branch": "research/kuka-dual-ledger-stage1-20261118",
+  "time_utc": "2026-11-18T11:17:44.362005+00:00",
+  "latest_probe": "results/stage4b-continuous-attempt6-20261118",
+  "preserved_failed_runs": [
+    "stage4b-applied-interaction-probe3-20261118",
+    "stage4b-fixed-anchor-applied-probe-20261118",
+    "stage4b-force-floor-and-guard-probe-20261118",
+    "stage4b-continuous-main-attempt1-20261118"
+  ],
+  "facts": [
+    "Weak applied 0 correction; medium applied 458 ms above 0.01 Nm peak 0.365220 Nm in prior probe.",
+    "Prior main stopped before planned pushes after unapplied future QP solver failure; fallback was verified.",
+    "No accepted full continuous demo yet.",
+    "No main-root modifications, push or hardware."
+  ],
+  "regression": "427 full /102 final focused /18 visualization",
+  "human_guard_s": 25.744,
+  "nominal_turns_completed": 2,
+  "terminal_status": "real raw E latch during verified Brake63.221; same fixed terminalYield63.291\u219265.791; no postlatch transfer/restart",
+  "bridge_receipt": "2f7a65c8-bcc3-4f5b-a95e-05878e7825eb",
+  "controller_empirical_margin_J": 0.015,
+  "human_empirical_margin_J": 0.00115,
+  "history": [
+    {
+      "utc": "2026-11-18T12:12:36.881270+00:00",
+      "event": "A5 safe52.914s prefix lacks terminal; A6 corrected clock and15mJ E margin running; fallback movie decoded1059/1059"
+    },
+    {
+      "utc": "2026-11-18T12:31:14.042215+00:00",
+      "event": "A6 completes53.791s native continuous loop; Hguard+paidRecover+realElatch+movableterminalYield; localvideos decoded1076/960 frames"
+    },
+    {
+      "utc": "2026-11-18T12:39:05.021247+00:00",
+      "event": "Final movies+diagnostic QA complete; independent18-check audit passes; ready local commit, no push"
+    }
+  ],
+  "complete_continuous_pass": true,
+  "limitations": [
+    "late numerical QP failure initiated Brake63.210 before raw E latch63.221",
+    "resolved deterministic finite horizon; no uniform margin/contact/realtime proof",
+    "external supervisor visual review and boundary sweep pending"
+  ],
+  "local_native_QA": true,
+  "independent_log_audit": true,
+  "media_QA": "complete",
+  "full_video_decode_frames": [
+    1076,
+    960
+  ],
+  "new_boundary_sweep_run": false,
+  "local_commit": "this validated branch commit; exact SHA recorded in results/stage4b-continuous-attempt6-20261118/artifact_manifest.json",
+  "external_final_acceptance": false
+}

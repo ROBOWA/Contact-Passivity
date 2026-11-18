@@ -1,0 +1,14 @@
+/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q
+427 passed in 445.22 s
+full regression before final clock-alignment and presentation additions; subsequent focused suite covers those additions
+
+/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q tests/test_demo*.py tests/test_continuous_demo*.py
+102 passed in 20.81 s
+final frozen Stage 4B simulation/visual/clock configuration
+
+/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q tests/test_continuous_demo_visuals.py tests/test_continuous_demo_diagnostics.py
+18 passed in 0.05 s
+final equal-aspect XY, scaled force arrow, queued-command and playback labels
+
+git diff --cached --check: passed
+Executed/final runner Python AST equality: passed (one trailing space removed)

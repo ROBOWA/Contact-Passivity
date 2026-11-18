@@ -1,0 +1,11 @@
+{
+  "demo_evidence_audit.py": "66c6cb64a212fe95325328ed64670575a9189de3d8d2d5c8e13eabf7948dde35",
+  "demo_supervision.py": "a91faf18322a560e7d2cb2eec368d22ac9e675d215a96073f76306514cff43fa",
+  "demo_yield_analysis.py": "6955bac25b94cc6cf7f9cd5acc839464ef8fe6f61de30433774354b71a5d8438",
+  "demo_hands.py": "9089f4b62b2f75849933519aca486ef6c8d1e012513b7995e2bb3b897ccc13d8",
+  "demo_runtime.py": "0f41a8f1f0c908ab5ba592f50758f23207a7bd61cba1a44ca4be0a4283d5cbde",
+  "demo_hand_calibration.py": "0992da072f0b438b23ad63ae56c8544da2eac4b22f27603c4b3ccc98664984ef",
+  "demo_recovery.py": "65a2d50ca24257b84a6f21626f4665207b864db6f39391fbc2324c1135cb051c",
+  "demo_qp.py": "b5691ce78b6db80f7c6b39832b6a214e6d8e7939d1588c165f8c8597eac2f236",
+  "continuous_demo.py": "194ded32de4fda67be9ea411ea7681f20656e29dc7e537e2a30a903802c993af"
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "independent read-only audit of actual committed prefix; full demo acceptance pending",
+  "source": "results/stage4b-continuous-main-attempt4-20261118",
+  "source_base_commit": "a36032b53ac404fe3662c56741aa28010867140f",
+  "prefix_end_s": 28.050000000042917,
+  "fast_rows": 16050,
+  "native_rows": 64200,
+  "empirical_margin_selection": {
+    "main3_medium_min_BH_minus_RH_J": 0.001438226890946044,
+    "main3_strong_last_accepted_BH_minus_RH_J": 0.0010763060792304937,
+    "eta_H_J": 0.00115,
+    "limitation": "empirical scenario margin; no uniform uncertainty bound proof"
+  },
+  "guard": {
+    "time_s": 25.74400000003191,
+    "actual_B_H_J": 0.0012893911552673363,
+    "raw_theta_H_J": 0.0012918901955392826,
+    "bounded_theta_H_QP_J": 0.00013744999999996762,
+    "actual_minus_raw_J": -2.4990402719463588e-06,
+    "reserve_order": 1374,
+    "reserve_age_s": 0.004000000000019099,
+    "first_strong_correction_s": 25.636000000031395,
+    "applied_strong_corrections_above_001Nm": 108,
+    "pending_command_ticks_after_guard": 6,
+    "strict_fixed_yield_entry_s": 25.831000000032326
+  },
+  "no_candidate_faults": true,
+  "config_sha256": "83032b022ac3dfd1cf6c80b380d2c8183d131fa23ffc09d5d1f01e1d3ae98c03",
+  "native_prefix_sha256": "fd815100c5f5b186d5880a097a3c61b02c071457c600eafc327ed975b4775594",
+  "physical": {
+    "minimum_balances_J": [
+      1.3274704164195734,
+      0.0011124040100673799
+    ],
+    "closure_max_J": 6.88338275267597e-14,
+    "human_signed_work_J": 0.0016443031130302802,
+    "human_outgoing_work_J": 0.003087595990015129,
+    "human_incoming_work_J": 0.0014432928769848492,
+    "max_positive_Yield_pH_W": 2.03319259675373e-11,
+    "positive_Yield_work_J": 8.25155507083349e-14
+  },
+  "native_prefix_hash_fields": [
+    "t",
+    "q",
+    "qvel",
+    "tau_a",
+    "P_a",
+    "p_H",
+    "human_force",
+    "b_E",
+    "B_H"
+  ],
+  "native_prefix_hash_encoding": "each field: UTF8 name + UTF8 str(shape) + UTF8 dtype.str + C-order native array bytes; first native_rows only"
+}
