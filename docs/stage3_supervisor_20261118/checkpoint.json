@@ -23,10 +23,15 @@
     {
       "event": "local_commit_prepared",
       "details": "Validated sources, compact docs, exact raw artifact hashes and regression logs staged for a local-only commit; source baseline and prior evidence retained."
+    },
+    {
+      "event": "named_active_row_logging_validation",
+      "implementation_commit": "3b59b95328ceb8a4752542914402245bcf7f5016",
+      "details": "Final diagnostic follow-up: human_HOCBF is active on all6 medium/2 strong applied Track prefixes; physical prefixes unchanged exactly. 220 full/72 focused pass. No control policy or initial configuration change."
     }
   ],
-  "full_tests": 219,
-  "focused_tests": 71,
+  "full_tests": 220,
+  "focused_tests": 72,
   "evidence_checks": 19,
   "updated_utc": "2026-11-18T08:43:20.084809+00:00",
   "commit_ref": "HEAD after the Stage3 local commit; base recorded explicitly"

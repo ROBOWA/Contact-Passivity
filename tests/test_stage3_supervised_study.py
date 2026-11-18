@@ -79,3 +79,16 @@ def test_zero_human_budget_halts_before_any_applied_step(entry,tmp_path):
     assert not result['initial_plan_feasible']
     assert result['first_failure']['kind']=='human_floor'
     assert (tmp_path/'zero/initial.npz').exists()
+
+
+def test_medium_records_applied_human_shaping_row_and_margin(entry,tmp_path):
+    source,state=entry
+    result=run_case(source,state,tmp_path/'medium',name='test-medium',strength=.6,
+                    B_H0=.00035,track_ticks=1,yield_duration=.08)
+    assert result['completed'],result['first_failure']
+    assert result['intervention_fraction']==1.
+    rows=json.loads((tmp_path/'medium/ticks.json').read_text())
+    qp=rows[0]['qp']
+    assert 'human_HOCBF' in qp['active_soft_rows']
+    assert min(qp['soft_row_margins'])>=-1e-8
+    np.testing.assert_allclose(np.asarray(qp['torque_Nm'])-qp['nominal_Nm'],qp['delta_Nm'],atol=1e-15,rtol=0)

@@ -4,7 +4,7 @@
 The executed final batch is `results/stage3-supervisor-validated-20261118/`.
 All seven in-domain fixtures complete; the zero-human-budget fixture is
 explicitly rejected before application. The read-only evidence reviewer passes
-all 19 checks in `evidence.json`. Regression: **219 full / 71 focused tests**.
+all 19 checks in `evidence.json`. Final regression: **220 full / 72 focused tests**.
 Accepted source baseline is `10ad57b2334b0bcfa1e5066a0814c69f3cb92321`, on
 `research/kuka-dual-ledger-stage1-20261118` in the continuing isolated worktree.
 Earlier pilot folders are retained, including the diagnosed smaller terminal
@@ -171,8 +171,8 @@ only 6 ms physical Track; the strong/terminal cases cover 2.583 / 2.581 s.
 Measured active-QP median/max timings are FD **9.716/9.966 ms**, solve
 **2.676/4.495 ms**, and original step verification **0.664/0.712 ms**.
 These are offline host measurements (the regression batch ran concurrently),
-not 1 kHz execution claims. Full tests: 219 passed in 117.86 s; focused tests:
-71 passed in 26.20 s. Track-only path RMS is approximately 1.716 mm; measured
+not 1 kHz execution claims. Final full tests: 220 passed in 114.85 s; focused
+tests: 72 passed in 27.02 s. Track-only path RMS is approximately 1.716 mm; measured
 force RMS is 0.009126 N weak /0.003430 N medium over these short windows, not
 replacement estimates for the accepted 30 s circular task.
 
@@ -183,6 +183,17 @@ initialization raises the surplus to 2 mJ and etaE to 3 mJ, without an in-run
 reset. This is an empirical finite-fixture choice, not a universal reserve
 bound. The earlier pilot medium used K40/D5 and BH500 µJ; final medium uses
 K24/D3 and BH350 µJ.
+
+The final diagnostic follow-up explicitly names active soft rows and records
+their signed margins, nominal torque and full correction vector. In
+`results/stage3-active-row-audit-20261118/`, all six medium and the first two
+strong Track steps activate `human_HOCBF` (row margins within 1.2e−16 W/s of
+zero); `controller_rate` remains inactive. `active_row_audit.json` verifies
+those applied torques and physical prefixes match the original full-batch
+records exactly. These are logging audits, not new control comparisons.
+The strong audit ends before its guard transition; the complete guard/Brake/
+Yield evidence remains in the original final batch. Original raw logs were
+preserved, and future runs record the additional fields directly.
 
 Fault injections are explicitly test-only: `hard` adds an impossible zero
 hard row `0 <= -1`; `timeout` injects a virtual deadline miss, without treating

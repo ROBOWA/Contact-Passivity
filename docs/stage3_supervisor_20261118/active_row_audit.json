@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "purpose": "Logging-only audit of named active soft rows. Original full finite trajectories retained unchanged.",
+  "cases": {
+    "medium": {
+      "applied_Track_ticks": 6,
+      "unchanged_original_torque": true,
+      "unchanged_original_physical_prefix": true,
+      "active_soft_rows": [
+        [
+          "human_HOCBF"
+        ],
+        [
+          "human_HOCBF"
+        ],
+        [
+          "human_HOCBF"
+        ],
+        [
+          "human_HOCBF"
+        ],
+        [
+          "human_HOCBF"
+        ],
+        [
+          "human_HOCBF"
+        ]
+      ],
+      "human_row_margins": [
+        4.163336342344337e-17,
+        5.551115123125783e-17,
+        1.3877787807814457e-17,
+        -2.0816681711721685e-17,
+        1.3877787807814457e-17,
+        4.163336342344337e-17
+      ]
+    },
+    "strong": {
+      "applied_Track_ticks": 2,
+      "unchanged_original_torque": true,
+      "unchanged_original_physical_prefix": true,
+      "active_soft_rows": [
+        [
+          "human_HOCBF"
+        ],
+        [
+          "human_HOCBF"
+        ]
+      ],
+      "human_row_margins": [
+        1.1102230246251565e-16,
+        6.938893903907228e-17
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "path": "results/stage3-active-row-audit-20261118/medium/initial.npz",
+      "bytes": 4870,
+      "sha256": "20dda03f2ed70fae3c3fdac6dde6df194d8ec1424f7777c3f771f182de01d708"
+    },
+    {
+      "path": "results/stage3-active-row-audit-20261118/medium/summary.json",
+      "bytes": 4107,
+      "sha256": "fc3d977935d986a1fd2b898f891c662d813159162f79a05d12fa6690eac21813"
+    },
+    {
+      "path": "results/stage3-active-row-audit-20261118/medium/ticks.json",
+      "bytes": 48708,
+      "sha256": "a4b2b772b67a3c7ed60a93e1f4b3c0b1f43f04d98d69f995b93975058a205304"
+    },
+    {
+      "path": "results/stage3-active-row-audit-20261118/medium/physical_log.npz",
+      "bytes": 20837,
+      "sha256": "a7c8dc12390f4f0d28d47418a2694a008b3f25b39dee1d528b11876d4f6a01d3"
+    },
+    {
+      "path": "results/stage3-active-row-audit-20261118/strong_prefix/initial.npz",
+      "bytes": 4870,
+      "sha256": "2e23980a04b27bb0c8309eea0a44afbeff6d0a8c0b6b672878036ba0a4f1b643"
+    },
+    {
+      "path": "results/stage3-active-row-audit-20261118/strong_prefix/summary.json",
+      "bytes": 4074,
+      "sha256": "bf2dc649281424ca5ea8f3d779791fce24aa1af87d163bf998c455df8741eafd"
+    },
+    {
+      "path": "results/stage3-active-row-audit-20261118/strong_prefix/ticks.json",
+      "bytes": 16188,
+      "sha256": "c9469033ac296b7aa53d87cee05a1c4fe8c5dedbbcf17f392342c5d3733357c8"
+    },
+    {
+      "path": "results/stage3-active-row-audit-20261118/strong_prefix/physical_log.npz",
+      "bytes": 13575,
+      "sha256": "7de56f4fe5fd42e2eea94a4f934e52bd1b728453d747a7f6cb991d3eeace98a9"
+    }
+  ],
+  "reproduction": "Run the normal --case medium/strong fixture with current source. Strong audit intentionally stops after two Track ticks before the original human-guard transition; it is not an additional complete Brake/Yield case."
+}

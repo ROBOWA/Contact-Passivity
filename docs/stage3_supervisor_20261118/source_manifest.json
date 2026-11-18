@@ -41,8 +41,8 @@
     },
     {
       "path": "kuka_table_sim/stage3_supervised_study.py",
-      "bytes": 25621,
-      "sha256": "daded3bfe547b1de591be625d288ed98a71032a4acf11e29539b0b0cebf28fad"
+      "bytes": 25954,
+      "sha256": "a957f486ced9affdad959704d001efdfb535722547d483402ec239d801efb09a"
     },
     {
       "path": "kuka_table_sim/stage3_supervisor_plots.py",
@@ -71,8 +71,8 @@
     },
     {
       "path": "tests/test_stage3_supervised_study.py",
-      "bytes": 3904,
-      "sha256": "8e522ce83d273591c7f8b7cec06e7564153e82a66f5c362b65a0ab7e7ebeb940"
+      "bytes": 4550,
+      "sha256": "94469a1ca369dca967568c91747b84dcecf07beb4f49240e5715ca855a88b4b8"
     }
   ],
   "plot": {
@@ -80,5 +80,6 @@
     "bytes": 371679,
     "sha256": "b20483b945dc3eb3d09322ac0da476a3bab3d00028e055f680b9820190be6e8b"
   },
-  "randomness": "No random channels or RNG seed; deterministic saved native state and scripted anchor."
+  "randomness": "No random channels or RNG seed; deterministic saved native state and scripted anchor.",
+  "logging_followup": "Named active soft QP rows and signed margins added after the full finite batch; 6 medium/2 strong applied-prefix commands and physical logs independently reproduced exactly. Final code 220 full/72 focused passed."
 }

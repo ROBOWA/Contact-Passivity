@@ -122,6 +122,12 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None):
         row['active_rows']=[name for name,r in zip(linear['hard_names'],residual) if r>=-1e-7]
     row.update(delta_peak_Nm=float(abs(torque-nominal).max()),torque_Nm=torque,
         slew_peak_Nm_s=float((abs(torque-snapshot.previous)/sim.timing.control_period).max()))
+    delta=torque-nominal
+    soft_margin=soft_upper+np.asarray(row['slack'])-soft_A@delta
+    row.update(nominal_Nm=nominal,delta_Nm=delta,soft_row_margins=soft_margin,
+        active_soft_rows=[label for label,margin in zip(
+            ['human_HOCBF','controller_rate'],soft_margin) if margin<=1e-7],
+        affine_soft_A=soft_A)
     if fault=='qp_timeout':
         row.update(injection='explicit virtual deadline miss; no measured-wall 1ms cutoff',
             elapsed_s=perf_counter()-started)
