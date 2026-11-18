@@ -1,0 +1,72 @@
+{
+  "contact_samples": [
+    {
+      "native_time_s": 29.902250000051765,
+      "Fn_N": 7.0797763551396455,
+      "signed_pre_pose_clearance_m": -6.756230176620942e-07,
+      "recomputed_contact_count": 1
+    },
+    {
+      "native_time_s": 29.902500000051766,
+      "Fn_N": 7.080397146571947,
+      "signed_pre_pose_clearance_m": -2.052684020727863e-07,
+      "recomputed_contact_count": 1
+    },
+    {
+      "native_time_s": 29.902750000051768,
+      "Fn_N": 0.0,
+      "signed_pre_pose_clearance_m": 2.608292515669103e-07,
+      "recomputed_contact_count": 0
+    },
+    {
+      "native_time_s": 29.90300000005177,
+      "Fn_N": 0.0,
+      "signed_pre_pose_clearance_m": 6.38712350295792e-07,
+      "recomputed_contact_count": 0
+    },
+    {
+      "native_time_s": 29.90525000005178,
+      "Fn_N": 0.0,
+      "signed_pre_pose_clearance_m": 2.831718412064227e-07,
+      "recomputed_contact_count": 0
+    },
+    {
+      "native_time_s": 29.90550000005178,
+      "Fn_N": 6.093617885661113,
+      "signed_pre_pose_clearance_m": -1.5795643966941275e-07,
+      "recomputed_contact_count": 1
+    }
+  ],
+  "zero_force_native_samples": 11,
+  "zero_force_duration_s": 0.00275,
+  "next_fast_request_time_s": 29.903,
+  "requested_torque_change_Nm": [
+    2.8723651799072596,
+    -4.727639945939686,
+    2.818336692669472,
+    4.7675552885699055,
+    1.3376277186253336,
+    -1.2839990266511216,
+    -4.735902723637024e-05
+  ],
+  "applied_torque_change_Nm": [
+    0.2999999999999998,
+    -0.29999999999999716,
+    0.25,
+    0.25,
+    0.19999999999999996,
+    -0.1499999999999999,
+    -4.735902723637024e-05
+  ],
+  "human_force_before_N": [
+    -0.4511305686554907,
+    0.02362860871606822,
+    0.06921898375256944
+  ],
+  "human_force_after_N": [
+    -0.45293619864449686,
+    0.024066853284157367,
+    0.06838898505331546
+  ],
+  "scope": "read-only FK/contact re-evaluation of saved original native pre-step poses; no new integration or controller change"
+}

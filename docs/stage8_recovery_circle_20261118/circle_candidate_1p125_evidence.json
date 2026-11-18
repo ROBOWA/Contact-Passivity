@@ -1,0 +1,170 @@
+{
+  "source_base_commit": "0c38678d3ec6ef123cb07c87b8a21fac6267b068",
+  "candidate_reason": "Second bounded still-enlarged geometry; +25% nominal lap passed, integrated requested H-guard sequence did not pass chosen common Brake terminal condition. This is not evidence of physical impossibility.",
+  "summary": {
+    "passed": true,
+    "checks": {
+      "one_complete_turn": true,
+      "same_linear_reference_speed": true,
+      "same_center": true,
+      "whole_tool_footprint_inside_table": true,
+      "force_cap": true,
+      "force_floor": true,
+      "torque_magnitude": true,
+      "torque_slew": true,
+      "joint_position": true,
+      "joint_speed": true,
+      "tool_workspace": true,
+      "tool_speed": true,
+      "no_unexpected_contacts": true,
+      "BH_exact_flat": true,
+      "both_floors": true,
+      "ledger_closure": true
+    },
+    "metadata": {
+      "scale": 1.125,
+      "old_circle": {
+        "radius_m": 0.02,
+        "period_s": 6.0,
+        "entry_ramp_s": 1.0,
+        "orientation_rad": 0.0,
+        "force_amplitude_N": 0.3
+      },
+      "circle": {
+        "radius_m": 0.0225,
+        "period_s": 6.75,
+        "entry_ramp_s": 1.0,
+        "orientation_rad": 0.0,
+        "force_amplitude_N": 0.3
+      },
+      "old_entry_time_s": 11.999999999994708,
+      "new_entry_time_s": 12.348999999993895,
+      "old_entry_phase_rad": 2.9258699580352547,
+      "new_entry_phase_rad": 2.925637247468458,
+      "old_omega_rad_s": 1.0471975511965976,
+      "new_omega_rad_s": 0.9308422677303091,
+      "controlled_origin_shift_m": [
+        0.0024999999999999988,
+        0.0,
+        0.0
+      ],
+      "origin_shift_duration_s": 2.0,
+      "old_center_m": [
+        0.5286063531982613,
+        3.522604543461037e-18,
+        0.2994168407527381
+      ],
+      "new_center_m": [
+        0.5286063531982613,
+        3.522604543461037e-18,
+        0.2994168407527381
+      ],
+      "phase_alignment_error_rad": -0.00023271056679652347,
+      "physical_state_copied_from_legacy": false,
+      "in_run_pose_resets": 0
+    },
+    "interval_s": [
+      12.348999999993895,
+      19.09900000000018
+    ],
+    "duration_s": 6.7500000000062865,
+    "commanded_radius_mm": 22.5,
+    "commanded_diameter_mm": 45.0,
+    "measured_xy_diameter_mm": [
+      48.062623784990265,
+      47.11061911320435
+    ],
+    "reference_xy_diameter_mm": [
+      45.00000000000004,
+      44.99999512612159
+    ],
+    "actual_speed_mean_m_s": 0.022168042549965444,
+    "actual_speed_RMS_error_m_s": 0.0012345883935691432,
+    "reference_speed_m_s": 0.02094395102393195,
+    "path_RMS_m": 0.0013520422915712605,
+    "force_RMS_N": 0.00310362315553611,
+    "force_range_N": [
+      9.700223496952036,
+      10.302705820083562
+    ],
+    "whole_tool_edge_margin_min_m": 0.11724733713941718,
+    "whole_tool_edge_margin_geom_order": [
+      "ft_sensor_collision",
+      "tool_holder_collision",
+      "tool_shaft_collision",
+      "tool_tip",
+      "visual_mesh:ft_sensor",
+      "visual_mesh:sphere_tool"
+    ],
+    "torque_peak_ratio": 0.14748009346154284,
+    "joint_slew_peak_Nm_s": [
+      0.874624661640018,
+      2.2735847726025327,
+      0.9249867748845064,
+      1.0350050975471703,
+      0.36707483514097916,
+      0.5498898846098034,
+      3.262342019884877e-05
+    ],
+    "b_E_min_J": 18.740772369982295,
+    "B_H_min_J": 0.05,
+    "cycle_b_E_slope_J_s": -0.03840409333592049,
+    "actual_actuator_work_J": 0.25922763001779825,
+    "upper_spill_E_J": 0.0,
+    "E_c_initial_J": 20.0,
+    "E_c_final_J": 19.740772369982295,
+    "ledger_error_J": 1.6697754290362354e-13,
+    "warmup_duration_s": 12.348999999993895,
+    "native_dt_s": 0.00025,
+    "predictor_normal_scale": 1.05,
+    "scope": "One native no-human applied enlarged lap, no QP/supervisor claim; original controller, amplitude/slew and hard limits; zero dissipation credit.",
+    "wall_s": 21.094035000074655,
+    "controlled_warmup": {
+      "duration_s": 12.348999999993895,
+      "whole_tool_edge_margin_min_m": 0.11775392247972676,
+      "force_peak_N": 10.301312315490973,
+      "control_slew_peak_Nm_s": [
+        2.813331312350297,
+        299.99999999999716,
+        9.815329624043079,
+        250.0,
+        2.3822746812172113,
+        1.408962307325377,
+        7.929664240075395e-05
+      ],
+      "torque_peak_ratio": 0.16649661447940495,
+      "tool_speed_peak_m_s": 0.049976698938572525,
+      "no_unexpected_contacts": true,
+      "physical_state_resets_after_initial_home": 0,
+      "note": "Controlled startup before demonstration accounts are initialized; cap20J spill retained in this warmup log. No in-run budget assignment."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p125_complete_footprint/summary.json",
+      "bytes": 4039,
+      "sha256": "c0aac2eed4ca6fc8561da1b17aafcefc276dd4d1f5c51d981e107a3107614c5f"
+    },
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p125_complete_footprint/lap_native.npz",
+      "bytes": 11557900,
+      "sha256": "d455e4eedd387191ce76d5b0b4d2694337be50b105cd2978b08e31cdd0234088"
+    },
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p125_complete_footprint/controlled_warmup_native.npz",
+      "bytes": 18496947,
+      "sha256": "d64974e48b93e69777527349fb4c71daebdf53cb970da9a667c0fd74b7fd9404"
+    },
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p125_complete_footprint/old_new_xy.png",
+      "bytes": 163738,
+      "sha256": "044f26880163a8ca7b6c9742a286faa0328d66bc79b5176012800fb91b96f8c0"
+    },
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p125_complete_footprint/old_new_xy.json",
+      "bytes": 743,
+      "sha256": "b25e1bfd1896ad92645a93efdb5a899130669926b7285508205f8189b110ad91"
+    }
+  ],
+  "production_source_changes_since_25mm_lap": false
+}

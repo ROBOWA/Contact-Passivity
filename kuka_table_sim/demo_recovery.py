@@ -4,7 +4,7 @@ No actual simulator, ledger, controller or supervisor is advanced here. The
 owner executes admitted waiting/Recover commands, guards post-transfer actual
 balances and checks measured handoff; these helpers never create acceptance.
 """
-from dataclasses import replace
+from dataclasses import replace, asdict
 import math
 from time import perf_counter
 
@@ -60,7 +60,7 @@ runtime dispatch still verifies the current fixed policy and input graph.
         cert.immediate_brakes,cert.seconds,metadata,cert.boundary_state_ids,cert._common,cert._prefix_replay)
 
 
-def prepare_recovery(sim,base,manager,config,cache):
+def _prepare_recovery_candidate(sim,base,manager,config,cache,reference_config):
     """Return ({cert,program,detail}, None), or (None, first_failure)."""
     from .continuous_demo import private_clone,state,physical_nominal,advance_private,Predictor
     started=perf_counter();now=float(sim.data.time)
@@ -93,7 +93,7 @@ def prepare_recovery(sim,base,manager,config,cache):
             if recovery_start is None:
                 d,*_=common._evaluate(s)
                 branch.controller=RecoverCircularForceController.from_controller(branch.controller,d,
-                    config=RecoveryConfig(connector_duration_s=1.2,force_ramp_s=1.2))
+                    config=reference_config)
                 hashes[-1]=controller_state_hash(branch.controller)
                 recovery_start=t
             request,ctrl=physical_nominal(branch,s,common);status=ctrl.recovery_status
@@ -157,10 +157,42 @@ def prepare_recovery(sim,base,manager,config,cache):
         track_start_s=track_start,trackStart=track_start,
         rows=rows,controller_hashes=hashes,controllerHash=hashes[-1],planned_steps=len(commands),
         planned_native_log=branch.power_observer.arrays(),handoff_tolerances=HANDOFF,
-        initial_gap_J=gap,whole_prefix_no_human=True,seconds=perf_counter()-started,
+        initial_gap_J=gap,whole_prefix_no_human=True,reference_config=asdict(reference_config),seconds=perf_counter()-started,
         scope='isolated original-model nominal prefix; independent mismatched predictor hard gate; no actual transitions')
     return dict(cert=certificate,program=built['program'],detail=detail),None
 
+
+
+def prepare_recovery(sim,base,manager,config,cache):
+    """Transactional whole-path search; rejected private trials cannot pay/move.
+
+    The legacy setting preserves the archived Stage 7 reference exactly. The
+    explicitly selected Stage 8 policy first captures orientation/posture C2,
+    then approaches slowly, with every trial independently replayed against the
+    unchanged original plant, actuator and hard prefix/successor gates.
+    """
+    policy=getattr(config,'recovery_policy','legacy')
+    if policy=='legacy':
+        return _prepare_recovery_candidate(sim,base,manager,config,cache,
+            RecoveryConfig(connector_duration_s=1.2,force_ramp_s=1.2))
+    elif policy=='verified_capture':
+        candidates=tuple(RecoveryConfig(connector_duration_s=1.2,force_ramp_s=1.2,
+            pose_capture_s=capture,approach_speed_scale=scale)
+            for capture,scale in ((.6,.4),(1.,.4),(1.,.2)))
+    else:
+        return None,dict(stage='recovery_policy',reason='unknown recovery policy '+str(policy))
+    trials=[]
+    for candidate_config in candidates:
+        result,failure=_prepare_recovery_candidate(sim,base,manager,config,cache,candidate_config)
+        trials.append(dict(reference_config=asdict(candidate_config),accepted=result is not None,
+                           first_failure=failure))
+        if result is not None:
+            result['detail']['candidate_trials']=trials
+            result['detail']['recovery_policy']=policy
+            return result,None
+    return None,dict(stage='recovery_candidate_search_exhausted',recovery_policy=policy,
+                     candidate_trials=trials,first_failure=trials[0]['first_failure'],
+                     reason='all fully isolated reference candidates rejected; actual state and accounts unchanged')
 
 def _rate_admission(cert,manager,config):
     """Conservative scalar envelope first, then exact hypothetical theta stream."""

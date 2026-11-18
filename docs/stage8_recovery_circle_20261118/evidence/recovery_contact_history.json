@@ -1,0 +1,376 @@
+{
+  "legacy": {
+    "reference_config": {
+      "connector_duration_s": 1.2,
+      "force_ramp_s": 1.2,
+      "approach_stop_s": 0.4,
+      "approach_timeout_s": 6.0,
+      "normal_blend_s": 0.1,
+      "pose_capture_s": 0.0,
+      "approach_speed_scale": 1.0
+    },
+    "creation_s": 29.274000000048765,
+    "first_recovery_step": {
+      "t_s": 29.274000000048765,
+      "status": "NormalApproach",
+      "clearance_m": 0.0013125186027861755,
+      "actual_x": [
+        0.5353727422170514,
+        -0.014789716204741827,
+        0.16031251860278617
+      ],
+      "actual_v": [
+        -6.978679574161601e-17,
+        -2.8642608039135884e-16,
+        1.5520824923641891e-16
+      ],
+      "actual_a": [
+        1.5903240971449379e-15,
+        5.941603416330594e-15,
+        -3.3477678932865917e-15
+      ],
+      "native_force_N": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_force_N": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_valid": true,
+      "predictor_valid": true,
+      "actual_previous_torque_Nm": [
+        2.699263477844282e-16,
+        -50.0147164047932,
+        -1.9339739797131656,
+        19.07549497994383,
+        -0.5109381822619057,
+        -0.03992321895465877,
+        2.7651517457258272e-17
+      ],
+      "requested_torque_Nm": [
+        21.408497666642884,
+        -29.063882305713122,
+        15.377035887698943,
+        32.23136170510109,
+        -0.6527567462116015,
+        -0.718053192430168,
+        0.00035199774758446254
+      ],
+      "realized_torque_Nm": [
+        0.30000000000000027,
+        -49.7147164047932,
+        -1.6839739797131656,
+        19.32549497994383,
+        -0.6527567462116015,
+        -0.18992321895465877,
+        0.00035199774758446254
+      ],
+      "requested_change_Nm": [
+        21.408497666642884,
+        20.950834099080076,
+        17.31100986741211,
+        13.155866725157257,
+        -0.14181856394969583,
+        -0.6781299734755092,
+        0.0003519977475844349
+      ],
+      "realized_change_Nm": [
+        0.3,
+        0.29999999999999716,
+        0.25,
+        0.25,
+        -0.14181856394969583,
+        -0.15,
+        0.0003519977475844349
+      ],
+      "processing_gap_Nm": [
+        -21.108497666642883,
+        -20.65083409908008,
+        -17.06100986741211,
+        -12.905866725157257,
+        0.0,
+        0.5281299734755092,
+        0.0
+      ],
+      "sample_snapshot_sha256": "ca7bc539a109edb36d547325320760f21236e93bbd15526d5c975d866f3782a9",
+      "reference_x": [
+        0.5353727422170514,
+        -0.014789716204741827,
+        0.16031251860278617
+      ],
+      "reference_v": [
+        -6.978679574161601e-17,
+        -2.8642608039135884e-16,
+        1.5520824923641891e-16
+      ],
+      "reference_a": [
+        1.5903240971449379e-15,
+        5.941603416330594e-15,
+        -3.3477678932865917e-15
+      ],
+      "force_state": {
+        "f_n": 1.509903313490213e-14,
+        "f_d": 0.0,
+        "f_cmd": 0.0,
+        "f_int": 0.0,
+        "w_pos": 1.0,
+        "w_blend": 1.0
+      },
+      "orientation_error": [
+        -0.020519895803411212,
+        0.020301400764489223,
+        -0.0002217451963056389
+      ],
+      "q_home_reference": [
+        0.0,
+        0.43,
+        0.0,
+        -1.51,
+        0.0,
+        1.2,
+        0.0
+      ],
+      "quat_reference": [
+        0.0007963267107331861,
+        2.1648366635146622e-20,
+        0.9999996829318342,
+        1.5167036301687888e-17
+      ],
+      "normal_reference": [
+        0.16031251860278617,
+        1.5520824923641891e-16,
+        -3.3477678932865917e-15
+      ]
+    },
+    "first_touch": {
+      "fast_time_s": 29.41100000004942,
+      "native_time_s": 29.411750000049423,
+      "native_index": 3,
+      "normal_velocity_m_s": -0.06792395973053172,
+      "measured_contact_force_N": 35.32460833472528,
+      "endpoint_force_N": 34.81078263428601,
+      "pre_fast_clearance_m": 4.273110293296668e-05,
+      "pre_fast_normal_velocity_m_s": -0.06922202225342504,
+      "normal_reference": [
+        0.16024592457782436,
+        -0.0013578198437609787,
+        -0.016889531250038017
+      ]
+    },
+    "first_failure": {
+      "time_s": 29.41100000004942,
+      "truth_reasons": [
+        "physical_prefix"
+      ],
+      "predictor_reasons": [
+        "physical_prefix"
+      ],
+      "snapshot_sha256": "23caf3769067840a1e50e871d06a7dc57a3a2995eb8c51d2656914dee9112c54",
+      "force_peak_N": 35.32460833472528,
+      "native_endpoint_force_peak_N": 35.32460833472528
+    },
+    "peak_force_N": 35.32460833472528,
+    "peak_endpoint_force_N": 35.32460833472528,
+    "max_processing_gap_Nm": 43.85194546751209,
+    "controller_source_unchanged": true,
+    "transaction_sha256_before": "7848eba0bb0d12153aaebd48f6ae5758c9c07be88ae7968fe64d1500edd6fab8",
+    "transaction_sha256_after": "7848eba0bb0d12153aaebd48f6ae5758c9c07be88ae7968fe64d1500edd6fab8",
+    "native_steps": 4796,
+    "scope": "private proposal with original native plant/queue/slew; rejected legacy step not dispatched"
+  },
+  "capture": {
+    "reference_config": {
+      "connector_duration_s": 1.2,
+      "force_ramp_s": 1.2,
+      "approach_stop_s": 0.4,
+      "approach_timeout_s": 6.0,
+      "normal_blend_s": 0.1,
+      "pose_capture_s": 0.6,
+      "approach_speed_scale": 0.4
+    },
+    "creation_s": 29.274000000048765,
+    "first_recovery_step": {
+      "t_s": 29.274000000048765,
+      "status": "NormalApproach",
+      "clearance_m": 0.0013125186027861755,
+      "actual_x": [
+        0.5353727422170514,
+        -0.014789716204741827,
+        0.16031251860278617
+      ],
+      "actual_v": [
+        -6.978679574161601e-17,
+        -2.8642608039135884e-16,
+        1.5520824923641891e-16
+      ],
+      "actual_a": [
+        1.5903240971449379e-15,
+        5.941603416330594e-15,
+        -3.3477678932865917e-15
+      ],
+      "native_force_N": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_force_N": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_valid": true,
+      "predictor_valid": true,
+      "actual_previous_torque_Nm": [
+        2.699263477844282e-16,
+        -50.0147164047932,
+        -1.9339739797131656,
+        19.07549497994383,
+        -0.5109381822619057,
+        -0.03992321895465877,
+        2.7651517457258272e-17
+      ],
+      "requested_torque_Nm": [
+        -4.452944668733901e-14,
+        -50.01471640479321,
+        -1.9339739797131996,
+        19.07549497994382,
+        -0.5109381822619058,
+        -0.039923218954658446,
+        2.7443748207787037e-17
+      ],
+      "realized_torque_Nm": [
+        -4.452944668733901e-14,
+        -50.01471640479321,
+        -1.9339739797131996,
+        19.07549497994382,
+        -0.5109381822619058,
+        -0.039923218954658446,
+        2.7443748207787037e-17
+      ],
+      "requested_change_Nm": [
+        -4.479937303512344e-14,
+        -1.4210854715202004e-14,
+        -3.397282455352979e-14,
+        -1.0658141036401503e-14,
+        -1.1102230246251565e-16,
+        3.2612801348363973e-16,
+        -2.0776924947123493e-19
+      ],
+      "realized_change_Nm": [
+        -4.479937303512344e-14,
+        -1.4210854715202004e-14,
+        -3.397282455352979e-14,
+        -1.0658141036401503e-14,
+        -1.1102230246251565e-16,
+        3.2612801348363973e-16,
+        -2.0776924947123493e-19
+      ],
+      "processing_gap_Nm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sample_snapshot_sha256": "ca7bc539a109edb36d547325320760f21236e93bbd15526d5c975d866f3782a9",
+      "reference_x": [
+        0.5353727422170514,
+        -0.014789716204741827,
+        0.16031251860278617
+      ],
+      "reference_v": [
+        -6.978679574161601e-17,
+        -2.8642608039135884e-16,
+        1.5520824923641891e-16
+      ],
+      "reference_a": [
+        1.5903240971449379e-15,
+        5.941603416330594e-15,
+        -3.3477678932865917e-15
+      ],
+      "force_state": {
+        "f_n": 1.509903313490213e-14,
+        "f_d": 0.0,
+        "f_cmd": 0.0,
+        "f_int": 0.0,
+        "w_pos": 1.0,
+        "w_blend": 1.0
+      },
+      "orientation_error": [
+        1.7819010349612334e-18,
+        0.0,
+        0.0
+      ],
+      "q_home_reference": [
+        0.04601971840331202,
+        0.5630004556152571,
+        -0.11438242240631327,
+        -1.7100608009208382,
+        0.1096263092434144,
+        0.8535795622838253,
+        -0.12175689113041704
+      ],
+      "quat_reference": [
+        0.010946588511345877,
+        -0.00010269872672364473,
+        0.9998874440088171,
+        0.010259676722404123
+      ],
+      "normal_reference": [
+        0.16031251860278617,
+        1.5520824923641891e-16,
+        -3.3477678932865917e-15
+      ]
+    },
+    "first_touch": {
+      "fast_time_s": 30.761000000055866,
+      "native_time_s": 30.761000000055866,
+      "native_index": 0,
+      "normal_velocity_m_s": -0.001960903925540167,
+      "measured_contact_force_N": 1.0185857652278039,
+      "endpoint_force_N": 1.0051266261335021,
+      "pre_fast_clearance_m": -8.912160955575066e-08,
+      "pre_fast_normal_velocity_m_s": -0.001998934181092554,
+      "normal_reference": [
+        0.158938518602772,
+        -0.002,
+        0.0
+      ]
+    },
+    "first_failure": null,
+    "peak_force_N": 1.0185857652278039,
+    "peak_endpoint_force_N": 1.0185353730553317,
+    "max_processing_gap_Nm": 0.6486592067411721,
+    "controller_source_unchanged": true,
+    "transaction_sha256_before": "7848eba0bb0d12153aaebd48f6ae5758c9c07be88ae7968fe64d1500edd6fab8",
+    "transaction_sha256_after": "7848eba0bb0d12153aaebd48f6ae5758c9c07be88ae7968fe64d1500edd6fab8",
+    "native_steps": 10996,
+    "scope": "private proposal with original native plant/queue/slew; rejected legacy step not dispatched"
+  },
+  "full_candidate_transaction": {
+    "prepared": true,
+    "first_failure": null,
+    "before_sha256": "7848eba0bb0d12153aaebd48f6ae5758c9c07be88ae7968fe64d1500edd6fab8",
+    "after_sha256": "7848eba0bb0d12153aaebd48f6ae5758c9c07be88ae7968fe64d1500edd6fab8",
+    "unchanged": true,
+    "selected_config": {
+      "connector_duration_s": 1.2,
+      "force_ramp_s": 1.2,
+      "approach_stop_s": 0.4,
+      "approach_timeout_s": 6.0,
+      "normal_blend_s": 0.1,
+      "pose_capture_s": 0.6,
+      "approach_speed_scale": 0.4
+    }
+  },
+  "seconds": 39.345786708872765
+}

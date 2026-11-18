@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "path": "kuka_table_sim/dual_supervisor.py",
+      "stage7_sha256": "60d0616a3353dee1a8d6f7b2b18981e64dd46700fa4bd9e330969a122d5da9f5",
+      "stage8_sha256": "60d0616a3353dee1a8d6f7b2b18981e64dd46700fa4bd9e330969a122d5da9f5",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/recovery_supervisor.py",
+      "stage7_sha256": "135fe118ab0193e1bbabc5be46c6842a1357cfe681d26636dff92401273eb8c4",
+      "stage8_sha256": "135fe118ab0193e1bbabc5be46c6842a1357cfe681d26636dff92401273eb8c4",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/dual_fast_step.py",
+      "stage7_sha256": "e2cd1c40c0161a6ef16277665312ca5e01aca23881f7971bd24ecb4d604ec833",
+      "stage8_sha256": "e2cd1c40c0161a6ef16277665312ca5e01aca23881f7971bd24ecb4d604ec833",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/dual_candidate_qp.py",
+      "stage7_sha256": "17439761ec3ac15b98eaba3db94e45514c20c1ec42bec5839feb0acd90df24d6",
+      "stage8_sha256": "17439761ec3ac15b98eaba3db94e45514c20c1ec42bec5839feb0acd90df24d6",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/human_activity.py",
+      "stage7_sha256": "95498499d45407fafa72fef528a3c54b3c0c7f5238e5cd55d5a96992e3631ea4",
+      "stage8_sha256": "95498499d45407fafa72fef528a3c54b3c0c7f5238e5cd55d5a96992e3631ea4",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/demo_qp.py",
+      "stage7_sha256": "ef5ca32f7bb2d30a9b7e0264b2a598285505224355e78f571f3cc1e2e4ffe47f",
+      "stage8_sha256": "ef5ca32f7bb2d30a9b7e0264b2a598285505224355e78f571f3cc1e2e4ffe47f",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/compliant_yield.py",
+      "stage7_sha256": "624362ba361defbe6910cd5ba4d453a99c2856d5de2dae2c251e8fb17e192f81",
+      "stage8_sha256": "624362ba361defbe6910cd5ba4d453a99c2856d5de2dae2c251e8fb17e192f81",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/common_brake.py",
+      "stage7_sha256": "182b854c99d9310968f9077acdfd820e7a41a1e0ed409a7b3abe3133530091a4",
+      "stage8_sha256": "182b854c99d9310968f9077acdfd820e7a41a1e0ed409a7b3abe3133530091a4",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/recovery_certificate.py",
+      "stage7_sha256": "767949fab739f7441f8003105d502f2c76c10ddfe021ba13ce88f92940224859",
+      "stage8_sha256": "767949fab739f7441f8003105d502f2c76c10ddfe021ba13ce88f92940224859",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/demo_supervision.py",
+      "stage7_sha256": "88ed8ea8468486d24a8936254fb848625731789c11f5eb37d4e30b1473427cde",
+      "stage8_sha256": "88ed8ea8468486d24a8936254fb848625731789c11f5eb37d4e30b1473427cde",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/paid_recovery.py",
+      "stage7_sha256": "e7dbdfc9d3ec04ae1e3436d015c7afc4509923acb769420213bfc199fdd58343",
+      "stage8_sha256": "e7dbdfc9d3ec04ae1e3436d015c7afc4509923acb769420213bfc199fdd58343",
+      "unchanged": true,
+      "exact_authorized_registration_only": true,
+      "allowed_change": null
+    },
+    {
+      "path": "kuka_table_sim/demo_runtime.py",
+      "stage7_sha256": "0f41a8f1f0c908ab5ba592f50758f23207a7bd61cba1a44ca4be0a4283d5cbde",
+      "stage8_sha256": "606c0fd491f9771b6ccba24af98f342fa3c6bd59cafea3ccd832683b8e6e3395",
+      "unchanged": false,
+      "exact_authorized_registration_only": true,
+      "allowed_change": "explicit reviewed CenteredCircularForceController registration only"
+    }
+  ]
+}

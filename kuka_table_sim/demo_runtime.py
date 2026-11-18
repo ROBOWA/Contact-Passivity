@@ -38,6 +38,7 @@ from .scene import ArmIndex
 from .selective_ports import TaskModel
 from .spring_hand import SmoothHandAnchor,QuinticAnchor
 from .demo_hands import CompositeHand
+from .stage8_circle import CenteredCircularForceController
 
 
 class BatchRejected(ValueError):
@@ -72,7 +73,7 @@ class RuntimeContactLedger(DualLedgerObserver):
         super().pre(sim,t)
 
 
-_CONTROLLERS=(CircularForceController,RecoverCircularForceController,
+_CONTROLLERS=(CircularForceController,RecoverCircularForceController,CenteredCircularForceController,
               ForceApproachController,HoldingController,FixedYieldController)
 _SAFE_MODULES={'kuka_table_sim.force_control','kuka_table_sim.circular_reference',
     'kuka_table_sim.recover_reference','kuka_table_sim.trajectories',
@@ -80,7 +81,7 @@ _SAFE_MODULES={'kuka_table_sim.force_control','kuka_table_sim.circular_reference
     'kuka_table_sim.compliant_yield'}
 _SAFE_GRAPH_TYPES=frozenset(value for name in _SAFE_MODULES
     for value in vars(importlib.import_module(name)).values()
-    if isinstance(value,type) and value.__module__==name)
+    if isinstance(value,type) and value.__module__==name) | {CenteredCircularForceController}
 
 
 def _json_hash(value):

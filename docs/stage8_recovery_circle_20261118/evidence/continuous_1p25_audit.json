@@ -1,0 +1,1762 @@
+{
+  "schema": "stage8-saved-evidence-v1",
+  "passed": false,
+  "checks": {
+    "runner_passed": false,
+    "complete_uninterrupted_run": false,
+    "actual_native_fast_alignment": true,
+    "both_zero_floors_observed": true,
+    "ledger_closure": true,
+    "E_raw_guard_directly_from_Track": true,
+    "E_raw_guard_before_solver_fallback": true,
+    "weak_no_meaningful_correction": true,
+    "medium_corrected_but_Track": true,
+    "strong_corrected_then_H_guard": false,
+    "paid_recovery_and_Track_rejoin": true,
+    "no_transfer_in_contact": true,
+    "no_transfer_outside_ordinary_Yield": true,
+    "no_post_latch_transfer": true,
+    "no_post_latch_restart": true,
+    "permanent_terminal_latch": true,
+    "same_fixed_policy": true,
+    "both_Yield_positive_power_within_existing_tolerance": true,
+    "both_Yield_compliance_counterfactuals": true,
+    "no_in_run_account_assignments": true,
+    "zero_unverified_credits": true,
+    "E_raw_guard_crossed": true,
+    "E_guard_packet_matches_latest_row": true,
+    "observed_native_physical_margins": true,
+    "read_only_native_geometry_recomputed": true,
+    "observed_native_tool_margins": true,
+    "source_prefix_and_joint_successor_gate_recorded": true,
+    "E_guard_same_time_banks_match": true,
+    "E_guard_raw_reserve_and_margin_match": true,
+    "actual_QP_activations_initialize_both_raw": true,
+    "normal_shaping_once_per_tick_within_gamma": true,
+    "no_shaping_or_QP_activation_on_guard_or_nonQP_tick": true,
+    "no_activation_reset_inside_QP_modes": true,
+    "Recover_to_Track_retains_filter": true,
+    "inactive_reported_slack_exact_zero": true,
+    "inactive_mask_uses_structured_current_branch": true,
+    "active_zero_power_rows_retained": true,
+    "sampled_QP_records_have_activity_metadata": true,
+    "active_QP_ticks_have_shaping_log": true,
+    "only_authorized_scenario_parameters_changed": true,
+    "independent_core_semantics_audit_current": true,
+    "executed_control_sources_match_current": true,
+    "enlarged_radius": true,
+    "unchanged_linear_reference_speed": true,
+    "original_center_preserved": true,
+    "finite_whole_tool_footprint_inside_table": true,
+    "original_configured_budgets": true,
+    "explicit_verified_recovery_policy": true,
+    "onset_phase_equivalence_within_one_fast_tick": true,
+    "actual_onset_tick_phase_equivalence": true,
+    "no_unexpected_candidate_failure_dispatch": false,
+    "original_push_gains_and_durations": true,
+    "complete_phase_alignment_metadata": true
+  },
+  "first_failed_check": "runner_passed",
+  "legacy_frozen_equality_gates": {
+    "initial_and_config_unchanged": false,
+    "frozen_main_runner_AST_unchanged": false
+  },
+  "unexpected_config_changes": {},
+  "native": {
+    "schema": "stage6-saved-evidence-v1",
+    "scope": "Read-only finite native-sample evidence; no new simulation, original-plant replay or formal intersample/robust/realtime certificate.",
+    "accepted_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired",
+    "run_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2",
+    "checks": {
+      "runner_passed": false,
+      "complete_uninterrupted_run": false,
+      "initial_and_config_unchanged": false,
+      "actual_native_fast_alignment": true,
+      "both_zero_floors_observed": true,
+      "ledger_closure": true,
+      "E_raw_guard_directly_from_Track": true,
+      "E_raw_guard_before_solver_fallback": true,
+      "weak_no_meaningful_correction": true,
+      "medium_corrected_but_Track": true,
+      "strong_corrected_then_H_guard": false,
+      "paid_recovery_and_Track_rejoin": true,
+      "no_transfer_in_contact": true,
+      "no_transfer_outside_ordinary_Yield": true,
+      "no_post_latch_transfer": true,
+      "no_post_latch_restart": true,
+      "permanent_terminal_latch": true,
+      "same_fixed_policy": true,
+      "both_Yield_positive_power_within_existing_tolerance": true,
+      "both_Yield_compliance_counterfactuals": true,
+      "no_in_run_account_assignments": true,
+      "zero_unverified_credits": true,
+      "E_raw_guard_crossed": true,
+      "E_guard_packet_matches_latest_row": true,
+      "observed_native_physical_margins": true,
+      "read_only_native_geometry_recomputed": true,
+      "observed_native_tool_margins": true,
+      "source_prefix_and_joint_successor_gate_recorded": true,
+      "E_guard_same_time_banks_match": true,
+      "E_guard_raw_reserve_and_margin_match": true,
+      "frozen_main_runner_AST_unchanged": false
+    },
+    "passed_all_stage6_demo_gates": false,
+    "first_failed_check": "runner_passed",
+    "runner_first_failure": null,
+    "initial_and_configuration": {
+      "physical_controller_previous_signature_equal": false,
+      "energy_array_equal": true,
+      "config_json_equal": false,
+      "config_parameters_equal": false,
+      "initial_archive_hash_equal": false,
+      "all_initial_npz_arrays_equal": false,
+      "runner_source_AST_equal": false,
+      "runner_source_bytes_equal": false
+    },
+    "comparison": {
+      "array_count": 50,
+      "arrays": [
+        {
+          "array": "B_H",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 48001,
+          "first_difference_time_s": 24.698250000026917
+        },
+        {
+          "array": "B_H_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 48002,
+          "first_difference_time_s": 24.698500000026918
+        },
+        {
+          "array": "D_R_viscous",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "D_T_lower",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "D_T_unknown",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "E_c",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "E_c_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 1,
+          "first_difference_time_s": 12.698249999993081
+        },
+        {
+          "array": "P_a",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "P_constraint",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "P_other_constraint",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "P_passive",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "P_task",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "P_task_predicted",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "S_T_unknown",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "S_robot_end",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "S_robot_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "U_g_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "b_E",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "c_R",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "c_T",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "ctrl",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            180124,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "dynamic_power_residual",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "human_force",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            180124,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 48001,
+          "first_difference_time_s": 24.698250000026917
+        },
+        {
+          "array": "human_generalized_power",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 48001,
+          "first_difference_time_s": 24.698250000026917
+        },
+        {
+          "array": "human_point",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            180124,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "human_velocity",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            180124,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "jacobian_mapping_error",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 48003,
+          "first_difference_time_s": 24.69875000002692
+        },
+        {
+          "array": "kinetic_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "ledger_error",
+          "accepted_shape": [
+            215284,
+            2
+          ],
+          "run_shape": [
+            180124,
+            2
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 1,
+          "first_difference_time_s": 12.698249999993081
+        },
+        {
+          "array": "n_unexpected",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "p_H",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 48001,
+          "first_difference_time_s": 24.698250000026917
+        },
+        {
+          "array": "passive_channel_error",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "phase",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "string values (storage width ignored)",
+          "first_difference_index": 68524,
+          "first_difference_time_s": 29.829000000051415
+        },
+        {
+          "array": "power_identity_error",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 48001,
+          "first_difference_time_s": 24.698250000026917
+        },
+        {
+          "array": "q",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            180124,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "qvel",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            180124,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "robot_balance_residual",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "spill_E_J",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 2050,
+          "first_difference_time_s": 13.210499999991887
+        },
+        {
+          "array": "spill_H_J",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "strokes",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "t",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "t_end",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            180124
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "task_angular_velocity",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            180124,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "task_force",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            180124,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "task_force_predicted",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            180124,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "task_moment",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            180124,
+            3
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 180124,
+          "first_difference_time_s": 57.0310000001813
+        },
+        {
+          "array": "task_point",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            180124,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "task_velocity",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            180124,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "tau_a",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            180124,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        },
+        {
+          "array": "tau_requested",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            180124,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 0,
+          "first_difference_time_s": 12.697999999993081
+        }
+      ],
+      "all_arrays_byte_identical": false,
+      "all_arrays_value_or_numeric_bit_identical": false,
+      "common_native_samples": 180124,
+      "all_array_bitwise_prefix_rows": 0,
+      "prefix_comparison": "numeric bits and string values; incidental Unicode storage-width change is not physical divergence",
+      "first_any_difference_index": 0,
+      "first_any_difference_time_s": 12.697999999993081,
+      "first_physical_channel_difference_index": 0,
+      "first_physical_channel_difference_time_s": 12.697999999993081,
+      "actuator_torque": {
+        "array": "tau_a",
+        "accepted_shape": [
+          215284,
+          7
+        ],
+        "run_shape": [
+          180124,
+          7
+        ],
+        "common_prefix_bytes_equal": false,
+        "all_bytes_equal": false,
+        "comparison": "numeric bytes",
+        "first_difference_index": 0,
+        "first_difference_time_s": 12.697999999993081
+      },
+      "interpretation": "Stage8 intentionally starts from a separately controlled enlarged-circle state; initial physical divergence is expected, and is not attributed to the solver."
+    },
+    "E_raw_guard": {
+      "event": {
+        "event_id": "continuous-175313",
+        "kind": "controller_guard_terminal_latch",
+        "time": 55.14800000017231,
+        "mode": "Brake",
+        "terminal_latched": true,
+        "both_near": false,
+        "theta_sw_J": [
+          0.11651327246349329,
+          0.00115
+        ],
+        "actual_balances_J": [
+          0.11651050565764831,
+          0.0055
+        ]
+      },
+      "tick": {
+        "index": 10,
+        "block_offset": 0,
+        "t_s": 55.14800000017231,
+        "mode": "Brake",
+        "policy_mode": "certified",
+        "scheduled_phase": "Delay",
+        "raw_theta_J": [
+          0.11651327246349329,
+          0.00115
+        ],
+        "theta_qp_J": [
+          0.11651327246349329,
+          0.00115
+        ],
+        "reserves_J": [
+          0.10151327246349329,
+          0.0
+        ],
+        "reserve_order": 4244,
+        "reserve_age_s": 0.010000000000047748,
+        "guard": "controller",
+        "terminal_latched": true,
+        "qp_allowed": false,
+        "actual_balances_J": [
+          0.11651050565764831,
+          0.0055
+        ],
+        "failure": null,
+        "first_tick_reused": true,
+        "qp_activation": false,
+        "shaping_update": "suspended",
+        "phase": 34.5164690456042,
+        "qp_delta_peak_Nm": 0.0,
+        "qp_status": "not_run",
+        "reference_x": null,
+        "force_target_N": null
+      },
+      "previous_actual_tick_mode": "Track",
+      "directly_from_Track": true,
+      "latest_received_packet": {
+        "event_id": "continuous-175278",
+        "kind": "reserve_received",
+        "time": 55.14000000017227,
+        "mode": "Track",
+        "terminal_latched": false,
+        "order": 4244,
+        "sampled_at": 55.13800000017226,
+        "sent_at": 55.13800000017226,
+        "available_at": 55.140000000172265,
+        "age_s": 0.0020000000000095497,
+        "theta_sw_J": [
+          0.11651327246349329,
+          0.00115
+        ],
+        "trajectory_id": "accepted-successor"
+      },
+      "scheduled_not_yet_available_packets": [
+        {
+          "event_id": "continuous-175311",
+          "kind": "reserve_scheduled",
+          "time": 55.14800000017231,
+          "mode": "Track",
+          "terminal_latched": false,
+          "order": 4245,
+          "sampled_at": 55.14800000017231,
+          "sent_at": 55.14800000017231,
+          "available_at": 55.15100000017231
+        }
+      ],
+      "committed_block": {
+        "start_s": 55.14800000017231,
+        "steps": 100,
+        "runtime": {
+          "prepare": 0.04232620890252292,
+          "private_native": 0.10254679201170802,
+          "commit_total": 0.16057875007390976
+        }
+      },
+      "pending_command_flag": false,
+      "scheduled_phase": "Delay",
+      "original_initial_held_delay_steps": 1,
+      "next_realized_fast_torques_Nm": [
+        [
+          0.014906560731343554,
+          -41.264771683944936,
+          0.20612925061037157,
+          16.41029997122696,
+          -1.2343665398837604,
+          0.2079553896914404,
+          0.0017870612551011966
+        ],
+        [
+          0.01490656073134522,
+          -41.26477168394494,
+          0.20612925061037202,
+          16.41029997122696,
+          -1.2343665398837604,
+          0.2079553896914404,
+          0.0017870612551011988
+        ],
+        [
+          -0.010567027470627322,
+          -41.3491822441084,
+          0.12304351491016119,
+          16.369309109830905,
+          -1.230317836199734,
+          0.20986635678772073,
+          0.0015486188016889462
+        ],
+        [
+          -0.029648329433293652,
+          -41.43471832884677,
+          0.04819175566651168,
+          16.33131696302734,
+          -1.2235392252861423,
+          0.21132681734159312,
+          0.0013158182131244903
+        ],
+        [
+          -0.04239940847151291,
+          -41.520579538328334,
+          -0.018500892557806736,
+          16.29584428705247,
+          -1.2140606941647794,
+          0.21234719988264722,
+          0.001088630978496211
+        ]
+      ],
+      "full_requested_actuator_queue_snapshot": null,
+      "queue_scope": "Full requested queue not independently journaled; tick pending/block fields, realized commands and prefix-verification record retained.",
+      "independently_recorded_same_time_balances_J": [
+        0.11651050565764831,
+        0.0055
+      ],
+      "recorded_balance_max_error_J": 0.0,
+      "E_balance_minus_raw_threshold_J": -2.7668058449753508e-06,
+      "E_balance_minus_shaped_threshold_J": -2.7668058449753508e-06,
+      "raw_threshold_minus_R_eta_J": [
+        0.0,
+        0.0
+      ],
+      "solver_failure_fallbacks_before_guard": [],
+      "guard_before_any_solver_failure_fallback": true
+    },
+    "episodes": {
+      "weak": {
+        "summary": {
+          "start_s": 27.699000000041245,
+          "end_s": 28.299000000041243,
+          "correction_steps": 0,
+          "peak_correction_Nm": 0.0,
+          "modes": [
+            "Track"
+          ],
+          "corrected_duration_s": 0.0
+        },
+        "observed_tick_count": 600,
+        "observed_modes": [
+          "Track"
+        ],
+        "observed_corrected_steps": 0,
+        "observed_peak_correction_Nm": 0.0
+      },
+      "medium": {
+        "summary": {
+          "start_s": 28.69900000004602,
+          "end_s": 29.299000000046018,
+          "correction_steps": 473,
+          "peak_correction_Nm": 0.3731201576053508,
+          "modes": [
+            "Track"
+          ],
+          "corrected_duration_s": 0.47300000000000003
+        },
+        "observed_tick_count": 600,
+        "observed_modes": [
+          "Track"
+        ],
+        "observed_corrected_steps": 473,
+        "observed_peak_correction_Nm": 0.3731201576053508
+      },
+      "strong": {
+        "summary": {
+          "start_s": 29.699000000050795,
+          "end_s": 30.999000000050795,
+          "correction_steps": 114,
+          "peak_correction_Nm": 0.3797288215562986,
+          "modes": [
+            "Brake",
+            "Track",
+            "Yield"
+          ],
+          "corrected_duration_s": 0.114
+        },
+        "observed_tick_count": 1300,
+        "observed_modes": [
+          "Brake",
+          "Track",
+          "Yield"
+        ],
+        "observed_corrected_steps": 114,
+        "observed_peak_correction_Nm": 0.3797288215562986
+      }
+    },
+    "strong_pre_H_guard_corrected_steps": 0,
+    "ledger": {
+      "minimum_balances_J": [
+        0.020580413152323507,
+        0.0016125666408475328
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        0.020580413152323507,
+        0.005839729887499754
+      ],
+      "ledger_closure_max_J": 1.509903313490213e-13,
+      "independent_fixed_substep_work_jump_closure_J": [
+        -1.1235457009206584e-13,
+        -2.883977778811442e-17
+      ],
+      "signed_human_work_J": 0.0009350682788020676,
+      "actual_actuator_work_J": 1.5328824418834233,
+      "paid_transfer_J": 0.0025747981663018513,
+      "paid_jump_max_sum_error_J": 2.220446049250313e-16,
+      "transfer_count": 86,
+      "transfer_in_contact_count": 0,
+      "transfer_nonordinary_Yield_count": 0
+    },
+    "physical": {
+      "native_sampling": "actual recorded native pre-integration channels; endpoint/intersample bounds are not reconstructed here",
+      "Fn_range_N": [
+        0.0,
+        10.305033677607446
+      ],
+      "force_upper_margin_N": 4.694966322392554,
+      "Track_force_lower_margin_N": 0.1580328538644853,
+      "actual_torque_peak_utilization": 0.15790270355390998,
+      "actual_torque_min_margin_Nm": 38.185549912035626,
+      "actual_slew_peak_Nm_s": 300.00000000000006,
+      "actual_slew_peak_utilization": 1.0000000000000002,
+      "actual_slew_min_margin_Nm_s": -5.684341886080802e-14,
+      "joint_position_min_margin_rad": 0.2898837859972099,
+      "joint_speed_max_rad_s": 0.3210345506167535,
+      "joint_speed_min_margin_rad_s": 1.6789654493832464,
+      "unexpected_native_samples": 0,
+      "independent_human_power_identity_error_max_W": 2.6020852139652106e-18,
+      "zero_dissipation_credits": true,
+      "geometry_source": "read-only FK/Jacobian of actual logged q/qvel, no dynamics/integration",
+      "tool_workspace_min_margin_m": 0.01377673876248589,
+      "tool_speed_peak_m_s": 0.035133201590048575,
+      "tool_speed_margin_m_s": 0.16486679840995144
+    },
+    "Yield": {
+      "Yield": {
+        "native_samples": 13080,
+        "max_positive_pH_W": 1.7779864281609954e-11,
+        "positive_human_work_J": 7.066364427992518e-14,
+        "signed_human_work_J": -0.001304029984793819,
+        "recorded_phase_range_rad": 0.0,
+        "QP_allowed_ticks": 0,
+        "fixed_policy_entry_events": [
+          {
+            "event_id": "continuous-072355",
+            "kind": "strict_fixed_yield_entry",
+            "time": 29.919000000051845,
+            "mode": "Yield",
+            "terminal_latched": false,
+            "policy_id": "fixed-compliant-yield-v1",
+            "tested_horizon_s": 2.5,
+            "max_positive_p_H_W": 1.7779864281609954e-11,
+            "destination": "Yield"
+          }
+        ],
+        "compliance_counterfactual": {
+          "verified": true,
+          "actual_strict_yield_coverage_verified": true,
+          "scope": "same-entry fixed-piY input/deflection counterfactual; not active-budget benefit or backup admission",
+          "horizon_s": 2.5,
+          "native_samples": 10000,
+          "native_step_s": 0.00025,
+          "entry_time_s": 29.919000000051845,
+          "entry_snapshot_sha256": "06fbed63b5f203dec026e063a2cd0b6c20164f8d989590f2406e4fe1a2e3dc5e",
+          "removed_secondary_episode_count": 1,
+          "actual_deflection_peak_m": 0.002537613747251487,
+          "without_secondary_deflection_peak_m": 0.002537758428407395,
+          "actual_minus_without_secondary_peak_m": 0.0012159987014624966,
+          "actual_minus_without_secondary_final_sample_m": 0.0012159987014624966,
+          "displacement_sampling": "raw native pre-integration material points; no filtering/interpolation",
+          "actual_max_positive_p_H_W": 1.7779864281609954e-11,
+          "actual_positive_human_work_J": 7.06636442799252e-14,
+          "counterfactual_valid_within_tested_limits": true,
+          "counterfactual_max_positive_p_H_W": 0.0,
+          "counterfactual_positive_human_work_J": 0.0,
+          "counterfactual_minimum_E_c_J": 2.659548649899969,
+          "counterfactual_minimum_B_H_J": 0.0016211718489043472,
+          "counterfactual_checks": {
+            "joint_position": true,
+            "joint_speed": true,
+            "tool_workspace": true,
+            "contact_force": true,
+            "no_unexpected_contacts": true,
+            "torque_magnitude": true,
+            "torque_slew": true,
+            "nonnegative_balances": true
+          },
+          "actual_state_modified": false,
+          "actual_minimum_E_c_J": 2.571892011052767,
+          "actual_minimum_B_H_J": 0.0016211718489043472
+        },
+        "scope": "actual native pointwise samples and same-entry counterfactual; not indefinite/arbitrary-direction certification"
+      },
+      "TerminalYield": {
+        "native_samples": 10000,
+        "max_positive_pH_W": 0.0,
+        "positive_human_work_J": 0.0,
+        "signed_human_work_J": -0.00033972988749976556,
+        "recorded_phase_range_rad": 0.0,
+        "QP_allowed_ticks": 0,
+        "fixed_policy_entry_events": [
+          {
+            "event_id": "continuous-175578",
+            "kind": "strict_fixed_yield_entry",
+            "time": 55.2290000001727,
+            "mode": "TerminalYield",
+            "terminal_latched": true,
+            "policy_id": "fixed-compliant-yield-v1",
+            "tested_horizon_s": 2.5,
+            "max_positive_p_H_W": 0.0,
+            "destination": "TerminalYield"
+          }
+        ],
+        "compliance_counterfactual": {
+          "verified": true,
+          "actual_strict_yield_coverage_verified": true,
+          "scope": "same-entry fixed-piY input/deflection counterfactual; not active-budget benefit or backup admission",
+          "horizon_s": 2.5,
+          "native_samples": 10000,
+          "native_step_s": 0.00025,
+          "entry_time_s": 55.2290000001727,
+          "entry_snapshot_sha256": "2c87b4411ebd84b1fee057297900f4ea39b0d42bf5cfe45c959d61ec81aa0bb3",
+          "removed_secondary_episode_count": 1,
+          "actual_deflection_peak_m": 0.001658708456268118,
+          "without_secondary_deflection_peak_m": 0.0005935561411133025,
+          "actual_minus_without_secondary_peak_m": 0.0011849674776792866,
+          "actual_minus_without_secondary_final_sample_m": 0.0011849674776792866,
+          "displacement_sampling": "raw native pre-integration material points; no filtering/interpolation",
+          "actual_max_positive_p_H_W": 0.0,
+          "actual_positive_human_work_J": 0.0,
+          "counterfactual_valid_within_tested_limits": true,
+          "counterfactual_max_positive_p_H_W": 0.0,
+          "counterfactual_positive_human_work_J": 0.0,
+          "counterfactual_minimum_E_c_J": 1.1062061788243192,
+          "counterfactual_minimum_B_H_J": 0.0055,
+          "counterfactual_checks": {
+            "joint_position": true,
+            "joint_speed": true,
+            "tool_workspace": true,
+            "contact_force": true,
+            "no_unexpected_contacts": true,
+            "torque_magnitude": true,
+            "torque_slew": true,
+            "nonnegative_balances": true
+          },
+          "actual_state_modified": false,
+          "actual_minimum_E_c_J": 1.0205804131523235,
+          "actual_minimum_B_H_J": 0.0055
+        },
+        "scope": "actual native pointwise samples and same-entry counterfactual; not indefinite/arbitrary-direction certification"
+      }
+    },
+    "numerical_QP": {
+      "unique_committed_QP_records": 35833,
+      "status_counts": {
+        "solved_nominal": 35200,
+        "solved": 633
+      },
+      "attempt_status_counts": {
+        "solved": 633,
+        "level2_solver_failure": 3
+      },
+      "numerical_recovery_count": 1,
+      "repaired_nodes": [
+        {
+          "t_s": 55.147000000172305,
+          "block_start_s": 55.138,
+          "final_status": "solved",
+          "attempt_count": 3,
+          "repair_status": "solved",
+          "repair_iterations": 2,
+          "repair_timings_s": {
+            "level1": 0.0013503751251846552,
+            "level2": 0.006690583191812038,
+            "postcheck": 1.650000922381878e-05,
+            "total": 0.00841391715221107
+          },
+          "all_attempt_timings_s": {
+            "level1": 0.003893500193953514,
+            "level2": 0.618488249136135,
+            "postcheck": 1.650000922381878e-05,
+            "total": 0.6236317502334714
+          },
+          "tracking_J": 3.9908381316706615e-05,
+          "level1_optimum": 0.023994851562705522,
+          "level1_lower_bound": 0.02399485156270553,
+          "weighted_slack": 0.023994861562707744,
+          "slack_cost_budget": 0.023994861562705524,
+          "slack_budget_error": 2.220446049250313e-15,
+          "max_hard_violation": 0.0,
+          "max_soft_violation": 0.0,
+          "max_torque_violation_Nm": 2.7358937715046684e-17,
+          "kkt_stationarity_inf": 2.669739429528306e-15,
+          "kkt_complementarity_inf": 2.6950893549475186e-14,
+          "normalized_duality_gap": 4.109126233720062e-17,
+          "optimality_tolerance": 1e-08
+        }
+      ],
+      "repair_total_wall_s": 0.00841391715221107,
+      "repair_max_wall_s": 0.00841391715221107,
+      "deduplication": "same canonical QP record at same committed block start counted once; different blocks/states retained",
+      "scope": "committed tick records only; rejected whole-proposal planning is separately retained in attempts.json and block planning wall times"
+    },
+    "actual_solver_failure_fallback_events": [],
+    "actual_rejected_proposals": [
+      {
+        "time_s": 29.83800000005146,
+        "reason": "proposal_rejected_stored_fallback",
+        "detail": {
+          "stage": "pre_continued_push_brake",
+          "first_failure": {
+            "kind": "brake_handoff_not_stopped",
+            "phase": "Brake",
+            "time_s": 29.929000000051893,
+            "joint_speed_max_rad_s": 0.04816144906477871
+          }
+        }
+      }
+    ],
+    "performance": {
+      "runner_wall_seconds": 834.1295977910049,
+      "committed_block_planning_s": 182.8876847459469,
+      "committed_tail_planning_s": 355.51944450638257,
+      "block_count": 300,
+      "timing_scope": "offline measured durations; no external deadline"
+    },
+    "artifacts": {
+      "config.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2/config.json",
+        "bytes": 1422,
+        "sha256": "ee2f445fcb0d422292cb146c14c9e6c6880831735421f7f9af4a9a550af12cc4"
+      },
+      "initial.npz": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2/initial.npz",
+        "bytes": 5507,
+        "sha256": "529ec4cce248113f23220896f921811f26a2a9c6345cd96a9da877fa886b2b5f"
+      },
+      "physical_log.npz": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2/physical_log.npz",
+        "bytes": 60536614,
+        "sha256": "b49b62b23ad8bcbc35288001d4a9a481e380c8222a370731c595a7fddd3e08be"
+      },
+      "summary.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2/summary.json",
+        "bytes": 6410,
+        "sha256": "c7da231f1fe0965c28b7a4658f484854802e6427ebb7e7e30285c1bf1563f59b"
+      },
+      "ticks.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2/ticks.json",
+        "bytes": 164702077,
+        "sha256": "a4142195d6dba9039e4daa911e4ec64d2b3ec531a533b5a908f0a122c3146293"
+      },
+      "events.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2/events.json",
+        "bytes": 52995341,
+        "sha256": "503e94feec825abee1961f90633833d21f84f746d91f9c8c03d25a22da5f2c5f"
+      },
+      "transfers.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2/transfers.json",
+        "bytes": 26595,
+        "sha256": "a6a9444c18fd6dad029a8d89be36fb7211b583bb9a9eb880db83fe42229269f6"
+      }
+    },
+    "known_input_scope": "Original force gains, material point and pulse templates; equivalent nominal phase onsets and actual-geometry anchor recomputation. Geometry/recovery changes are authorized; force arrays need not match Stage6."
+  },
+  "stage7_conformance": {
+    "checks": {
+      "actual_QP_activations_initialize_both_raw": true,
+      "normal_shaping_once_per_tick_within_gamma": true,
+      "no_shaping_or_QP_activation_on_guard_or_nonQP_tick": true,
+      "no_activation_reset_inside_QP_modes": true,
+      "Recover_to_Track_retains_filter": true,
+      "inactive_reported_slack_exact_zero": true,
+      "inactive_mask_uses_structured_current_branch": true,
+      "active_zero_power_rows_retained": true,
+      "sampled_QP_records_have_activity_metadata": true,
+      "active_QP_ticks_have_shaping_log": true
+    },
+    "violations": [],
+    "first_violation": null,
+    "activation_ticks": 2,
+    "normal_limiter_ticks": 39097,
+    "legal_QP_update_before_same_tick_dispatch_transition": [
+      {
+        "time_s": 29.83800000005146,
+        "dispatch_mode": "Brake",
+        "cause": [
+          "candidate_failure"
+        ],
+        "scope": "shaping and QP were permitted before a later same-tick failure/dispatch transition; not an online QP in Brake"
+      }
+    ],
+    "shaping_events": 39100,
+    "QP_model_records": 35833,
+    "inactive_model_records": 34494,
+    "active_zero_physical_power_model_records": 3,
+    "accelerated_zero_QP_ticks_without_full_model_record": 3266,
+    "accelerated_scope": "Reference/prefix generators may store solved_nominal/zero-slack records without full soft-model dictionaries; their exact activity implementation is covered by focused tests and source audit, not invented from zero logged force here.",
+    "observation_coverage": {
+      "activation_observed": true,
+      "inactive_port_observed": true,
+      "active_zero_power_observed": true,
+      "Recover_to_Track_handoff_observed": true
+    },
+    "Recover_to_Track_handoffs": [
+      {
+        "time_s": 36.28900000008226,
+        "activation": false,
+        "shaping_update": "limiter"
+      }
+    ],
+    "pending_QP_scope": "QP dictionaries on pending Brake ticks were planned in earlier QP-active blocks; qp_allowed/activation controls actual-time online permission."
+  },
+  "footprint": {
+    "minimum_margin_m": 0.11485368112576225,
+    "limiting_native_index": 30966,
+    "sample_count": 180124,
+    "geometry": "all physical sphere/cylinder/capsule tool geoms and both visual mesh convex hulls projected onto four actual oriented table edge halfplanes",
+    "scope": "saved native poses; not a continuous intersample bound"
+  },
+  "onset_phase_alignment": [
+    {
+      "name": "weak",
+      "time_s": 27.699000000041245,
+      "old_equivalent_reference_phase_rad": 15.492240572394428,
+      "new_reference_phase_rad": 15.4926594514555,
+      "error_rad": 0.00041887906107263007,
+      "ramp_s": 0.1,
+      "hold_s": 0.4,
+      "K": 4.0,
+      "D": 0.5,
+      "actual_tick_reference_phase_rad": 15.493497209496457,
+      "old_equivalent_tick_phase_rad": 15.493287769945624,
+      "actual_tick_error_rad": 0.00020943955083296828
+    },
+    {
+      "name": "medium",
+      "time_s": 28.69900000004602,
+      "old_equivalent_reference_phase_rad": 16.329998613351705,
+      "new_reference_phase_rad": 16.330417492416778,
+      "error_rad": 0.00041887906507298567,
+      "ramp_s": 0.1,
+      "hold_s": 0.4,
+      "K": 24.0,
+      "D": 3.0,
+      "actual_tick_reference_phase_rad": 16.331255250457733,
+      "old_equivalent_tick_phase_rad": 16.331045810902904,
+      "actual_tick_error_rad": 0.00020943955482977117
+    },
+    {
+      "name": "strong",
+      "time_s": 29.699000000050795,
+      "old_equivalent_reference_phase_rad": 17.16775665430898,
+      "new_reference_phase_rad": 17.168175533378058,
+      "error_rad": 0.000418879069076894,
+      "ramp_s": 0.25,
+      "hold_s": 0.8,
+      "K": 40.0,
+      "D": 5.0,
+      "actual_tick_reference_phase_rad": 17.169013291419013,
+      "old_equivalent_tick_phase_rad": 17.16880385186018,
+      "actual_tick_error_rad": 0.00020943955883367948
+    }
+  ],
+  "semantic_source_preservation": {
+    "passed": true,
+    "files": [
+      {
+        "path": "kuka_table_sim/dual_supervisor.py",
+        "stage7_sha256": "60d0616a3353dee1a8d6f7b2b18981e64dd46700fa4bd9e330969a122d5da9f5",
+        "stage8_sha256": "60d0616a3353dee1a8d6f7b2b18981e64dd46700fa4bd9e330969a122d5da9f5",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/recovery_supervisor.py",
+        "stage7_sha256": "135fe118ab0193e1bbabc5be46c6842a1357cfe681d26636dff92401273eb8c4",
+        "stage8_sha256": "135fe118ab0193e1bbabc5be46c6842a1357cfe681d26636dff92401273eb8c4",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/dual_fast_step.py",
+        "stage7_sha256": "e2cd1c40c0161a6ef16277665312ca5e01aca23881f7971bd24ecb4d604ec833",
+        "stage8_sha256": "e2cd1c40c0161a6ef16277665312ca5e01aca23881f7971bd24ecb4d604ec833",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/dual_candidate_qp.py",
+        "stage7_sha256": "17439761ec3ac15b98eaba3db94e45514c20c1ec42bec5839feb0acd90df24d6",
+        "stage8_sha256": "17439761ec3ac15b98eaba3db94e45514c20c1ec42bec5839feb0acd90df24d6",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/human_activity.py",
+        "stage7_sha256": "95498499d45407fafa72fef528a3c54b3c0c7f5238e5cd55d5a96992e3631ea4",
+        "stage8_sha256": "95498499d45407fafa72fef528a3c54b3c0c7f5238e5cd55d5a96992e3631ea4",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/demo_qp.py",
+        "stage7_sha256": "ef5ca32f7bb2d30a9b7e0264b2a598285505224355e78f571f3cc1e2e4ffe47f",
+        "stage8_sha256": "ef5ca32f7bb2d30a9b7e0264b2a598285505224355e78f571f3cc1e2e4ffe47f",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/compliant_yield.py",
+        "stage7_sha256": "624362ba361defbe6910cd5ba4d453a99c2856d5de2dae2c251e8fb17e192f81",
+        "stage8_sha256": "624362ba361defbe6910cd5ba4d453a99c2856d5de2dae2c251e8fb17e192f81",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/common_brake.py",
+        "stage7_sha256": "182b854c99d9310968f9077acdfd820e7a41a1e0ed409a7b3abe3133530091a4",
+        "stage8_sha256": "182b854c99d9310968f9077acdfd820e7a41a1e0ed409a7b3abe3133530091a4",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/recovery_certificate.py",
+        "stage7_sha256": "767949fab739f7441f8003105d502f2c76c10ddfe021ba13ce88f92940224859",
+        "stage8_sha256": "767949fab739f7441f8003105d502f2c76c10ddfe021ba13ce88f92940224859",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/demo_supervision.py",
+        "stage7_sha256": "88ed8ea8468486d24a8936254fb848625731789c11f5eb37d4e30b1473427cde",
+        "stage8_sha256": "88ed8ea8468486d24a8936254fb848625731789c11f5eb37d4e30b1473427cde",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/paid_recovery.py",
+        "stage7_sha256": "e7dbdfc9d3ec04ae1e3436d015c7afc4509923acb769420213bfc199fdd58343",
+        "stage8_sha256": "e7dbdfc9d3ec04ae1e3436d015c7afc4509923acb769420213bfc199fdd58343",
+        "unchanged": true,
+        "exact_authorized_registration_only": true,
+        "allowed_change": null
+      },
+      {
+        "path": "kuka_table_sim/demo_runtime.py",
+        "stage7_sha256": "0f41a8f1f0c908ab5ba592f50758f23207a7bd61cba1a44ca4be0a4283d5cbde",
+        "stage8_sha256": "606c0fd491f9771b6ccba24af98f342fa3c6bd59cafea3ccd832683b8e6e3395",
+        "unchanged": false,
+        "exact_authorized_registration_only": true,
+        "allowed_change": "explicit reviewed CenteredCircularForceController registration only"
+      }
+    ]
+  },
+  "invocation": {
+    "config": {
+      "b_E0_J": 3.0,
+      "B_H0_J": 0.0042,
+      "H_cap_J": 0.006,
+      "B_target_J": 0.0055,
+      "eta_E_J": 0.015,
+      "eta_H_J": 0.00115,
+      "lambda_H": [
+        4.0,
+        4.0
+      ],
+      "lambda_E": 200.0,
+      "gamma_E_J_s": 5.0,
+      "gamma_H_J_s": 1e-05,
+      "no_contact_dwell_s": 0.3,
+      "transfer_rate_J_s": 0.003,
+      "nominal_block_steps": 1000,
+      "active_block_steps": 10,
+      "yield_s": 2.5,
+      "first_payment_delay_steps": 1,
+      "continued_push_final_m": 0.01,
+      "weak_start_s": 15.00049999999971,
+      "medium_start_s": 16.000499999999708,
+      "strong_start_s": 17.000499999999704,
+      "maximum_s": 90.0,
+      "raw_checkpoint_period_s": 5.0,
+      "intervention_epsilon_Nm": 0.01,
+      "weak_medium_offset_m": 0.005,
+      "strong_offset_m": 0.01,
+      "strong_ramp_s": 0.25,
+      "Track_force_low_N": 6.0,
+      "circle_scale": 1.25,
+      "recovery_policy": "verified_capture"
+    },
+    "alignment": {
+      "old_phase_rad": 2.9258699580352547,
+      "new_phase_rad": 2.925451079015021,
+      "old_initial_time_s": 11.999999999994708,
+      "new_initial_time_s": 12.697999999993081,
+      "old_circle": {
+        "radius_m": 0.02,
+        "period_s": 6.0,
+        "entry_ramp_s": 1.0,
+        "orientation_rad": 0.0,
+        "force_amplitude_N": 0.3
+      },
+      "new_circle": {
+        "radius_m": 0.025,
+        "period_s": 7.5,
+        "entry_ramp_s": 1.0,
+        "orientation_rad": 0.0,
+        "force_amplitude_N": 0.3
+      },
+      "old_reference_origin_m": [
+        0.5486063531982613,
+        3.522604543461037e-18,
+        0.2994168407527381
+      ],
+      "new_reference_origin_m": [
+        0.5536063531982613,
+        3.522604543461037e-18,
+        0.2994168407527381
+      ],
+      "original_onset_offsets_s": {
+        "weak_start_s": 12.0,
+        "medium_start_s": 12.8,
+        "strong_start_s": 13.6
+      },
+      "mapped_onset_offsets_s": {
+        "weak_start_s": 15.00049999999971,
+        "medium_start_s": 16.000499999999708,
+        "strong_start_s": 17.000499999999704
+      },
+      "rule": "(old_initial_phase + old_omega*old_offset - new_initial_phase)/new_omega; actual fast dispatch rounded upward to next tick",
+      "unchanged_push_parameters": [
+        "K",
+        "D",
+        "offset",
+        "local point",
+        "ramp",
+        "hold",
+        "anchor template"
+      ],
+      "scope": "reference phase alignment; actual velocities and link anchor positions recomputed from actual simulated geometry at each onset"
+    },
+    "code_head": "0c38678d3ec6ef123cb07c87b8a21fac6267b068",
+    "driver_sha256": "71262687fa44db80d1225b635e2fab8643311eb893582e4c973b2425829bbc86",
+    "executed_sources": "results/stage8_recovery_circle_20261118/continuous_enlarged_1p25_attempt2_sources",
+    "source_sha256": {
+      "selective_experiments.py": "a8e9633ca88ca83044ddb2c8697ad06a02950ab72bc06ca6aabd2788f9eb2220",
+      "dual_candidate_study.py": "6048872a254cfad82cfdb4703c8443406f5b06c0d9c4c9d80015184083e314c1",
+      "scenarios.py": "541c326d988e14116dbe63d411c4948de8e82f327c43aa992e6385bcf4ff52da",
+      "ft_sensor.py": "e0c241bfb6363f6c84be88f913e4138fa4c15e206236223efe4e2803601b1c4f",
+      "recovery_certificate.py": "767949fab739f7441f8003105d502f2c76c10ddfe021ba13ce88f92940224859",
+      "continuous_demo_visuals.py": "8840d3540b1ba61ea1f80219f48f3af350722917220fa233398c14a2d2d66083",
+      "metrics.py": "afc8db89ac0f236c1f3bb952a4cc247270906a9f17d0d4312068d961f924dc57",
+      "stage3_evidence.py": "094c5aa5bd3fe8a24632106f598bafbba529f40393d87533e471913413bfb96d",
+      "recovery_study.py": "219fdc3a1e575ed455004e416ed0f6fc3c3c97812faa34b77e0a346d2b63bdc7",
+      "run.py": "cdf29c7dd854047a15d77f18fcdd04a2cc8870e7221baa3ac445ccd7edc247c8",
+      "stage8_study.py": "71262687fa44db80d1225b635e2fab8643311eb893582e4c973b2425829bbc86",
+      "demo_evidence_audit.py": "66c6cb64a212fe95325328ed64670575a9189de3d8d2d5c8e13eabf7948dde35",
+      "stage3_supervised_study.py": "73588513e46391c59caeb94fc5ff4f3478165c6da6d403e19980c5d787bd9ace",
+      "demo_supervision.py": "88ed8ea8468486d24a8936254fb848625731789c11f5eb37d4e30b1473427cde",
+      "plot.py": "89334175bf6d1eb2280b9d6533922054db3bcb973951b9be3be56cc88000ed3b",
+      "demo_yield_analysis.py": "6955bac25b94cc6cf7f9cd5acc839464ef8fe6f61de30433774354b71a5d8438",
+      "stage6_evidence.py": "4f98ce66ae314785987a394fa1ce0af88850125b8cebfd695513cc0c4b8724aa",
+      "stage8_recovery_probe.py": "bd191d6a8f555aa0cd363866d759183220226398fc63d70d785690e20715304d",
+      "demo_hands.py": "9089f4b62b2f75849933519aca486ef6c8d1e012513b7995e2bb3b897ccc13d8",
+      "demo_runtime.py": "606c0fd491f9771b6ccba24af98f342fa3c6bd59cafea3ccd832683b8e6e3395",
+      "energy_state.py": "42ea9d6a9a593c28e426c7813f2162c5931d57496a12dc4639457031dfc82979",
+      "stage5_screen.py": "fa02bb2504d43e089a627eefa614681538ff6214301bae26e55bead0659b2b75",
+      "selective_execution.py": "ea0eadeba139bd084a269186ac88c0add42c52e284658f01c177ee2fc5bc0b2b",
+      "oracle_physics.py": "4addc9844c2172349ba58407db7edadb819fff94658064b17323767534373f9c",
+      "stage5_visuals.py": "f7f27749712d4964b7d3141197d25793c28e226c48f89cdc4c3b26be46bbaf1e",
+      "recovery_evidence.py": "c9559444f0519870c4b942fefe3ce040ecf92ab0a57c1445a347890451899ae7",
+      "stage5_supplemental.py": "91f7e3054eaae1dc600be99c7bd21d8eae041c1a95f24930760a3993a342f1ee",
+      "dual_ledger_study.py": "b9c3cf2891156315af26a0b2f731be6b5b0182b48ef069e4dda8c47dcfa6dc91",
+      "ik.py": "21990b692b9dfc9afc99b086e6c9cc2c9286bc15b0c579a6cb7a9feac36ee0b3",
+      "holding.py": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b",
+      "joint_qp.py": "9487f6125e09cfeaa98eb1103f3c9294ec99010664dd359af0c6fdd5c2df403a",
+      "circular_study.py": "d091a9579a3e078f830d81d6dc13d05bc8a3855bf0e051d8cff5b6d8defecc19",
+      "recorder.py": "a2e10f69478d4ea9d95f78dc72d73433034a9c0d9f68e0583e3b2be637e61887",
+      "stage5_reconstruct.py": "d203a2a41005a02c7cb7811f5c2e16bcbbf288e705338304eff5b07d308821ab",
+      "energy_guard.py": "cf39f5f4a454a60c78cf7b095ff7ac057819f4cdb5b5b56398f5ef61edbb16b3",
+      "selective_prediction.py": "7ccd62a99a883846cf4eed09f839f6a7a19e51765ff809b2d660e32c6408697d",
+      "stage5_wrench.py": "ac14962d61217c4e6e2b3ef42cffc9b9532e33207638bebbefaaab50c16d58c8",
+      "stage5_snapshot_replay.py": "a4becd26f6605f085a7a2a9e89f4185fdc0860db9b72673f07fe44f42a7d9ae3",
+      "stage8_circle.py": "5b1c9be66b59a74d5546666658b24c59ad5646ca8bcdeda52fccfdb681b6644e",
+      "__init__.py": "795fce9ae0ef5ba4f5452a623ab30bf723f8e61ae16825c1ebe9af084134ee81",
+      "compliant_yield.py": "624362ba361defbe6910cd5ba4d453a99c2856d5de2dae2c251e8fb17e192f81",
+      "scene.py": "df192b203fda772ae153a326d8c7137fa6db7e97c637367a8ad0afe7f6d2af64",
+      "demo_hand_calibration.py": "0992da072f0b438b23ad63ae56c8544da2eac4b22f27603c4b3ccc98664984ef",
+      "spring_hand.py": "033a82a109c627c42c37a15d523609b72e5fabb6a3aa9663228e832a95f7fbe9",
+      "demo_recovery.py": "61c23fb4e8b07dccd97e234a6e02a1fc18c4ba13cdafc9d85d2433c9194b026c",
+      "stage8_recovery_diagnostics.py": "ae9b00edb0e3d259dda03eb50f90871d52d017bc93cd01d0ac0b37a74612a815",
+      "recovery_plots.py": "2f5c8f6fc3dc4505c6c2f17849786fb04f83001360f7112e0d864a693cf68b5e",
+      "dual_fast_step.py": "e2cd1c40c0161a6ef16277665312ca5e01aca23881f7971bd24ecb4d604ec833",
+      "lexicographic_recovery.py": "c21a616dd44417d64151cd541a9c59c879679aa3cc53018b0046558f7510fecf",
+      "energy_validation.py": "b56d76a791ed849a838796055ff29a7ca456868528f39c39164c8362591d3ee6",
+      "stage7_failure_probe.py": "b633f25baaccda3a266ac60b36f92acc0dc5c31671025d95e2d88478e2e4f113",
+      "circular_reference.py": "73930509fd6e0bd7db9fac5dd8cddd3794598f11d1344220afd54ea384d32916",
+      "selective_qp.py": "cb5fea39b183dc575a2bbfcd91fda5ffb16966bf59010c2085f256a4e5f0ec2f",
+      "stage8_recovery_anchor.py": "4fbd6ef51bba81bd5eca9da6331007fb78bd205e8847a2793f3414ed1063b54b",
+      "selective_ports.py": "1aa20e2cbca6cae5abd426ecae2209e2391e5cee36c2d54662486585374d304b",
+      "paid_recovery.py": "e7dbdfc9d3ec04ae1e3436d015c7afc4509923acb769420213bfc199fdd58343",
+      "stage3_supervisor_plots.py": "811b171edcb4c52442fccf3fcf8e03cd5725aa838e51f5a5f267e74c8f8635b6",
+      "dual_ledger.py": "212b0b3864181967e94b294f979bb8ab9703ce3e7fd79aa1f82b80fe48dc9843",
+      "stage7_evidence.py": "704a945e3219182e93c9398241208540d2fd3020694552f094bd97c2ae9c6b9e",
+      "stage7_recovery_probe.py": "9318f680cd2d795ef1875b345dcd868f41aa8ef53adb26e290645cfef0ce420c",
+      "oracle_report.py": "d86bbeb39c7383230ffb731cda3ac105a0e1a10b6f2f8a67ce21cd0087cd93a2",
+      "human_activity.py": "95498499d45407fafa72fef528a3c54b3c0c7f5238e5cd55d5a96992e3631ea4",
+      "common_brake.py": "182b854c99d9310968f9077acdfd820e7a41a1e0ed409a7b3abe3133530091a4",
+      "recover_reference.py": "9acf711796c5474155566d1efec80de53fc2a02ff5065021f9af39b2e7f8e01c",
+      "stage5_audit.py": "160b51d9dea9da19dda1cd5af9495ce64cf551f912a831fd9553ae66110fe760",
+      "demo_qp.py": "ef5ca32f7bb2d30a9b7e0264b2a598285505224355e78f571f3cc1e2e4ffe47f",
+      "stage8_evidence.py": "425f56a0dc5f7c76cc7d69a79bc30411aeaaef0e2c8e5b4e22123a3c11626d6b",
+      "oracle.py": "5aea8347729b6a955f2229ca100823d08cbecdf4aeb3e4598bef2a50bfcf93cc",
+      "energy_qp.py": "9f4c5cf99025a7144ebd8ba68a141e5e01869e109a86bf7366032f2b8dc113b6",
+      "stage8_recovery_contact_plot.py": "374d02ff6d0c4432c7952ba19217e1e4e7d6efe00e5234e1315c45db26c5b718",
+      "common_brake_probe.py": "65b205b16bd9d200b013381f4289934a2a2f8d0b1c52fcaa6f282cb64e3f7ae3",
+      "continuous_demo_diagnostics.py": "88fdc97ed7d02375fa9bdd7035a4be0deb508dc531812bf4fbb85bd7c565ae77",
+      "dual_candidate_qp.py": "17439761ec3ac15b98eaba3db94e45514c20c1ec42bec5839feb0acd90df24d6",
+      "stage5_applied.py": "09ae867e967c8b6d5e4bcaa02ca17536e33083eab65854fbe64f31ab9e2556a4",
+      "dual_supervisor.py": "60d0616a3353dee1a8d6f7b2b18981e64dd46700fa4bd9e330969a122d5da9f5",
+      "force_control.py": "d017b005cdc8c76d33db3f4eed5f68ddc0a075aa6bb54f100d24bfb87f6dea1a",
+      "oracle_validation.py": "ff396fb6847efc0269315e1152295e1ef3ef3634c2aa39532be2d944c02ba61b",
+      "stage5_feasibility.py": "9864b49897276162964daf9da3cb52173357159ef9ea86a5504d7afa470f7746",
+      "trajectories.py": "bc7e9f8f0ff8c12a74d3fdb271e9feb3c3fa88b545ccb13468d4cd88befd44fc",
+      "oracle_experiments.py": "51eb1ba463d0080e0f8a61fdcd62fb6dee24fb47012ce528cd28da3e981de2a1",
+      "energy_experiments.py": "f5286fa83166aba84318f53d575e8b2f48c195e9e1cc188c70d8cfa3be138cf3",
+      "stage6_late_probe.py": "0d58c82b19d25ed2974baf25821f3169b2f50f704d187c99ab98b7073c529e76",
+      "recovery_supervisor.py": "135fe118ab0193e1bbabc5be46c6842a1357cfe681d26636dff92401273eb8c4",
+      "energy_diagnostic.py": "6c2969718faf7ce42226d000964bac8639ca348de453b95fca1dc06125d945f8",
+      "energy_prediction.py": "ab19afd444189094496c40eb6ab3a5b472ee8e87d324077812bce84bea2fc162",
+      "continuous_demo.py": "349b625d3bd0ddf17e11896818d2edb7ecab9545d83426cdff6b38f590361482",
+      "stage5_recovery_boundary.py": "39b569c82451b99657f69357f03f81aa937073204e45b19fd1a53fe1b6138686"
+    },
+    "initial_state": "new continuous controlled warm-up; no diagnostic anchor or in-run reset"
+  },
+  "scope": "finite native-sample evidence and independent whole-tool FK geometry; continuous intersample/uncertainty/realtime guarantees deferred"
+}

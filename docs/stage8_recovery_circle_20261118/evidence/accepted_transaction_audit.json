@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "prepared": true,
+  "before_sha256": "7848eba0bb0d12153aaebd48f6ae5758c9c07be88ae7968fe64d1500edd6fab8",
+  "after_sha256": "7848eba0bb0d12153aaebd48f6ae5758c9c07be88ae7968fe64d1500edd6fab8",
+  "first_failure": null,
+  "source_time_s": 28.2130000000437,
+  "actual_rows": 0,
+  "paid_J": 0.0,
+  "mode": "Yield",
+  "reference_config": {
+    "connector_duration_s": 1.2,
+    "force_ramp_s": 1.2,
+    "approach_stop_s": 0.4,
+    "approach_timeout_s": 6.0,
+    "normal_blend_s": 0.1,
+    "pose_capture_s": 0.6,
+    "approach_speed_scale": 0.4
+  },
+  "common_certificate_feasible": true,
+  "scope": "Independent accepted-plan-only transaction fingerprint; no payment or actual motion; entire returned prefix+joint termination verified",
+  "seconds": 24.67253674985841
+}

@@ -1,0 +1,20 @@
+{
+  "reason": "user corrected exact target to radius0.100m; diagnostic-only22.5mmworker stopped",
+  "signal": "SIGTERM scoped to exact worker command",
+  "worker_pids": [
+    32252
+  ],
+  "last_checkpoint": {
+    "time_s": 34.545000000073934,
+    "mode": "Track",
+    "balances_J": [
+      2.455327400106174,
+      0.0055
+    ],
+    "accepted_blocks": 256,
+    "raw_saved_through_s": 32.41000000006374,
+    "status": "running_verified_prefix; full native checkpoint every 5 simulated seconds"
+  },
+  "scope": "retained files only; incomplete diagnostic, not200mm evidence",
+  "bridge_receipt": "278dfb37-e2c8-4419-82e7-dac94242495a"
+}

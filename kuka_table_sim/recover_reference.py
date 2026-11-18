@@ -15,7 +15,7 @@ import numpy as np
 
 from .circular_reference import CircleConfig, CircularForceController
 from .force_control import APPROACH, CONTACT, SLIDE
-from .trajectories import descent_trajectory, poly_eval, quintic_coef
+from .trajectories import descent_trajectory, poly_eval, quintic_coef, Trajectory1D
 
 
 def _vec(value):
@@ -140,10 +140,18 @@ class RecoveryConfig:
     approach_stop_s: float = .4
     approach_timeout_s: float = 6.
     normal_blend_s: float = .1
+    # Zero retains the archived legacy reference. Positive values capture the
+    # actual free-space posture/orientation with a C2 target before descent.
+    pose_capture_s: float = 0.
+    approach_speed_scale: float = 1.
 
     def __post_init__(self):
-        if not all(math.isfinite(v) and v > 0 for v in self.__dict__.values()):
-            raise ValueError("finite positive recovery times required")
+        times = (self.connector_duration_s, self.force_ramp_s, self.approach_stop_s,
+                 self.approach_timeout_s, self.normal_blend_s, self.approach_speed_scale)
+        if not all(math.isfinite(v) and v > 0 for v in times):
+            raise ValueError("finite positive recovery times and speed scale required")
+        if not math.isfinite(self.pose_capture_s) or self.pose_capture_s < 0:
+            raise ValueError("finite nonnegative pose capture time required")
 
 
 def tcp_kinematics(model, data, tcp):
@@ -203,6 +211,13 @@ class RecoverCircularForceController(CircularForceController):
         obj.recovery_entry = tuple(_vec(a) for a in measured)
         obj._recovery_data = None
         obj._clear_recovery_integrals()
+        obj._capture_goal_quat = obj.quat_d.copy()
+        obj._capture_goal_home = obj.q_home.copy()
+        obj._capture_start_home = data.qpos[obj.arm.qpos_adr].copy()
+        obj._capture_start_quat = np.empty(4)
+        mujoco.mju_mat2Quat(obj._capture_start_quat, data.site_xmat[obj.tcp])
+        if np.dot(obj._capture_start_quat, obj._capture_goal_quat) < 0:
+            obj._capture_goal_quat *= -1
         measured_force = obj.normal_force(data)
         if contact_present is None:
             contact_present = measured_force > obj.cfg.contact_threshold
@@ -216,10 +231,27 @@ class RecoverCircularForceController(CircularForceController):
             endpoint = x+.5*v*config.approach_stop_s
             obj._approach_planar = CartesianQuintic(float(data.time), config.approach_stop_s,
                 x, v, a, endpoint, np.zeros(3), np.zeros(3))
-            obj.normal_traj = descent_trajectory(float(data.time), x@n, v@n, a@n,
-                obj.z_surface+obj.cfg.creep_distance, obj.z_floor,
-                v_peak=min(obj.cfg.approach_speed, obj.cfg.recovery_speed_max),
-                v_creep=obj.cfg.creep_speed, a_max=obj.cfg.recovery_accel_max)
+            if config.pose_capture_s > 0:
+                # Match the measured Cartesian jet while the posture/orientation
+                # targets leave the fixed-Yield equilibrium continuously. This
+                # is a reference change, never an imposed state or torque.
+                duration = max(config.pose_capture_s, config.approach_stop_s)
+                endpoint = x+.5*v*duration
+                obj._approach_planar = CartesianQuintic(float(data.time), duration,
+                    x, v, a, endpoint, np.zeros(3), np.zeros(3))
+                descent = descent_trajectory(float(data.time)+duration, endpoint@n, 0., 0.,
+                    obj.z_surface+obj.cfg.creep_distance, obj.z_floor,
+                    v_peak=min(obj.cfg.approach_speed, obj.cfg.recovery_speed_max)*config.approach_speed_scale,
+                    v_creep=obj.cfg.creep_speed*config.approach_speed_scale,
+                    a_max=obj.cfg.recovery_accel_max)
+                normal_coef = obj._approach_planar.coefficients.T@n
+                obj.normal_traj = Trajectory1D(float(data.time),
+                    [(duration, normal_coef)]+descent.segments)
+            else:
+                obj.normal_traj = descent_trajectory(float(data.time), x@n, v@n, a@n,
+                    obj.z_surface+obj.cfg.creep_distance, obj.z_floor,
+                    v_peak=min(obj.cfg.approach_speed, obj.cfg.recovery_speed_max),
+                    v_creep=obj.cfg.creep_speed, a_max=obj.cfg.recovery_accel_max)
         return obj
 
     def _clear_recovery_integrals(self):
@@ -246,6 +278,20 @@ class RecoverCircularForceController(CircularForceController):
         self._clear_recovery_integrals()
 
     def compute(self, data):
+        if self.recovery_config.pose_capture_s > 0:
+            u = np.clip((float(data.time)-self.recovery_created_at)/self.recovery_config.pose_capture_s, 0., 1.)
+            weight = u**3*(10.-15.*u+6.*u*u)
+            self.q_home = ((1.-weight)*self._capture_start_home+weight*self._capture_goal_home)
+            # Geodesic quaternion interpolation with C2 scalar progress; no
+            # Euler angle singularity and no physical orientation assignment.
+            dot = np.clip(np.dot(self._capture_start_quat, self._capture_goal_quat), -1., 1.)
+            if dot > 1.-1e-12:
+                self.quat_d = ((1.-weight)*self._capture_start_quat+weight*self._capture_goal_quat)
+                self.quat_d /= np.linalg.norm(self.quat_d)
+            else:
+                angle = np.arccos(dot)
+                self.quat_d = (np.sin((1.-weight)*angle)*self._capture_start_quat+
+                               np.sin(weight*angle)*self._capture_goal_quat)/np.sin(angle)
         self._recovery_data = data
         try:
             return super().compute(data)

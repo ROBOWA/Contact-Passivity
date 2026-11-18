@@ -1,0 +1,89 @@
+{
+  "policy": "verified_capture",
+  "initial_time_s": 28.2130000000437,
+  "initial_balances_J": [
+    1.8452943200363134,
+    0.0023030249393833375
+  ],
+  "source_actual_state_sha256": "5364666690c6ed1ef73962fe244f42ce9ef19f137d2682a885bce2f7a9c7f61c",
+  "search_left_live_state_unchanged": true,
+  "prepared": true,
+  "first_failure": null,
+  "scope": "independent exact-state component; no state injection into continuous run",
+  "reference_config": {
+    "connector_duration_s": 1.2,
+    "force_ramp_s": 1.2,
+    "approach_stop_s": 0.4,
+    "approach_timeout_s": 6.0,
+    "normal_blend_s": 0.1,
+    "pose_capture_s": 0.6,
+    "approach_speed_scale": 0.4
+  },
+  "candidate_trials": [
+    {
+      "reference_config": {
+        "connector_duration_s": 1.2,
+        "force_ramp_s": 1.2,
+        "approach_stop_s": 0.4,
+        "approach_timeout_s": 6.0,
+        "normal_blend_s": 0.1,
+        "pose_capture_s": 0.6,
+        "approach_speed_scale": 0.4
+      },
+      "accepted": true,
+      "first_failure": null
+    }
+  ],
+  "approach_start_s": 29.274000000048765,
+  "measured_track_ready_s": 32.48700000006411,
+  "plan_native_force_peak_N": 10.142991699958632,
+  "plan_native_force_cap_N": 15.0,
+  "plan_minimum_balances_J": [
+    1.8452929133199834,
+    0.0023030249393833375
+  ],
+  "common_successor_verified": true,
+  "common_successor_first_failure": null,
+  "plan_seconds": 18.88794416608289,
+  "passed": true,
+  "applied": true,
+  "end_time_s": 32.68700000006506,
+  "end_mode": "Track",
+  "actual_track_handoff_s": 32.57400000006452,
+  "actual_final_balances_J": [
+    2.423932682909769,
+    0.0055
+  ],
+  "actual_minimum_balances_J": [
+    1.8420959382593458,
+    0.0023030249393833375
+  ],
+  "actual_force_peak_N": 10.142991699958632,
+  "first_touch_s": 30.761000000055866,
+  "first_touch_normal_velocity_m_s": -0.001998934181092554,
+  "torque_peak_Nm": [
+    1.136467703275274,
+    51.17609644274916,
+    1.9339739797131996,
+    19.227043929568083,
+    0.5494615848091753,
+    0.5548061252455431,
+    7.439617490817845e-05
+  ],
+  "applied_joint_slew_peak_Nm_s": [
+    23.384855660234727,
+    299.99999999999716,
+    4.632694054946596,
+    250.0,
+    5.029001346079531,
+    1.9527670882915114,
+    0.00014090338821310143
+  ],
+  "ledger_closure_max_J": 3.419486915845482e-14,
+  "transferred_J": 0.0031969750606166765,
+  "payment_count": 107,
+  "payment_in_contact_count": 0,
+  "jump_closure_max_J": 2.220446049250313e-16,
+  "native_steps": 17896,
+  "seconds": 77.45872620795853
+}

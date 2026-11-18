@@ -66,6 +66,8 @@ class DemoConfig:
     strong_offset_m: float = .01
     strong_ramp_s: float = .25
     Track_force_low_N: float = 6.
+    circle_scale: float = 1.
+    recovery_policy: str = 'legacy'
 
 
 def state(sim):return FastSnapshot.capture(sim,sim.power_observer.ledger)
@@ -294,7 +296,12 @@ def make_episode(sim,name,config):
 
 
 def initialize(config):
-    source,snapshot,_=prepare_entry();sim=snapshot.fork(source);sim.data.qfrc_actuator[:]=snapshot.previous
+    if config.circle_scale == 1.:
+        source,snapshot,_=prepare_entry()
+    else:
+        from .stage8_circle import prepare_enlarged_entry
+        source,snapshot,_=prepare_enlarged_entry(config.circle_scale)
+    sim=snapshot.fork(source);sim.data.qfrc_actuator[:]=snapshot.previous
     program=CompositeHand(())
     paid=PaidRecovery(PaidConfig(transfer_rate_J_s=config.transfer_rate_J_s,target_B_H_J=config.B_target_J,
         no_contact_dwell_s=config.no_contact_dwell_s,max_contact_gap_s=.0003,eta_E_J=config.eta_E_J,eta_H_J=config.eta_H_J))
@@ -392,7 +399,8 @@ def run(out,config=DemoConfig(),*,stop_after_recovery=False):
                     if manager.mode!=Mode.RECOVER:failure='actual_paid_target_or_dwell_did_not_admit_Recover';break
                     d,*_=cert._common._evaluate(s)
                     sim.controller=RecoverCircularForceController.from_controller(sim.controller,d,
-                        config=RefConfig(connector_duration_s=1.2,force_ramp_s=1.2))
+                        config=RefConfig(**detail.get('reference_config',
+                            dict(connector_duration_s=1.2,force_ramp_s=1.2))))
                     recovery['started']=True
                 if manager.mode==Mode.RECOVER and last_rec_row is not None and last_rec_row.get('handoff_window_ready') and not recovery['handoff']:
                     manager.complete_recover(now,snapshot_signature(s),True,ref,route_verifier)
@@ -559,6 +567,16 @@ def run(out,config=DemoConfig(),*,stop_after_recovery=False):
     write(out/'ticks.json',rows);write(out/'events.json',manager.events);write(out/'blocks.json',blocks)
     write(out/'inputs.json',inputs);write(out/'attempts.json',attempts);write(out/'transfers.json',paid_jumps)
     write(out/'funding_audits.json',funding_audits)
+    if not rows:
+        summary=dict(passed=False,complete_continuous_pass=False,prefix_verified=False,
+            first_failure=failure or dict(stage='no_applied_steps'),
+            initial_time_s=t0,end_time_s=float(sim.data.time),duration_s=0.,
+            final_mode=manager.mode.value,initial_balances_J=initial.balances,
+            final_balances_J=state(sim).balances,actual_fast_steps=0,actual_native_rows=0,
+            wall_seconds=perf_counter()-started,scope='stopped before the first actual demo step')
+        write(out/'summary.json',summary)
+        write(out/'checkpoint.json',dict(status='stopped_not_complete',**summary))
+        return summary
     summary=dict(passed=failure is None,first_failure=failure,complete_continuous_pass=False,
         source_base_commit='a36032b53ac404fe3662c56741aa28010867140f',initial_time_s=t0,
         end_time_s=float(sim.data.time),duration_s=float(sim.data.time)-t0,final_mode=manager.mode.value,

@@ -1,0 +1,184 @@
+{
+  "source_base_commit": "0c38678d3ec6ef123cb07c87b8a21fac6267b068",
+  "summary": {
+    "passed": true,
+    "checks": {
+      "one_complete_turn": true,
+      "same_linear_reference_speed": true,
+      "same_center": true,
+      "whole_tool_footprint_inside_table": true,
+      "force_cap": true,
+      "force_floor": true,
+      "torque_magnitude": true,
+      "torque_slew": true,
+      "joint_position": true,
+      "joint_speed": true,
+      "tool_workspace": true,
+      "tool_speed": true,
+      "no_unexpected_contacts": true,
+      "BH_exact_flat": true,
+      "both_floors": true,
+      "ledger_closure": true
+    },
+    "metadata": {
+      "scale": 1.25,
+      "old_circle": {
+        "radius_m": 0.02,
+        "period_s": 6.0,
+        "entry_ramp_s": 1.0,
+        "orientation_rad": 0.0,
+        "force_amplitude_N": 0.3
+      },
+      "circle": {
+        "radius_m": 0.025,
+        "period_s": 7.5,
+        "entry_ramp_s": 1.0,
+        "orientation_rad": 0.0,
+        "force_amplitude_N": 0.3
+      },
+      "old_entry_time_s": 11.999999999994708,
+      "new_entry_time_s": 12.697999999993081,
+      "old_entry_phase_rad": 2.9258699580352547,
+      "new_entry_phase_rad": 2.925451079015021,
+      "old_omega_rad_s": 1.0471975511965976,
+      "new_omega_rad_s": 0.8377580409572781,
+      "controlled_origin_shift_m": [
+        0.005000000000000001,
+        0.0,
+        0.0
+      ],
+      "origin_shift_duration_s": 2.0,
+      "old_center_m": [
+        0.5286063531982613,
+        3.522604543461037e-18,
+        0.2994168407527381
+      ],
+      "new_center_m": [
+        0.5286063531982613,
+        3.522604543461037e-18,
+        0.2994168407527381
+      ],
+      "phase_alignment_error_rad": -0.00041887902023374224,
+      "physical_state_copied_from_legacy": false,
+      "in_run_pose_resets": 0
+    },
+    "interval_s": [
+      12.697999999993081,
+      20.19800000000543
+    ],
+    "duration_s": 7.5000000000123475,
+    "commanded_radius_mm": 25.0,
+    "commanded_diameter_mm": 50.0,
+    "measured_xy_diameter_mm": [
+      52.61011159168905,
+      51.797562970838854
+    ],
+    "reference_xy_diameter_mm": [
+      50.00000000000004,
+      50.0
+    ],
+    "actual_speed_mean_m_s": 0.021883514494579225,
+    "actual_speed_RMS_error_m_s": 0.000947678748934782,
+    "reference_speed_m_s": 0.02094395102393196,
+    "path_RMS_m": 0.0011774951567006615,
+    "force_RMS_N": 0.0030503668525420063,
+    "force_range_N": [
+      9.697563329949492,
+      10.304837266764764
+    ],
+    "whole_tool_edge_margin_min_m": 0.11492312330271447,
+    "whole_tool_edge_margin_geom_order": [
+      "ft_sensor_collision",
+      "tool_holder_collision",
+      "tool_shaft_collision",
+      "tool_tip",
+      "visual_mesh:ft_sensor",
+      "visual_mesh:sphere_tool"
+    ],
+    "torque_peak_ratio": 0.1482177365059893,
+    "joint_slew_peak_Nm_s": [
+      0.7733605180237635,
+      2.248718195673405,
+      0.8540614537766444,
+      0.9280499157942046,
+      0.3238149087602116,
+      0.4889591871622446,
+      2.728664895410341e-05
+    ],
+    "b_E_min_J": 18.72004759681856,
+    "B_H_min_J": 0.05,
+    "cycle_b_E_slope_J_s": -0.037326987090797216,
+    "actual_actuator_work_J": 0.27995240318130116,
+    "upper_spill_E_J": 0.0,
+    "E_c_initial_J": 20.0,
+    "E_c_final_J": 19.72004759681856,
+    "ledger_error_J": 1.7053025658242404e-13,
+    "warmup_duration_s": 12.697999999993081,
+    "native_dt_s": 0.00025,
+    "predictor_normal_scale": 1.05,
+    "scope": "One native no-human applied enlarged lap, no QP/supervisor claim; original controller, amplitude/slew and hard limits; zero dissipation credit.",
+    "wall_s": 23.468152459012344,
+    "controlled_warmup": {
+      "duration_s": 12.697999999993081,
+      "whole_tool_edge_margin_min_m": 0.1154681925582079,
+      "force_peak_N": 10.303919828582234,
+      "control_slew_peak_Nm_s": [
+        2.887436143588126,
+        299.99999999999716,
+        9.687172051735082,
+        250.0,
+        2.2532614082932945,
+        1.4274686820088016,
+        8.118234716994238e-05
+      ],
+      "torque_peak_ratio": 0.16739669146124397,
+      "tool_speed_peak_m_s": 0.049976584236629214,
+      "no_unexpected_contacts": true,
+      "physical_state_resets_after_initial_home": 0,
+      "note": "Controlled startup before demonstration accounts are initialized; cap20J spill retained in this warmup log. No in-run budget assignment."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "kuka_table_sim/stage8_circle.py",
+      "bytes": 18711,
+      "sha256": "5b1c9be66b59a74d5546666658b24c59ad5646ca8bcdeda52fccfdb681b6644e"
+    },
+    {
+      "path": "tests/test_stage8_circle.py",
+      "bytes": 3065,
+      "sha256": "617345a6e60591d2ab53f6d8bc2a04a6867b671cc659faebb3c89b4e28d2b27d"
+    },
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p25_complete_footprint/summary.json",
+      "bytes": 4020,
+      "sha256": "ef1afc883c0c6b3ca48a519867853c92c0b98f5d975d9eab17860d1690426cef"
+    },
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p25_complete_footprint/lap_native.npz",
+      "bytes": 12814403,
+      "sha256": "19dfe97b5f22dedc6cccdf300b67f331fa89e1165eaf12d94f485213eef9090f"
+    },
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p25_complete_footprint/controlled_warmup_native.npz",
+      "bytes": 19075825,
+      "sha256": "2949d75d35559debc8a588ec7ee7ff1f4410fabad855900475c9f997449ab0fc"
+    },
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p25_complete_footprint/old_new_xy.png",
+      "bytes": 161859,
+      "sha256": "ababd570eb834d288e48e927dad1be6cc30170e146a619c98614ced44d2ce0d8"
+    },
+    {
+      "path": "results/stage8_recovery_circle_20261118/lap_enlarged_1p25_complete_footprint/old_new_xy.json",
+      "bytes": 743,
+      "sha256": "10fbf2ea4f6101897cad70155d4da58c820a642e0b7d50b0b4c96e31d8533d64"
+    }
+  ],
+  "tests": {
+    "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q tests/test_stage8_circle.py tests/test_circular_reference_stage2.py -k \"not extracted_hooks\"",
+    "result": "7 passed, 1 deselected in 0.42s",
+    "new_tests": 4
+  },
+  "scope": "Applied native enlarged nominal lap; no integrated-supervisor claim. Legacy Stage7 archive unchanged."
+}
