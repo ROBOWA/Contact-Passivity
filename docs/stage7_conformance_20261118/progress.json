@@ -1,0 +1,23 @@
+{
+  "status": "Targeted conformance verified; unchanged-scenario blocked by rejected NormalApproach; no Stage7 full acceptance; awaiting larger-scope review; idle",
+  "accepted_Stage6": "preserved55de11b",
+  "before_after": "5expectedfail6pass ->11/11pass",
+  "full_regressions": "513passed357.23s",
+  "focused": "164passed7.97s",
+  "actual_run": "16.213s verifiedprefix; Hguard25.813; ordinaryYield; paidRecover/Efirst/terminalnotreached",
+  "remaining_blocker": "unissued29.411s NormalApproach Fn35.324608N>15N; independentexactrepro",
+  "larger_choice": "verified approach/governance outside two targeted fixes deferred",
+  "previous_checkpoint": {
+    "baseline": "verified clean55de11b",
+    "before": "5expectedfail6pass frozen",
+    "after": "11/11matchingprobes pass",
+    "focused": "154passed0.85s",
+    "full": "running unchanged original default",
+    "regression": "rerunning after normative inactive-port legacytest update",
+    "next": "actualmode/ledger/compliance gates andStage6parity comparison",
+    "first_full": "stopped28.210s; allactualprefixchecks pass; laterplannedrecoveryphysicalrejection",
+    "first_cause": "uncommittedfutureQP computed afterknownrawHguard; causalprobe bitwise",
+    "guard_fix": "3-step prefix and jointtail verified, 164focusedpassed",
+    "second_full": "running neworiginal-initunchangedscenario"
+  }
+}

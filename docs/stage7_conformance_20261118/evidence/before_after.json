@@ -1,0 +1,329 @@
+{
+  "comparison": "same11narrowcontractprobes; frozen55de11b vs liveStage7sourcehashes; no physicaldynamicsadvanced",
+  "rows": [
+    {
+      "case": "inactive_absent_slack_exact_zero",
+      "before": false,
+      "after": true,
+      "actual_before": {
+        "case": "inactive_absent_slack_exact_zero",
+        "conforms": false,
+        "solved": true,
+        "actual_sigma_H": 1.0000000033264411,
+        "human_A_norm": 0.0,
+        "human_upper": -1.0,
+        "physical_qvel_norm": 0.0,
+        "modeled_value": [
+          0.0,
+          0.0
+        ],
+        "BH_J": 0.01,
+        "theta_qpH_J": 0.02
+      },
+      "actual_after": {
+        "case": "inactive_absent_slack_exact_zero",
+        "conforms": true,
+        "solved": true,
+        "actual_sigma_H": 0.0,
+        "human_A_norm": 0.0,
+        "human_upper": 0.0,
+        "physical_qvel_norm": 0.0,
+        "modeled_value": [
+          0.0,
+          0.0
+        ],
+        "BH_J": 0.01,
+        "theta_qpH_J": 0.02
+      }
+    },
+    {
+      "case": "inactive_empty_composite_slack_exact_zero",
+      "before": false,
+      "after": true,
+      "actual_before": {
+        "case": "inactive_empty_composite_slack_exact_zero",
+        "conforms": false,
+        "solved": true,
+        "actual_sigma_H": 1.0000000033264411,
+        "human_A_norm": 0.0,
+        "human_upper": -1.0,
+        "physical_qvel_norm": 0.0,
+        "modeled_value": [
+          0.0,
+          0.0
+        ],
+        "BH_J": 0.01,
+        "theta_qpH_J": 0.02
+      },
+      "actual_after": {
+        "case": "inactive_empty_composite_slack_exact_zero",
+        "conforms": true,
+        "solved": true,
+        "actual_sigma_H": 0.0,
+        "human_A_norm": 0.0,
+        "human_upper": 0.0,
+        "physical_qvel_norm": 0.0,
+        "modeled_value": [
+          0.0,
+          0.0
+        ],
+        "BH_J": 0.01,
+        "theta_qpH_J": 0.02
+      }
+    },
+    {
+      "case": "inactive_future_direct_slack_exact_zero",
+      "before": false,
+      "after": true,
+      "actual_before": {
+        "case": "inactive_future_direct_slack_exact_zero",
+        "conforms": false,
+        "solved": true,
+        "actual_sigma_H": 1.0000000033264411,
+        "human_A_norm": 0.0,
+        "human_upper": -1.0,
+        "physical_qvel_norm": 0.0,
+        "modeled_value": [
+          -0.0,
+          0.0
+        ],
+        "BH_J": 0.01,
+        "theta_qpH_J": 0.02
+      },
+      "actual_after": {
+        "case": "inactive_future_direct_slack_exact_zero",
+        "conforms": true,
+        "solved": true,
+        "actual_sigma_H": 0.0,
+        "human_A_norm": 0.0,
+        "human_upper": 0.0,
+        "physical_qvel_norm": 0.0,
+        "modeled_value": [
+          0.0,
+          0.0
+        ],
+        "BH_J": 0.01,
+        "theta_qpH_J": 0.02
+      }
+    },
+    {
+      "case": "active_zero_power_row_retained",
+      "before": true,
+      "after": true,
+      "actual_before": {
+        "case": "active_zero_power_row_retained",
+        "conforms": true,
+        "contact_active": true,
+        "pH_W": -0.0,
+        "force_norm_N": 0.10000000000000009,
+        "human_A_norm": 0.1065950138600735,
+        "row_count": 2
+      },
+      "actual_after": {
+        "case": "active_zero_power_row_retained",
+        "conforms": true,
+        "contact_active": true,
+        "pH_W": -0.0,
+        "force_norm_N": 0.10000000000000009,
+        "human_A_norm": 0.1065950138600735,
+        "row_count": 2
+      }
+    },
+    {
+      "case": "active_zero_force_onset_row_retained",
+      "before": true,
+      "after": true,
+      "actual_before": {
+        "case": "active_zero_force_onset_row_retained",
+        "conforms": true,
+        "contact_active": true,
+        "force_norm_N": 0.0,
+        "sample_branch": "inactive",
+        "row_count": 2
+      },
+      "actual_after": {
+        "case": "active_zero_force_onset_row_retained",
+        "conforms": true,
+        "contact_active": true,
+        "force_norm_N": 0.0,
+        "sample_branch": "inactive",
+        "row_count": 2
+      }
+    },
+    {
+      "case": "no_physical_state_advanced",
+      "before": true,
+      "after": true,
+      "actual_before": {
+        "case": "no_physical_state_advanced",
+        "conforms": true,
+        "native_steps_advanced": 0
+      },
+      "actual_after": {
+        "case": "no_physical_state_advanced",
+        "conforms": true,
+        "native_steps_advanced": 0
+      }
+    },
+    {
+      "case": "initial_QP_activation_initializes_both_raw",
+      "before": false,
+      "after": true,
+      "actual_before": {
+        "case": "initial_QP_activation_initializes_both_raw",
+        "conforms": false,
+        "raw_J": [
+          0.101,
+          0.00101
+        ],
+        "actual_qp_J": [
+          0.0005,
+          0.0001
+        ],
+        "qp_allowed": true
+      },
+      "actual_after": {
+        "case": "initial_QP_activation_initializes_both_raw",
+        "conforms": true,
+        "raw_J": [
+          0.101,
+          0.00101
+        ],
+        "actual_qp_J": [
+          0.101,
+          0.00101
+        ],
+        "qp_allowed": true
+      }
+    },
+    {
+      "case": "new_packet_in_active_QP_uses_limiter_no_reset",
+      "before": true,
+      "after": true,
+      "actual_before": {
+        "case": "new_packet_in_active_QP_uses_limiter_no_reset",
+        "conforms": true,
+        "raw_J": [
+          0.201,
+          0.00201
+        ],
+        "old_J": [
+          0.0005,
+          0.0001
+        ],
+        "actual_J": [
+          0.001,
+          0.0002
+        ]
+      },
+      "actual_after": {
+        "case": "new_packet_in_active_QP_uses_limiter_no_reset",
+        "conforms": true,
+        "raw_J": [
+          0.201,
+          0.00201
+        ],
+        "old_J": [
+          0.101,
+          0.00101
+        ],
+        "actual_J": [
+          0.1015,
+          0.00111
+        ]
+      }
+    },
+    {
+      "case": "new_packet_raw_E_priority_preempts_QP",
+      "before": true,
+      "after": true,
+      "actual_before": {
+        "case": "new_packet_raw_E_priority_preempts_QP",
+        "conforms": true,
+        "mode": "Brake",
+        "guard": "controller",
+        "qp_allowed": false
+      },
+      "actual_after": {
+        "case": "new_packet_raw_E_priority_preempts_QP",
+        "conforms": true,
+        "mode": "Brake",
+        "guard": "controller",
+        "qp_allowed": false
+      }
+    },
+    {
+      "case": "Yield_to_Recover_first_QP_initializes_both_raw",
+      "before": false,
+      "after": true,
+      "actual_before": {
+        "case": "Yield_to_Recover_first_QP_initializes_both_raw",
+        "conforms": false,
+        "mode": "Recover",
+        "raw_J": [
+          0.101,
+          0.00101
+        ],
+        "actual_qp_J": [
+          0.0005,
+          0.0001
+        ],
+        "qp_allowed": true
+      },
+      "actual_after": {
+        "case": "Yield_to_Recover_first_QP_initializes_both_raw",
+        "conforms": true,
+        "mode": "Recover",
+        "raw_J": [
+          0.101,
+          0.00101
+        ],
+        "actual_qp_J": [
+          0.101,
+          0.00101
+        ],
+        "qp_allowed": true
+      }
+    },
+    {
+      "case": "Recover_to_Track_does_not_reset",
+      "before": true,
+      "after": true,
+      "actual_before": {
+        "case": "Recover_to_Track_does_not_reset",
+        "conforms": true,
+        "before_J": [
+          0.001,
+          0.0002
+        ],
+        "after_J": [
+          0.001,
+          0.0002
+        ],
+        "raw_J": [
+          0.101,
+          0.00101
+        ]
+      },
+      "actual_after": {
+        "case": "Recover_to_Track_does_not_reset",
+        "conforms": true,
+        "before_J": [
+          0.101,
+          0.00101
+        ],
+        "after_J": [
+          0.101,
+          0.00101
+        ],
+        "raw_J": [
+          0.101,
+          0.00101
+        ]
+      }
+    }
+  ],
+  "before_failures": 5,
+  "after_failures": 0,
+  "all_after_conform": true
+}

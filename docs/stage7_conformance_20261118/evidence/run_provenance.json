@@ -1,0 +1,78 @@
+{
+  "accepted_base_commit": "55de11b84fa8f727423e2bdb853dfa7142da9aa7",
+  "source_files": [
+    {
+      "path": "kuka_table_sim/continuous_demo.py",
+      "sha256": "fc1946721e35be0267f67ed30a65210f3cd04a686586ea643936d5c99410fdfa"
+    },
+    {
+      "path": "kuka_table_sim/demo_qp.py",
+      "sha256": "ef5ca32f7bb2d30a9b7e0264b2a598285505224355e78f571f3cc1e2e4ffe47f"
+    },
+    {
+      "path": "kuka_table_sim/demo_recovery.py",
+      "sha256": "5e153bef005c33b936c66ae21229e1f58fb109874b56fa120d64e2e69614280b"
+    },
+    {
+      "path": "kuka_table_sim/demo_supervision.py",
+      "sha256": "88ed8ea8468486d24a8936254fb848625731789c11f5eb37d4e30b1473427cde"
+    },
+    {
+      "path": "kuka_table_sim/dual_candidate_qp.py",
+      "sha256": "17439761ec3ac15b98eaba3db94e45514c20c1ec42bec5839feb0acd90df24d6"
+    },
+    {
+      "path": "kuka_table_sim/dual_candidate_study.py",
+      "sha256": "6048872a254cfad82cfdb4703c8443406f5b06c0d9c4c9d80015184083e314c1"
+    },
+    {
+      "path": "kuka_table_sim/dual_fast_step.py",
+      "sha256": "e2cd1c40c0161a6ef16277665312ca5e01aca23881f7971bd24ecb4d604ec833"
+    },
+    {
+      "path": "kuka_table_sim/dual_supervisor.py",
+      "sha256": "60d0616a3353dee1a8d6f7b2b18981e64dd46700fa4bd9e330969a122d5da9f5"
+    },
+    {
+      "path": "kuka_table_sim/recovery_study.py",
+      "sha256": "219fdc3a1e575ed455004e416ed0f6fc3c3c97812faa34b77e0a346d2b63bdc7"
+    },
+    {
+      "path": "kuka_table_sim/recovery_supervisor.py",
+      "sha256": "135fe118ab0193e1bbabc5be46c6842a1357cfe681d26636dff92401273eb8c4"
+    },
+    {
+      "path": "kuka_table_sim/stage3_supervised_study.py",
+      "sha256": "73588513e46391c59caeb94fc5ff4f3478165c6da6d403e19980c5d787bd9ace"
+    },
+    {
+      "path": "kuka_table_sim/stage5_applied.py",
+      "sha256": "09ae867e967c8b6d5e4bcaa02ca17536e33083eab65854fbe64f31ab9e2556a4"
+    },
+    {
+      "path": "kuka_table_sim/stage5_feasibility.py",
+      "sha256": "9864b49897276162964daf9da3cb52173357159ef9ea86a5504d7afa470f7746"
+    },
+    {
+      "path": "kuka_table_sim/stage5_reconstruct.py",
+      "sha256": "d203a2a41005a02c7cb7811f5c2e16bcbbf288e705338304eff5b07d308821ab"
+    },
+    {
+      "path": "kuka_table_sim/stage5_wrench.py",
+      "sha256": "ac14962d61217c4e6e2b3ef42cffc9b9532e33207638bebbefaaab50c16d58c8"
+    },
+    {
+      "path": "kuka_table_sim/stage6_late_probe.py",
+      "sha256": "0d58c82b19d25ed2974baf25821f3169b2f50f704d187c99ab98b7073c529e76"
+    },
+    {
+      "path": "kuka_table_sim/human_activity.py",
+      "sha256": "95498499d45407fafa72fef528a3c54b3c0c7f5238e5cd55d5a96992e3631ea4"
+    }
+  ],
+  "config_overrides": {},
+  "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m kuka_table_sim.continuous_demo --out results/stage7_conformance_20261118/continuous_guard_ordered",
+  "previous_attempt": "continuous_default retained; offline planner failed after known future Hguard",
+  "fix_scope": "target2 guard-before-QP enforced for uncommitted forecasts; no committed queue/held delay/limits/scenario changes",
+  "initialization": "original default; no anchor insertion"
+}

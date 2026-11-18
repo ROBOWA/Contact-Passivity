@@ -136,13 +136,17 @@ def diagnose_hard_rows(problem):
 def save_problem(folder,problem,*,qp_data=None,metadata=None,solver_options=None):
     folder=Path(folder)
     arrays={k:getattr(problem,k) for k in ('nominal','previous','magnitude_limits','slew_limits_Nm_s','hard_A','hard_upper','hard_tolerances')}
-    allowed={'soft_A','soft_upper','normalizers','slack_weights','H','soft_tolerances'}
+    allowed={'soft_A','soft_upper','normalizers','slack_weights','H','soft_tolerances','soft_enabled'}
     extra={}
     if qp_data is not None:
         if set(qp_data)-allowed:raise ValueError('unsupported saved QP data')
         for k,v in qp_data.items():
-            if k=='soft_tolerances' and v is None:continue
-            a=np.asarray(v,dtype=float)
+            if k in ('soft_tolerances','soft_enabled') and v is None:continue
+            if k=='soft_enabled':
+                a=np.asarray(v)
+                if a.dtype.kind!='b' or a.shape!=np.asarray(qp_data['soft_upper']).shape:
+                    raise ValueError('saved soft activity requires matching Boolean flags')
+            else:a=np.asarray(v,dtype=float)
             if not np.all(np.isfinite(a)):raise ValueError('finite saved QP arrays required')
             extra[k]=a
         arrays.update(extra)
@@ -175,6 +179,7 @@ def replay_saved_qp(folder,*,max_iter=30000):
     options=dict(record['solver_options']);options.update(max_iter=max_iter,
         hard_tolerances=p.hard_tolerances,torque_tolerance=p.torque_tolerance_Nm)
     if 'soft_tolerances' in qp:options['soft_tolerances']=qp.pop('soft_tolerances')
+    if 'soft_enabled' in qp:options['soft_enabled']=qp.pop('soft_enabled')
     return solve_candidate(p.nominal,p.previous,p.magnitude_limits,p.slew_limits_Nm_s,p.dt,
         p.hard_A,p.hard_upper,qp['soft_A'],qp['soft_upper'],qp['normalizers'],qp['slack_weights'],qp['H'],**options)
 

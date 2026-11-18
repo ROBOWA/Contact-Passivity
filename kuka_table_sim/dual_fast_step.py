@@ -17,6 +17,7 @@ from .dual_ledger import DualLedger, LedgerConfig
 from .oracle_physics import HumanPort, TaskMeter, integration_state, restore_state, validate_oracle_model
 from .scene import ArmIndex
 from .spring_hand import point_acceleration_affine, power_rate_and_torque_gradient
+from .human_activity import human_branch_status
 
 
 def model_signature(model):
@@ -209,8 +210,9 @@ class FastReplay:
         force=np.zeros(3) if self.hand is None else self.hand(float(d.time),point,vh)
         self.port.apply(d,force,np.zeros(m.nv));mujoco.mj_forward(m,d)
         A=np.zeros((2,7));value=np.zeros(2)
-        if self.hand is not None:
-            sample=self.hand.sample(float(d.time),point,vh)
+        sample=None if self.hand is None else self.hand.sample(float(d.time),point,vh)
+        branch=human_branch_status(self.hand,float(d.time),sample)
+        if not branch['definitely_inactive']:
             affine=point_acceleration_affine(m,d,body=self.port.body_name,local=self.port.local,
                                             frozen_contact_torque=d.qfrc_constraint.copy(),human_force=force)
             rate=power_rate_and_torque_gradient(sample,vh,affine.ac0,affine.A,nominal)
@@ -225,7 +227,13 @@ class FastReplay:
             A[1]=0.
         upper=np.array([np.prod(lambda_H)*(snapshot.B_H-theta_qp[1]),
                         lambda_E*(snapshot.E_c-snapshot.E_min-theta_qp[0])])-value
-        return A,upper,dict(value=value.tolist(),scope='frozen current calibrated contact for soft HOCBF; native sensitivity gap disclosed; zero state-fixed credits')
+        if branch['definitely_inactive']:
+            # An inactive Eq. (10) has no shaping row/slack.  Keep the public
+            # two-row array layout; callers omit its variable via soft_enabled.
+            upper[0]=0.
+        return A,upper,dict(value=value.tolist(),
+            soft_enabled=[not branch['definitely_inactive'],True],human_branch=branch,
+            scope='frozen current calibrated contact for soft HOCBF; native sensitivity gap disclosed; zero state-fixed credits')
 
     def linearize(self,snapshot,nominal,epsilon_Nm=.005):
         start=perf_counter();center=self.replay(snapshot,nominal)

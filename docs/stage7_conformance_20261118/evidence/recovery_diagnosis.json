@@ -1,0 +1,49 @@
+{
+  "reproduced_private_recovery_failure": true,
+  "actual_source_time_s": 28.2130000000437,
+  "actual_history_native_samples": 64852,
+  "history_q_v_bitwise": true,
+  "history_request_error_Nm": 0.0,
+  "unapplied_private_failure_time_s": 29.41100000004942,
+  "original_failure_snapshot_hash_matches": true,
+  "failed_snapshot_sha256": "23caf3769067840a1e50e871d06a7dc57a3a2995eb8c51d2656914dee9112c54",
+  "true_force_peak_N": 35.32460833472528,
+  "predictor_force_peak_N": 33.650471061739935,
+  "force_limit_N": 15.0,
+  "limiting_row": {
+    "name": "force_upper_N:3",
+    "raw_residual": 20.324608334725283,
+    "tolerance": 1e-07,
+    "violation_after_tolerance": 20.324608234725282
+  },
+  "native_true_force_N": [
+    0.0,
+    0.0,
+    0.0,
+    35.32460833472528
+  ],
+  "precontact_gap_m": 4.273110293296668e-05,
+  "actual_normal_velocity_m_s": -0.069222022253425,
+  "reference_normal_velocity_m_s": -0.0013578198437609787,
+  "unapplied_requested_vs_processed_torque_peak_Nm": 29.349225041672433,
+  "both_balances_before_J": [
+    1.9965954003229647,
+    0.0023030249393833375
+  ],
+  "human_force_peak_N": 0.0,
+  "contact": {
+    "time_s": 28.2130000000437,
+    "contact_active": false,
+    "recontact": false,
+    "continuity_reset": false,
+    "no_contact_since_s": 27.850000000041966,
+    "no_contact_duration_s": 0.36300000000173327,
+    "dwell_ready": true
+  },
+  "QP_calls_before_failure": 0,
+  "actual_source_unchanged": true,
+  "inference": "Unchanged nominal NormalApproach proposal overshoots its 15N native force limit at this new physically reached seed. No QP/shaping update is called in the rejected preparation prefix; dwell is valid and banks positive. No remaining targeted activation/inactivity error is evidenced by this failure. A general correction to approach policy/governance lies beyond the two Stage7 fixes; no limit/gain/reference/timing retune was made.",
+  "scope": "This is failure of one tested nominal approach family from this seed, not proof that every physical policy is impossible.",
+  "driver_sha256": "9318f680cd2d795ef1875b345dcd868f41aa8ef53adb26e290645cfef0ce420c",
+  "raw_summary_sha256": "4d99d154a2661b3aaae83ebbe3d1986112df9c3fa6471679c3fc65bda991c522"
+}

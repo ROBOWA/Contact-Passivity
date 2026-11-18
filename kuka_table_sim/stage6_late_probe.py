@@ -140,7 +140,7 @@ def probe_window(source,out):
             tuple(linear['hard_names']),kwargs.get('hard_tolerances'))
         folder=out/f'problem_{len(captured):02d}'
         save_problem(folder,problem,qp_data=dict(soft_A=args[7],soft_upper=args[8],normalizers=args[9],
-            slack_weights=args[10],H=args[11],soft_tolerances=kwargs.get('soft_tolerances')),
+            slack_weights=args[10],H=args[11],soft_tolerances=kwargs.get('soft_tolerances'),soft_enabled=(np.ones(len(args[8]),dtype=bool) if kwargs.get('soft_enabled') is None else kwargs['soft_enabled'])),
             metadata=dict(source_run=str(source),causal_reconstruction=True,actual_source_time_s=target,
                 prospective_time_s=float(branch.data.time),snapshot_sha256=snapshot_signature(current)),
             solver_options=dict(lex_tolerance=1e-8,solver_tolerance=1e-9))

@@ -99,16 +99,24 @@ def held_advance(sim,tau,original=None):
     try:sim.advance(sim.timing.control_interval)
     finally:sim.controller=original
 
-def plan_prefix(sim,hand,count,thetas,case,config,*,zero_only=False,fault=None,diagnostics_dir=None):
+def plan_prefix(sim,hand,count,thetas,case,config,*,zero_only=False,fault=None,diagnostics_dir=None,raw_thresholds=None):
     b=clone(sim,hand);bc=BrakeConfig(yield_duration_s=config.yield_s)
     common=DirectCommonBrakeRollout(b,hand=hand,config=bc)
     limits=replace(bc.limits,force_low_N=config.Track_force_low_N)
     truth=DirectFastReplay(b,hand=hand,sim_truth=True,limits=limits)
     phand=replace(hand,magnitude_N=hand.magnitude_N*case.force_calibration)
     predictor=Predictor(b,hand=phand,normal_time_scale=case.predictor_scale,limits=limits)
-    commands=[];rows=[]
+    commands=[];rows=[];stop=None
+    if raw_thresholds is not None and len(raw_thresholds)!=count:raise ValueError('raw guard schedule must cover proposal')
     for k in range(count):
         current=state(b);now=float(b.data.time)
+        if raw_thresholds is not None:
+            raw=np.asarray(raw_thresholds[k],float)
+            guard='controller' if current.balances[0]<=raw[0] else 'human' if current.B_H<=raw[1] else None
+            if guard is not None:
+                stop=dict(time_s=now,index=k,guard=guard,provisional_settled_balances_J=current.balances,
+                    raw_theta_J=raw,scope='known queued packet before prospective QP')
+                break
         request,ctrl=nominal(b,current,common)
         base=apply_torque_limits(request,current.previous,b.arm.torque_limit,np.array(bc.limits.slew_Nm_s),.001)
         if zero_only:
@@ -120,12 +128,12 @@ def plan_prefix(sim,hand,count,thetas,case,config,*,zero_only=False,fault=None,d
         if reason:
             diagnostic_path=None
             if diagnostics_dir is not None and fault!='qp_hard_infeasible':
-                linear=predictor.linearize(current,base);soft_A,soft_upper,_=predictor.local_power_rows(current,base,thetas[k])
+                linear=predictor.linearize(current,base);soft_A,soft_upper,soft_info=predictor.local_power_rows(current,base,thetas[k])
                 H=tracking_hessian(np.diag(1./b.arm.torque_limit**2),linear['Jlin'],linear['Jang'],linear['L'],10.*np.eye(3),.1)
                 problem=HardProblem(base,current.previous,b.arm.torque_limit,np.array(limits.slew_Nm_s),.001,
                     linear['hard_A'],linear['hard_upper'],tuple(linear['hard_names']),linear['hard_tolerances'])
                 folder=Path(diagnostics_dir)/('candidate_'+str(round(now*1000)))
-                save_problem(folder,problem,qp_data=dict(soft_A=soft_A,soft_upper=soft_upper,normalizers=np.ones(2),slack_weights=np.ones(2),H=H,soft_tolerances=np.ones(2)*1e-8),
+                save_problem(folder,problem,qp_data=dict(soft_A=soft_A,soft_upper=soft_upper,normalizers=np.ones(2),slack_weights=np.ones(2),H=H,soft_tolerances=np.ones(2)*1e-8,soft_enabled=np.asarray(soft_info.get('soft_enabled',[True,True]),dtype=bool)),
                     metadata=dict(source_sha=BASE,fault_injection=fault,input=hand.to_dict(),snapshot_sha256=snapshot_signature(current),scope='analysis only; failed candidate is never applied'))
                 write(folder/'diagnostic.json',diagnose_hard_rows(problem));diagnostic_path=str(folder.resolve())
                 np.savez_compressed(folder/'state.npz',state=current.state,previous=current.previous,balances=current.balances)
@@ -134,7 +142,7 @@ def plan_prefix(sim,hand,count,thetas,case,config,*,zero_only=False,fault=None,d
         held_advance(b,tau,ctrl)
         if not np.array_equal(integration_state(b.model,b.data),result.final_state):raise RuntimeError('private proposal differs from original native verifier')
         rows.append(row);commands.append(tau)
-    return dict(commands=np.asarray(commands),rows=rows),None
+    return dict(commands=np.asarray(commands).reshape(-1,7),rows=rows,stop_before_raw_guard=stop),None
 
 def certificate(sim,hand,commands,config):
     common=DirectCommonBrakeRollout(sim,hand=hand,config=BrakeConfig(yield_duration_s=config.yield_s))
@@ -234,12 +242,19 @@ def run_case(source,entry,out,case,config=DemoConfig()):
                 for retry in range(3):
                     if N<=10:
                         period=round(case.slow_period_s/.001);N=min(N,period-round((now-t0)/.001)%period)
-                    theta=shape_schedule(manager,now,N,config)
+                    theta,raw_schedule=shape_schedule(manager,now,N,config,with_raw=True)
                     inject=case.fault if case.fault and not fault_sent else None
-                    planned,error=plan_prefix(sim,hand,N,theta,case,config,zero_only=N>10 and inject is None,fault=inject,diagnostics_dir=out/'QP_analysis')
+                    planned,error=plan_prefix(sim,hand,N,theta,case,config,zero_only=N>10 and inject is None,fault=inject,diagnostics_dir=out/'QP_analysis',raw_thresholds=raw_schedule)
                     if error and error['stage']=='shorten_zero_only':N=10;continue
                     if inject is not None:fault_sent=True
                     if error:error['actual_admission_s']=now;attempts.append(error);break
+                    if planned.get('stop_before_raw_guard') is not None:
+                        stop=planned['stop_before_raw_guard'];actual_count=len(planned['commands'])
+                        attempts.append(dict(time_s=now,N=N,accepted_uncommitted_steps=actual_count,
+                            reason='stop_uncommitted_before_raw_guard',detail=stop))
+                        if not actual_count:
+                            error=dict(stage='source_raw_guard_not_dispatched',detail=stop);break
+                        N=actual_count;theta=theta[:N]
                     proposed=certificate(sim,hand,planned['commands'],config)
                     if not proposed.feasible:
                         error=dict(stage='candidate_successor_common',detail=proposed.first_failure)
@@ -350,7 +365,7 @@ def run_case(source,entry,out,case,config=DemoConfig()):
         torque=not n or bool(np.all(abs(arrays['tau_a'])<=sim.arm.torque_limit+1e-7)),
         slew=not n or bool(np.all(abs(np.diff(np.vstack((initial.previous,arrays['tau_a'][::4])),axis=0))/.001<=np.array(BrakeConfig().limits.slew_Nm_s)+1e-7)))
     if failure is None and not all(checks.values()):failure=dict(stage='actual_checks',failed=[k for k,v in checks.items() if not v])
-    report=dict(metadata,first_unexpected_failure=(attempts[0] if attempts and case.fault is None else failure),outcome='pass' if failure is None else 'halted_unverified',first_failure=failure,metrics=metrics,checks=checks,
+    report=dict(metadata,first_unexpected_failure=(next((a for a in attempts if a.get('reason')!='stop_uncommitted_before_raw_guard'),failure) if case.fault is None else failure),outcome='pass' if failure is None else 'halted_unverified',first_failure=failure,metrics=metrics,checks=checks,
         initial_reserves_J=reserve,initial_balances_J=initial.balances,final_balances_J=state(sim).balances,
         final_mode=manager.mode.value if manager else 'NotInitialized',terminal_latched=manager.terminal_latched if manager else False,
         events=[e for e in manager.events if e['kind'] in ('human_guard_brake','controller_guard_terminal_latch','candidate_failure','strict_fixed_yield_entry','reserve_expired_brake')] if manager else [],

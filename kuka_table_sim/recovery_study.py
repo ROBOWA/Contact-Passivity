@@ -137,7 +137,7 @@ def seed_ordinary_yield(out):
     # Exact accepted two QP steps; equations/predictor unchanged from Stage3.
     predictor=FastReplay(sim,hand=hand,normal_time_scale=1.05)
     truth=FastReplay(sim,hand=hand,sim_truth=True)
-    theta=np.array([.1,.00015])
+    theta=None  # The first guard-passing QP initializes to the latest raw pair.
     cert=common_route(sim,hand,duration=2.5)
     if not cert.feasible:raise RuntimeError(str(cert.first_failure))
     raw=cert.remaining_reserves(0)+[.001,.00005]
@@ -149,7 +149,7 @@ def seed_ordinary_yield(out):
         if s.balances[0]<=raw[0]:guard_reason='controller';break
         if s.balances[1]<=raw[1]:guard_reason='human';break
         from .dual_candidate_qp import advance_shaping
-        theta=advance_shaping(theta,raw,np.array([.5,.1]),.001)
+        theta=raw.copy() if theta is None else advance_shaping(theta,raw,np.array([.5,.1]),.001)
         verified,qp,failure=candidate(sim,s,nominal,hand,theta,predictor,truth)
         if failure:raise RuntimeError('seed QP:'+failure)
         final=verified.trace['balances'][-1]
@@ -398,13 +398,19 @@ def run_recovery_case(seed,plan,detail,out,*,name='rejoin',recontact=None,low_fu
                 thetaH=max(float(manager.theta_qp[1]),float(raw_current[1]),
                     float(max_future_R[1])+manager.config.eta_H_J,*pending_H)
                 controller_margin=float(5.*(all_paid.trace['balances'][:,0].min()-thetaE)-all_paid.trace['Pa'].max())
-                human_margin=float(all_paid.trace['balances'][:,1].min()-thetaH)
-                policy_ok=not np.any(all_paid.trace['human_force']) and controller_margin>=0 and human_margin>=0
+                from .human_activity import human_branch_status
+                prefix_start=float(all_paid.snapshots[0].state[0]);native_dt=float(all_paid.metadata['native_step_s'])
+                inactive=all(human_branch_status(all_paid._common.hand,prefix_start+j*native_dt)['definitely_inactive']
+                    for j in range(4*all_paid.prefix_steps+1))
+                raw_H_bound=max(float(raw_current[1]),float(max_future_R[1])+manager.config.eta_H_J,*pending_H)
+                human_margin=float(all_paid.trace['balances'][:,1].min()-raw_H_bound)
+                policy_ok=inactive and not np.any(all_paid.trace['human_force']) and controller_margin>=0 and human_margin>=0
                 valid=policy_ok and model_signature(sim.model)==rebased.identity.model_sha256
                 funding_audits.append(dict(time_s=now,delta_J=proposal.delta_J,full_remaining_refill_J=proposal.full_remaining_refill_J,
                     budget=asdict(funding),post_route_minimum_J=rebased.trace['balances'].min(axis=0),
                     all_paid_upfront_minimum_J=balances.min(axis=0),theta_upper_bound_J=[thetaE,thetaH],
-                    controller_nominal_row_margin_W=controller_margin,human_nominal_margin_J=human_margin,
+                    controller_nominal_row_margin_W=controller_margin,human_raw_guard_margin_J=human_margin,
+                    human_nominal_margin_J=human_margin,human_soft_row_disabled=inactive,
                     joint_post_certificate=valid,model_sha256=rebased.identity.model_sha256,
                     exact_route_revision=asdict(rebased.identity)))
                 timings['rebase_s']+=perf_counter()-stamp

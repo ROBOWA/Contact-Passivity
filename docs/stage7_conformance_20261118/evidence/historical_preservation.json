@@ -1,0 +1,6 @@
+{
+  "Stage5_artifact_records_unchanged": 770,
+  "Stage6_immutable_artifact_records_unchanged": 106,
+  "Stage6_live_source_versions_preserved_in_accepted_Git_commit": 6,
+  "source_resolution": "Accepted source records resolved at55de11b; Stage7 is permitted to edit live source, never historical artifacts."
+}

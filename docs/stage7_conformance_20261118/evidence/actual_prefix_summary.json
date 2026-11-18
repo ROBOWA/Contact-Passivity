@@ -1,0 +1,186 @@
+{
+  "passed": false,
+  "first_failure": {
+    "stage": "recovery_prepare",
+    "detail": {
+      "stage": "recovery_native_prefix",
+      "time_s": 29.41100000004942,
+      "status": "NormalApproach",
+      "truth_reasons": [
+        "physical_prefix"
+      ],
+      "predictor_reasons": [
+        "physical_prefix"
+      ],
+      "sample_snapshot_sha256": "23caf3769067840a1e50e871d06a7dc57a3a2995eb8c51d2656914dee9112c54",
+      "truth_limiting_row": {
+        "name": "force_upper_N:3",
+        "raw_residual": 20.324608334725283,
+        "tolerance": 1e-07,
+        "violation_after_tolerance": 20.324608234725282
+      },
+      "truth_force_range_N": [
+        0.0,
+        35.32460833472528
+      ],
+      "truth_endpoint_force_range_N": [
+        0.0,
+        35.32460833472528
+      ],
+      "predictor_limiting_row": {
+        "name": "force_upper_N:3",
+        "raw_residual": 18.650471061739935,
+        "tolerance": 1e-07,
+        "violation_after_tolerance": 18.650470961739934
+      },
+      "predictor_force_range_N": [
+        0.0,
+        33.650471061739935
+      ],
+      "predictor_endpoint_force_range_N": [
+        0.0,
+        33.650471061739935
+      ]
+    }
+  },
+  "complete_continuous_pass": false,
+  "source_base_commit": "a36032b53ac404fe3662c56741aa28010867140f",
+  "initial_time_s": 11.999999999994708,
+  "end_time_s": 28.2130000000437,
+  "duration_s": 16.213000000048993,
+  "final_mode": "Yield",
+  "terminal_latched": false,
+  "latch_time_s": null,
+  "initial_balances_J": [
+    3.0,
+    0.0042
+  ],
+  "final_balances_J": [
+    1.8452943200363134,
+    0.0023030249393833375
+  ],
+  "minimum_balances_J": [
+    1.3274704164195734,
+    0.0009468249106789186
+  ],
+  "controller_work_J": -0.01850035453630114,
+  "human_work_J": 0.001896975060616657,
+  "paid_J": 0.0,
+  "controller_spill_J": 1.1732060344999757,
+  "ledger_closure_J": [
+    -1.199040866595169e-14,
+    -5.204170427930421e-18
+  ],
+  "recoveries": 0,
+  "cache_hits": 0,
+  "cache_misses": 101,
+  "wall_seconds": 418.0116062501911,
+  "no_in_run_assignments": true,
+  "scope": "single continuous actual native trajectory; offline exact-prefix verification, not realtime",
+  "max_positive_Yield_power_W": 3.8912099715429966e-10,
+  "positive_Yield_work_J": 2.4585568676831175e-12,
+  "ledger_closure_max_J": 4.04121180963557e-14,
+  "human_spill_J": 0.0,
+  "actual_native_rows": 64852,
+  "actual_fast_steps": 16213,
+  "pre_contact_measured_turns": 2.0004482807052772,
+  "episodes": {
+    "weak": {
+      "start_s": 24.000000000023583,
+      "end_s": 24.60000000002358,
+      "correction_steps": 0,
+      "peak_correction_Nm": 0.0,
+      "modes": [
+        "Track"
+      ],
+      "corrected_duration_s": 0.0
+    },
+    "medium": {
+      "start_s": 24.800000000027403,
+      "end_s": 25.4000000000274,
+      "correction_steps": 517,
+      "peak_correction_Nm": 0.37409888709484046,
+      "modes": [
+        "Track"
+      ],
+      "corrected_duration_s": 0.517
+    },
+    "strong": {
+      "start_s": 25.600000000031223,
+      "end_s": 26.900000000031223,
+      "correction_steps": 190,
+      "peak_correction_Nm": 0.4189549120800322,
+      "modes": [
+        "Brake",
+        "Track",
+        "Yield"
+      ],
+      "corrected_duration_s": 0.19
+    }
+  },
+  "strong_human_guard_time_s": 25.81300000003224,
+  "strong_pre_guard_correction_steps": 190,
+  "yield_compliance": {
+    "Yield": {
+      "verified": true,
+      "actual_strict_yield_coverage_verified": true,
+      "scope": "same-entry fixed-piY input/deflection counterfactual; not active-budget benefit or backup admission",
+      "horizon_s": 2.319,
+      "native_samples": 9276,
+      "native_step_s": 0.00025,
+      "entry_time_s": 25.894000000032626,
+      "entry_snapshot_sha256": "7e4ccb43ff280a981004f32bc1887027f4fb683a02f0cdff2ad988fe6158b8ba",
+      "removed_secondary_episode_count": 1,
+      "actual_deflection_peak_m": 0.0026421132500931235,
+      "without_secondary_deflection_peak_m": 0.0026422965026049517,
+      "actual_minus_without_secondary_peak_m": 0.0012292530775271134,
+      "actual_minus_without_secondary_final_sample_m": 0.0012292530775271134,
+      "displacement_sampling": "raw native pre-integration material points; no filtering/interpolation",
+      "actual_max_positive_p_H_W": 3.8912099715429966e-10,
+      "actual_positive_human_work_J": 2.4585568676831175e-12,
+      "counterfactual_valid_within_tested_limits": true,
+      "counterfactual_max_positive_p_H_W": 0.0,
+      "counterfactual_positive_human_work_J": 0.0,
+      "counterfactual_minimum_E_c_J": 2.932840466201419,
+      "counterfactual_minimum_B_H_J": 0.0009523469432990697,
+      "counterfactual_checks": {
+        "joint_position": true,
+        "joint_speed": true,
+        "tool_workspace": true,
+        "contact_force": true,
+        "no_unexpected_contacts": true,
+        "torque_magnitude": true,
+        "torque_slew": true,
+        "nonnegative_balances": true
+      },
+      "actual_state_modified": false,
+      "actual_minimum_E_c_J": 2.8452943200363134,
+      "actual_minimum_B_H_J": 0.0009523469432990697
+    }
+  },
+  "checks": {
+    "actual_tick_native_alignment": true,
+    "physical_channels_finite": true,
+    "no_actual_floor_crossing": true,
+    "ledger_work_and_jump_closure": true,
+    "Track_force_hard_band": true,
+    "no_unverified_dissipation_credits": true,
+    "no_paid_transfer_in_contact": true,
+    "paid_jump_conservation": true,
+    "strict_Yield_power": true
+  },
+  "demo_checks": {
+    "two_actual_nominal_turns": true,
+    "weak_no_meaningful_correction": true,
+    "medium_visible_QP_and_Track": true,
+    "strong_QP_then_raw_H_guard": true,
+    "actual_paid_recovery": false,
+    "raw_controller_reserve_termination": false,
+    "terminal_fixed_Yield": false,
+    "no_post_latch_transfer": true,
+    "no_post_latch_restart": true,
+    "ordinary_Yield_movable": true,
+    "terminal_Yield_movable": false
+  },
+  "prefix_verified": true
+}

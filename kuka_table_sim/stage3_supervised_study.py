@@ -96,7 +96,7 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None):
         sol=solve_candidate(nominal,snapshot.previous,sim.arm.torque_limit,
             np.asarray(predictor.limits.slew_Nm_s),sim.timing.control_period,
             np.zeros((1,7)),np.array([-1.]),soft_A,soft_upper,
-            np.ones(2),np.ones(2),np.eye(7))
+            np.ones(2),np.ones(2),np.eye(7),soft_enabled=info.get('soft_enabled'))
         row.update(status=sol.status,injection='impossible zero hard row <= -1; ample actual balances',
             injected_hard_row_margin=-1.,
             elapsed_s=perf_counter()-started)
@@ -111,7 +111,7 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None):
             np.asarray(predictor.limits.slew_Nm_s),sim.timing.control_period,
             linear['hard_A'],linear['hard_upper'],soft_A,soft_upper,
             np.ones(2),np.ones(2),H,hard_tolerances=linear['hard_tolerances'],
-            soft_tolerances=np.array([1e-8,1e-8]))
+            soft_tolerances=np.array([1e-8,1e-8]),soft_enabled=info.get('soft_enabled'))
         row.update(status=sol.status,slack=sol.sigma,linearization_s=linear['seconds'],
             solver_timings_s=sol.timings,diagnostics=sol.diagnostics)
         if not sol.solved:
@@ -126,7 +126,7 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None):
     soft_margin=soft_upper+np.asarray(row['slack'])-soft_A@delta
     row.update(nominal_Nm=nominal,delta_Nm=delta,soft_row_margins=soft_margin,
         active_soft_rows=[label for label,margin in zip(
-            ['human_HOCBF','controller_rate'],soft_margin) if margin<=1e-7],
+            ['human_HOCBF','controller_rate'],soft_margin) if info.get('soft_enabled',[True,True])[0 if label=='human_HOCBF' else 1] and margin<=1e-7],
         affine_soft_A=soft_A)
     if fault=='qp_timeout':
         row.update(injection='explicit virtual deadline miss; no measured-wall 1ms cutoff',

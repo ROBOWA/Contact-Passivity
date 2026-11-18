@@ -61,7 +61,7 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry
             np.asarray(predictor.limits.slew_Nm_s),sim.timing.control_period,
             linear['hard_A'],linear['hard_upper'],soft_A,soft_upper,
             np.ones(2),np.ones(2),H,hard_tolerances=linear['hard_tolerances'],
-            soft_tolerances=np.array([1e-8,1e-8]),retry_max_iter=retry_max_iter,numerical_recovery=True)
+            soft_tolerances=np.array([1e-8,1e-8]),soft_enabled=info.get('soft_enabled'),retry_max_iter=retry_max_iter,numerical_recovery=True)
         total={key:sum(a['timings'].get(key,0.) for a in attempts)
                for key in ('level1','level2','postcheck','total')}
         row.update(status=sol.status,slack=sol.sigma,linearization_s=linear['seconds'],
@@ -76,7 +76,7 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry
         slew_peak_Nm_s=float((abs(torque-snapshot.previous)/sim.timing.control_period).max()))
     delta=torque-nominal;soft_margin=soft_upper+np.asarray(row['slack'])-soft_A@delta
     row.update(nominal_Nm=nominal,delta_Nm=delta,soft_row_margins=soft_margin,
-        active_soft_rows=[name for name,margin in zip(('human_HOCBF','controller_rate'),soft_margin) if margin<=1e-7],
+        active_soft_rows=[name for name,margin in zip(('human_HOCBF','controller_rate'),soft_margin) if info.get('soft_enabled',[True,True])[0 if name=='human_HOCBF' else 1] and margin<=1e-7],
         affine_soft_A=soft_A)
     verified=truth.replay(snapshot,torque);predicted=predictor.replay(snapshot,torque)
     row.update(truth_accepted=verified.accepted,truth_reasons=verified.reasons,

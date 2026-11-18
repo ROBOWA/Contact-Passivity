@@ -112,7 +112,8 @@ def test_delayed_paired_reserves_use_max_queued_send_order_and_raw_jump_priority
     s.schedule_reserve(ReserveMessage(8,1.,1.,1.002,100.,100.,'huge-paired-jump'),1.)
     p=preflight_block(s,cert,0,len(phases))
     assert p.first_guard_index==2
-    assert p.rows[2]['raw_theta_J'][0]>100 and p.rows[2]['theta_qp_J'][0]<.01
+    assert p.rows[2]['raw_theta_J'][0]>100 and p.rows[2]['theta_qp_J'][0]==pytest.approx(.101)
+    assert not p.rows[2]['qp_allowed'] and p.rows[2]['shaping_update']=='suspended'
     assert p.rows[2]['guard']=='controller' and p.rows[2]['terminal_latched']
     scheduled=[e for e in p.manager.events if e['kind']=='reserve_scheduled']
     assert scheduled[-1]['order']==9 and scheduled[-1]['available_at']==pytest.approx(1.013)

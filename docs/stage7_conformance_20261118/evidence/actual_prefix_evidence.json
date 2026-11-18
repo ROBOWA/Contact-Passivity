@@ -1,0 +1,2181 @@
+{
+  "schema": "stage7-saved-conformance-evidence-v1",
+  "scope": "Read-only actual native records and source comparison; no dynamics/replay, no uniform or continuous guarantee.",
+  "accepted_stage6_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired",
+  "run_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/continuous_guard_ordered",
+  "checks": {
+    "runner_passed": false,
+    "complete_uninterrupted_run": false,
+    "initial_and_config_unchanged": true,
+    "actual_native_fast_alignment": true,
+    "both_zero_floors_observed": true,
+    "ledger_closure": true,
+    "E_raw_guard_directly_from_Track": false,
+    "E_raw_guard_before_solver_fallback": false,
+    "weak_no_meaningful_correction": true,
+    "medium_corrected_but_Track": true,
+    "strong_corrected_then_H_guard": true,
+    "paid_recovery_and_Track_rejoin": false,
+    "no_transfer_in_contact": true,
+    "no_transfer_outside_ordinary_Yield": true,
+    "no_post_latch_transfer": false,
+    "no_post_latch_restart": false,
+    "permanent_terminal_latch": false,
+    "same_fixed_policy": true,
+    "both_Yield_positive_power_within_existing_tolerance": false,
+    "both_Yield_compliance_counterfactuals": false,
+    "no_in_run_account_assignments": true,
+    "zero_unverified_credits": true,
+    "E_raw_guard_crossed": false,
+    "E_guard_packet_matches_latest_row": false,
+    "observed_native_physical_margins": true,
+    "read_only_native_geometry_recomputed": true,
+    "observed_native_tool_margins": true,
+    "source_prefix_and_joint_successor_gate_recorded": true,
+    "E_guard_same_time_banks_match": false,
+    "E_guard_raw_reserve_and_margin_match": false,
+    "main_runner_only_targeted_activation_and_guard_AST_changes": true,
+    "offline_known_raw_guard_checked_before_QP_wiring_exact": true,
+    "actual_QP_activations_initialize_both_raw": true,
+    "normal_shaping_once_per_tick_within_gamma": true,
+    "no_shaping_or_QP_activation_on_guard_or_nonQP_tick": true,
+    "no_activation_reset_inside_QP_modes": true,
+    "Recover_to_Track_retains_filter": false,
+    "inactive_reported_slack_exact_zero": true,
+    "inactive_mask_uses_structured_current_branch": true,
+    "active_zero_power_rows_retained": true,
+    "sampled_QP_records_have_activity_metadata": true,
+    "active_QP_ticks_have_shaping_log": true
+  },
+  "passed_all_stage7_gates": false,
+  "first_failed_check": "runner_passed",
+  "actual_runner_first_failed_condition": {
+    "stage": "recovery_prepare",
+    "detail": {
+      "stage": "recovery_native_prefix",
+      "time_s": 29.41100000004942,
+      "status": "NormalApproach",
+      "truth_reasons": [
+        "physical_prefix"
+      ],
+      "predictor_reasons": [
+        "physical_prefix"
+      ],
+      "sample_snapshot_sha256": "23caf3769067840a1e50e871d06a7dc57a3a2995eb8c51d2656914dee9112c54",
+      "truth_limiting_row": {
+        "name": "force_upper_N:3",
+        "raw_residual": 20.324608334725283,
+        "tolerance": 1e-07,
+        "violation_after_tolerance": 20.324608234725282
+      },
+      "truth_force_range_N": [
+        0.0,
+        35.32460833472528
+      ],
+      "truth_endpoint_force_range_N": [
+        0.0,
+        35.32460833472528
+      ],
+      "predictor_limiting_row": {
+        "name": "force_upper_N:3",
+        "raw_residual": 18.650471061739935,
+        "tolerance": 1e-07,
+        "violation_after_tolerance": 18.650470961739934
+      },
+      "predictor_force_range_N": [
+        0.0,
+        33.650471061739935
+      ],
+      "predictor_endpoint_force_range_N": [
+        0.0,
+        33.650471061739935
+      ]
+    }
+  },
+  "actual_runner_stop_time_s": 28.2130000000437,
+  "failure_clock_scope": "A preparation/proposal detail may name an unapplied private future time; actual physical stop time is reported separately.",
+  "first_rejected_candidate_condition": null,
+  "main_source": {
+    "only_allowed_change": true,
+    "known_guard_before_QP_wiring_exact": true,
+    "exact_guard_wiring_transform_counts": {
+      "raw_schedule_parameter": 1,
+      "stop_initialization": 1,
+      "raw_length_check": 1,
+      "known_guard_before_QP": 1,
+      "return_guard_stop_metadata": 1,
+      "empty_prefix_command_shape": 1,
+      "run_request_raw_schedule": 1,
+      "run_pass_known_raw_schedule": 1,
+      "run_accept_short_verified_prefix": 1
+    },
+    "changed_named_top_level_nodes": [
+      "plan_prefix",
+      "run",
+      "shape_schedule"
+    ],
+    "all_other_top_level_AST_equal_after_exact_guard_normalization": true,
+    "critical_nodes_raw_AST_equal": {
+      "DemoConfig": true,
+      "initialize": true,
+      "make_episode": true,
+      "run": false
+    },
+    "critical_nodes_equal_after_exact_guard_normalization": {
+      "DemoConfig": true,
+      "initialize": true,
+      "make_episode": true,
+      "run": true,
+      "plan_prefix": true
+    },
+    "accepted_sha256": "d629e6788ac758954b00a7a786f5df47df016ca4bba7bb2d562e72df3e1caaa7",
+    "run_sha256": "fc1946721e35be0267f67ed30a65210f3cd04a686586ea643936d5c99410fdfa",
+    "allowed_change": "shape_schedule activation/raw forecast; exact enumerated before-QP guard stop and accepted-prefix-length wiring in plan_prefix/run only; no whole function is masked"
+  },
+  "legacy_Stage6_exact_runner_AST_check": false,
+  "conformance": {
+    "checks": {
+      "actual_QP_activations_initialize_both_raw": true,
+      "normal_shaping_once_per_tick_within_gamma": true,
+      "no_shaping_or_QP_activation_on_guard_or_nonQP_tick": true,
+      "no_activation_reset_inside_QP_modes": true,
+      "Recover_to_Track_retains_filter": false,
+      "inactive_reported_slack_exact_zero": true,
+      "inactive_mask_uses_structured_current_branch": true,
+      "active_zero_power_rows_retained": true,
+      "sampled_QP_records_have_activity_metadata": true,
+      "active_QP_ticks_have_shaping_log": true
+    },
+    "violations": [],
+    "first_violation": null,
+    "activation_ticks": 1,
+    "normal_limiter_ticks": 13812,
+    "legal_QP_update_before_same_tick_dispatch_transition": [],
+    "shaping_events": 13813,
+    "QP_model_records": 13813,
+    "inactive_model_records": 12400,
+    "active_zero_physical_power_model_records": 3,
+    "accelerated_zero_QP_ticks_without_full_model_record": 0,
+    "accelerated_scope": "Reference/prefix generators may store solved_nominal/zero-slack records without full soft-model dictionaries; their exact activity implementation is covered by focused tests and source audit, not invented from zero logged force here.",
+    "observation_coverage": {
+      "activation_observed": true,
+      "inactive_port_observed": true,
+      "active_zero_power_observed": true,
+      "Recover_to_Track_handoff_observed": false
+    },
+    "Recover_to_Track_handoffs": [],
+    "pending_QP_scope": "QP dictionaries on pending Brake ticks were planned in earlier QP-active blocks; qp_allowed/activation controls actual-time online permission."
+  },
+  "visual_parity": {
+    "native_physical_and_overlay_arrays_equal": false,
+    "rendered_fast_overlay_fields": {
+      "equal": false,
+      "accepted_rows": 53821,
+      "run_rows": 16213,
+      "first_difference_index": 0,
+      "first_difference_time_s": 11.999999999994708,
+      "first_difference_fields": [
+        "theta_qp_J"
+      ]
+    },
+    "hybrid_event_timings_equal": false,
+    "accepted_hybrid_events": [
+      {
+        "kind": "human_guard_brake",
+        "time": 25.74400000003191,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "strict_fixed_yield_entry",
+        "time": 25.831000000032326,
+        "mode": "Yield",
+        "destination": "Yield",
+        "reason": null
+      },
+      {
+        "kind": "verified_recover_started",
+        "time": 29.131000000048083,
+        "mode": "Recover",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "verified_recover_handoff_track",
+        "time": 31.23100000005811,
+        "mode": "Track",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.23600000021093,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.237000000210934,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.23800000021094,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.23900000021094,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.24000000021095,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.24100000021095,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.24400000021097,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.24500000021097,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.24600000021098,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.24700000021098,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.248000000210986,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.24900000021099,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.250000000210996,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.251000000211,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.252000000211005,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.254000000211015,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.25500000021102,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.256000000211024,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.25700000021103,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.258000000211034,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.25900000021104,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.26000000021104,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.26100000021105,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.26600000021107,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.26700000021108,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.26800000021108,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.269000000211086,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.27000000021109,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.271000000211096,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.2720000002111,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "strict_fixed_yield_entry",
+        "time": 63.321000000211335,
+        "mode": "TerminalYield",
+        "destination": "TerminalYield",
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.35100000021148,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.35200000021148,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.359000000211516,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.36000000021152,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.361000000211526,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.369000000211564,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.37000000021157,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.37100000021157,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.37200000021158,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 63.38100000021162,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.21200000020956,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.22100000020934,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.23000000020913,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.23100000020911,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.23200000020908,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.23900000020892,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.2400000002089,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.24100000020887,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.24900000020868,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.25000000020866,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.25100000020863,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.25200000020861,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.25900000020845,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.26000000020842,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.2610000002084,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.26800000020823,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.26900000020821,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.27000000020819,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.27100000020816,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.27200000020814,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.278000000208,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.27900000020797,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.28000000020795,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.28100000020792,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.28800000020776,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.28900000020774,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.29000000020771,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.29100000020769,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.29200000020766,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.29800000020752,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.2990000002075,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.30000000020748,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.30100000020745,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.30900000020726,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.31000000020724,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.31100000020722,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.31200000020719,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.31900000020703,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.320000000207,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.32100000020698,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.32900000020679,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.33000000020677,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.33100000020674,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.33200000020672,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.33900000020655,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.34000000020653,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.3410000002065,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.3500000002063,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.35100000020627,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.35200000020625,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.36000000020606,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.36100000020603,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.37000000020582,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.3710000002058,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.37200000020577,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.38000000020558,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.38100000020556,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.39000000020535,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.39100000020532,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.3920000002053,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.40000000020511,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.40100000020509,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.41000000020487,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.41100000020485,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.41200000020483,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.42000000020464,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.42100000020461,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.4300000002044,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.43100000020438,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.43200000020435,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.44000000020417,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.44100000020414,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.45000000020393,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.4510000002039,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.45200000020388,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.46100000020367,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.47100000020343,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.47200000020341,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.4810000002032,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "controller_guard_terminal_latch",
+        "time": 64.49200000020294,
+        "mode": "TerminalYield",
+        "destination": null,
+        "reason": null
+      }
+    ],
+    "run_hybrid_events": [
+      {
+        "kind": "human_guard_brake",
+        "time": 25.81300000003224,
+        "mode": "Brake",
+        "destination": null,
+        "reason": null
+      },
+      {
+        "kind": "strict_fixed_yield_entry",
+        "time": 25.894000000032626,
+        "mode": "Yield",
+        "destination": "Yield",
+        "reason": null
+      }
+    ],
+    "need_new_visuals": true,
+    "decision_scope": "Reuse Stage6 visuals only if all logged native arrays, rendered overlays and hybrid event timings match; new conformance metadata alone is not treated as a physical movie change."
+  },
+  "need_new_visuals": true,
+  "stage6_physical_ledger_compliance_evidence": {
+    "schema": "stage6-saved-evidence-v1",
+    "scope": "Read-only finite native-sample evidence; no new simulation, original-plant replay or formal intersample/robust/realtime certificate.",
+    "accepted_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage6_solver_20261118/continuous_default_repaired",
+    "run_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/continuous_guard_ordered",
+    "checks": {
+      "runner_passed": false,
+      "complete_uninterrupted_run": false,
+      "initial_and_config_unchanged": true,
+      "actual_native_fast_alignment": true,
+      "both_zero_floors_observed": true,
+      "ledger_closure": true,
+      "E_raw_guard_directly_from_Track": false,
+      "E_raw_guard_before_solver_fallback": false,
+      "weak_no_meaningful_correction": true,
+      "medium_corrected_but_Track": true,
+      "strong_corrected_then_H_guard": true,
+      "paid_recovery_and_Track_rejoin": false,
+      "no_transfer_in_contact": true,
+      "no_transfer_outside_ordinary_Yield": true,
+      "no_post_latch_transfer": false,
+      "no_post_latch_restart": false,
+      "permanent_terminal_latch": false,
+      "same_fixed_policy": true,
+      "both_Yield_positive_power_within_existing_tolerance": false,
+      "both_Yield_compliance_counterfactuals": false,
+      "no_in_run_account_assignments": true,
+      "zero_unverified_credits": true,
+      "E_raw_guard_crossed": false,
+      "E_guard_packet_matches_latest_row": false,
+      "observed_native_physical_margins": true,
+      "read_only_native_geometry_recomputed": true,
+      "observed_native_tool_margins": true,
+      "source_prefix_and_joint_successor_gate_recorded": true,
+      "E_guard_same_time_banks_match": false,
+      "E_guard_raw_reserve_and_margin_match": false,
+      "frozen_main_runner_AST_unchanged": false
+    },
+    "passed_all_stage6_demo_gates": false,
+    "first_failed_check": "runner_passed",
+    "runner_first_failure": {
+      "stage": "recovery_prepare",
+      "detail": {
+        "stage": "recovery_native_prefix",
+        "time_s": 29.41100000004942,
+        "status": "NormalApproach",
+        "truth_reasons": [
+          "physical_prefix"
+        ],
+        "predictor_reasons": [
+          "physical_prefix"
+        ],
+        "sample_snapshot_sha256": "23caf3769067840a1e50e871d06a7dc57a3a2995eb8c51d2656914dee9112c54",
+        "truth_limiting_row": {
+          "name": "force_upper_N:3",
+          "raw_residual": 20.324608334725283,
+          "tolerance": 1e-07,
+          "violation_after_tolerance": 20.324608234725282
+        },
+        "truth_force_range_N": [
+          0.0,
+          35.32460833472528
+        ],
+        "truth_endpoint_force_range_N": [
+          0.0,
+          35.32460833472528
+        ],
+        "predictor_limiting_row": {
+          "name": "force_upper_N:3",
+          "raw_residual": 18.650471061739935,
+          "tolerance": 1e-07,
+          "violation_after_tolerance": 18.650470961739934
+        },
+        "predictor_force_range_N": [
+          0.0,
+          33.650471061739935
+        ],
+        "predictor_endpoint_force_range_N": [
+          0.0,
+          33.650471061739935
+        ]
+      }
+    },
+    "initial_and_configuration": {
+      "physical_controller_previous_signature_equal": true,
+      "energy_array_equal": true,
+      "config_json_equal": true,
+      "config_parameters_equal": true,
+      "initial_archive_hash_equal": true,
+      "all_initial_npz_arrays_equal": true,
+      "runner_source_AST_equal": false,
+      "runner_source_bytes_equal": false
+    },
+    "comparison": {
+      "array_count": 50,
+      "arrays": [
+        {
+          "array": "B_H",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "B_H_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51322,
+          "first_difference_time_s": 24.83050000002755
+        },
+        {
+          "array": "D_R_viscous",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "D_T_lower",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "D_T_unknown",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "E_c",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "E_c_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "P_a",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "P_constraint",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "P_other_constraint",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "P_passive",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "P_task",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "P_task_predicted",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "S_T_unknown",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "S_robot_end",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "S_robot_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "U_g_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "b_E",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "c_R",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "c_T",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "ctrl",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            64852,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "dynamic_power_residual",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "human_force",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            64852,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "human_generalized_power",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "human_point",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            64852,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "human_velocity",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            64852,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "jacobian_mapping_error",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51324,
+          "first_difference_time_s": 24.83100000002755
+        },
+        {
+          "array": "kinetic_start",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "ledger_error",
+          "accepted_shape": [
+            215284,
+            2
+          ],
+          "run_shape": [
+            64852,
+            2
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51322,
+          "first_difference_time_s": 24.83050000002755
+        },
+        {
+          "array": "n_unexpected",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "p_H",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "passive_channel_error",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "phase",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "string values (storage width ignored)",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "power_identity_error",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51322,
+          "first_difference_time_s": 24.83050000002755
+        },
+        {
+          "array": "q",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            64852,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "qvel",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            64852,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "robot_balance_residual",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "spill_E_J",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "spill_H_J",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "strokes",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "t",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "t_end",
+          "accepted_shape": [
+            215284
+          ],
+          "run_shape": [
+            64852
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "task_angular_velocity",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            64852,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "task_force",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            64852,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "task_force_predicted",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            64852,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "task_moment",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            64852,
+            3
+          ],
+          "common_prefix_bytes_equal": true,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 64852,
+          "first_difference_time_s": 28.2130000000437
+        },
+        {
+          "array": "task_point",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            64852,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "task_velocity",
+          "accepted_shape": [
+            215284,
+            3
+          ],
+          "run_shape": [
+            64852,
+            3
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51321,
+          "first_difference_time_s": 24.830250000027547
+        },
+        {
+          "array": "tau_a",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            64852,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        },
+        {
+          "array": "tau_requested",
+          "accepted_shape": [
+            215284,
+            7
+          ],
+          "run_shape": [
+            64852,
+            7
+          ],
+          "common_prefix_bytes_equal": false,
+          "all_bytes_equal": false,
+          "comparison": "numeric bytes",
+          "first_difference_index": 51320,
+          "first_difference_time_s": 24.830000000027546
+        }
+      ],
+      "all_arrays_byte_identical": false,
+      "all_arrays_value_or_numeric_bit_identical": false,
+      "common_native_samples": 64852,
+      "all_array_bitwise_prefix_rows": 51320,
+      "prefix_comparison": "numeric bits and string values; incidental Unicode storage-width change is not physical divergence",
+      "first_any_difference_index": 51320,
+      "first_any_difference_time_s": 24.830000000027546,
+      "first_physical_channel_difference_index": 51320,
+      "first_physical_channel_difference_time_s": 24.830000000027546,
+      "actuator_torque": {
+        "array": "tau_a",
+        "accepted_shape": [
+          215284,
+          7
+        ],
+        "run_shape": [
+          64852,
+          7
+        ],
+        "common_prefix_bytes_equal": false,
+        "all_bytes_equal": false,
+        "comparison": "numeric bytes",
+        "first_difference_index": 51320,
+        "first_difference_time_s": 24.830000000027546
+      },
+      "interpretation": "The historical whole proposal was rejected before application; repaired successful prospective torque may therefore change applied motion before the old future failing sample."
+    },
+    "E_raw_guard": null,
+    "episodes": {
+      "weak": {
+        "summary": {
+          "start_s": 24.000000000023583,
+          "end_s": 24.60000000002358,
+          "correction_steps": 0,
+          "peak_correction_Nm": 0.0,
+          "modes": [
+            "Track"
+          ],
+          "corrected_duration_s": 0.0
+        },
+        "observed_tick_count": 600,
+        "observed_modes": [
+          "Track"
+        ],
+        "observed_corrected_steps": 0,
+        "observed_peak_correction_Nm": 0.0
+      },
+      "medium": {
+        "summary": {
+          "start_s": 24.800000000027403,
+          "end_s": 25.4000000000274,
+          "correction_steps": 517,
+          "peak_correction_Nm": 0.37409888709484046,
+          "modes": [
+            "Track"
+          ],
+          "corrected_duration_s": 0.517
+        },
+        "observed_tick_count": 600,
+        "observed_modes": [
+          "Track"
+        ],
+        "observed_corrected_steps": 517,
+        "observed_peak_correction_Nm": 0.37409888709484046
+      },
+      "strong": {
+        "summary": {
+          "start_s": 25.600000000031223,
+          "end_s": 26.900000000031223,
+          "correction_steps": 190,
+          "peak_correction_Nm": 0.4189549120800322,
+          "modes": [
+            "Brake",
+            "Track",
+            "Yield"
+          ],
+          "corrected_duration_s": 0.19
+        },
+        "observed_tick_count": 1300,
+        "observed_modes": [
+          "Brake",
+          "Track",
+          "Yield"
+        ],
+        "observed_corrected_steps": 190,
+        "observed_peak_correction_Nm": 0.4189549120800322
+      }
+    },
+    "strong_pre_H_guard_corrected_steps": 190,
+    "ledger": {
+      "minimum_balances_J": [
+        1.3274704164195734,
+        0.0009468249106789186
+      ],
+      "initial_balances_J": [
+        3.0,
+        0.0042
+      ],
+      "final_balances_J": [
+        1.8452943200363134,
+        0.0023030249393833375
+      ],
+      "ledger_closure_max_J": 4.04121180963557e-14,
+      "independent_fixed_substep_work_jump_closure_J": [
+        -9.769962616701378e-15,
+        -7.806255641895632e-18
+      ],
+      "signed_human_work_J": 0.0018969750606166547,
+      "actual_actuator_work_J": -0.018500354536298915,
+      "paid_transfer_J": 0.0,
+      "paid_jump_max_sum_error_J": 0.0,
+      "transfer_count": 0,
+      "transfer_in_contact_count": 0,
+      "transfer_nonordinary_Yield_count": 0
+    },
+    "physical": {
+      "native_sampling": "actual recorded native pre-integration channels; endpoint/intersample bounds are not reconstructed here",
+      "Fn_range_N": [
+        0.0,
+        10.299770888459502
+      ],
+      "force_upper_margin_N": 4.700229111540498,
+      "Track_force_lower_margin_N": 0.15510220469127045,
+      "actual_torque_peak_utilization": 0.16211974560553882,
+      "actual_torque_min_margin_Nm": 39.31870466044137,
+      "actual_slew_peak_Nm_s": 300.0000000000003,
+      "actual_slew_peak_utilization": 1.0000000000000018,
+      "actual_slew_min_margin_Nm_s": -4.263256414560601e-13,
+      "joint_position_min_margin_rad": 0.304294458195159,
+      "joint_speed_max_rad_s": 0.8013737687081105,
+      "joint_speed_min_margin_rad_s": 1.1986262312918896,
+      "unexpected_native_samples": 0,
+      "independent_human_power_identity_error_max_W": 6.938893903907228e-18,
+      "zero_dissipation_credits": true,
+      "geometry_source": "read-only FK/Jacobian of actual logged q/qvel, no dynamics/integration",
+      "tool_workspace_min_margin_m": 0.013776836392785902,
+      "tool_speed_peak_m_s": 0.15048191280904497,
+      "tool_speed_margin_m_s": 0.049518087190955046
+    },
+    "Yield": {
+      "Yield": {
+        "native_samples": 9276,
+        "max_positive_pH_W": 3.8912099715429966e-10,
+        "positive_human_work_J": 2.4585568676831175e-12,
+        "signed_human_work_J": -0.0013506779960842578,
+        "recorded_phase_range_rad": 0.0,
+        "QP_allowed_ticks": 0,
+        "fixed_policy_entry_events": [
+          {
+            "event_id": "continuous-058381",
+            "kind": "strict_fixed_yield_entry",
+            "time": 25.894000000032626,
+            "mode": "Yield",
+            "terminal_latched": false,
+            "policy_id": "fixed-compliant-yield-v1",
+            "tested_horizon_s": 2.5,
+            "max_positive_p_H_W": 3.8912099715429966e-10,
+            "destination": "Yield"
+          }
+        ],
+        "compliance_counterfactual": {
+          "verified": true,
+          "actual_strict_yield_coverage_verified": true,
+          "scope": "same-entry fixed-piY input/deflection counterfactual; not active-budget benefit or backup admission",
+          "horizon_s": 2.319,
+          "native_samples": 9276,
+          "native_step_s": 0.00025,
+          "entry_time_s": 25.894000000032626,
+          "entry_snapshot_sha256": "7e4ccb43ff280a981004f32bc1887027f4fb683a02f0cdff2ad988fe6158b8ba",
+          "removed_secondary_episode_count": 1,
+          "actual_deflection_peak_m": 0.0026421132500931235,
+          "without_secondary_deflection_peak_m": 0.0026422965026049517,
+          "actual_minus_without_secondary_peak_m": 0.0012292530775271134,
+          "actual_minus_without_secondary_final_sample_m": 0.0012292530775271134,
+          "displacement_sampling": "raw native pre-integration material points; no filtering/interpolation",
+          "actual_max_positive_p_H_W": 3.8912099715429966e-10,
+          "actual_positive_human_work_J": 2.4585568676831175e-12,
+          "counterfactual_valid_within_tested_limits": true,
+          "counterfactual_max_positive_p_H_W": 0.0,
+          "counterfactual_positive_human_work_J": 0.0,
+          "counterfactual_minimum_E_c_J": 2.932840466201419,
+          "counterfactual_minimum_B_H_J": 0.0009523469432990697,
+          "counterfactual_checks": {
+            "joint_position": true,
+            "joint_speed": true,
+            "tool_workspace": true,
+            "contact_force": true,
+            "no_unexpected_contacts": true,
+            "torque_magnitude": true,
+            "torque_slew": true,
+            "nonnegative_balances": true
+          },
+          "actual_state_modified": false,
+          "actual_minimum_E_c_J": 2.8452943200363134,
+          "actual_minimum_B_H_J": 0.0009523469432990697
+        },
+        "scope": "actual native pointwise samples and same-entry counterfactual; not indefinite/arbitrary-direction certification"
+      },
+      "TerminalYield": {
+        "native_samples": 0,
+        "max_positive_pH_W": null,
+        "positive_human_work_J": 0.0,
+        "signed_human_work_J": 0.0,
+        "recorded_phase_range_rad": null,
+        "QP_allowed_ticks": 0,
+        "fixed_policy_entry_events": [],
+        "compliance_counterfactual": null,
+        "scope": "actual native pointwise samples and same-entry counterfactual; not indefinite/arbitrary-direction certification"
+      }
+    },
+    "numerical_QP": {
+      "unique_committed_QP_records": 13813,
+      "status_counts": {
+        "solved_nominal": 13105,
+        "solved": 708
+      },
+      "attempt_status_counts": {
+        "solved": 708
+      },
+      "numerical_recovery_count": 0,
+      "repaired_nodes": [],
+      "repair_total_wall_s": 0,
+      "repair_max_wall_s": null,
+      "deduplication": "same canonical QP record at same committed block start counted once; different blocks/states retained",
+      "scope": "committed tick records only; rejected whole-proposal planning is separately retained in attempts.json and block planning wall times"
+    },
+    "actual_solver_failure_fallback_events": [],
+    "actual_rejected_proposals": [],
+    "performance": {
+      "runner_wall_seconds": 418.0116062501911,
+      "committed_block_planning_s": 71.35895312787034,
+      "committed_tail_planning_s": 257.5409965768922,
+      "block_count": 121,
+      "timing_scope": "offline measured durations; no external deadline"
+    },
+    "artifacts": {
+      "config.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/continuous_guard_ordered/config.json",
+        "bytes": 1311,
+        "sha256": "fafd4973ff954a7bee6f7b5a81e9984b598192604e5518f401748f78d8ea66f4"
+      },
+      "initial.npz": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/continuous_guard_ordered/initial.npz",
+        "bytes": 5460,
+        "sha256": "bffb8eac97d19827c25f468e7b502bfa46505cdc32e184be5785bba3f9b0833a"
+      },
+      "physical_log.npz": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/continuous_guard_ordered/physical_log.npz",
+        "bytes": 22321404,
+        "sha256": "78c3e55113625085d70615c473b3ff05dd3c083c1ca370594f3aa9f4fe2608eb"
+      },
+      "summary.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/continuous_guard_ordered/summary.json",
+        "bytes": 5912,
+        "sha256": "6ea7befc24d36391db65a3622f5e326c416a7bee69b4ec886db4f050f261e6b7"
+      },
+      "ticks.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/continuous_guard_ordered/ticks.json",
+        "bytes": 65513344,
+        "sha256": "75ce4f62e8af7156653bb9330529c82b3e26c42329c51ad7f0aa103dc6d511d2"
+      },
+      "events.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/continuous_guard_ordered/events.json",
+        "bytes": 19098164,
+        "sha256": "0e69c5f9d105b29cabc676f9b7408b3194e0cd405c1b40687895eb9000e2ca70"
+      },
+      "transfers.json": {
+        "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/continuous_guard_ordered/transfers.json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    },
+    "known_input_scope": "Declared deterministic spring-damper program and original frozen config; later reactive force may change with changed robot state. Force-array differences are exposed, not mislabeled as retuning."
+  },
+  "reader_sha256": "704a945e3219182e93c9398241208540d2fd3020694552f094bd97c2ae9c6b9e"
+}

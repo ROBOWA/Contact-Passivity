@@ -156,6 +156,8 @@ class Decision:
     failure: str | None
     event_id: str
     yield_policy_id: str | None = None
+    qp_activation: bool = False
+    shaping_update: str = 'not_active'
 
 
 class DualSupervisor:
@@ -186,6 +188,11 @@ class DualSupervisor:
         self._last_check = None
         self._queue = []
         self._schedule_index = 0
+        # QP activity is distinct from the hybrid mode (Recover may suspend it).
+        self._qp_active = False
+        self._shaping_tick = None
+        self._shaping_action = 'not_active'
+        self._qp_activation = False
 
     def _event(self, kind, now, **fields):
         event = dict(event_id=f'{self._event_prefix}-{len(self.events)+1:06d}',
@@ -319,14 +326,16 @@ class DualSupervisor:
 
     def _decision(self, now, event, qp=False, dispatch=None):
         return Decision(self.mode.value, self.terminal_latched,
-            bool(qp and self.mode in (Mode.TRACK,Mode.RECOVER) and not self.terminal_latched),
+            bool(qp and self.mode in (Mode.TRACK,Mode.RECOVER) and not self.terminal_latched and self._qp_active),
             None if self.theta_sw is None else tuple(self.theta_sw), tuple(self.theta_qp),
             self._last_guard, dispatch, None if self.reserve is None else self.reserve.order,
             None if self.reserve is None else now-self.reserve.sampled_at,
             self.failure, event,
-            self.config.fixed_yield_policy_id if self.mode in (Mode.YIELD,Mode.TERMINAL_YIELD) else None)
+            self.config.fixed_yield_policy_id if self.mode in (Mode.YIELD,Mode.TERMINAL_YIELD) else None,
+            self._qp_activation,self._shaping_action)
 
     def _halt(self, now, reason):
+        self.suspend_qp(now,'halted')
         self.mode, self.failure = Mode.HALTED, reason
         event = self._event('halted_failed_fixture', now, first_failure=reason)
         return self._decision(now, event)
@@ -341,7 +350,36 @@ class DualSupervisor:
                     valid_through=proof.valid_through)
         return self._decision(now, event, dispatch=proof.command_suffix)
 
-    def fast_tick(self, now, balances, state_signature, verifier):
+    def suspend_qp(self, now, reason='non_QP_mode'):
+        """End a QP-active interval without advancing its shaping filter."""
+        was_active=self._qp_active
+        self._qp_active=False;self._qp_activation=False;self._shaping_action='suspended'
+        if was_active:
+            self._event('qp_shaping_suspended',now,reason=reason,theta_qp_J=self.theta_qp.tolist())
+
+    def activate_qp(self, now):
+        """After this tick's actual guards, initialize entry or limit once.
+
+        Yield->Recover can activate after a same-time guarded non-QP tick.
+        Recover->Track and repeated same-tick consumers retain the filter.
+        """
+        tol=self.config.clock_tolerance_s
+        if (not self.initialized or self.mode not in (Mode.TRACK,Mode.RECOVER)
+            or self.terminal_latched or self._last_guard is not None
+            or self._last_tick is None or abs(self._last_tick-now)>tol):
+            raise ValueError('QP shaping activation requires current passed raw guards')
+        if self._qp_active and self._shaping_tick is not None and abs(self._shaping_tick-now)<=tol:
+            return False
+        old=self.theta_qp.copy();entry=not self._qp_active
+        self.theta_qp=(self.theta_sw.copy() if entry else advance_shaping(self.theta_qp,self.theta_sw,
+            np.array([self.config.gamma_E_J_s,self.config.gamma_H_J_s]),self.config.fast_period_s))
+        self._qp_active=True;self._shaping_tick=float(now)
+        self._qp_activation=entry;self._shaping_action='activation_init' if entry else 'limiter'
+        self._event('shaping_step',now,old_J=old.tolist(),raw_J=self.theta_sw.tolist(),
+            bounded_J=self.theta_qp.tolist(),update_kind=self._shaping_action,qp_activation=entry)
+        return entry
+
+    def fast_tick(self, now, balances, state_signature, verifier, *, qp_requested=True):
         self._time(now)
         if not isinstance(balances, SettledBalances):
             raise ValueError('timestamped actual SettledBalances required')
@@ -350,7 +388,9 @@ class DualSupervisor:
             raise ValueError('guard requires ACTUAL same-time settled balances')
         if self._last_tick is not None and abs(now-self._last_tick-self.config.fast_period_s) > tol:
             raise ValueError('distinct simulated fast ticks must follow configured period')
+        if type(qp_requested) is not bool:raise TypeError('explicit QP activity Boolean required')
         self._last_tick = now
+        self._qp_activation=False
         self.deliver_due(now)
         self._event('actual_balance_sample', now, b_E_J=balances.b_E,B_H_J=balances.B_H,
                     numerical_floor_crossing=[balances.b_E<0,balances.B_H<0],
@@ -397,11 +437,8 @@ class DualSupervisor:
         elif h_guard and self.mode in (Mode.TRACK,Mode.RECOVER):
             self.mode,self.destination=Mode.BRAKE,Mode.YIELD
             self._event('human_guard_brake',now,theta_sw_J=self.theta_sw.tolist())
-        old = self.theta_qp.copy()
-        self.theta_qp = advance_shaping(self.theta_qp,self.theta_sw,
-            np.array([self.config.gamma_E_J_s,self.config.gamma_H_J_s]),self.config.fast_period_s)
-        self._event('shaping_step',now,old_J=old.tolist(),raw_J=self.theta_sw.tolist(),
-                    bounded_J=self.theta_qp.tolist())
+        if self.mode not in (Mode.TRACK,Mode.RECOVER):
+            self.suspend_qp(now,'raw_guard_or_non_QP_mode')
         if self.mode in (Mode.YIELD,Mode.TERMINAL_YIELD):
             if balances.p_H_max_W is None:
                 return self._halt(now,'yield_resolved_power_sample_missing')
@@ -412,12 +449,18 @@ class DualSupervisor:
             return self._dispatch(now,state_signature,verifier,self._last_guard or 'brake_continuation')
         if now-self.reserve.sampled_at > self.config.max_reserve_age_s+tol:
             self.mode,self.destination=Mode.BRAKE,Mode.YIELD
+            self.suspend_qp(now,'reserve_expired')
             self._event('reserve_expired_brake',now,age_s=now-self.reserve.sampled_at)
             return self._dispatch(now,state_signature,verifier,'reserve_expired')
         proof,failure=self._verify(self.continuation,now,state_signature,verifier)
         if failure:
             return self._halt(now,failure)
         self._last_check=proof
+        if not qp_requested:
+            self.suspend_qp(now,'owner_suspended_QP')
+            event=self._event('guards_pass_QP_suspended',now,continuation_id=self.continuation.identifier)
+            return self._decision(now,event,False,dispatch=proof.command_suffix)
+        self.activate_qp(now)
         event=self._event('guards_pass_ready_for_qp',now,continuation_id=self.continuation.identifier)
         return self._decision(now,event,True)
 
@@ -429,6 +472,7 @@ class DualSupervisor:
         if self._last_tick is None or abs(now-self._last_tick)>self.config.clock_tolerance_s:
             raise ValueError('candidate fault must follow same-time fast guard check')
         self.mode=Mode.BRAKE
+        self.suspend_qp(now,'candidate_failure')
         self.destination=Mode.TERMINAL_YIELD if self.terminal_latched else Mode.YIELD
         self._event('candidate_failure',now,reason=reason)
         return self._dispatch(now,state_signature,verifier,reason)
@@ -447,6 +491,7 @@ class DualSupervisor:
         if bad:
             return self._halt(now,entry.first_failure or 'fixed_yield_entry_unverified')
         self.mode=Mode.TERMINAL_YIELD if self.terminal_latched else Mode.YIELD
+        self.suspend_qp(now,'fixed_Yield_entry')
         if self.strict_yield_entry_time is None:self.strict_yield_entry_time=now
         event=self._event('strict_fixed_yield_entry',now,policy_id=entry.policy_id,
                           tested_horizon_s=entry.horizon_s,max_positive_p_H_W=entry.max_positive_p_H_W,

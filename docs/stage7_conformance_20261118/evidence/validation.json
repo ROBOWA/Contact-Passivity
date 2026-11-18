@@ -1,0 +1,21 @@
+{
+  "targeted_conformance_components_verified": true,
+  "full_scenario_accepted": false,
+  "accepted_full_baseline_remains": "Stage6 at55de11b",
+  "before_after": "5expectedfail6pass ->11/11pass",
+  "full_regressions": "513 passed in357.23s",
+  "focused": "164passed7.97s",
+  "actual_prefix_verified": true,
+  "actual_stop_s": 28.2130000000437,
+  "unissued_failure_s": 29.41100000004942,
+  "force_cap_N": 15,
+  "unissued_original_force_N": 35.32460833472528,
+  "actual_formula_violations": [],
+  "Recover_and_later_Efirst_terminal_coverage": false,
+  "media_scope": "verified actual PREFIX ONLY; not complete",
+  "media_decoded_frames": 325,
+  "media_frames": 325,
+  "media_readability_inspected": true,
+  "source_hashes_match_executed_guard_ordered_bundle": true,
+  "authorization_receipt": "8599fbba-f206-4a5c-bd7c-4af5e6350a36"
+}

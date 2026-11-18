@@ -1,0 +1,204 @@
+{
+  "actual_source_time_s": 28.2130000000437,
+  "prospective_failure_time_s": 29.41100000004942,
+  "native_steps": 64852,
+  "q_v_bitwise_match": true,
+  "requested_torque_max_error_Nm": 0.0,
+  "requested_torque_existing_tolerance_Nm": 1e-10,
+  "controller_recovery_reconstructed": false,
+  "reconstruction_seconds": 5.398006041068584,
+  "first_failure": null,
+  "driver_sha256": "9318f680cd2d795ef1875b345dcd868f41aa8ef53adb26e290645cfef0ce420c",
+  "history": "recorded actual commands/past known forces; no past QP or backup solve",
+  "prospective": "current sampled state/candidate input/known force program; no realized future force oracle",
+  "actual_source_mode": "Yield",
+  "contact_observation": {
+    "time_s": 28.2130000000437,
+    "contact_active": false,
+    "recontact": false,
+    "continuity_reset": false,
+    "no_contact_since_s": 27.850000000041966,
+    "no_contact_duration_s": 0.36300000000173327,
+    "dwell_ready": true
+  },
+  "manager_scope": "fresh component-only ordinary-Yield mode/config/thresholds from actual source; no full packet queue or supervisor clone claimed",
+  "financial_source": "actual endpoint banks; no reset",
+  "reproduced_error": {
+    "stage": "recovery_native_prefix",
+    "time_s": 29.41100000004942,
+    "status": "NormalApproach",
+    "truth_reasons": [
+      "physical_prefix"
+    ],
+    "predictor_reasons": [
+      "physical_prefix"
+    ],
+    "sample_snapshot_sha256": "23caf3769067840a1e50e871d06a7dc57a3a2995eb8c51d2656914dee9112c54",
+    "truth_limiting_row": {
+      "name": "force_upper_N:3",
+      "raw_residual": 20.324608334725283,
+      "tolerance": 1e-07,
+      "violation_after_tolerance": 20.324608234725282
+    },
+    "truth_force_range_N": [
+      0.0,
+      35.32460833472528
+    ],
+    "truth_endpoint_force_range_N": [
+      0.0,
+      35.32460833472528
+    ],
+    "predictor_limiting_row": {
+      "name": "force_upper_N:3",
+      "raw_residual": 18.650471061739935,
+      "tolerance": 1e-07,
+      "violation_after_tolerance": 18.650470961739934
+    },
+    "predictor_force_range_N": [
+      0.0,
+      33.650471061739935
+    ],
+    "predictor_endpoint_force_range_N": [
+      0.0,
+      33.650471061739935
+    ]
+  },
+  "prepared": false,
+  "failure_snapshot_hash_matches": true,
+  "failure_time_matches": true,
+  "truth_peak_matches": true,
+  "candidate_calls": 0,
+  "captures": [
+    {
+      "label": "truth",
+      "time_s": 29.41100000004942,
+      "snapshot_sha256": "23caf3769067840a1e50e871d06a7dc57a3a2995eb8c51d2656914dee9112c54",
+      "accepted": false,
+      "reasons": [
+        "physical_prefix"
+      ],
+      "limiting_row": {
+        "name": "force_upper_N:3",
+        "raw_residual": 20.324608334725283,
+        "tolerance": 1e-07,
+        "violation_after_tolerance": 20.324608234725282
+      },
+      "force_samples_N": [
+        0.0,
+        0.0,
+        0.0,
+        35.32460833472528
+      ],
+      "force_endpoint_N": [
+        0.0,
+        0.0,
+        35.32460833472528,
+        34.81078263428601
+      ],
+      "pre_step_sphere_plane_gap_m": 4.273110293296668e-05,
+      "pre_step_normal_velocity_m_s": -0.069222022253425,
+      "sphere_radius_m": 0.009,
+      "normal_reference_position_velocity_acceleration": [
+        0.16024592457782436,
+        -0.0013578198437609787,
+        -0.016889531250038017
+      ],
+      "actual_tcp": [
+        [
+          0.5299682067484001,
+          -0.013175570379096275,
+          0.15904273110293296
+        ],
+        [
+          0.1272368208241898,
+          -0.06864694484838484,
+          -0.06922202225342504
+        ],
+        [
+          9.529716782718682,
+          -3.76927676075211,
+          -0.18629621813765318
+        ]
+      ],
+      "computed_controller_status": "NormalApproach",
+      "Recovery_created_s": 29.274000000048765,
+      "banks_before_J": [
+        1.9965954003229647,
+        0.0023030249393833375
+      ],
+      "minimum_banks_J": [
+        1.99041342839908,
+        0.0023030249393833375
+      ],
+      "human_force_peak_N": 0.0,
+      "torque_processing_peak_Nm": 29.349225041672433
+    },
+    {
+      "label": "predictor",
+      "time_s": 29.41100000004942,
+      "snapshot_sha256": "23caf3769067840a1e50e871d06a7dc57a3a2995eb8c51d2656914dee9112c54",
+      "accepted": false,
+      "reasons": [
+        "physical_prefix"
+      ],
+      "limiting_row": {
+        "name": "force_upper_N:3",
+        "raw_residual": 18.650471061739935,
+        "tolerance": 1e-07,
+        "violation_after_tolerance": 18.650470961739934
+      },
+      "force_samples_N": [
+        0.0,
+        0.0,
+        0.0,
+        33.650471061739935
+      ],
+      "force_endpoint_N": [
+        0.0,
+        0.0,
+        33.650471061739935,
+        33.18204940264927
+      ],
+      "pre_step_sphere_plane_gap_m": 4.273110293296668e-05,
+      "pre_step_normal_velocity_m_s": -0.069222022253425,
+      "sphere_radius_m": 0.009,
+      "normal_reference_position_velocity_acceleration": [
+        0.16024592457782436,
+        -0.0013578198437609787,
+        -0.016889531250038017
+      ],
+      "actual_tcp": [
+        [
+          0.5299682067484001,
+          -0.013175570379096275,
+          0.15904273110293296
+        ],
+        [
+          0.1272368208241898,
+          -0.06864694484838484,
+          -0.06922202225342504
+        ],
+        [
+          9.529716782718682,
+          -3.76927676075211,
+          -0.18629621813765318
+        ]
+      ],
+      "computed_controller_status": "NormalApproach",
+      "Recovery_created_s": 29.274000000048765,
+      "banks_before_J": [
+        1.9965954003229647,
+        0.0023030249393833375
+      ],
+      "minimum_banks_J": [
+        1.99041342839908,
+        0.0023030249393833375
+      ],
+      "human_force_peak_N": 0.0,
+      "torque_processing_peak_Nm": 29.349225041672433
+    }
+  ],
+  "actual_source_unchanged": true,
+  "scope": "causal past then private unchanged NormalApproach proposal; no physical failed step or late anchor inserted into full run",
+  "total_seconds": 8.160027290927246
+}

@@ -84,7 +84,7 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
                     slack_weights, H, *, hard_tolerances=None,
                     soft_tolerances=None, lex_tolerance=1e-8,
                     solver_tolerance=1e-9, torque_tolerance=1e-7,
-                    max_iter=30000, level2_formulation="augmented"):
+                    max_iter=30000, level2_formulation="augmented", soft_enabled=None):
     """Return an affine torque candidate; ordinary failures are result statuses.
 
     Rows are in original physical units and are functions of delta_tau:
@@ -126,6 +126,24 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
         np.asarray(soft_tolerances,dtype=float),soft_upper.shape).copy()
     if any(np.any(x < 0) or not np.all(np.isfinite(x)) for x in (ht,st)):
         raise ValueError('finite nonnegative physical-row tolerances required')
+    enabled=np.ones(m,dtype=bool) if soft_enabled is None else np.asarray(soft_enabled)
+    if enabled.shape!=(m,) or enabled.dtype.kind!='b':
+        raise ValueError('one explicit Boolean activity flag per soft row required')
+    if not np.all(enabled):
+        # Omit inapplicable model rows AND their auxiliary variables. Hard
+        # debit/geometry rows and the tracking objective are never masked.
+        result=solve_candidate(nominal,previous,limits,rates,dt,hard_A,hard_upper,
+            soft_A[enabled],soft_upper[enabled],norms[enabled],weights[enabled],H,
+            hard_tolerances=ht,soft_tolerances=st[enabled],lex_tolerance=lex_tolerance,
+            solver_tolerance=solver_tolerance,torque_tolerance=torque_tolerance,
+            max_iter=max_iter,level2_formulation=level2_formulation)
+        if result.sigma is not None:
+            expanded=np.zeros(m);expanded[enabled]=result.sigma;result.sigma=expanded
+        result.diagnostics.update(soft_enabled=enabled.tolist(),
+            omitted_soft_rows=np.flatnonzero(~enabled).tolist(),
+            inactive_slack_policy='omitted variables; reported inactive slack exactly zero')
+        result.timings['total']=perf_counter()-started
+        return result
     H = np.asarray(H,dtype=float)
     if H.shape != (n,n) or not np.all(np.isfinite(H)) or not np.allclose(H,H.T,atol=1e-12,rtol=0):
         raise ValueError('finite symmetric tracking Hessian required')

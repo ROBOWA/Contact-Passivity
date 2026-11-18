@@ -1,0 +1,40 @@
+{
+  "scope": "isolated original causal anchor, NOT inserted into any full run; fixed guard-before-QP private prefix and joint tail admission",
+  "source_anchor": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage7_conformance_20261118/first_failure_diagnostic_final",
+  "source_time_s": 25.810000000032225,
+  "commands": 3,
+  "stop_before_raw_guard": {
+    "time_s": 25.81300000003224,
+    "index": 3,
+    "guard": "human",
+    "provisional_settled_balances_J": [
+      1.9409581378804774,
+      0.0013659158498116367
+    ],
+    "raw_theta_J": [
+      0.11027485274228109,
+      0.0014941674262453828
+    ],
+    "scope": "known queued reserve packet and provisional settled prefix; no QP at this node"
+  },
+  "no_QP_at_guard_node": true,
+  "accepted_first_three_torques_bit_identical": true,
+  "actual_source_unchanged": true,
+  "base_episode_count": 3,
+  "excluded_future_conditional_episode_count": 1,
+  "joint_continuation_feasible": true,
+  "joint_first_failure": null,
+  "total_seconds": 2.89608820900321,
+  "driver_sha256": "b633f25baaccda3a266ac60b36f92acc0dc5c31671025d95e2d88478e2e4f113",
+  "paired_reserves_J": [
+    0.09659856937006195,
+    0.0004345607723599032
+  ],
+  "minimum_balances_J": [
+    1.8452929496237713,
+    0.0009468249106789186
+  ],
+  "max_positive_fixed_Yield_pH_W": 3.8912099715429966e-10,
+  "native_rows": 10336,
+  "strict_Yield_entry_s": 25.894000000032626
+}

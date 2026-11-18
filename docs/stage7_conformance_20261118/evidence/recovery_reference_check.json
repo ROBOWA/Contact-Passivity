@@ -1,0 +1,32 @@
+{
+  "scope": "read-only nominal reference/controller evaluation from captured private pre-step memory; no dynamics or ablation",
+  "time_s": 29.41100000004942,
+  "reference_x": [
+    0.5353727422170514,
+    -0.014789716204741846,
+    0.16024592457782436
+  ],
+  "reference_v": [
+    1.579003073375981e-17,
+    -1.5790823116435944e-16,
+    -0.0013578198437609787
+  ],
+  "reference_a": [
+    1.4201680922459043e-17,
+    -1.2462334774618597e-15,
+    -0.016889531250038017
+  ],
+  "orientation_error_rotvec": [
+    -0.004549181048662094,
+    -0.018543953810021222,
+    -3.723168486953822e-05
+  ],
+  "orientation_error_norm_rad": 0.01909383820294037,
+  "entry_jet_errors_position_velocity_acceleration": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "request_repeat_error_Nm": null,
+  "actual_slew_processed_vs_request_peak_Nm": 29.349225041672433
+}

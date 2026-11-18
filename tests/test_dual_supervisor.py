@@ -50,7 +50,8 @@ def test_valid_initial_continuation_and_same_time_actual_balances_before_qp():
     d=s.fast_tick(0.,SettledBalances(0.,1.,.1),'s0',valid)
     assert d.qp_allowed and d.mode=='Track' and d.dispatch is None
     assert d.theta_sw_J==(.101,.01001)
-    assert d.theta_qp_J==pytest.approx((.0005,.0001))
+    assert d.theta_qp_J==pytest.approx(d.theta_sw_J)
+    assert d.qp_activation and d.shaping_update=='activation_init'
     assert s.events[-1]['kind']=='guards_pass_ready_for_qp'
 
 
@@ -92,8 +93,9 @@ def test_scheduled_latency_huge_raw_jump_preempts_qp_despite_slow_shaping():
     d=s.fast_tick(.003,SettledBalances(.003,1.,1.),'s3',valid)
     assert d.mode=='Brake' and d.guard=='controller' and d.terminal_latched
     assert not d.qp_allowed and d.dispatch
-    assert d.theta_sw_J[0]>100 and d.theta_qp_J[0]<.003
-    np.testing.assert_allclose(np.asarray(d.theta_qp_J)-old,[.0005,.0001])
+    assert d.theta_sw_J[0]>100 and d.theta_qp_J[0]<d.theta_sw_J[0]
+    np.testing.assert_array_equal(np.asarray(d.theta_qp_J),old)
+    assert not d.qp_activation and d.shaping_update=='suspended'
     received=[e for e in s.events if e['kind']=='reserve_received'][-1]
     assert received['time']==.003 and received['available_at']==.0025
     assert received['age_s']==pytest.approx(.002)

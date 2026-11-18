@@ -30,7 +30,7 @@ def route(initial=None,*,feasible=True):
         trace=dict(balances=np.tile(initial.balances,(12,1)),Pa=np.zeros(12),
             spill=np.zeros((12,2)),human_force=np.zeros((12,3))),
         _prefix_replay=SimpleNamespace(timing=SimpleNamespace(control_interval=4)),
-        metadata=dict(native_step_s=.00025))
+        metadata=dict(native_step_s=.00025),_common=SimpleNamespace(hand=None))
 
 
 def manager():
@@ -198,3 +198,19 @@ def test_future_committed_input_defers_recovery_without_faking_active_contact():
     assert prepared is None and failure['stage']=='recovery_prepare_pending_known_contact'
     assert failure['earliest_planned_clearance_s']==2.55
     assert not base.contact_active(1.) and m.mode==Mode.YIELD
+
+
+def test_definitely_inactive_human_soft_row_is_omitted_below_stale_shaped_H():
+    cert=route();m=manager();m.theta_qp[1]=2.
+    valid,info=_rate_admission(cert,m,config())
+    assert valid and info['human_soft_row_disabled']
+    assert info['H_margin_min']==0. and info['theta_bound_J'][1]==2.
+    assert info['guard_bound_J'][1]==.0001  # actual raw guard is retained
+
+
+def test_active_zero_force_branch_is_not_a_conditional_no_contact_recovery():
+    from kuka_table_sim.spring_hand import SmoothHandAnchor,QuinticAnchor
+    cert=route();cert._common.hand=SmoothHandAnchor(QuinticAnchor(np.zeros(3),np.zeros(3),0.,1.),0.,0.,start=.99,ramp=.01,hold=.1)
+    assert not np.any(cert.trace['human_force'])
+    valid,info=_rate_admission(cert,manager(),config())
+    assert not valid and info['method']=='no_human_branch_contract_failed'

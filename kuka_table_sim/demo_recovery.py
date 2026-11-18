@@ -16,6 +16,7 @@ from .demo_runtime import controller_state_hash
 from .demo_supervision import clone_supervisor,preflight_block,route_ref,route_verifier
 from .dual_fast_step import FastReplay,snapshot_signature
 from .dual_supervisor import Mode
+from .human_activity import human_branch_status
 from .paid_recovery import TransferVerification
 from .recover_reference import RecoverCircularForceController,RecoveryConfig,tcp_kinematics
 from .recovery_certificate import ExactRecoveryCertificate,rebase_certificate
@@ -100,8 +101,19 @@ def prepare_recovery(sim,base,manager,config,cache):
                                np.asarray(common.config.limits.slew_Nm_s),.001)
         true=truth.replay(s,tau);pred=predictor.replay(s,tau)
         if not true.accepted or not pred.accepted:
-            return None,dict(stage='recovery_native_prefix',time_s=t,status=status,
-                truth_reasons=true.reasons,predictor_reasons=pred.reasons)
+            failure=dict(stage='recovery_native_prefix',time_s=t,status=status,
+                truth_reasons=true.reasons,predictor_reasons=pred.reasons,
+                sample_snapshot_sha256=snapshot_signature(s))
+            # Diagnosis only: preserve the exact rejection and original limits.
+            for label,checker,result in (('truth',truth,true),('predictor',predictor,pred)):
+                if not result.trace:continue
+                residual,names,tolerances,raw=checker.hard_values(s,result.trace)
+                j=int(np.argmax(residual))
+                failure[label+'_limiting_row']=dict(name=names[j],raw_residual=float(raw[j]),
+                    tolerance=float(tolerances[j]),violation_after_tolerance=float(residual[j]))
+                failure[label+'_force_range_N']=[float(result.trace['Fn'].min()),float(result.trace['Fn'].max())]
+                failure[label+'_endpoint_force_range_N']=[float(result.trace['Fn_end'].min()),float(result.trace['Fn_end'].max())]
+            return None,failure
         if np.any(true.trace['human_force']):
             return None,dict(stage='recovery_native_prefix',time_s=t,reason='conditional no-human prefix violated')
         if ctrl is not None:
@@ -160,6 +172,17 @@ def _rate_admission(cert,manager,config):
         Pa=Pa+cert.trace['spill'][::n,0][:count]/float(cert.metadata['native_step_s'])
     if np.any(cert.trace['human_force'][:n*count]):
         return False,dict(method='no_human_contract_failed')
+    common=getattr(cert,'_common',None)
+    branch_bound=common is not None and hasattr(common,'hand')
+    dt=float(cert.metadata['native_step_s']);start=float(cert.snapshots[0].state[0])
+    branch_times=(np.r_[cert.trace['t'][:n*count],cert.snapshots[count].state[0]]
+                  if 't' in cert.trace else start+np.arange(n*count+1)*dt)
+    inactive=branch_bound and all(human_branch_status(common.hand,t)['definitely_inactive'] for t in branch_times)
+    if not inactive:
+        # This helper certifies a conditional NO-CONTACT nominal recovery;
+        # a zero force/power sample does not establish that contract.
+        return False,dict(method='no_human_branch_contract_failed',
+            reason='structured current-time inactive branch required; active/unknown port needs its full human row')
     native=cert.trace['balances'];suffix_min=np.minimum.accumulate(native[::-1],axis=0)[::-1]
     reserve_bounds=np.maximum(0.,fast-suffix_min[::n][:count]).max(axis=0)
     etas=np.array([config.eta_E_J,config.eta_H_J])
@@ -168,10 +191,16 @@ def _rate_admission(cert,manager,config):
     bounds.extend(np.array([item[3].R_E_J,item[3].R_H_J])+etas for item in manager._queue)
     upper=np.vstack(bounds).max(axis=0)
     Emargin=config.lambda_E*(fast[:,0]-upper[0])-Pa
-    Hmargin=np.prod(config.lambda_H)*(fast[:,1]-upper[1])
-    if np.all(fast>upper) and np.all(Emargin>=-1e-8) and np.all(Hmargin>=-1e-8):
+    Hmargin=np.zeros(count)  # inactive human slack/row is omitted, exactly
+    guard_upper=upper.copy()
+    raw_H=[reserve_bounds[1]+etas[1]]
+    if manager.theta_sw is not None:raw_H.append(float(manager.theta_sw[1]))
+    raw_H.extend(item[3].R_H_J+etas[1] for item in manager._queue)
+    guard_upper[1]=max(raw_H)  # raw H guard is retained, not shaped H slack
+    if np.all(fast>guard_upper) and np.all(Emargin>=-1e-8):
         return True,dict(method='global_theta_envelope',theta_bound_J=upper,
-            E_margin_min=float(Emargin.min()),H_margin_min=float(Hmargin.min()),hypothetical=True)
+            E_margin_min=float(Emargin.min()),H_margin_min=0.,human_soft_row_disabled=True,
+            guard_bound_J=guard_upper,hypothetical=True)
     hypothetical=clone_supervisor(manager);hypothetical.mode=Mode.RECOVER
     # This object is a forecast only. No actual mode event or balance is edited.
     first=cert.snapshots[0];now=float(first.state[0])
@@ -189,10 +218,12 @@ def _rate_admission(cert,manager,config):
             reason=forecast.manager.failure or 'hypothetical raw guard fires',hypothetical=True)
     theta=np.asarray([r['theta_qp_J'] for r in forecast.rows])
     Emargin=config.lambda_E*(fast[:,0]-theta[:,0])-Pa
-    Hmargin=np.prod(config.lambda_H)*(fast[:,1]-theta[:,1])
-    valid=bool(np.all(Emargin>=-1e-8) and np.all(Hmargin>=-1e-8))
+    qp_active=np.array([r.get('qp_allowed',True) for r in forecast.rows],dtype=bool)
+    Emargin=np.where(qp_active,Emargin,0.)
+    Hmargin=np.zeros(count)
+    valid=bool(np.all(Emargin>=-1e-8))
     return valid,dict(method='pointwise_hypothetical',E_margin_min=float(Emargin.min()),
-        H_margin_min=float(Hmargin.min()),hypothetical=True,global_bound_failed=True)
+        H_margin_min=0.,human_soft_row_disabled=True,hypothetical=True,global_bound_failed=True)
 
 
 def transfer_admission(proposal,cert,cursor,manager,config,*,diagnostics=None):

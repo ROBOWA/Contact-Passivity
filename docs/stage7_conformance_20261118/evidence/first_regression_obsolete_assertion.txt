@@ -1,0 +1,26 @@
+.........................F.............................................. [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+___________ test_nonzero_long_queue_shortens_without_touching_source ___________
+
+initial = (<kuka_table_sim.holding.Simulation object at 0x1114d9c50>, CompositeHand(episodes=(), body='link5', local=array([0.  , 0.04, 0.12])))
+
+    def test_nonzero_long_queue_shortens_without_touching_source(initial):
+        source,base=initial;sim=demo.private_clone(source,base);before=demo.state(sim)
+        # Deliberately impossible zero-slack human intercept. This requests a short
+        # real QP proposal; it is not reported as QP infeasibility or dispatched.
+        theta=[np.array([0.,before.B_H+1.])]*20
+        planned,error=demo.plan_prefix(sim,base,20,theta,demo.DemoConfig(),zero_only=True)
+>       assert planned is None and error['stage']=='long_queue_needs_short'
+E       AssertionError: assert ({'branch': <kuka_table_sim.holding.Simulation object at 0x10f579d90>, 'commands': array([[-9.16693813e-01, -4.26231493...3c0eefb1aa832815f2fa4cd6048f153f61b157', 'b75a12963314548a2e7f1864400cf76fd6422dda22a04c0a186965ffdcd77802', ...], ...} is None)
+
+tests/test_continuous_demo.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_continuous_demo.py::test_nonzero_long_queue_shortens_without_touching_source
+1 failed, 506 passed in 360.16s (0:06:00)

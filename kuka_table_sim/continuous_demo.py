@@ -126,17 +126,26 @@ def advance_private(sim,tau,verification,controller=None):
         raise RuntimeError('private actual account prefixes differ')
 
 
-def shape_schedule(manager,start,count,config):
-    theta=manager.theta_qp.copy();raw=manager.theta_sw.copy();order=manager.reserve.order
-    queued=[entry[-1] for entry in manager._queue];result=[theta.copy()]
+def shape_schedule(manager,start,count,config,*,with_raw=False):
+    """Proposal-only QP-enabled stream using the manager's activation history.
+
+    The first actual tick was normally already guarded. A component forecast
+    that starts inactive predicts entry initialization, never an arbitrary old
+    shaped value. Subsequent known packet deliveries retain the active limiter.
+    Actual balance guards and acceptance remain in independent preflight.
+    """
+    from .demo_supervision import clone_supervisor
+    shadow=clone_supervisor(manager)
+    if not count:return ([],[]) if with_raw else []
+    theta=shadow.theta_qp.copy() if shadow._qp_active else shadow.theta_sw.copy()
+    result=[theta.copy()];raw_result=[shadow.theta_sw.copy()]
     for k in range(1,count):
-        now=start+.001*k
-        for message in sorted(queued,key=lambda m:(m.available_at,m.order)):
-            if message.available_at<=now+1e-9 and message.order>order:
-                raw=np.array([message.R_E_J+config.eta_E_J,message.R_H_J+config.eta_H_J]);order=message.order
-        theta=advance_shaping(theta,raw,np.array([config.gamma_E_J_s,config.gamma_H_J_s]),.001)
-        result.append(theta.copy())
-    return result
+        now=start+shadow.config.fast_period_s*k
+        shadow.deliver_due(now)
+        theta=advance_shaping(theta,shadow.theta_sw,
+            np.array([shadow.config.gamma_E_J_s,shadow.config.gamma_H_J_s]),shadow.config.fast_period_s)
+        result.append(theta.copy());raw_result.append(shadow.theta_sw.copy())
+    return (result,raw_result) if with_raw else result
 
 
 def aligned_short_count(now,t0,count,config):
@@ -147,14 +156,22 @@ def aligned_short_count(now,t0,count,config):
     return count
 
 
-def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,zero_only=False):
+def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,zero_only=False,raw_thresholds=None):
     branch=private_clone(sim,base);common=CommonBrakeRollout(branch,hand=base,config=BrakeConfig(yield_duration_s=config.yield_s))
     limits=replace(common.config.limits,force_low_N=config.Track_force_low_N if mode==Mode.TRACK and not fixed_yield else 0.)
     truth=FastReplay(branch,hand=base,sim_truth=True,limits=limits)
     predictor=Predictor(branch,hand=base,normal_time_scale=1.05,limits=limits,config=config)
-    commands=[];rows=[];hashes=[controller_state_hash(branch.controller)];start=perf_counter()
+    commands=[];rows=[];hashes=[controller_state_hash(branch.controller)];start=perf_counter();stop=None
+    if raw_thresholds is not None and len(raw_thresholds)!=count:raise ValueError('raw guard schedule must cover proposal')
     for k in range(count):
         s=state(branch);now=float(branch.data.time)
+        if raw_thresholds is not None and not fixed_yield:
+            raw=np.asarray(raw_thresholds[k],float)
+            guard='controller' if s.balances[0]<=raw[0] else 'human' if s.B_H<=raw[1] else None
+            if guard is not None:
+                stop=dict(time_s=now,index=k,guard=guard,provisional_settled_balances_J=s.balances,
+                    raw_theta_J=raw,scope='known queued reserve packet and provisional settled prefix; no QP at this node')
+                break
         if fixed_yield:
             d,*_=common._evaluate(s);requested=requested_yield_torque(branch.model,d,branch.arm)
             ctrl=None;actual=apply_torque_limits(requested,s.previous,branch.arm.torque_limit,np.array(common.config.limits.slew_Nm_s),.001)
@@ -180,7 +197,7 @@ def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,
             qp=qp,qp_delta_peak_Nm=float(qp.get('delta_peak_Nm',0.)),qp_status=qp['status'],
             qp_slack=qp.get('slack',qp.get('sigma',[0.,0.])),native_prefix_valid=True)
         rows.append(row);commands.append(actual);hashes.append(controller_state_hash(branch.controller))
-    return dict(branch=branch,commands=np.array(commands),rows=rows,controller_hashes=hashes,seconds=perf_counter()-start),None
+    return dict(branch=branch,commands=np.asarray(commands).reshape(-1,7),rows=rows,controller_hashes=hashes,seconds=perf_counter()-start,stop_before_raw_guard=stop),None
 
 
 class ContinuationCache:
@@ -444,13 +461,20 @@ def run(out,config=DemoConfig(),*,stop_after_recovery=False):
                 N=max(1,N)
                 for retry in range(3):
                     N=aligned_short_count(now,t0,N,config)
-                    theta=shape_schedule(manager,now,N,config)
-                    planned,error=plan_prefix(sim,base,N,theta,config,mode=manager.mode,zero_only=N>config.active_block_steps)
+                    theta,raw_schedule=shape_schedule(manager,now,N,config,with_raw=True)
+                    planned,error=plan_prefix(sim,base,N,theta,config,mode=manager.mode,zero_only=N>config.active_block_steps,raw_thresholds=raw_schedule)
                     if error and error.get('stage')=='long_queue_needs_short':
                         attempts.append(dict(time_s=now,N=N,reason='shorten_nonzero_long_queue',detail=error))
                         if active:short_contact_programs.add(contact_key)
                         N=config.active_block_steps if active or N<=100 else 100;continue
                     if error:failure=error;break
+                    if planned.get('stop_before_raw_guard') is not None:
+                        stop=planned['stop_before_raw_guard'];actual_count=len(planned['commands'])
+                        attempts.append(dict(time_s=now,N=N,accepted_uncommitted_steps=actual_count,
+                            reason='stop_uncommitted_before_raw_guard',detail=stop))
+                        if not actual_count:
+                            failure=dict(stage='source_raw_guard_not_dispatched',detail=stop);break
+                        N=actual_count;theta=theta[:N]
                     built,error=cache.build(sim,base,planned['commands'],config,reference=manager.mode.value)
                     if error and N>config.active_block_steps:
                         attempts.append(dict(time_s=now,N=N,reason='shorten_uncommitted_joint_prefix',detail=error))

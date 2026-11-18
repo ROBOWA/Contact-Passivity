@@ -42,11 +42,21 @@ def test_new_nominal_prefix_is_owned_then_commits_all_native_rows(initial):
 
 def test_nonzero_long_queue_shortens_without_touching_source(initial):
     source,base=initial;sim=demo.private_clone(source,base);before=demo.state(sim)
-    # Deliberately impossible zero-slack human intercept. This requests a short
-    # real QP proposal; it is not reported as QP infeasibility or dispatched.
-    theta=[np.array([0.,before.B_H+1.])]*20
+    # The controller row always applies. The absent human row must not be
+    # used to request a correction merely because its stale threshold is high.
+    theta=[np.array([before.balances[0]+1.,0.])]*20
     planned,error=demo.plan_prefix(sim,base,20,theta,demo.DemoConfig(),zero_only=True)
     assert planned is None and error['stage']=='long_queue_needs_short'
+    assert snapshot_signature(demo.state(sim))==snapshot_signature(before)
+    assert not sim.power_observer.rows
+
+
+def test_inactive_human_stale_threshold_does_not_shorten_zero_optimum(initial):
+    source,base=initial;sim=demo.private_clone(source,base);before=demo.state(sim)
+    theta=[np.array([0.,before.B_H+1.])]*20
+    planned,error=demo.plan_prefix(sim,base,20,theta,demo.DemoConfig(),zero_only=True)
+    assert error is None and len(planned['commands'])==20
+    assert all(r['qp_delta_peak_Nm']==0. for r in planned['rows'])
     assert snapshot_signature(demo.state(sim))==snapshot_signature(before)
     assert not sim.power_observer.rows
 

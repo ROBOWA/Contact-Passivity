@@ -78,7 +78,7 @@ def propose(sim,snapshot,nominal,hand,theta_qp,folder):
         np.asarray(predictor.limits.slew_Nm_s),sim.timing.control_period,
         linear['hard_A'],linear['hard_upper'],soft_A,soft_upper,
         np.ones(2),np.ones(2),H,hard_tolerances=linear['hard_tolerances'],
-        soft_tolerances=np.array([1e-8,1e-8]))
+        soft_tolerances=np.array([1e-8,1e-8]),soft_enabled=soft_info.get('soft_enabled'))
     result=dict(status=solution.status,solved=solution.solved,delta_Nm=solution.delta,
         sigma=solution.sigma,normalized_slack_cost=solution.normalized_slack_cost,
         level1_optimum=solution.level1_optimum,solver_timings_s=solution.timings,
@@ -112,7 +112,8 @@ def propose(sim,snapshot,nominal,hand,theta_qp,folder):
                             **{'truth_'+k:v for k,v in verify.trace.items()})
         np.savez_compressed(folder/'affine_rows.npz',A=linear['hard_A'],upper=linear['hard_upper'],
                             soft_A=soft_A,soft_upper=soft_upper,H=H,nominal=nominal,
-                            previous=snapshot.previous,L=linear['L'])
+                            previous=snapshot.previous,L=linear['L'],
+                            soft_enabled=np.asarray(soft_info.get('soft_enabled',[True,True]),dtype=bool))
     result['total_offline_seconds']=perf_counter()-started
     write(folder/'summary.json',result)
     return result,linear

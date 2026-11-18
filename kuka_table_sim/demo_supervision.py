@@ -26,6 +26,7 @@ def clone_supervisor(manager):
     # ever-growing history or any certificate references it might describe.
     shadow.events=list(manager.events)
     shadow._queue=list(manager._queue)
+    # QP activation/tick/action state is scalar and is preserved by copy.copy.
     return shadow
 
 
@@ -139,6 +140,8 @@ The caller installs the actual post-block continuation after physical commit.
                 or shadow.strict_yield_entry_time is None
                 or abs(shadow.strict_yield_entry_time-source_first_yield_time)>shadow.config.clock_tolerance_s):
                 raise ValueError('source Yield history must already be physically audited/adopted by owner')
+        phase=cert.phases[index]
+        qp_requested=phase not in ('Yield','Delay','Brake')
         already=offset==0 and first_tick_done
         if already:
             if shadow._last_tick is None or abs(shadow._last_tick-now)>shadow.config.clock_tolerance_s:
@@ -157,11 +160,11 @@ The caller installs the actual post-block continuation after physical commit.
             elif shadow.mode in (Mode.YIELD,Mode.TERMINAL_YIELD):
                 raise ValueError('source Yield needs an actual already-guarded first tick')
             else:maximum=None;gross=0.
-            decision=shadow.fast_tick(now,SettledBalances(now,*snapshot.balances,maximum,gross),signature,verify)
+            decision=shadow.fast_tick(now,SettledBalances(now,*snapshot.balances,maximum,gross),signature,verify,qp_requested=qp_requested)
         if decision.guard is not None and first_guard is None:first_guard=index
-        phase=cert.phases[index]
         if not decision.failure and phase in ('Delay','Brake') and shadow.mode in (Mode.TRACK,Mode.RECOVER):
             shadow.mode=Mode.BRAKE
+            shadow.suspend_qp(now,'planned_certified_brake')
             shadow.destination=Mode.TERMINAL_YIELD if shadow.terminal_latched else Mode.YIELD
             event=shadow._event('planned_certified_brake',now,route_index=index)
             decision=shadow._decision(now,event,dispatch=shadow._last_check.command_suffix)
@@ -184,7 +187,8 @@ The caller installs the actual post-block continuation after physical commit.
             reserve_age_s=decision.reserve_age_s,guard=decision.guard,
             terminal_latched=shadow.terminal_latched,qp_allowed=decision.qp_allowed,
             actual_balances_J=tuple(snapshot.balances),failure=decision.failure,
-            first_tick_reused=already))
+            first_tick_reused=already,qp_activation=decision.qp_activation,
+            shaping_update=decision.shaping_update))
         if decision.failure:break
         modes.append(policy)
     return PreflightResult(shadow,rows,modes,first_guard,len(modes))

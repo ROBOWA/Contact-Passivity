@@ -32,8 +32,8 @@ the same fixed policy, unlike a generic Brake-then-Yield continuation.
 
 
 class RecoverySupervisor(DualSupervisor):
-    def fast_tick(self,now,balances,state_signature,verifier):
-        decision=super().fast_tick(now,balances,state_signature,verifier)
+    def fast_tick(self,now,balances,state_signature,verifier,*,qp_requested=True):
+        decision=super().fast_tick(now,balances,state_signature,verifier,qp_requested=qp_requested)
         # Preserve the exact augmented state guarded BEFORE any later paid
         # jump/installation; installing a continuation is not a guard check.
         self._guard_state_signature=state_signature
@@ -85,7 +85,7 @@ class RecoverySupervisor(DualSupervisor):
         return self._decision(now,event)
 
     def begin_recover(self,now,signature,contact,dwell_ready,target_ready,
-                      whole_funding_verified,continuation,verifier):
+                      whole_funding_verified,continuation,verifier,*,qp_requested=True):
         self._live(now);self._ordinary();self._same_guard_tick(now,signature)
         if self.mode!=Mode.YIELD:raise ValueError('Recover begins only from ordinary Yield')
         if not isinstance(contact,ContactObservation):
@@ -102,9 +102,11 @@ class RecoverySupervisor(DualSupervisor):
         if failure:return self._halt(now,'recover_admission_'+failure)
         self.continuation,self._last_check=continuation,proof
         self.mode=Mode.RECOVER
+        if qp_requested:self.activate_qp(now)
+        else:self.suspend_qp(now,'Recover_submode_suspended')
         event=self._event('verified_recover_started',now,continuation_id=continuation.identifier,
             contact_sample_time_s=contact.time_s,source_strict_entry_time=self.strict_yield_entry_time)
-        return self._decision(now,event,True)
+        return self._decision(now,event,qp_requested)
 
     def complete_recover(self,now,signature,handoff_passed,continuation,verifier):
         self._live(now);self._ordinary();self._same_guard_tick(now,signature)
@@ -116,6 +118,7 @@ class RecoverySupervisor(DualSupervisor):
         if failure:return self._halt(now,'recover_handoff_'+failure)
         self.continuation,self._last_check=continuation,proof
         self.mode=Mode.TRACK
+        self.activate_qp(now)
         event=self._event('verified_recover_handoff_track',now,
             continuation_id=continuation.identifier,current_C2_force_tolerance_passed=True)
         return self._decision(now,event,True)
@@ -137,6 +140,7 @@ class RecoverySupervisor(DualSupervisor):
         if failure:return self._halt(now,'recontact_'+failure)
         self.continuation,self._last_check=continuation,proof
         self.mode=Mode.BRAKE
+        self.suspend_qp(now,'recontact')
         event=self._event('recontact_verified_brake',now,
             continuation_id=continuation.identifier,destination=self.destination.value,
             contact_active=True)
@@ -145,6 +149,7 @@ class RecoverySupervisor(DualSupervisor):
     def terminal_funding_failure(self,now,signature,continuation,verifier,direct_yield=True):
         self._live(now)
         self.terminal_latched=True
+        self.suspend_qp(now,'terminal_funding')
         if self.terminal_latch_time is None:self.terminal_latch_time=float(now)
         self.destination=Mode.TERMINAL_YIELD
         self._last_guard='controller'

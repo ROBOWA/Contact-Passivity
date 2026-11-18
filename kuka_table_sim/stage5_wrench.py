@@ -18,6 +18,7 @@ from .dual_fast_step import FastReplay,FastResult,FastLimits,snapshot_signature
 from .dual_ledger import DualLedger,LedgerConfig,KnownHumanForce
 from .oracle_physics import integration_state,restore_state
 from .spring_hand import point_acceleration_affine
+from .human_activity import human_branch_status
 
 
 def _vec(value,name):
@@ -265,7 +266,8 @@ class DirectFastReplay(FastReplay):
         point,vh,*_=self.port.sample(d,np.zeros(3));sample=self._sample(d,float(d.time),point,vh)
         self.port.apply(d,sample.force,np.zeros(m.nv));mujoco.mj_forward(m,d)
         A=np.zeros((2,7));value=np.zeros(2)
-        if self.hand is not None:
+        branch=human_branch_status(self.hand,float(d.time),sample)
+        if not branch['definitely_inactive']:
             affine=point_acceleration_affine(m,d,body=self.port.body_name,local=self.port.local,
                 frozen_contact_torque=d.qfrc_constraint.copy(),human_force=sample.force)
             rate=direct_power_rate(sample,vh,affine.ac0,affine.A,nominal)
@@ -275,7 +277,9 @@ class DirectFastReplay(FastReplay):
             value[1]=0.;A[1]=0.
         upper=np.array([np.prod(lambda_H)*(snapshot.B_H-theta_qp[1]),
                         lambda_E*(snapshot.E_c-snapshot.E_min-theta_qp[0])])-value
+        if branch['definitely_inactive']:upper[0]=0.
         return A,upper,dict(value=value.tolist(),
+            soft_enabled=[not branch['definitely_inactive'],True],human_branch=branch,
             scope='direct dpH=-fdot.v-f.a; NO spring/damper hand term; frozen calibrated contact acceleration, native sensitivity gap')
 
 
