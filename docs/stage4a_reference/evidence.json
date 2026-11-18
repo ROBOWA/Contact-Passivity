@@ -1,0 +1,167 @@
+{
+  "status": "independent read-only audit of saved paid pilot; not final acceptance",
+  "source_root": "results/stage4a-paid-rejoin-pilot-20261118",
+  "connector": {
+    "t0_s": 15.309999999986994,
+    "t_end_s": 16.509999999986995,
+    "duration_s": 1.200000000000001,
+    "initial_jet_max_abs_error": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "analytic_endpoint_max_abs_error": [
+      2.7755575615628914e-17,
+      2.0469737016526324e-16,
+      4.371503159461554e-16
+    ],
+    "force_target_start_jet": [
+      3.1404160188250874,
+      0.0,
+      0.0
+    ],
+    "force_target_end_jet": [
+      9.740822974843365,
+      -0.15821789504581105,
+      0.2842194120163526
+    ],
+    "force_polynomial_endpoint_max_abs_error": 6.850076061937216e-14
+  },
+  "handoff": {
+    "time_s": 16.998999999990154,
+    "reference_endpoint_to_physical_handoff_s": 0.48900000000315913,
+    "window_s": [
+      16.898999999990153,
+      16.998999999990154
+    ],
+    "samples": 101,
+    "units": [
+      "m planar position",
+      "m/s 3D velocity",
+      "m/s^2 3D acceleration",
+      "N native force target error"
+    ],
+    "maximum_errors": [
+      0.0023320599642034793,
+      0.0014176775424677172,
+      0.009966476471340748,
+      0.013734740265736178
+    ],
+    "RMS_errors": [
+      0.002327948046198779,
+      0.001259294227422843,
+      0.007825570887574884,
+      0.013515035740845132
+    ],
+    "declared_tolerances": {
+      "position_m": 0.005,
+      "velocity_m_s": 0.003,
+      "acceleration_m_s2": 0.01,
+      "force_N": 0.25,
+      "dwell_s": 0.1
+    },
+    "all_samples_pass": true
+  },
+  "funding": {
+    "jumps": 120,
+    "paid_J": 0.04777692642920336,
+    "all_human_contact_inactive": true,
+    "maximum_jump_conservation_error_J": 3.552713678800501e-15,
+    "initial_balances_J": [
+      19.008656672181434,
+      0.0022230735707967305
+    ],
+    "final_balances_J": [
+      19.671029514394345,
+      0.05
+    ],
+    "minimum_balances_J": [
+      18.70023819831452,
+      0.0022230735707967305
+    ],
+    "actuator_work_timestamp_quadrature_J": -0.7101497686465208,
+    "human_work_J": 0.0,
+    "credits_J": [
+      0.0,
+      0.0
+    ],
+    "upper_spill_J": [
+      0.0,
+      0.0
+    ],
+    "ledger_closure_max_J": 2.2382096176443156e-13,
+    "independent_timestamp_quadrature_residual_J": [
+      -4.406919273947096e-12,
+      -8.326672684688674e-17
+    ],
+    "interpretation": "controller net gain comes from negative actual actuator work, minus paid human refill; no dissipation credits"
+  },
+  "force": {
+    "channel": "native task force on robot, positive world-z compression; not the FT controller estimate",
+    "connector_min_max_N": [
+      0.0,
+      11.051868236498619
+    ],
+    "connector_below1N_duration_s": 0.12499999999970868,
+    "connector_below9N_duration_s": 0.8639999999992352,
+    "zero_force_intervals_s": [
+      [
+        15.329999999986947,
+        15.442999999986684,
+        0.11299999999973664
+      ]
+    ],
+    "warning": "temporary contact loss/unloading in Recover; do not claim uninterrupted contact"
+  },
+  "physical_plan_vs_execution_max_abs": {
+    "t": 0.0,
+    "q": 0.0,
+    "qvel": 0.0,
+    "tau_a": 0.0,
+    "task_force": 0.0,
+    "human_force": 0.0,
+    "P_a": 0.0,
+    "p_H": 0.0
+  },
+  "phase": {
+    "handoff_tick_modes": [
+      "Recover",
+      "Track",
+      "Track"
+    ],
+    "handoff_tick_phase_increments_rad": [
+      0.0010471975512018616,
+      0.0010471975512009735
+    ],
+    "expected_increment_rad": 0.0010471975511965976,
+    "endpoint_rate_rad_s": 1.0471975511965976,
+    "endpoint_accel_rad_s2": 0.0,
+    "note": "tick phase is pre-command controller state; actual/reference jets in same tick row describe its substep end t_s+1ms; no phase reset at supervisor handoff"
+  },
+  "sources": {
+    "plan.json": {
+      "bytes": 3967612,
+      "sha256": "2e7c8aa2b2f692d0e466d4b16a1991e106eda7df3074c00c07081a122086a3d2"
+    },
+    "planned_physical.npz": {
+      "bytes": 3666535,
+      "sha256": "44f51224ec41e443669919c69c7936993151153abc23c2e8b58b3aff84d478ea"
+    },
+    "rejoin/physical_log.npz": {
+      "bytes": 3670563,
+      "sha256": "40038c9b8192d6ef133eba2ac0ae79e09d70f42c6c057037d4b00342c0f1de51"
+    },
+    "rejoin/summary.json": {
+      "bytes": 1442,
+      "sha256": "3f8b2246dba58111afaa6d66856cb91751b42f2e97fafcbdd41a5567fc6690b1"
+    },
+    "rejoin/transfer_jumps.json": {
+      "bytes": 47807,
+      "sha256": "ef4902c1c76e2ac8469150d92982834eb4d9c826b38788edb1601136bf0f61ca"
+    },
+    "rejoin/ticks.json": {
+      "bytes": 3890935,
+      "sha256": "4a7f88e64c0a5405f5235b5b5e0c558c8086c34e639c31e56df43cdcb08e5f07"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+NATURAL_YIELD 14.099999999989814 [19.008656672181434, 0.0022230735707967305]
+RECOVER_PLAN True None
+CASE rejoin
+PROGRESS rejoin 500 14.599999999988649 Yield 0.02
+PROGRESS rejoin 1000 15.099999999987483 Yield 0.03999999999999998
+PROGRESS rejoin 1500 15.599999999986318 Recover 0.04777692642920329
+PROGRESS rejoin 2000 16.09999999998586 Recover 0.04777692642920329
+PROGRESS rejoin 2500 16.59999999998825 Recover 0.04777692642920329
+PROGRESS rejoin 3000 17.099999999990636 Track 0.04777692642920329
+{"name": "rejoin", "completed": true, "first_failure": null, "final_mode": "Track", "paid_total_J": 0.04777692642920329, "physical_handoff_s": 16.998999999990154}
+CASE insufficient
+PROGRESS insufficient 500 14.599999999988649 TerminalYield 0.0
+PROGRESS insufficient 1000 15.099999999987483 TerminalYield 0.0
+{"name": "insufficient", "completed": true, "first_failure": null, "final_mode": "TerminalYield", "paid_total_J": 0.0, "physical_handoff_s": null}
+CASE recontact_fill
+PROGRESS recontact_fill 500 14.599999999988649 Yield 0.004000000000000001
+PROGRESS recontact_fill 1000 15.099999999987483 Yield 0.004000000000000001
+{"name": "recontact_fill", "completed": true, "first_failure": null, "final_mode": "Yield", "paid_total_J": 0.004000000000000001, "physical_handoff_s": null}
+CASE recontact_connector
+PROGRESS recontact_connector 500 14.599999999988649 Yield 0.02
+PROGRESS recontact_connector 1000 15.099999999987483 Yield 0.03999999999999998
+PROGRESS recontact_connector 1500 15.599999999986318 Recover 0.04777692642920329
+PROGRESS recontact_connector 2000 16.09999999998586 Yield 0.04777692642920329
+PROGRESS recontact_connector 2500 16.59999999998825 Yield 0.04777692642920329
+{"name": "recontact_connector", "completed": true, "first_failure": null, "final_mode": "Yield", "paid_total_J": 0.04777692642920329, "physical_handoff_s": null}

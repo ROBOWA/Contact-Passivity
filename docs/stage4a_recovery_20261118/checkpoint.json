@@ -1,0 +1,31 @@
+{
+  "stage": "4A",
+  "status": "stage4a_locally_validated_awaiting_supervisor_review",
+  "base_commit": "7dc7608684ec85c834ce2ff8950f2bbee4d08c6d",
+  "receipt": "b0f186ce-cdaf-450e-8b1a-a52c8388ee76",
+  "history": [
+    {
+      "event": "components_validated",
+      "details": "Contact dwell/paid transfer, C2 reference, exact-route certificate and ledger rebase, recovery supervisor pass focused tests."
+    },
+    {
+      "event": "measured_acceleration_entry_corrected",
+      "details": "Initial native qacc was missing on controller clone; corrected previous-actual-command evaluation. Incorrect probe retained. Track admission now needs100ms measured gates."
+    },
+    {
+      "event": "all_independent_cases_validated",
+      "details": "Paid rejoin, insufficient-funding terminal piY, fill recontact, connector recontact all pass actual account/force/torque/power/required-outcome gates. No full multi-push demo."
+    },
+    {
+      "event": "local_commit_prepared",
+      "details": "334 full/112 focused passed;29 saved-data checks pass; raw native samples, conserved payment proofs, source hashes and plots retained; finite1s Stage4 Yield horizons."
+    }
+  ],
+  "next_scope": "Independent four fixtures; full multi-push remains deferred",
+  "full_tests": 334,
+  "focused_component_tests": 112,
+  "physical_integration_tests": 2,
+  "evidence_checks": 29,
+  "results": "results/stage4a-independent-validated-20261118",
+  "updated_utc": "2026-11-18T09:46:17.517591+00:00"
+}

@@ -1,0 +1,444 @@
+{
+  "passed": true,
+  "checks": {
+    "rejoin_actual_case_checks": true,
+    "rejoin_independent_work_and_jump_closure": true,
+    "rejoin_no_unverified_dissipation_credit": true,
+    "rejoin_paid_jump_directions": true,
+    "rejoin_paid_joint_proofs": true,
+    "rejoin_funding_threshold_bounds_cover_actual_nominal_future": true,
+    "insufficient_actual_case_checks": true,
+    "insufficient_independent_work_and_jump_closure": true,
+    "insufficient_no_unverified_dissipation_credit": true,
+    "insufficient_paid_jump_directions": true,
+    "insufficient_paid_joint_proofs": true,
+    "insufficient_funding_threshold_bounds_cover_actual_nominal_future": true,
+    "recontact_fill_actual_case_checks": true,
+    "recontact_fill_independent_work_and_jump_closure": true,
+    "recontact_fill_no_unverified_dissipation_credit": true,
+    "recontact_fill_paid_jump_directions": true,
+    "recontact_fill_paid_joint_proofs": true,
+    "recontact_fill_funding_threshold_bounds_cover_actual_nominal_future": true,
+    "recontact_fill_fresh_paired_reserves_match_realized_prefixes": true,
+    "recontact_connector_actual_case_checks": true,
+    "recontact_connector_independent_work_and_jump_closure": true,
+    "recontact_connector_no_unverified_dissipation_credit": true,
+    "recontact_connector_paid_jump_directions": true,
+    "recontact_connector_paid_joint_proofs": true,
+    "recontact_connector_funding_threshold_bounds_cover_actual_nominal_future": true,
+    "recontact_connector_fresh_paired_reserves_match_realized_prefixes": true,
+    "actual_connector_start_jet": true,
+    "analytic_on_circle_endpoint_jet": true,
+    "measured_100ms_handoff": true
+  },
+  "cases": {
+    "rejoin": {
+      "completed": true,
+      "final_mode": "Track",
+      "duration_s": 3.099000000001295,
+      "paid_J": 0.04777692642920336,
+      "transfer_count": 120,
+      "minimum_balances_J": [
+        18.70023819831452,
+        0.0022230735707967305
+      ],
+      "work_a_J": -0.7101497686423074,
+      "work_h_signed_J": 0.0,
+      "work_jump_closure_J": [
+        -1.9184653865522705e-13,
+        -8.326672684688674e-17
+      ],
+      "maximum_positive_Yield_power_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "qp_steps": 1909,
+      "qp_intervention_steps": 0,
+      "handoff_s": 16.998999999990154,
+      "recontact_s": null,
+      "latch_s": null,
+      "wall_s": 106.6910905840341,
+      "performance": {
+        "rebase_s": 14.90219878568314,
+        "qp_check_s": 1.9387645081151277,
+        "dispatch_s": 43.69921918120235,
+        "fresh_recontact_plan_s": 0.0
+      },
+      "human_force_peak_N": 0.0,
+      "force_range_N": [
+        0.0,
+        11.051868236498619
+      ]
+    },
+    "insufficient": {
+      "completed": true,
+      "final_mode": "TerminalYield",
+      "duration_s": 0.9999999999976694,
+      "paid_J": 0,
+      "transfer_count": 0,
+      "minimum_balances_J": [
+        0.010000000000000009,
+        0.0022230735707967305
+      ],
+      "work_a_J": -2.994926840260469e-07,
+      "work_h_signed_J": 0.0,
+      "work_jump_closure_J": [
+        -1.7541523789077473e-14,
+        0.0
+      ],
+      "maximum_positive_Yield_power_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "qp_steps": 0,
+      "qp_intervention_steps": 0,
+      "handoff_s": null,
+      "recontact_s": null,
+      "latch_s": 14.099999999989814,
+      "wall_s": 29.390584124950692,
+      "performance": {
+        "rebase_s": 0.0,
+        "qp_check_s": 0.0,
+        "dispatch_s": 14.189151835162193,
+        "fresh_recontact_plan_s": 0.0
+      },
+      "human_force_peak_N": 0.0,
+      "force_range_N": [
+        0.0,
+        0.0
+      ]
+    },
+    "recontact_fill": {
+      "completed": true,
+      "final_mode": "Yield",
+      "duration_s": 1.1809999999972476,
+      "paid_J": 0.004,
+      "transfer_count": 10,
+      "minimum_balances_J": [
+        18.932622210214998,
+        0.0022230735707967305
+      ],
+      "work_a_J": 0.07203446196637558,
+      "work_h_signed_J": -0.00018250669209694668,
+      "work_jump_closure_J": [
+        -6.039613253960852e-14,
+        -2.7755575615628914e-17
+      ],
+      "maximum_positive_Yield_power_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "qp_steps": 0,
+      "qp_intervention_steps": 0,
+      "handoff_s": null,
+      "recontact_s": 14.199999999989814,
+      "latch_s": null,
+      "wall_s": 35.42899387492798,
+      "performance": {
+        "rebase_s": 1.3989754582289606,
+        "qp_check_s": 0.0,
+        "dispatch_s": 16.715173792559654,
+        "fresh_recontact_plan_s": 0.7110835839994252
+      },
+      "human_force_peak_N": 0.31612055223783786,
+      "force_range_N": [
+        0.0,
+        0.0
+      ],
+      "recontact": {
+        "predicted_common_reserves_J": [
+          0.07203472155062585,
+          0.0
+        ],
+        "realized_common_reserves_J": [
+          0.07203472155062585,
+          0.0
+        ],
+        "positive_Brake_human_work_J": 0.0,
+        "point_at_input_m": [
+          0.4397026531375061,
+          -0.032332410068982936,
+          0.5216367190523734
+        ],
+        "initial_anchor_m": [
+          0.4397026531375061,
+          -0.032332410068982936,
+          0.5266367190523734
+        ],
+        "final_anchor_m": [
+          0.4397026531375061,
+          -0.032332410068982936,
+          0.5286367190523734
+        ],
+        "K_N_m": 40.0,
+        "D_Ns_m": 5.0,
+        "ramp_s": 0.15,
+        "hold_s": 0.45,
+        "anchor_motion_s": [
+          14.499999999989814,
+          14.699999999989814
+        ],
+        "scope": "one known smooth upward profile on link5 local(0,.04,.12), not a force-ball certificate"
+      }
+    },
+    "recontact_connector": {
+      "completed": true,
+      "final_mode": "Yield",
+      "duration_s": 2.690999999999347,
+      "paid_J": 0.04777692642920336,
+      "transfer_count": 120,
+      "minimum_balances_J": [
+        18.644735101082226,
+        0.0022230735707967305
+      ],
+      "work_a_J": 0.31614464466976105,
+      "work_h_signed_J": -0.00018368703619880855,
+      "work_jump_closure_J": [
+        -2.4158453015843406e-13,
+        -2.706168622523819e-16
+      ],
+      "maximum_positive_Yield_power_W": 0.0,
+      "positive_Yield_work_J": 0.0,
+      "qp_steps": 420,
+      "qp_intervention_steps": 0,
+      "handoff_s": null,
+      "recontact_s": 15.709999999986994,
+      "latch_s": null,
+      "wall_s": 93.82788037485443,
+      "performance": {
+        "rebase_s": 14.946141836466268,
+        "qp_check_s": 0.4151955454144627,
+        "dispatch_s": 38.06413713679649,
+        "fresh_recontact_plan_s": 0.7438982499297708
+      },
+      "human_force_peak_N": 0.3181697048895189,
+      "force_range_N": [
+        0.0,
+        11.051868236498619
+      ],
+      "recontact": {
+        "predicted_common_reserves_J": [
+          0.06151198102942246,
+          7.120854729966708e-07
+        ],
+        "realized_common_reserves_J": [
+          0.06151198102942246,
+          7.120854729966708e-07
+        ],
+        "positive_Brake_human_work_J": 7.120854730264092e-07,
+        "point_at_input_m": [
+          0.42831588930188774,
+          -0.045011309376175986,
+          0.5215968855056148
+        ],
+        "initial_anchor_m": [
+          0.42831588930188774,
+          -0.045011309376175986,
+          0.5265968855056148
+        ],
+        "final_anchor_m": [
+          0.42831588930188774,
+          -0.045011309376175986,
+          0.5285968855056148
+        ],
+        "K_N_m": 40.0,
+        "D_Ns_m": 5.0,
+        "ramp_s": 0.15,
+        "hold_s": 0.45,
+        "anchor_motion_s": [
+          16.009999999986995,
+          16.209999999986994
+        ],
+        "scope": "one known smooth upward profile on link5 local(0,.04,.12), not a force-ball certificate"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "path": "results/stage4a-independent-validated-20261118/rejoin/initial.npz",
+      "bytes": 5676,
+      "sha256": "5a968288996846b3c1a0c1ebf0b04bbb6eccefe3fa2961880ecb2d7c5dcebfa3"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/rejoin/summary.json",
+      "bytes": 1967,
+      "sha256": "97ac9d36989de86e87f8d4ef03d952c7130f38c2954754d40ad42f78825a79fa"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/rejoin/ticks.json",
+      "bytes": 3890935,
+      "sha256": "4a7f88e64c0a5405f5235b5b5e0c558c8086c34e639c31e56df43cdcb08e5f07"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/rejoin/physical_log.npz",
+      "bytes": 3670563,
+      "sha256": "40038c9b8192d6ef133eba2ac0ae79e09d70f42c6c057037d4b00342c0f1de51"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/rejoin/transfer_jumps.json",
+      "bytes": 51537,
+      "sha256": "f99b70a8f5dc7579a41a40cf1e86a31bade253276a6fc2902d529b000622a53a"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/rejoin/funding_audits.json",
+      "bytes": 162552,
+      "sha256": "9f8522f81fed95bbd4e41fc15b01accec1a21abd6b0a93a71873ae3a152f7979"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/rejoin/events.json",
+      "bytes": 3613367,
+      "sha256": "7951a6c3212ed4ade8f1de6ceee6a117ee1a9c8091309b7e41a2d74f6b22c389"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/rejoin/contact_events.json",
+      "bytes": 4051461,
+      "sha256": "c1c43781d2eda3232ab15714f258d25eaad19c228344341a725032f1868288e5"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/insufficient/initial.npz",
+      "bytes": 5677,
+      "sha256": "f182095b110869627628f6cab904babe435c55ad5c2ac99f17e0faae7095fae7"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/insufficient/summary.json",
+      "bytes": 1919,
+      "sha256": "53533d1183097077f96c5f05a0634190b4a6a2be91c36bf8a0dc11c9e268f9f0"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/insufficient/ticks.json",
+      "bytes": 525280,
+      "sha256": "a29a7af1098c05e626b8a44f53b92451b913a5dd5cb685e72d042eb6dd04f9f1"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/insufficient/physical_log.npz",
+      "bytes": 900220,
+      "sha256": "6da965aaf13c0e3cfc2906c78fc52f7d47abfa5fbe7496efa485f288a3a6b6e7"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/insufficient/transfer_jumps.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/insufficient/funding_audits.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/insufficient/events.json",
+      "bytes": 1253417,
+      "sha256": "fdd8e1ffceafc1d2cd26d7417311c233dc0bbf4597c59c232dbae4e0120d0575"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/insufficient/contact_events.json",
+      "bytes": 1297971,
+      "sha256": "d739cab50dc9adb9d6c0f29352613a7585d382526821e610f7862f5cb2429d3e"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_fill/initial.npz",
+      "bytes": 5676,
+      "sha256": "5a968288996846b3c1a0c1ebf0b04bbb6eccefe3fa2961880ecb2d7c5dcebfa3"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_fill/summary.json",
+      "bytes": 2062,
+      "sha256": "2c1c2b9b4303e01a47568dcf84a400c12a72a078f7ba51031cb5f4f8d95fac41"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_fill/ticks.json",
+      "bytes": 604786,
+      "sha256": "570081a527231684c4fe31ac4b8ad567912b7eb65b20109c678f12562d81afa4"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_fill/physical_log.npz",
+      "bytes": 1535721,
+      "sha256": "1f32e66eb05fdc28bc693e25b9c990c6e2246340a8f5ec972125c8f223f21ab6"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_fill/transfer_jumps.json",
+      "bytes": 4194,
+      "sha256": "5e54d9a3c5d4b892589407f981575c4598dfda1306c0f6bb1d013a55a772e7aa"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_fill/funding_audits.json",
+      "bytes": 13550,
+      "sha256": "cc37a25f7e0a959f5bb5a70705abbf86b66458e3cd2b382fbee074689a8560bc"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_fill/events.json",
+      "bytes": 1513140,
+      "sha256": "5a301f5f981f45ff3201e052c130a6334fe1a1b4965c6a59f5fbe2f332a166bc"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_fill/contact_events.json",
+      "bytes": 1377819,
+      "sha256": "9ad9ea15755d716476bcd764917639178a00c55017f8e75bfae3b828629290cc"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_connector/initial.npz",
+      "bytes": 5676,
+      "sha256": "5a968288996846b3c1a0c1ebf0b04bbb6eccefe3fa2961880ecb2d7c5dcebfa3"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_connector/summary.json",
+      "bytes": 2084,
+      "sha256": "4e527302ca609e9bf2b8d657fdb995753fd0dd7dbce9f711ad8995bf81b0298f"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_connector/ticks.json",
+      "bytes": 1901142,
+      "sha256": "f6aa940a9c91b77d65d1f43540d6860c8feb81d84588602ff34e1ee6b497c676"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_connector/physical_log.npz",
+      "bytes": 3061808,
+      "sha256": "55c5952705e306082367ad41daeba3d2f73e5af4b8f86d374a43d0f80cdc02f6"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_connector/transfer_jumps.json",
+      "bytes": 51537,
+      "sha256": "f99b70a8f5dc7579a41a40cf1e86a31bade253276a6fc2902d529b000622a53a"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_connector/funding_audits.json",
+      "bytes": 162552,
+      "sha256": "9f8522f81fed95bbd4e41fc15b01accec1a21abd6b0a93a71873ae3a152f7979"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_connector/events.json",
+      "bytes": 3519513,
+      "sha256": "4752a78cd5f098b195369b797b35224404f70ebf8cc4d93179f1f4288dbaa1f9"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/recontact_connector/contact_events.json",
+      "bytes": 3350145,
+      "sha256": "8d9f1ba6d0479297f279b27166e7dde2d37da29a5a03e318e0284b6f06c4789c"
+    }
+  ],
+  "connector": {
+    "actual_start_jet_error": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "analytic_end_jet_error": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "handoff100ms_max_errors": [
+      0.0023320599642033687,
+      0.0014176775424677838,
+      0.00996647647134067,
+      0.013734740265736178
+    ],
+    "bounds": [
+      0.005,
+      0.003,
+      0.01,
+      0.25
+    ],
+    "Recover_zero_force_duration_s": 0.1305
+  },
+  "base_commit": "7dc7608684ec85c834ce2ff8950f2bbee4d08c6d",
+  "scope": "Discrete0.25ms deterministic evidence; conditional no-human planned route, fresh native verification at known smooth recontact. One-second Stage4 termination Yield coverage, not indefinite protection.",
+  "preserved_failures": [
+    "Stage3 low terminal-budget nohand pilot retained",
+    "Stage4 first connector acceleration field was unevaluated; corrected to previous ACTUAL-command native qacc, bad probe retained"
+  ],
+  "next_stage": "Full integrated multi-push clip deferred; Stage4A supervisor review first"
+}

@@ -1,0 +1,174 @@
+{
+  "base_commit": "7dc7608684ec85c834ce2ff8950f2bbee4d08c6d",
+  "branch": "research/kuka-dual-ledger-stage1-20261118",
+  "versions": {
+    "python": "3.13.5",
+    "mujoco": "3.15.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "osqp": "1.1.3"
+  },
+  "source": [
+    {
+      "path": "kuka_table_sim/circular_reference.py",
+      "bytes": 5335,
+      "sha256": "73930509fd6e0bd7db9fac5dd8cddd3794598f11d1344220afd54ea384d32916"
+    },
+    {
+      "path": "kuka_table_sim/common_brake.py",
+      "bytes": 19344,
+      "sha256": "182b854c99d9310968f9077acdfd820e7a41a1e0ed409a7b3abe3133530091a4"
+    },
+    {
+      "path": "kuka_table_sim/compliant_yield.py",
+      "bytes": 12083,
+      "sha256": "624362ba361defbe6910cd5ba4d453a99c2856d5de2dae2c251e8fb17e192f81"
+    },
+    {
+      "path": "kuka_table_sim/dual_fast_step.py",
+      "bytes": 15382,
+      "sha256": "cb4896b3fc6f7ea98701a79af23fd47c2a13792997112ae182377181faada6e9"
+    },
+    {
+      "path": "kuka_table_sim/dual_ledger.py",
+      "bytes": 12841,
+      "sha256": "212b0b3864181967e94b294f979bb8ab9703ce3e7fd79aa1f82b80fe48dc9843"
+    },
+    {
+      "path": "kuka_table_sim/dual_supervisor.py",
+      "bytes": 22179,
+      "sha256": "41a0af13bdb582f38189a09669206cf287e830e235c1ec44cf8edb4504e87234"
+    },
+    {
+      "path": "kuka_table_sim/force_control.py",
+      "bytes": 35388,
+      "sha256": "d017b005cdc8c76d33db3f4eed5f68ddc0a075aa6bb54f100d24bfb87f6dea1a"
+    },
+    {
+      "path": "kuka_table_sim/holding.py",
+      "bytes": 12812,
+      "sha256": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b"
+    },
+    {
+      "path": "kuka_table_sim/paid_recovery.py",
+      "bytes": 11490,
+      "sha256": "e7dbdfc9d3ec04ae1e3436d015c7afc4509923acb769420213bfc199fdd58343"
+    },
+    {
+      "path": "kuka_table_sim/recover_reference.py",
+      "bytes": 14392,
+      "sha256": "a3a435f0a9ae37a001641fd9b89f02c17ec97d4673e57cd0cd79ef7e8d6be177"
+    },
+    {
+      "path": "kuka_table_sim/recovery_certificate.py",
+      "bytes": 29619,
+      "sha256": "767949fab739f7441f8003105d502f2c76c10ddfe021ba13ce88f92940224859"
+    },
+    {
+      "path": "kuka_table_sim/recovery_evidence.py",
+      "bytes": 8290,
+      "sha256": "c9559444f0519870c4b942fefe3ce040ecf92ab0a57c1445a347890451899ae7"
+    },
+    {
+      "path": "kuka_table_sim/recovery_plots.py",
+      "bytes": 13802,
+      "sha256": "2f5c8f6fc3dc4505c6c2f17849786fb04f83001360f7112e0d864a693cf68b5e"
+    },
+    {
+      "path": "kuka_table_sim/recovery_study.py",
+      "bytes": 42293,
+      "sha256": "b0aa87a75a9c672ea94a15aefcf1de4fe0322c1970016455dc8eeea693c0f87c"
+    },
+    {
+      "path": "kuka_table_sim/recovery_supervisor.py",
+      "bytes": 9618,
+      "sha256": "42205ee5ce8a54772484974846e1d12be17b1e49482b3ce2f2f2228d10a79709"
+    },
+    {
+      "path": "kuka_table_sim/spring_hand.py",
+      "bytes": 9987,
+      "sha256": "033a82a109c627c42c37a15d523609b72e5fabb6a3aa9663228e832a95f7fbe9"
+    },
+    {
+      "path": "tests/test_paid_recovery.py",
+      "bytes": 9734,
+      "sha256": "b6dea8de91d35aceb5d7c6dc99e57feaae6046bd80de2e1af057beed0a0b8764"
+    },
+    {
+      "path": "tests/test_recover_reference.py",
+      "bytes": 8228,
+      "sha256": "8b59a25119527d8a57ff124701719d283f80c26b7963e54043d62d5e9c4e5902"
+    },
+    {
+      "path": "tests/test_recovery_certificate.py",
+      "bytes": 18168,
+      "sha256": "33a3e23cd42475f34009b9610ebf04a2c2e21e885618a7bc6b4a10b8ea668233"
+    },
+    {
+      "path": "tests/test_recovery_study.py",
+      "bytes": 5719,
+      "sha256": "27e98f0f55f1730b0af4b99777e3ad2ac4e0fd42f1ab75e0445ade62e7cae4a5"
+    },
+    {
+      "path": "tests/test_recovery_supervisor.py",
+      "bytes": 10313,
+      "sha256": "93d29730fc968de19842410f30f9beff4f6ca77da0a1eb335fb7d982c1d97b89"
+    }
+  ],
+  "seed": [
+    {
+      "path": "results/stage4a-recovery-probe2-20261118/seed/entry.npz",
+      "bytes": 6041,
+      "sha256": "3a0cd08243a7c6a74a4bf498df1298fbe777242d54e926dca11540403d6764f2"
+    },
+    {
+      "path": "results/stage4a-recovery-probe2-20261118/seed/summary.json",
+      "bytes": 1699,
+      "sha256": "8956489c04f5b40a86599590cdb351dc76cd701bc6fdc2b3826beeb13787213a"
+    },
+    {
+      "path": "results/stage4a-recovery-probe2-20261118/seed/ticks.json",
+      "bytes": 185954,
+      "sha256": "bf924ae350b7ba0458d14afefffbb78926d541c205de023df15463ca6fbb51ed"
+    },
+    {
+      "path": "results/stage4a-recovery-probe2-20261118/seed/physical_log.npz",
+      "bytes": 2962675,
+      "sha256": "1311dd565c9a9f4249747e6ba45892d747ad7567a7cc62f98fb0ee01638bd4d3"
+    }
+  ],
+  "plots": [
+    {
+      "path": "results/stage4a-independent-validated-20261118/cases.png",
+      "bytes": 490934,
+      "sha256": "2821239b2bb848325b86cd8f34e0d68fe229fe21e92f9e54f13b7db19ba357c4"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/jets.png",
+      "bytes": 335952,
+      "sha256": "79fe7c746627f02cb3f4b0f3ca51157cecc9599ae35e36768829e7a219c3e5b8"
+    }
+  ],
+  "plan": [
+    {
+      "path": "results/stage4a-independent-validated-20261118/recovery_plan.json",
+      "bytes": 3967612,
+      "sha256": "4bdc4f7807b6b6f329043e1399517c07372ac70415e0c4d5acb83e7e3af62e36"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/planned_physical.npz",
+      "bytes": 3666535,
+      "sha256": "44f51224ec41e443669919c69c7936993151153abc23c2e8b58b3aff84d478ea"
+    },
+    {
+      "path": "results/stage4a-independent-validated-20261118/summary.json",
+      "bytes": 9391,
+      "sha256": "db50322d3a4b44a296d7d9d29603cb64b7f32e49a59c947f2e078b3f58468c4d"
+    }
+  ],
+  "randomness": "No random inputs/seeds; deterministic known point/anchor/contact clock. Full augmented entry/controller state is stored.",
+  "source_commit": "HEAD after Stage4A local commit; files hashed here are the validated source; base above is explicit",
+  "stage3_failure_preserved": "Original accepted branch retains low terminal-budget nohand failure and Stage3 reports unchanged.",
+  "stage4_failure_preserved": "results/stage4a-recovery-probe2-20261118/recovery_plan.json records wrong qacc entry; corrected previous-applied torque evaluation independently validated; no rewrite of pilot.",
+  "format_only_after_tests": "Removed extra EOF blank line from test_recover_reference.py; AST unchanged."
+}
