@@ -1,0 +1,18 @@
+[
+  {
+    "index": 0,
+    "scope": "old successful prospective node, not accepted main physical step",
+    "nominal_bitwise_equal": true,
+    "torque_bitwise_equal": true,
+    "torque_max_abs_difference_Nm": 0.0,
+    "delta_comparison_roundoff_note": "subtracting nominal from returned sum differs from pre-addition delta by about1e-15Nm"
+  },
+  {
+    "index": 1,
+    "scope": "old successful prospective node, not accepted main physical step",
+    "nominal_bitwise_equal": true,
+    "torque_bitwise_equal": true,
+    "torque_max_abs_difference_Nm": 0.0,
+    "delta_comparison_roundoff_note": "subtracting nominal from returned sum differs from pre-addition delta by about1e-15Nm"
+  }
+]

@@ -1,8 +1,9 @@
-"""Optional bounded level-2 retry, with unchanged QP and nonlinear admission.
+"""Preserved bounded retry, then opt-in exact level-2 numerical recovery.
 
-Only OSQP maximum-iteration failure permits one fresh solve with a larger
-iteration cap. Rows, objectives, lexicographic budget, units and tolerances
-remain identical. All timings are measured offline, without a wall deadline.
+Original successful decisions use the unchanged augmented OSQP attempts. Only
+continued maximum-iteration failure enables torque-only subset elimination
+with a primal/dual optimality certificate. Neither hard rows, objective,
+lex budget nor physical tolerances change. Timings are offline measurements.
 This module never applies a torque or admits a successor fallback.
 """
 import copy
@@ -14,15 +15,16 @@ from .dual_candidate_qp import solve_candidate,tracking_hessian
 from .stage3_supervised_study import candidate as original_candidate
 
 
-def solve_with_retry(*args,retry_max_iter=300000,**kwargs):
+def solve_with_retry(*args,retry_max_iter=300000,numerical_recovery=False,**kwargs):
     first_limit=kwargs.get('max_iter',30000)
     if retry_max_iter is not None and (not isinstance(retry_max_iter,int) or retry_max_iter<first_limit):
         raise ValueError('retry iteration cap must be an integer at least the first cap')
     attempts=[]
-    def solve(limit):
+    def solve(limit,formulation="augmented"):
         options=dict(kwargs,max_iter=limit)
+        if formulation!="augmented":options["level2_formulation"]=formulation
         result=solve_candidate(*args,**options)
-        attempts.append(dict(max_iter=limit,status=result.status,solved=result.solved,
+        attempts.append(dict(max_iter=limit,formulation=formulation,status=result.status,solved=result.solved,
             timings=copy.deepcopy(result.timings),diagnostics=copy.deepcopy(result.diagnostics)))
         return result
     result=solve(first_limit)
@@ -30,6 +32,9 @@ def solve_with_retry(*args,retry_max_iter=300000,**kwargs):
         and result.status=='level2_solver_failure'
         and result.diagnostics.get('level2_status_code')==7):
         result=solve(retry_max_iter)
+    if (numerical_recovery and not result.solved and result.status=='level2_solver_failure'
+        and result.diagnostics.get('level2_status_code')==7):
+        result=solve(first_limit,'torque_only')
     return result,attempts
 
 
@@ -46,7 +51,7 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry
     row=dict(cheap_nominal=bool(cheap),theta_qp_J=theta,soft_intercepts=soft_upper,
         soft_model=info,active_rows=[],slack=[0.,0.],linearization_s=0.,solve_s=0.,
         solver_attempts=[],bounded_retry=False,
-        retry_scope='one fresh max-iteration retry; identical rows/objective/tolerances; offline timing')
+        retry_scope='existing iteration retry, then exact torque-only numerical recovery on nonconvergence; unchanged rows/objective/lex budget; offline timing')
     if cheap:torque=np.asarray(nominal).copy();row['status']='solved_nominal'
     else:
         linear=predictor.linearize(snapshot,nominal)
@@ -56,7 +61,7 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry
             np.asarray(predictor.limits.slew_Nm_s),sim.timing.control_period,
             linear['hard_A'],linear['hard_upper'],soft_A,soft_upper,
             np.ones(2),np.ones(2),H,hard_tolerances=linear['hard_tolerances'],
-            soft_tolerances=np.array([1e-8,1e-8]),retry_max_iter=retry_max_iter)
+            soft_tolerances=np.array([1e-8,1e-8]),retry_max_iter=retry_max_iter,numerical_recovery=True)
         total={key:sum(a['timings'].get(key,0.) for a in attempts)
                for key in ('level1','level2','postcheck','total')}
         row.update(status=sol.status,slack=sol.sigma,linearization_s=linear['seconds'],

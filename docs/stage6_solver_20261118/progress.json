@@ -1,0 +1,11 @@
+{
+  "stage": "6",
+  "gateA": "complete; archived failure + causal reproduction + crosswalk",
+  "gateB_saved": "3 original-unit optimal solutions; 29 focused tests",
+  "gateB_late": "3/3 true prefix gates;00/01 appliedtau bitidentical",
+  "full_run": "running uninterrupted original default initialization",
+  "historical_results": "preserved",
+  "next": "E guard ordering, full regressions, actual-data plots/video",
+  "full_regressions": "478 passed in368.75s",
+  "focused": "29 passed in1.19s"
+}

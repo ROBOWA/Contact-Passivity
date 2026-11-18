@@ -1,0 +1,168 @@
+{
+  "scope": "GateA reproduces immutable accepted solver; no live Stage6 solver/plant changes and no Stage5 artifact overwrite",
+  "accepted_source_commit": "ff1f28a036c9542bfaf5122e296c17803f3fc43c",
+  "frozen_solver_sha256": "47d55ee7b82a9dc98e3a588f020cb18df1acc9063460906e79ee2d6907a30c13",
+  "matrix_replays": [
+    {
+      "case": "late",
+      "cap": 30000,
+      "status": "level2_solver_failure",
+      "hard_feasible": true,
+      "phaseI_objective": 0.0,
+      "stage1_weighted_slack_optimum": 0.2634094279034453,
+      "level2_iterations": 30000,
+      "level2_status": "maximum iterations reached",
+      "wall_s": 0.05098116607405245,
+      "timings": {
+        "level1": 0.0009196249302476645,
+        "level2": 0.04907412501052022,
+        "postcheck": 0.0,
+        "total": 0.05036795814521611
+      }
+    },
+    {
+      "case": "late",
+      "cap": 300000,
+      "status": "level2_solver_failure",
+      "hard_feasible": true,
+      "phaseI_objective": 0.0,
+      "stage1_weighted_slack_optimum": 0.2634094279034453,
+      "level2_iterations": 300000,
+      "level2_status": "maximum iterations reached",
+      "wall_s": 0.5001526249106973,
+      "timings": {
+        "level1": 0.000865875044837594,
+        "level2": 0.49850162491202354,
+        "postcheck": 0.0,
+        "total": 0.49961512512527406
+      }
+    },
+    {
+      "case": "BH0",
+      "cap": 30000,
+      "status": "hard_affine_infeasible",
+      "hard_feasible": false,
+      "phaseI_objective": 1.0,
+      "stage1_weighted_slack_optimum": null,
+      "level2_iterations": null,
+      "level2_status": null,
+      "wall_s": 0.0013024581130594015,
+      "timings": {
+        "level1": 0.000546666095033288,
+        "level2": 0.0,
+        "postcheck": 0.0,
+        "total": 0.0007164999842643738
+      }
+    },
+    {
+      "case": "BH0",
+      "cap": 300000,
+      "status": "hard_affine_infeasible",
+      "hard_feasible": false,
+      "phaseI_objective": 1.0,
+      "stage1_weighted_slack_optimum": null,
+      "level2_iterations": null,
+      "level2_status": null,
+      "wall_s": 0.0010944579262286425,
+      "timings": {
+        "level1": 0.0005120830610394478,
+        "level2": 0.0,
+        "postcheck": 0.0,
+        "total": 0.0006396658718585968
+      }
+    }
+  ],
+  "BH0": {
+    "hard_feasible": false,
+    "groups": [
+      [
+        "account_prefix"
+      ]
+    ],
+    "constant_inconsistent_rows": [
+      {
+        "name": "energy_J:1",
+        "group": "account_prefix",
+        "original_upper": -1.2572652916805338e-06,
+        "tolerance": 1e-10,
+        "coefficient_max_abs": 0.0
+      }
+    ]
+  },
+  "causal": {
+    "native_steps": 204840,
+    "requested_torque_max_error_Nm": 5.083933274363517e-11,
+    "reproduced_failure_time_s": 63.212000000210814,
+    "reproduced_reason": "qp_solver_failure",
+    "expected_soft_intercept_error": 0.0,
+    "expected_theta_error_J": 0.0,
+    "reconstruction_seconds": 22.179230417124927,
+    "total_seconds": 23.73136620898731,
+    "original_prospective_matrices_not_saved": true,
+    "provenance_limit": "past physical states bitwise; requests within original runtime tolerance; failed theta/intercepts checked; no bitwise comparison to unsaved original future A/H",
+    "q_v_bitwise_match": true
+  },
+  "source_PDF_bytes_received": false,
+  "causal_matrix_comparison": [
+    {
+      "problem": "problem_00",
+      "array_count": 13,
+      "all_arrays_equal": true,
+      "array_equal": {
+        "nominal": true,
+        "previous": true,
+        "magnitude_limits": true,
+        "slew_limits_Nm_s": true,
+        "hard_A": true,
+        "hard_upper": true,
+        "hard_tolerances": true,
+        "soft_A": true,
+        "soft_upper": true,
+        "normalizers": true,
+        "slack_weights": true,
+        "H": true,
+        "soft_tolerances": true
+      }
+    },
+    {
+      "problem": "problem_01",
+      "array_count": 13,
+      "all_arrays_equal": true,
+      "array_equal": {
+        "nominal": true,
+        "previous": true,
+        "magnitude_limits": true,
+        "slew_limits_Nm_s": true,
+        "hard_A": true,
+        "hard_upper": true,
+        "hard_tolerances": true,
+        "soft_A": true,
+        "soft_upper": true,
+        "normalizers": true,
+        "slack_weights": true,
+        "H": true,
+        "soft_tolerances": true
+      }
+    },
+    {
+      "problem": "problem_02",
+      "array_count": 13,
+      "all_arrays_equal": true,
+      "array_equal": {
+        "nominal": true,
+        "previous": true,
+        "magnitude_limits": true,
+        "slew_limits_Nm_s": true,
+        "hard_A": true,
+        "hard_upper": true,
+        "hard_tolerances": true,
+        "soft_A": true,
+        "soft_upper": true,
+        "normalizers": true,
+        "slack_weights": true,
+        "H": true,
+        "soft_tolerances": true
+      }
+    }
+  ]
+}

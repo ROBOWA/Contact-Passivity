@@ -84,7 +84,7 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
                     slack_weights, H, *, hard_tolerances=None,
                     soft_tolerances=None, lex_tolerance=1e-8,
                     solver_tolerance=1e-9, torque_tolerance=1e-7,
-                    max_iter=30000):
+                    max_iter=30000, level2_formulation="augmented"):
     """Return an affine torque candidate; ordinary failures are result statuses.
 
     Rows are in original physical units and are functions of delta_tau:
@@ -95,6 +95,8 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
     rows nor actual actuator/slew limits receive slack. Numerical tolerances
     are postchecked separately in original row units.
     """
+    if level2_formulation not in ('augmented','torque_only'):
+        raise ValueError('known level-2 numerical formulation required')
     started = perf_counter()
     timing = dict(level1=0., level2=0., postcheck=0., total=0.)
     nominal, previous, limits, rates = [np.asarray(x,dtype=float) for x in
@@ -202,19 +204,28 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
     low2, up2 = np.concatenate(low2), np.concatenate(up2)
     # Constraint normalization is numerical only; physical postchecks use originals.
     row_scale = np.maximum(np.linalg.norm(raw,axis=1),1e-12)
-    solver = osqp.OSQP()
     t0 = perf_counter()
-    solver.setup(P=sparse.block_diag((sparse.eye(n,format='csc'),sparse.csc_matrix((m,m))),format='csc'),
-        q=np.zeros(n+m),A=sparse.csc_matrix(raw/row_scale[:,None]),
-        l=low2/row_scale,u=up2/row_scale,verbose=False,
-        eps_abs=solver_tolerance,eps_rel=solver_tolerance,
-        max_iter=max_iter,polishing=True,warm_starting=False)
-    level2 = solver.solve(raise_error=False)
+    if level2_formulation == 'torque_only':
+        from .lexicographic_recovery import solve_torque_only
+        level2,recovery_diagnostic=solve_torque_only(B,H,lo,hi,hard_A,hard_upper,
+            soft_A,soft_upper,norms,weights,slack_budget,level1.x,ht,
+            torque_tolerance,solver_tolerance,max_iter)
+        diagnostic.update(recovery_diagnostic)
+    else:
+        solver = osqp.OSQP()
+        t0 = perf_counter()
+        solver.setup(P=sparse.block_diag((sparse.eye(n,format='csc'),sparse.csc_matrix((m,m))),format='csc'),
+            q=np.zeros(n+m),A=sparse.csc_matrix(raw/row_scale[:,None]),
+            l=low2/row_scale,u=up2/row_scale,verbose=False,
+            eps_abs=solver_tolerance,eps_rel=solver_tolerance,
+            max_iter=max_iter,polishing=True,warm_starting=False)
+        level2 = solver.solve(raise_error=False)
     timing['level2'] = perf_counter()-t0
     diagnostic.update(level2_status=level2.info.status,
                       level2_status_code=int(level2.info.status_val),
                       level2_iterations=int(level2.info.iter),
-                      level1_optimum=f1,slack_cost_budget=slack_budget)
+                      level1_optimum=f1,slack_cost_budget=slack_budget,
+                      level1_dual_lower_bound=float((b_lp/scale)@level1.ineqlin.marginals))
     if level2.info.status_val not in (1,2) or level2.x is None or not np.all(np.isfinite(level2.x)):
         return fail('level2_solver_failure')
     t0 = perf_counter()

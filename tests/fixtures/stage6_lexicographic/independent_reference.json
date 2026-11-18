@@ -1,0 +1,190 @@
+[
+  {
+    "case": "problem_00",
+    "reference_method": "independent scipy SLSQP on exact whitened torque-only subset halfspaces; nonnegative least-squares dual certificate",
+    "level1_lower_bound": 0.13700094794766016,
+    "level1_primal_upper_bound": 0.1370009479476602,
+    "level1_dual_gap": 5.551115123125783e-17,
+    "level1_dual_stationarity_max": 6.792526610621685e-17,
+    "weighted_slack_budget": 0.1370009579476602,
+    "weighted_slack_result": 0.13700095794765574,
+    "budget_error": -4.468647674116255e-15,
+    "J": 0.000610489194099081,
+    "dual_lower_bound_J": 0.0006104891940990812,
+    "optimality_gap_J": -2.168404344971009e-19,
+    "stationarity_z_inf": 1.5976803213746393e-15,
+    "complementarity_scaled_inf": 7.798724936912053e-15,
+    "primal_scaled_violation": 1.2611439670351388e-15,
+    "hard_original_violation": 0.0,
+    "box_original_violation_Nm": 5.3734794391857577e-14,
+    "sigma": [
+      0.0,
+      0.13700095794765574
+    ],
+    "delta": [
+      0.5999999999998444,
+      0.6000000000000276,
+      0.5000000000000433,
+      0.5000000000000537,
+      -0.4000000000000096,
+      0.30000000000000093,
+      -0.13834499229612374
+    ],
+    "LP_vertex_delta": [
+      0.5999999999999999,
+      0.5999999999999943,
+      0.5000000000000001,
+      0.49999999999999994,
+      -0.39999999999999997,
+      0.30000000000000004,
+      -0.13834511807952682
+    ],
+    "LP_vertex_slack": [
+      0.0,
+      0.1370009479476602
+    ],
+    "LP_vertex_J": 0.0006104902189672658,
+    "seconds": 0.0010659170802682638,
+    "iterations": 2,
+    "success": true,
+    "message": "Optimization terminated successfully"
+  },
+  {
+    "case": "problem_01",
+    "reference_method": "independent scipy SLSQP on exact whitened torque-only subset halfspaces; nonnegative least-squares dual certificate",
+    "level1_lower_bound": 0.20434010914370354,
+    "level1_primal_upper_bound": 0.2043401091437035,
+    "level1_dual_gap": -2.7755575615628914e-17,
+    "level1_dual_stationarity_max": 2.979387569990166e-16,
+    "weighted_slack_budget": 0.2043401191437035,
+    "weighted_slack_result": 0.20434011914370315,
+    "budget_error": -3.608224830031759e-16,
+    "J": 4.692610927464323e-05,
+    "dual_lower_bound_J": 4.692610927464298e-05,
+    "optimality_gap_J": 2.507217523872729e-19,
+    "stationarity_z_inf": 1.5092094240998222e-16,
+    "complementarity_scaled_inf": 9.837031104946974e-17,
+    "primal_scaled_violation": 1.700029006457271e-16,
+    "hard_original_violation": 0.0,
+    "box_original_violation_Nm": 7.327471962526033e-15,
+    "sigma": [
+      0.0,
+      0.20434011914370315
+    ],
+    "delta": [
+      0.599999999999999,
+      0.5999999999999946,
+      0.5000000000000009,
+      0.5000000000000091,
+      -0.39999999999999863,
+      0.29999918016490223,
+      0.00042386469904858956
+    ],
+    "LP_vertex_delta": [
+      0.6000000000000001,
+      0.5999999999999944,
+      0.49999999999999994,
+      0.5000000000000017,
+      -0.39999999999999986,
+      0.3000000000000001,
+      0.0004238646990486052
+    ],
+    "LP_vertex_slack": [
+      0.0,
+      0.2043401091437035
+    ],
+    "LP_vertex_J": 4.6926263406828695e-05,
+    "seconds": 0.00040845805779099464,
+    "iterations": 2,
+    "success": true,
+    "message": "Optimization terminated successfully"
+  },
+  {
+    "case": "problem_02",
+    "reference_method": "independent scipy SLSQP on exact whitened torque-only subset halfspaces; nonnegative least-squares dual certificate",
+    "level1_lower_bound": 0.2634094279034453,
+    "level1_primal_upper_bound": 0.2634094279034453,
+    "level1_dual_gap": 0.0,
+    "level1_dual_stationarity_max": 1.1102230246251565e-16,
+    "weighted_slack_budget": 0.2634094379034453,
+    "weighted_slack_result": 0.26340943790345733,
+    "budget_error": 1.2045919817182948e-14,
+    "J": 0.0007061707220328467,
+    "dual_lower_bound_J": 0.0007061707220328252,
+    "optimality_gap_J": 2.1467203015212988e-17,
+    "stationarity_z_inf": 4.534567166203374e-15,
+    "complementarity_scaled_inf": 1.86471577611853e-13,
+    "primal_scaled_violation": 4.580537338316759e-15,
+    "hard_original_violation": 0.0,
+    "box_original_violation_Nm": 3.553823901825126e-13,
+    "sigma": [
+      0.0,
+      0.26340943790345733
+    ],
+    "delta": [
+      0.6000000000003555,
+      0.6000000000001368,
+      0.499999999999918,
+      0.4999999999996118,
+      -4.4303102852971676e-14,
+      0.2999999999999984,
+      0.1504213393544562
+    ],
+    "LP_vertex_delta": [
+      0.6000000000000001,
+      0.5999999999999943,
+      0.49999999999999994,
+      0.5,
+      0.0,
+      0.29999999999999993,
+      0.15042204896471167
+    ],
+    "LP_vertex_slack": [
+      0.0,
+      0.2634094279034453
+    ],
+    "LP_vertex_J": 0.0007061770085608068,
+    "seconds": 0.0004968750290572643,
+    "iterations": 2,
+    "success": true,
+    "message": "Optimization terminated successfully"
+  },
+  {
+    "case": "multioptimum_split",
+    "reference_method": "independent scipy SLSQP on exact whitened torque-only subset halfspaces; nonnegative least-squares dual certificate",
+    "level1_lower_bound": 2.0,
+    "level1_primal_upper_bound": 2.0,
+    "level1_dual_gap": 0.0,
+    "level1_dual_stationarity_max": 0.0,
+    "weighted_slack_budget": 2.00000001,
+    "weighted_slack_result": 2.0,
+    "budget_error": -9.99999993922529e-09,
+    "J": 0.0,
+    "dual_lower_bound_J": -0.0,
+    "optimality_gap_J": 0.0,
+    "stationarity_z_inf": 0.0,
+    "complementarity_scaled_inf": 0.0,
+    "primal_scaled_violation": 0.0,
+    "hard_original_violation": 0.0,
+    "box_original_violation_Nm": 0.0,
+    "sigma": [
+      1.0,
+      1.0
+    ],
+    "delta": [
+      0.0
+    ],
+    "LP_vertex_delta": [
+      -1.0
+    ],
+    "LP_vertex_slack": [
+      -0.0,
+      2.0
+    ],
+    "LP_vertex_J": 0.5,
+    "seconds": 0.00014187488704919815,
+    "iterations": 2,
+    "success": true,
+    "message": "Optimization terminated successfully"
+  }
+]

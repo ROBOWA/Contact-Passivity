@@ -1,0 +1,14 @@
+{
+  "problem_00": {
+    "source": "results/stage5_boundaries_20261118/late_level2_reconstruction/problem_00/problem.npz",
+    "sha256": "47f4e067c51dc4b7eeb8564db2462dacb90709380deeab5335d91eb46031b018"
+  },
+  "problem_01": {
+    "source": "results/stage5_boundaries_20261118/late_level2_reconstruction/problem_01/problem.npz",
+    "sha256": "2dcd52b1ad86f5276d45928900dd4fdda4180274b086746a040442f35f8913c9"
+  },
+  "problem_02": {
+    "source": "results/stage5_boundaries_20261118/late_level2_reconstruction/problem_02/problem.npz",
+    "sha256": "effdfd72a8c4842c0e308b73d15ed2439d75fe3242eb515e649f5b6617fcb1a9"
+  }
+}
