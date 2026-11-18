@@ -1,0 +1,61 @@
+Stage 1 validation, 2026-11-18; cwd=/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118
+
+$ /Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q tests/test_dual_ledger_stage1.py
+................                                                         [100%]
+16 passed in 6.53s
+
+$ /Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q
+........................................................................ [ 63%]
+.........................................                                [100%]
+113 passed in 86.06s (0:01:26)
+
+$ /Users/carl/code/contactPassivity/.venv/bin/python -m kuka_table_sim.dual_ledger_study smoke --out results/dual-ledger-stage1-smoke-v2-20261118
+BASELINE
+MATCHED
+{
+  "passed": true,
+  "output": "results/dual-ledger-stage1-smoke-v2-20261118",
+  "checks": {
+    "matched_trajectory_untouched": true
+  },
+  "matched": {
+    "ledger_J": true,
+    "human_mapping_W": true,
+    "dynamic_power_W": true,
+    "task_constraint_power_W": true,
+    "robot_energy_J": true,
+    "passive_channel_W": true,
+    "inactive_human_exact": true,
+    "nonnegative_balances": true,
+    "zero_credits": true,
+    "no_unexpected_contacts": true
+  }
+}
+
+$ /Users/carl/code/contactPassivity/.venv/bin/python -m kuka_table_sim.dual_ledger_study study --out results/dual-ledger-stage1-study-20261118
+BASELINE
+MATCHED
+MILD_MISMATCH
+PRESCRIBED_FORCE_SIGNS
+{
+  "passed": true,
+  "output": "results/dual-ledger-stage1-study-20261118",
+  "checks": {
+    "matched_trajectory_untouched": true,
+    "mismatch_observer_does_not_change_plant": true,
+    "mismatch_force_error_measurable": true
+  },
+  "matched": {
+    "ledger_J": true,
+    "human_mapping_W": true,
+    "dynamic_power_W": true,
+    "task_constraint_power_W": true,
+    "robot_energy_J": true,
+    "passive_channel_W": true,
+    "inactive_human_exact": true,
+    "nonnegative_balances": true,
+    "zero_credits": true,
+    "no_unexpected_contacts": true,
+    "negative_cycle_averaged_slope": true
+  }
+}

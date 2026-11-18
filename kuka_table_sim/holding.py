@@ -128,6 +128,7 @@ class Simulation:
         self.recorder = None          # optional recorder.Recorder (read-only diagnostics)
         self.disturbance = None       # optional callable(t_k, data) that sets data.xfrc_applied for the coming step
         self.oracle = None            # optional oracle interval filter; default stepping is unchanged
+        self.power_observer = None    # optional physical-power/ledger observer; never selects torque
         self.reset()
 
     def reset(self) -> None:
@@ -151,6 +152,9 @@ class Simulation:
             self.recorder.on_reset(self)
         if self.oracle is not None:
             self.oracle.reset(self)
+        observer = getattr(self, "power_observer", None)
+        if observer is not None:
+            observer.on_reset(self)
 
     def set_home(self, q: np.ndarray) -> None:
         """Make `q` the initial configuration: update the `home` keyframe, the controller, and reset."""
@@ -201,6 +205,9 @@ class Simulation:
         rec = self.recorder
         if rec is not None:
             rec.pre(self, t_k)
+        observer = getattr(self, "power_observer", None)
+        if observer is not None:
+            observer.pre(self, t_k)
         if is_control:
             tau = self.controller.compute(d)
             if self.oracle is not None:
@@ -219,6 +226,8 @@ class Simulation:
             rec.post(self, t_k, is_control)
         if self.oracle is not None:
             self.oracle.post(self, t_k)
+        if observer is not None:
+            observer.post(self, t_k)
         self.n_steps += 1
 
     def advance(self, n_steps: int) -> None:

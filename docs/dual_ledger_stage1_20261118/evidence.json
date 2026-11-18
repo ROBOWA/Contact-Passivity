@@ -1,0 +1,368 @@
+{
+  "configuration": {
+    "mode": "study",
+    "duration_s": 36.0,
+    "baseline_sha": "f4dec6e8a03241150cdc4c3bf516d9c92cf9f66c",
+    "ledger": {
+      "E_c0": 50.0,
+      "E_min": 1.0,
+      "B_H0": 0.05,
+      "E_cap": null,
+      "H_cap": 0.1
+    },
+    "tolerances": {
+      "ledger_J": 1e-09,
+      "human_mapping_W": 1e-10,
+      "dynamic_power_W": 1e-07,
+      "task_constraint_power_W": 1e-07,
+      "robot_energy_J": 0.02,
+      "passive_channel_W": 1e-09
+    },
+    "predictor_normal_time_scale": 1.05,
+    "scope": "Stage 1 physical measurements and ledgers only; no QP/Brake/Yield/refill policy",
+    "task_credit": "zero; native contact storage/dissipation split unverified",
+    "source": "User-transcribed 2026-11-18 nine-page revised formulation equations 1\u20138; exact PDF not found locally",
+    "reference": "existing 0.10 m periodic out-and-back wiping, not a circular reference",
+    "actuator_path": "raw requested -> existing amplitude clip -> native motor ctrl clip; no baseline slew limiter",
+    "mechanical_closure": "robot kinetic+gravity vs measured actuator/human/native-constraint/passive work; no composite S_T certification",
+    "quadrature": "float64 left rectangle each 0.25 ms physics step; common pre-integration velocity",
+    "mujoco": "3.15.0",
+    "numpy": "2.5.4",
+    "python": "3.13.5"
+  },
+  "baseline": {
+    "trajectory_sha256": "bae91549bcfdaa37d824f642d782686e959b8160d7800cbd94f7fd1dc60d6e04",
+    "duration_s": 36.00000000008088,
+    "slide_samples": 27295,
+    "first_slide_s": 8.705000000002387,
+    "force_target_N": 10.0,
+    "force_RMS_error_N": 0.022054187317852362,
+    "force_max_abs_error_N": 0.04954121788877153,
+    "path_tangential_RMS_error_m": 0.0022430666157293258,
+    "path_tangential_peak_error_m": 0.003951849372312558,
+    "final_strokes": 7,
+    "unexpected_contacts": 0
+  },
+  "matched": {
+    "trajectory_sha256": "bae91549bcfdaa37d824f642d782686e959b8160d7800cbd94f7fd1dc60d6e04",
+    "duration_s": 36.00000000008088,
+    "physics_samples": 144000,
+    "physics_dt_s": 0.00025,
+    "predictor_stride": 4,
+    "predictor_normal_time_scale": 1.0,
+    "predictor_parameter_sha256": "e368dc8cfdd175cb20839a8a8c32ab73ef653cf5389d1f378aa94c4426d40274",
+    "plant_pair_solref": [
+      0.02,
+      1.0
+    ],
+    "predictor_pair_solref": [
+      0.02,
+      1.0
+    ],
+    "plant_pair_friction": [
+      1.0,
+      1.0,
+      0.005,
+      0.0001,
+      0.0001
+    ],
+    "predictor_force_RMS_error_N": 0.0,
+    "predictor_normal_RMS_error_N": 0.0,
+    "predictor_force_peak_error_N": 0.0,
+    "E_c_initial_J": 50.0,
+    "E_c_final_J": 62.521959641495336,
+    "E_c_min_J": 50.0,
+    "b_E_min_J": 49.0,
+    "B_H_initial_J": 0.05,
+    "B_H_final_J": 0.05,
+    "B_H_min_J": 0.05,
+    "actuator_work_J": -12.52195964149427,
+    "outgoing_human_work_J": 0.0,
+    "measured_task_work_J": -2.358098230566617,
+    "measured_passive_work_J": 0.0,
+    "credit_T_J": 0.0,
+    "credit_R_J": 0.0,
+    "spill_E_J": 0.0,
+    "spill_H_J": 0.0,
+    "cumulative_closure_max": {
+      "ledger_J": 1.5845103007450234e-12,
+      "human_mapping_W": 0.0,
+      "dynamic_power_W": 2.220446049250313e-15,
+      "task_constraint_power_W": 4.718447854656915e-16,
+      "robot_energy_J": 0.0010042905034657323,
+      "passive_channel_W": 0.0
+    },
+    "tolerances": {
+      "ledger_J": 1e-09,
+      "human_mapping_W": 1e-10,
+      "dynamic_power_W": 1e-07,
+      "task_constraint_power_W": 1e-07,
+      "robot_energy_J": 0.02,
+      "passive_channel_W": 1e-09
+    },
+    "checks": {
+      "ledger_J": true,
+      "human_mapping_W": true,
+      "dynamic_power_W": true,
+      "task_constraint_power_W": true,
+      "robot_energy_J": true,
+      "passive_channel_W": true,
+      "inactive_human_exact": true,
+      "nonnegative_balances": true,
+      "zero_credits": true,
+      "no_unexpected_contacts": true,
+      "negative_cycle_averaged_slope": true
+    },
+    "cycles": [
+      {
+        "cycle": 1,
+        "t_start_s": 8.705000000002387,
+        "t_end_s": 16.205999999986368,
+        "duration_s": 7.50099999998398,
+        "E_c_start_J": 61.4237245431455,
+        "E_c_end_J": 60.72695635321726,
+        "delta_E_c_J": -0.6967681899282354,
+        "E_c_slope_J_s": -0.09289003998529842,
+        "B_H_delta_J": 0.0,
+        "force_RMS_error_N": 0.02261021797476818
+      },
+      {
+        "cycle": 2,
+        "t_start_s": 16.205999999986368,
+        "t_end_s": 23.705000000022174,
+        "duration_s": 7.499000000035807,
+        "E_c_start_J": 60.72695635321726,
+        "E_c_end_J": 60.063845345021456,
+        "delta_E_c_J": -0.6631110081958056,
+        "E_c_slope_J_s": -0.08842659130452585,
+        "B_H_delta_J": 0.0,
+        "force_RMS_error_N": 0.021195500390445217
+      },
+      {
+        "cycle": 3,
+        "t_start_s": 23.705000000022174,
+        "t_end_s": 31.205000000057986,
+        "duration_s": 7.500000000035811,
+        "E_c_start_J": 60.063845345021456,
+        "E_c_end_J": 59.400880567906846,
+        "delta_E_c_J": -0.6629647771146097,
+        "E_c_slope_J_s": -0.08839530361485921,
+        "B_H_delta_J": 0.0,
+        "force_RMS_error_N": 0.021201573963680217
+      }
+    ],
+    "completed_cycles": 3,
+    "slide_samples": 27295,
+    "first_slide_s": 8.705000000002387,
+    "force_target_N": 10.0,
+    "force_RMS_error_N": 0.022054187317852362,
+    "force_max_abs_error_N": 0.04954121788877153,
+    "path_tangential_RMS_error_m": 0.0022430666157293258,
+    "path_tangential_peak_error_m": 0.003951849372312558,
+    "final_strokes": 7,
+    "unexpected_contacts": 0,
+    "post_first_cycle_slope_J_s": -0.08841094641670001
+  },
+  "checks": {
+    "matched_trajectory_untouched": true,
+    "mismatch_observer_does_not_change_plant": true,
+    "mismatch_force_error_measurable": true
+  },
+  "mild_mismatch": {
+    "trajectory_sha256": "bae91549bcfdaa37d824f642d782686e959b8160d7800cbd94f7fd1dc60d6e04",
+    "duration_s": 36.00000000008088,
+    "physics_samples": 144000,
+    "physics_dt_s": 0.00025,
+    "predictor_stride": 4,
+    "predictor_normal_time_scale": 1.05,
+    "predictor_parameter_sha256": "41a83018b2a9163ed46bb91ab54ab6c83c99a1720a0154dee4143f2d2469aabd",
+    "plant_pair_solref": [
+      0.02,
+      1.0
+    ],
+    "predictor_pair_solref": [
+      0.021,
+      1.0
+    ],
+    "plant_pair_friction": [
+      1.0,
+      1.0,
+      0.005,
+      0.0001,
+      0.0001
+    ],
+    "predictor_force_RMS_error_N": 0.21478980327636552,
+    "predictor_normal_RMS_error_N": 0.2146522080430603,
+    "predictor_force_peak_error_N": 0.2476100272258309,
+    "E_c_initial_J": 50.0,
+    "E_c_final_J": 62.521959641495336,
+    "E_c_min_J": 50.0,
+    "b_E_min_J": 49.0,
+    "B_H_initial_J": 0.05,
+    "B_H_final_J": 0.05,
+    "B_H_min_J": 0.05,
+    "actuator_work_J": -12.52195964149427,
+    "outgoing_human_work_J": 0.0,
+    "measured_task_work_J": -2.358098230566617,
+    "measured_passive_work_J": 0.0,
+    "credit_T_J": 0.0,
+    "credit_R_J": 0.0,
+    "spill_E_J": 0.0,
+    "spill_H_J": 0.0,
+    "cumulative_closure_max": {
+      "ledger_J": 1.5845103007450234e-12,
+      "human_mapping_W": 0.0,
+      "dynamic_power_W": 2.220446049250313e-15,
+      "task_constraint_power_W": 4.718447854656915e-16,
+      "robot_energy_J": 0.0010042905034657323,
+      "passive_channel_W": 0.0
+    },
+    "tolerances": {
+      "ledger_J": 1e-09,
+      "human_mapping_W": 1e-10,
+      "dynamic_power_W": 1e-07,
+      "task_constraint_power_W": 1e-07,
+      "robot_energy_J": 0.02,
+      "passive_channel_W": 1e-09
+    },
+    "checks": {
+      "ledger_J": true,
+      "human_mapping_W": true,
+      "dynamic_power_W": true,
+      "task_constraint_power_W": true,
+      "robot_energy_J": true,
+      "passive_channel_W": true,
+      "inactive_human_exact": true,
+      "nonnegative_balances": true,
+      "zero_credits": true,
+      "no_unexpected_contacts": true,
+      "negative_cycle_averaged_slope": true
+    },
+    "cycles": [
+      {
+        "cycle": 1,
+        "t_start_s": 8.705000000002387,
+        "t_end_s": 16.205999999986368,
+        "duration_s": 7.50099999998398,
+        "E_c_start_J": 61.4237245431455,
+        "E_c_end_J": 60.72695635321726,
+        "delta_E_c_J": -0.6967681899282354,
+        "E_c_slope_J_s": -0.09289003998529842,
+        "B_H_delta_J": 0.0,
+        "force_RMS_error_N": 0.02261021797476818
+      },
+      {
+        "cycle": 2,
+        "t_start_s": 16.205999999986368,
+        "t_end_s": 23.705000000022174,
+        "duration_s": 7.499000000035807,
+        "E_c_start_J": 60.72695635321726,
+        "E_c_end_J": 60.063845345021456,
+        "delta_E_c_J": -0.6631110081958056,
+        "E_c_slope_J_s": -0.08842659130452585,
+        "B_H_delta_J": 0.0,
+        "force_RMS_error_N": 0.021195500390445217
+      },
+      {
+        "cycle": 3,
+        "t_start_s": 23.705000000022174,
+        "t_end_s": 31.205000000057986,
+        "duration_s": 7.500000000035811,
+        "E_c_start_J": 60.063845345021456,
+        "E_c_end_J": 59.400880567906846,
+        "delta_E_c_J": -0.6629647771146097,
+        "E_c_slope_J_s": -0.08839530361485921,
+        "B_H_delta_J": 0.0,
+        "force_RMS_error_N": 0.021201573963680217
+      }
+    ],
+    "completed_cycles": 3,
+    "slide_samples": 27295,
+    "first_slide_s": 8.705000000002387,
+    "force_target_N": 10.0,
+    "force_RMS_error_N": 0.022054187317852362,
+    "force_max_abs_error_N": 0.04954121788877153,
+    "path_tangential_RMS_error_m": 0.0022430666157293258,
+    "path_tangential_peak_error_m": 0.003951849372312558,
+    "final_strokes": 7,
+    "unexpected_contacts": 0,
+    "post_first_cycle_slope_J_s": -0.08841094641670001
+  },
+  "opposing": {
+    "body": "link5",
+    "local_m": [
+      0.0,
+      0.04,
+      0.12
+    ],
+    "force_world_N": [
+      -0.9860684054875867,
+      0.005817433116066347,
+      0.16623855500788182
+    ],
+    "initial_world_point_m": [
+      0.5649281292127274,
+      -0.03898513725221009,
+      0.5037570418637796
+    ],
+    "initial_point_velocity_m_s": [
+      0.007726191958715156,
+      -4.5581629744530824e-05,
+      -0.0013025374099631798
+    ],
+    "direction": "opposing",
+    "duration_s": 0.02,
+    "outgoing_human_work_J": 0.00013822735961011292,
+    "B_H_initial_J": 0.05,
+    "B_H_final_J": 0.04986177264038988,
+    "expected_power_sign": 1.0,
+    "actual_p_H_min_W": 0.0062477560365095655,
+    "actual_p_H_max_W": 0.007835350890179615,
+    "power_identity_error_W": 1.734723475976807e-18,
+    "ledger_closure_error_J": 1.4210854715202004e-14,
+    "checks": {
+      "expected_sign": true,
+      "human_work_settlement": true,
+      "point_power_identity": true
+    }
+  },
+  "assisting": {
+    "body": "link5",
+    "local_m": [
+      0.0,
+      0.04,
+      0.12
+    ],
+    "force_world_N": [
+      0.9860684054875867,
+      -0.005817433116066347,
+      -0.16623855500788182
+    ],
+    "initial_world_point_m": [
+      0.5649281292127274,
+      -0.03898513725221009,
+      0.5037570418637796
+    ],
+    "initial_point_velocity_m_s": [
+      0.007726191958715156,
+      -4.5581629744530824e-05,
+      -0.0013025374099631798
+    ],
+    "direction": "assisting",
+    "duration_s": 0.02,
+    "outgoing_human_work_J": -0.00016096122016422552,
+    "B_H_initial_J": 0.05,
+    "B_H_final_J": 0.050160961220164196,
+    "expected_power_sign": -1.0,
+    "actual_p_H_min_W": -0.008116353639961148,
+    "actual_p_H_max_W": -0.007835350890179615,
+    "power_identity_error_W": 3.469446951953614e-18,
+    "ledger_closure_error_J": 1.4210854715202004e-14,
+    "checks": {
+      "expected_sign": true,
+      "human_work_settlement": true,
+      "point_power_identity": true
+    }
+  },
+  "passed": true
+}

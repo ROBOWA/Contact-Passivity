@@ -1,0 +1,95 @@
+{
+  "base_sha": "f4dec6e8a03241150cdc4c3bf516d9c92cf9f66c",
+  "files": [
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/assisting/physical_ledger.npz",
+      "bytes": 42616,
+      "sha256": "4602cf8a93ccd606895967b98ffbedf8216a92d95403d60a677d96f1dc755a4e"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/assisting/summary.json",
+      "bytes": 904,
+      "sha256": "3764e01598d4acee60e714075d607ae6c5401ab988cf09d1435d66c13d36e1f2"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/baseline/baseline.npz",
+      "bytes": 35359922,
+      "sha256": "2830a7fc70965dd244c27db4ee3e2bf5b1334c9fd98b75cbc9ca40d4ee6bdd43"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/baseline/summary.json",
+      "bytes": 474,
+      "sha256": "e932ebd88064f27ca9114c22ecaa02191fdbb1deb09318f2db6270cc93f95af2"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/configuration.json",
+      "bytes": 1258,
+      "sha256": "52f307a8d5be021614ab75c63e538c2bb863197b8ce13fe571443c16f298159c"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/matched/baseline_recorder.npz",
+      "bytes": 35359922,
+      "sha256": "2830a7fc70965dd244c27db4ee3e2bf5b1334c9fd98b75cbc9ca40d4ee6bdd43"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/matched/ledger.csv",
+      "bytes": 6640491,
+      "sha256": "bdf274ea51ca13b8e3834c2a6f2d876ae62fd91a0b5ceef4a66d6c03e5247da8"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/matched/physical_ledger.npz",
+      "bytes": 42225929,
+      "sha256": "b1f5ece51fb5033e82223f31c736e4bd2f6c27411230c8473b818e54847d24d2"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/matched/profiles.png",
+      "bytes": 173374,
+      "sha256": "ba3b7fd2abaa4d7c188a6acf9924be1ab4e6e23cfacc8bd45c1303791bd3cc24"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/matched/summary.json",
+      "bytes": 3499,
+      "sha256": "b934f9e6535be8c53c5ae99784523cbf52e6d98bd8dec200624c4650557a6e17"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/mild_mismatch/baseline_recorder.npz",
+      "bytes": 35359922,
+      "sha256": "2830a7fc70965dd244c27db4ee3e2bf5b1334c9fd98b75cbc9ca40d4ee6bdd43"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/mild_mismatch/ledger.csv",
+      "bytes": 6640491,
+      "sha256": "bdf274ea51ca13b8e3834c2a6f2d876ae62fd91a0b5ceef4a66d6c03e5247da8"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/mild_mismatch/physical_ledger.npz",
+      "bytes": 42220803,
+      "sha256": "01b1f0dad35724aec2fa5758ad747fb9df65f95e12e77fb5e7948692258f8fb8"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/mild_mismatch/profiles.png",
+      "bytes": 183571,
+      "sha256": "f7323b52f46531d4c4c9486eb453f7917ed5944b6c3555e9843ad2e9e5e173bb"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/mild_mismatch/summary.json",
+      "bytes": 3547,
+      "sha256": "9dadd8dd644f797808665ab4e671f31b31473dbf1e4d814649fab115f5df4e02"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/opposing/physical_ledger.npz",
+      "bytes": 42659,
+      "sha256": "1cf0d680bc1f21d6952687722b88642aa1f6ab7341e7d6eb4bc28a4f444277c4"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/opposing/summary.json",
+      "bytes": 898,
+      "sha256": "f2ad93fb1f9039242a5ceff94aed61fa6bf803f35909725fc2c743e8280f7c31"
+    },
+    {
+      "path": "results/dual-ledger-stage1-study-20261118/summary.json",
+      "bytes": 11567,
+      "sha256": "3ec22bdba16b5c2e4977de0929d8ab1dd1f641b98a420cabb6f025a3090c1626"
+    }
+  ]
+}

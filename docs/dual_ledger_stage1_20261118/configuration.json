@@ -1,0 +1,31 @@
+{
+  "mode": "study",
+  "duration_s": 36.0,
+  "baseline_sha": "f4dec6e8a03241150cdc4c3bf516d9c92cf9f66c",
+  "ledger": {
+    "E_c0": 50.0,
+    "E_min": 1.0,
+    "B_H0": 0.05,
+    "E_cap": null,
+    "H_cap": 0.1
+  },
+  "tolerances": {
+    "ledger_J": 1e-09,
+    "human_mapping_W": 1e-10,
+    "dynamic_power_W": 1e-07,
+    "task_constraint_power_W": 1e-07,
+    "robot_energy_J": 0.02,
+    "passive_channel_W": 1e-09
+  },
+  "predictor_normal_time_scale": 1.05,
+  "scope": "Stage 1 physical measurements and ledgers only; no QP/Brake/Yield/refill policy",
+  "task_credit": "zero; native contact storage/dissipation split unverified",
+  "source": "User-transcribed 2026-11-18 nine-page revised formulation equations 1\u20138; exact PDF not found locally",
+  "reference": "existing 0.10 m periodic out-and-back wiping, not a circular reference",
+  "actuator_path": "raw requested -> existing amplitude clip -> native motor ctrl clip; no baseline slew limiter",
+  "mechanical_closure": "robot kinetic+gravity vs measured actuator/human/native-constraint/passive work; no composite S_T certification",
+  "quadrature": "float64 left rectangle each 0.25 ms physics step; common pre-integration velocity",
+  "mujoco": "3.15.0",
+  "numpy": "2.5.4",
+  "python": "3.13.5"
+}
