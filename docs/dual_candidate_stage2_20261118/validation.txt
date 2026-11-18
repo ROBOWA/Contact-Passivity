@@ -1,0 +1,34 @@
+Stage 2 validation, cwd=/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118
+
+$ /Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q -s tests/test_circular_reference_stage2.py tests/test_spring_hand.py tests/test_dual_candidate_qp.py tests/test_dual_fast_step.py
+................native-contact acceleration derivative gap vs frozen-force model: 0.897433594 (m/s^2)/(N m)
+.................................
+49 passed in 10.99s
+
+$ /Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q
+........................................................................ [ 44%]
+........................................................................ [ 88%]
+..................                                                       [100%]
+162 passed in 98.34s (0:01:38)
+
+$ /Users/carl/code/contactPassivity/.venv/bin/python -m kuka_table_sim.dual_candidate_study --out results/stage2-candidate-final-complete-20261118
+CANDIDATE inactive
+CANDIDATE ramp
+CANDIDATE active
+{
+  "passed": true,
+  "checks": {
+    "inactive_solved": true,
+    "inactive_near_nominal": true,
+    "active_intervention": true,
+    "all_main_candidates_solved": true,
+    "all_main_candidates_verified": true,
+    "solved_candidate_rejection_demonstrated": true,
+    "hard_infeasibility_distinct": true,
+    "genuine_floor_infeasible": true,
+    "candidate_only_parent_unchanged": true,
+    "no_floor_clipping": true,
+    "no_rejected_candidate_applied": true
+  },
+  "candidate_intervention_fraction": 0.75
+}

@@ -15,6 +15,8 @@ The following experimental layers share this baseline and remain selectable:
 | --- | --- | --- |
 | Nominal contact controller | `python -m kuka_table_sim.scenarios nominal` | [Baseline repairs](docs/baseline_repair/before_after.md) |
 | 2026-11-18 Stage 1 physical power and dual Ec/BH ledgers (no filter) | `python -m kuka_table_sim.dual_ledger_study study --out results/dual-ledger-NEW` | [Stage 1 evidence and reproduction](docs/dual_ledger_stage1_20261118/README.md) |
+| 2026-11-18 Stage 2 true circular reference | `python -m kuka_table_sim.circular_study --out results/circle-NEW` | [Circle reproduction](docs/stage2_circle_20261118/README.md) |
+| 2026-11-18 Stage 2 torque candidate QP and independent verifier | `python -m kuka_table_sim.dual_candidate_study --out results/candidate-NEW` | [Candidate-only evidence and limits](docs/dual_candidate_stage2_20261118/README.md) |
 | Stage 1 oracle joint-torque QP | `python -m kuka_table_sim.oracle_experiments` | [Partial result](docs/oracle_joint_qp/report.md), [中文摘要](docs/oracle_joint_qp/morning_summary_zh.md) |
 | Stage 2 energy reserve, governor and task constraints | `python -m kuka_table_sim.energy_experiments` | [Stage 2 report and explicit trial outcomes](docs/energy_guard_stage2/20261015-c5601e5e/final_02/report.md) |
 | Stage 2 figures and reporting | `python scripts/kuka_poc_figures.py` | [PoC report](docs/kuka_poc_figures/20261016-41359f2/final/report.md) |

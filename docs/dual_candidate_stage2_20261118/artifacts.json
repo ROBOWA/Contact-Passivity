@@ -1,0 +1,81 @@
+{
+  "circle_commit": "d2c2785",
+  "stage1_commit": "a195c9b41690ff9cb137d1a02356fd97de426454",
+  "files": [
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/active/affine_rows.npz",
+      "bytes": 8732,
+      "sha256": "64fe946a405d09605522827d39b6c32b84034c5a241097cb95b26f8531558f1f"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/active/summary.json",
+      "bytes": 10317,
+      "sha256": "12b369c4f657655bbd986aed212f58e341fe534861e4e2025385067f077be029"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/active/traces.npz",
+      "bytes": 10301,
+      "sha256": "8c2ec69fc84bf2b868b809b86ec97d13870de49fd97417a8ad8d12cc6db760c3"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/genuine_human_floor_boundary/summary.json",
+      "bytes": 8815,
+      "sha256": "c3f9987372ebdb2df8cfeed81c73b988a92fe0971fd6fb52f4344899f042cf50"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/inactive/affine_rows.npz",
+      "bytes": 8525,
+      "sha256": "26fc91868622da3dd726551f2144c0c577e473e10c7a477376d77511965eca20"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/inactive/summary.json",
+      "bytes": 9648,
+      "sha256": "636055ff70cae52f43f1bcd5cdc2213c8947760f8f7b22f52261b7b7ae845458"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/inactive/traces.npz",
+      "bytes": 9912,
+      "sha256": "78ae873d6060136c65901808bf64a5e80295443eebeccd1cc5921bb71ad5dc52"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/ramp/affine_rows.npz",
+      "bytes": 8713,
+      "sha256": "5c188154a3086934e2bf715d6849c6a8a0e4b3e87cce59223d43f66e46d2b2d2"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/ramp/summary.json",
+      "bytes": 10410,
+      "sha256": "c4fad3b00f7a51e221e3c4126bb27bee853f6e74944d269af40ecfa35580d529"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/ramp/traces.npz",
+      "bytes": 10312,
+      "sha256": "6f1dd2ef14242a01de4a87a348738d54a38306e1232f9eed55eacad25e92b866"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/sample.npz",
+      "bytes": 1157,
+      "sha256": "86dacfbf4bad5dc1ccd119c26870bfdcc24d485aeff090904be6f6414a0abc8b"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/summary.json",
+      "bytes": 52162,
+      "sha256": "fa9d632828597c7fc4602c6e60ff89c41e90a9d6d8fbb1df9c712bda748dfeb8"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/threshold_jump/affine_rows.npz",
+      "bytes": 8732,
+      "sha256": "c2aff1b91178bba0054d334c3d0dd8d6d471f7e1a3cccab8d918f568ae7b3218"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/threshold_jump/summary.json",
+      "bytes": 10316,
+      "sha256": "d77221d45941f624d24447c73bbda9b2c6b1c1f4f7f0c7b3a5506a0a4675cc66"
+    },
+    {
+      "path": "results/stage2-candidate-final-complete-20261118/threshold_jump/traces.npz",
+      "bytes": 10314,
+      "sha256": "681f0f221d1c8b41fa56ba8fd70e742d3eb27b207544d08629df2e1a98b6f814"
+    }
+  ]
+}

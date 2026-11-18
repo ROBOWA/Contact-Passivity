@@ -1,0 +1,10 @@
+{
+  "candidate_reproduction_passed": true,
+  "focused_tests": 49,
+  "full_tests": 162,
+  "stage3_started": false,
+  "first_stronger_model_blocker": "native active-contact HOCBF acceleration sensitivity differs from frozen-force local model; no exact native HOCBF claim",
+  "circle_reproduction": "results/stage2-circle-20261118/summary.json",
+  "candidate_reproduction": "results/stage2-candidate-final-complete-20261118/summary.json",
+  "native_contact_sensitivity_gap_m_s2_per_Nm": 0.897433594
+}
