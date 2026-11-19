@@ -11,17 +11,22 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import shlex
+import sys
 
 import numpy as np
 
 from .stage11_study import GravityProximalConfig,initialize as base_initialize
 from .stage12_planar import make_episode,PRIOR_STRONG_DIRECTION_WORLD
 from .stage9_study import run,write
+from .current_experiment_policy import (CURRENT_TRACK_FORCE_FLOOR_N,
+    CURRENT_TCP_SPEED_LIMIT_M_S,add_policy_arguments,policy_config_values)
 
 
 @dataclass(frozen=True)
 class PlanarConfig(GravityProximalConfig):
-    Track_force_low_N: float | None=None
+    Track_force_low_N: float | None=CURRENT_TRACK_FORCE_FLOOR_N
+    tool_speed_m_s: float | None=CURRENT_TCP_SPEED_LIMIT_M_S
     episode_names: tuple=('strong',)
     strong_start_s: float=.301
     maximum_s: float=7.
@@ -95,11 +100,11 @@ def main(argv=None):
     p.add_argument('--K',type=float,default=120.);p.add_argument('--D',type=float,default=15.)
     p.add_argument('--offset-mm',type=float,default=10.);p.add_argument('--ramp',type=float,default=.25);p.add_argument('--hold',type=float,default=.8)
     p.add_argument('--follow',type=float,default=0.);p.add_argument('--maximum-s',type=float,default=7.)
-    p.add_argument('--keep-track-floor',action='store_true');a=p.parse_args(argv)
+    add_policy_arguments(p);a=p.parse_args(argv)
     with np.load(a.anchor,allow_pickle=False) as z:
         be=float(z['energy'])-float(z['E_min']);bh=float(z['B_H'])
     config=PlanarConfig(component_anchor_path=str(a.anchor.resolve()),b_E0_J=be,B_H0_J=bh,
-        Track_force_low_N=6. if a.keep_track_floor else None,
+        **policy_config_values(a),
         planar_direction_policy=a.policy,planar_direction_world=tuple(a.direction),planar_inward_preference=a.inward_preference,
         planar_K_N_m=a.K,planar_D_Ns_m=a.D,planar_offset_m=a.offset_mm*.001,
         planar_ramp_s=a.ramp,planar_hold_s=a.hold,planar_anchor_follow_fraction=a.follow,maximum_s=a.maximum_s)
@@ -108,7 +113,7 @@ def main(argv=None):
         shutil.copyfile(f,frozen/f.name);hashes[f.name]=hashlib.sha256(f.read_bytes()).hexdigest()
     write(a.out.with_name(a.out.name+'_invocation.json'),dict(config=asdict(config),source_head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         accepted_baseline='b0aeed63a90d861d4d25dd37088f5b04c7d6e539',executed_sources=str(frozen.resolve()),source_sha256=hashes,
-        reproduction='python -m kuka_table_sim.stage12_study '+' '.join(__import__('sys').argv[1:])))
+        reproduction='python -m kuka_table_sim.stage12_study '+shlex.join(sys.argv[1:] if argv is None else argv)))
     raw=run(a.out,config,initialize_fn=lambda cfg:initialize(cfg,a.out),episode_factory=make_episode)
     result=summarize(a.out,raw,config)
     print(json.dumps({k:result.get(k) for k in ('passed','actual_H_guard_observed','first_H_guard','first_failure','duration_s','final_mode','minimum_balances_J')}))

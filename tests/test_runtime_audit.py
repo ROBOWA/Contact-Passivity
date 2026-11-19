@@ -40,6 +40,22 @@ def test_imported_aliases_restore_even_when_call_raises(tmp_path):
         sys.modules.pop(module.__name__,None)
 
 
+def test_alias_installation_does_not_wrap_an_already_wrapped_alias_twice(tmp_path):
+    module=types.ModuleType('kuka_table_sim._audit_repeated_alias_test')
+    module.call=lambda:42;sys.modules[module.__name__]=module
+    audit=RuntimeAudit(tmp_path)
+    try:
+        audit._alias(module.call,'candidate.realized')
+        first=module.call
+        audit._alias(module.call,'candidate.realized')
+        assert module.call is first
+        assert module.call()==42
+        assert len(audit.spans)==1
+    finally:
+        audit.__exit__(None,None,None)
+        sys.modules.pop(module.__name__,None)
+
+
 def test_block_admission_and_commit_not_claimed_per_tick(tmp_path):
     audit=RuntimeAudit(tmp_path)
     with audit.span('runner.applied'):

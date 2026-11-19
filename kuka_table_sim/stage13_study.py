@@ -11,6 +11,8 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import shlex
+import sys
 
 import mujoco
 import numpy as np
@@ -25,6 +27,7 @@ from .demo_runtime import RuntimeContactLedger
 from .dual_ledger import LedgerConfig
 from .paid_recovery import PaidRecovery,RecoveryConfig
 from .dual_fast_step import model_signature
+from .current_experiment_policy import add_policy_arguments,policy_config_values
 
 
 @dataclass(frozen=True)
@@ -113,21 +116,27 @@ def prepare_plan(root):
         direction_basis=dict(source=str(source.resolve()),sha256=sha(source),time_s=reference['installed_s'],
             tangent=tangent.tolist(),radial=radial.tolist(),rule='COMMON frozen world vectors, no per-site flip or strength adjustment'),
         common_input=dict(K_N_m=120.,D_Ns_m=15.,offset_m=.01,ramp_s=.25,hold_s=.8,release_s=.25),
-        nominal=dict(commanded_diameter_m=.2,force_target_N=10.,period_s=30.,Track_force_low_N=None),
+        nominal=dict(commanded_diameter_m=.2,force_target_N=10.,period_s=30.,
+            Track_force_low_N=GridConfig().Track_force_low_N,tool_speed_m_s=GridConfig().tool_speed_m_s),
         phase_comparison='same S4 point and D2 WORLD vector/gains/window; actual source pose/phase/E differs, H8mJ remains identical')
     write(root/'plan.json',plan);return plan
 
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path,default=Path('results/stage13_site_direction_20261119/plan.json'))
-    p.add_argument('--prepare',action='store_true');p.add_argument('--case');a=p.parse_args(argv)
+    p.add_argument('--prepare',action='store_true');p.add_argument('--case')
+    p.add_argument('--out',type=Path,help='new case output path override; original plan/artifacts remain unchanged')
+    add_policy_arguments(p);a=p.parse_args(argv)
     if a.prepare:
+        if a.out:p.error('--out is a case-run override, not a plan destination; use --plan for --prepare')
         plan=prepare_plan(a.plan.parent);print(json.dumps(dict(plan=str(a.plan.resolve()),cases=[c['case_id'] for c in plan['cases']])));return 0
     if not a.case:p.error('--case required')
     plan=json.loads(a.plan.read_text());case=next(c for c in plan['cases'] if c['case_id']==a.case)
-    out=Path(case['run_path']);site=case['site']
+    out=Path(case['run_path']) if a.out is None else a.out;site=case['site']
+    if a.out is not None:case=dict(case,run_path=str(out.resolve()))
     with np.load(case['anchor'],allow_pickle=False) as z:be=float(z['energy'])-float(z['E_min']);bh=float(z['B_H'])
     config=GridConfig(case_id=case['case_id'],site_id=case['site_id'],direction_id=case['direction_id'],phase_id=case['phase_id'],
+        **policy_config_values(a),
         site_catalog_path=plan['site_catalog'],shared_native_model=plan['shared_native_model'],
         component_anchor_path=case['anchor'],b_E0_J=be,B_H0_J=bh,maximum_s=case['maximum_s'],
         human_body=site['body'],human_local=tuple(site['local_m']),human_surface_normal_local=tuple(site['normal_local']),
@@ -138,7 +147,7 @@ def main(argv=None):
     write(out.with_name(out.name+'_invocation.json'),dict(case=case,config=asdict(config),
         source_head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         executed_sources=str(frozen.resolve()),source_sha256=hashes,plan_sha256=sha(a.plan),
-        reproduction=f'python -m kuka_table_sim.stage13_study --plan {a.plan} --case {a.case}'))
+        reproduction='python -m kuka_table_sim.stage13_study '+shlex.join(sys.argv[1:] if argv is None else argv)))
     raw=run(out,config,initialize_fn=lambda cfg:initialize(cfg,out),episode_factory=make_episode)
     result=summarize(out,raw,config)
     write(out/'stage13_summary.json',dict(result,case_id=a.case,site_id=case['site_id'],direction_id=case['direction_id'],

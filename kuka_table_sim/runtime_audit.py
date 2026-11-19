@@ -242,6 +242,7 @@ class RuntimeAudit:
     def _alias(self,fn,label,detail=True):
         if id(fn) in self._patched:return
         self._patched.add(id(fn));wrapped=self._wrapper(fn,label,detail)
+        self._patched.add(id(wrapped))
         for name,module in tuple(sys.modules.items()):
             if not name.startswith('kuka_table_sim') or module is None:continue
             for key,value in tuple(vars(module).items()):
@@ -266,6 +267,7 @@ class RuntimeAudit:
         functions={
             'stage10_stress_core':{'run_applied_case':'runner.applied_case','_run_applied':'runner.applied',
                 'load_source':'setup.load_source','nominal':'model.stage10_nominal','plan_prefix':'planning.stage10_prefix',
+                'realized_candidate':'candidate.realized',
                 'certificate':'admission.stage10_certificate','commit_native':'native.commit.block'},
             'stage9_study':{'run':'runner.main'},
             'continuous_demo':{'physical_nominal':'model.main_nominal','plan_prefix':'planning.main_prefix','write':'io.json_write'},
@@ -398,6 +400,10 @@ class RuntimeAudit:
             decisions=len(decisions),blocks=len(blocks),
             initial_solver_call=None if not solver_calls else _simple(solver_calls[0]),
             warm_solver_calls=distribution([s['inclusive_ns']*1e-9 for s in solver_calls[1:]]),
+            subsequent_process_solver_calls=distribution([s['inclusive_ns']*1e-9 for s in solver_calls[1:]]),
+            solver_lifecycle=dict(OSQP='fresh OSQP object and setup each augmented attempt; warm_starting=False',
+                HiGHS='fresh _Highs/passModel/run per scipy linprog invocation; no LP basis reuse',
+                legacy_warm_solver_calls_key='subsequent calls in a warm Python/library process only; not solver state warm-start reuse'),
             block_admission=distribution([b['admission_wall_s'] for b in blocks]),
             complete_block=distribution([b['complete_block_wall_s'] for b in blocks]),
             amortized_ms_per_fast_step=[b['amortized_wall_ms_per_fast_step'] for b in blocks],

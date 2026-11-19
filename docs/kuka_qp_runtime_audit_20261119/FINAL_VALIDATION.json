@@ -1,0 +1,25 @@
+{
+  "baseline_full_regression": {
+    "passed": 913,
+    "source_commit": "50948651c4fc3fa6486ffb20c47a5780553b7d41",
+    "rerun": false
+  },
+  "current_focused": {
+    "passed": 60,
+    "seconds": 21.87,
+    "stdout": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/focused_tests.stdout",
+    "stderr": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/focused_tests.stderr",
+    "overlaps_baseline": true
+  },
+  "independent_natural_cases": 4,
+  "independent_explicit_watchdog": 1,
+  "all_evidence_checks_passed": true,
+  "review_scope": "separate read-only source/raw-data checks in this session, not a formal or hardware certification",
+  "final_report_data_consistency": "passed",
+  "source_snapshot_missing": [],
+  "diff_check": "clean",
+  "no_controller_or_solver_redesign": true,
+  "no_further_limit_or_tolerance_relaxation": true,
+  "no_hardware": true,
+  "no_push": true
+}

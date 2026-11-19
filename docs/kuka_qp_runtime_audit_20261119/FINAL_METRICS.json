@@ -1,0 +1,2189 @@
+{
+  "schema": "kuka-QP-ABC-final-closure-v1",
+  "baseline_commit": "50948651c4fc3fa6486ffb20c47a5780553b7d41",
+  "worktree": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118",
+  "normal_entrypoints": {
+    "defaults": {
+      "DemoConfig": {
+        "Track_force_low_N": 6.0,
+        "tool_speed_m_s": 0.2,
+        "controller_accounting": "actuator_work"
+      },
+      "PlanarConfig": {
+        "Track_force_low_N": null,
+        "tool_speed_m_s": null,
+        "controller_accounting": "gravity_settled"
+      },
+      "GridConfig": {
+        "Track_force_low_N": null,
+        "tool_speed_m_s": null,
+        "controller_accounting": "gravity_settled"
+      }
+    },
+    "normal": "python -m kuka_table_sim.stage13_study --case S4_D1 --out results/NEW_current",
+    "old_speed": "python -m kuka_table_sim.stage13_study --case S4_D1 --out results/NEW_speed_on --tcp-speed-policy old-enabled",
+    "historical_force_option": "--keep-track-floor",
+    "source_sha256": {
+      "kuka_table_sim/current_experiment_policy.py": "c215dc89f5e307b2429464cca9910f414aafe4390f10d557a578c26f79283e6e",
+      "kuka_table_sim/stage12_study.py": "a096bdf35c038f823866945ce2458a83a01292d5026552f73b6f6849afaca8aa",
+      "kuka_table_sim/stage13_study.py": "9021f4d7516a1b5033a90e25ef2f9b5d516dcc9ca66386c0699539582994d118"
+    }
+  },
+  "prior_AB_and_broad_C": {
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/checkpoint2_summary.json",
+    "sha256": "44b48cb741fe543945e0a799d0a6948f52b2fc39d3638c398ae062eaa5180ff5"
+  },
+  "cases": {
+    "A_tool_profile2": {
+      "native_samples": 11684,
+      "fast_samples": 2921,
+      "initial_time_s": 23.180000000019668,
+      "final_time_s": 26.101000000033615,
+      "Track_duration_s": 0.02,
+      "Track_after_release_s": 0.0,
+      "actual_speed_peak_m_s": 0.1509916835300426,
+      "actual_speed_peak_time_s": 23.363500000020544,
+      "actual_speed_peak_mode": "Brake",
+      "Track_speed_peak_m_s": 0.020959361760995127,
+      "min_bE_J": 2.9630865721232835,
+      "min_BH_J": 0.007332899894295342,
+      "min_Track_raw_guard_margins_J": [
+        2.9488410839535097,
+        0.00632076913347761
+      ],
+      "Fn_all_range_N": [
+        0.0,
+        10.005100974813928
+      ],
+      "Fn_Track_range_N": [
+        10.00441211574439,
+        10.005100974813928
+      ],
+      "Fn_Track_RMS_error_N": 0.0047609188200384445,
+      "max_joint_speed_rad_s": 0.7322393573616784,
+      "E_native_jump_closure_max_J": 2.2198573613519713e-16,
+      "H_native_jump_closure_max_J": 8.673617379884035e-19,
+      "total_actuator_work_J": 0.015508640674978692,
+      "total_controller_debit_J": 0.015508640674978692,
+      "total_signed_human_outgoing_work_J": -0.024143200964797173,
+      "total_spill_E_H_J": [
+        0.0,
+        0.02414320096479717
+      ],
+      "known_force_peak_N": 2.0000000000000013,
+      "modes": {
+        "Brake": 0.401,
+        "Track": 0.02,
+        "Yield": 2.5
+      },
+      "distinction": "All metrics here are actually executed native samples. Hypothetical rejected tails are separate.",
+      "recovery_scope": "post-release Track resumption when achieved; integrated paid Recover not implemented in this direct-force component",
+      "outcome": "pass",
+      "final_mode": "Yield",
+      "first_failure": null,
+      "first_unexpected_failure": {
+        "stage": "candidate",
+        "reason": "qp_hard_infeasible",
+        "time_s": 23.209000000019806,
+        "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tool_profile2/run/QP_analysis/candidate_23209",
+        "actual_admission_s": 23.200000000019763,
+        "QP_status": "hard_affine_infeasible"
+      },
+      "events": [
+        {
+          "event_id": "same_world_tool_tcp_plusY_2N-000092",
+          "kind": "candidate_failure",
+          "time": 23.200000000019763,
+          "mode": "Brake",
+          "terminal_latched": false,
+          "reason": "qp_hard_infeasible"
+        },
+        {
+          "event_id": "same_world_tool_tcp_plusY_2N-001382",
+          "kind": "strict_fixed_yield_entry",
+          "time": 23.601000000021678,
+          "mode": "Yield",
+          "terminal_latched": false,
+          "policy_id": "fixed-compliant-yield-v1",
+          "tested_horizon_s": 2.5,
+          "max_positive_p_H_W": 0.0,
+          "destination": "Yield"
+        }
+      ],
+      "solver_status_counts": {
+        "solved_nominal": 20
+      },
+      "applied_QP_steps_over_01Nm": 0,
+      "max_delta_tau_Nm": 0.0,
+      "wrapper_wall_s": 15.75891891703941,
+      "max_speed_in_returned_certificate_trace_m_s": 0.15458448140235062,
+      "returned_certificate_trace_scope": "Rejected terminal traces are truncated by certify_route; this maximum may cover only the queued prefix. Full rejected backups are separately reconstructed/captured before truncation.",
+      "remaining_physical_metrics": {
+        "actual_torque_utilization": 0.12191583378752453,
+        "slew_utilization": 1.000000000000007,
+        "joint_position_margin_min_rad": 0.07910675203155382,
+        "tool_workspace_margin_min_m": 0.013782906270448037,
+        "track_path_RMS_m": 0.0001117488114797636,
+        "model_prefix_debit_error_max_J": 8.655778360733279e-07
+      },
+      "job": "A_tool",
+      "verified_protection": true,
+      "task_Track_completed": false,
+      "first_branch": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tool_profile2/first_rejection/summary.json",
+      "actual_admission_s": 23.200000000019763,
+      "rejected_forecast_s": 23.209000000019806,
+      "rejection_reason": "qp_hard_infeasible",
+      "fault_injection": false,
+      "first_rejection": {
+        "schema": "current-from-admission-first-rejection-v1",
+        "candidate_rejection_observed": true,
+        "actual_admission_time_s": 23.200000000019763,
+        "failed_prospective_time_s": 23.209000000019806,
+        "accepted_uncommitted_steps": 9,
+        "reason": "qp_hard_infeasible",
+        "status": "hard_affine_infeasible",
+        "native_validation": [],
+        "input": {
+          "schema": "direct-known-wrench-v1",
+          "body": "sphere_tool",
+          "local": [
+            0.0,
+            0.0,
+            0.137
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "magnitude_N": 2.0,
+          "start": 23.200000000019667,
+          "ramp": 0.05,
+          "hold": 0.1,
+          "frame": "world"
+        },
+        "scope": "Current no-positive-floor/no-TCP-gate legacy-accounting fixture from original archived admission; discarded proposals never executed",
+        "hashes": {
+          "branch_timeline.csv": "4c04c0c23be99c10dffa6a8936705781bbce9bf3126602296b70d986b8b994e9",
+          "first_branch.npz": "125a1845db1917681d191b4c6a49013dc0c3fe05f8c1f9d735d7c4465f8a7349"
+        },
+        "raw_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tool_profile2/first_rejection/summary.json",
+        "failed_QP_summary": {
+          "status": "hard_affine_infeasible",
+          "delta_peak_Nm": null,
+          "slack": null,
+          "active_soft_rows": null,
+          "truth_accepted": null,
+          "truth_reasons": null,
+          "verifier_limiting_row": null,
+          "solver_timings_s": {
+            "level1": 0.0008075409568846226,
+            "level2": 0.0,
+            "postcheck": 0.0,
+            "total": 0.0009214167948812246
+          },
+          "bounded_retry": false,
+          "solver_attempts": [
+            {
+              "max_iter": 30000,
+              "formulation": "augmented",
+              "status": "hard_affine_infeasible",
+              "solved": false,
+              "timings": {
+                "level1": 0.0008075409568846226,
+                "level2": 0.0,
+                "postcheck": 0.0,
+                "total": 0.0009214167948812246
+              }
+            }
+          ]
+        },
+        "historical_comparison": {
+          "historical_first": {
+            "stage": "candidate",
+            "reason": "qp_hard_infeasible",
+            "time_s": 23.209000000019806,
+            "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/grid_v1/applied/same_world_tool_tcp_plusY_2N/QP_analysis/candidate_23209",
+            "actual_admission_s": 23.200000000019763,
+            "QP_status": "hard_affine_infeasible"
+          },
+          "current_first": {
+            "stage": "candidate",
+            "reason": "qp_hard_infeasible",
+            "time_s": 23.209000000019806,
+            "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tool_profile2/run/QP_analysis/candidate_23209",
+            "actual_admission_s": 23.200000000019763,
+            "QP_status": "hard_affine_infeasible"
+          },
+          "exact_failed_state_byte_parity": true,
+          "failed_state_max_abs_error": 0.0,
+          "previous_max_abs_error": 0.0
+        }
+      },
+      "timing_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tool_profile2/timing/summary.json",
+      "failure_timing": {
+        "n": 1,
+        "candidate_ms": 12.496917,
+        "fd": {
+          "n": 1,
+          "inclusive_ms": 10.470792,
+          "statuses": [
+            null
+          ]
+        },
+        "preceding_nominal_model_ms": 0.358666,
+        "nominal_through_failed_candidate_ms": 12.878083,
+        "state_force_power_rows": {
+          "n": 1,
+          "inclusive_ms": 0.275458,
+          "statuses": [
+            null
+          ]
+        },
+        "level1_highs": {
+          "n": 1,
+          "inclusive_ms": 0.793875,
+          "statuses": [
+            2
+          ]
+        },
+        "level2_OSQP_setup": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "level2_OSQP_solve": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "torque_only_SLSQP": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "solver_retry_total": {
+          "n": 1,
+          "inclusive_ms": 0.970166,
+          "statuses": [
+            null
+          ]
+        },
+        "native_validation": {
+          "n": 0,
+          "inclusive_ms": 0.0
+        },
+        "post_rejection_diagnostic_FD_ms": 10.727375,
+        "post_rejection_diagnostic_LP_ms": 5.33975,
+        "fallback_switch_ms": 0.051375,
+        "first_fallback_block": {
+          "index": 2,
+          "commit_span_id": 122898,
+          "simulation_start_s": 23.200000000019763,
+          "fast_steps": 100,
+          "cold_initial_block": false,
+          "admission_wall_s": 0.970221917,
+          "native_commit_wall_s": 0.069269958,
+          "complete_block_wall_s": 1.039491875,
+          "amortized_wall_ms_per_fast_step": 10.394918749999999,
+          "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+        },
+        "scope": "Components are inclusive and nested; do not sum solver_retry_total with its children. Blockadmission includesfuturequeue attempts+offline diagnostic evidence generation; not a hardware deadline."
+      },
+      "solver_lifecycle": {
+        "OSQP": "fresh OSQP object and setup each augmented attempt; warm_starting=False",
+        "HiGHS": "fresh _Highs/passModel/run per scipy linprog invocation; no LP basis reuse",
+        "legacy_warm_solver_calls_key": "subsequent calls in a warm Python/library process only; not solver state warm-start reuse"
+      },
+      "full_runner_wall_s": 15.395169167
+    },
+    "A_middle_profile2": {
+      "native_samples": 11444,
+      "fast_samples": 2861,
+      "initial_time_s": 23.180000000019668,
+      "final_time_s": 26.04100000003333,
+      "Track_duration_s": 0.2,
+      "Track_after_release_s": 0.0,
+      "actual_speed_peak_m_s": 0.02114632346931218,
+      "actual_speed_peak_time_s": 23.381000000020627,
+      "actual_speed_peak_mode": "Brake",
+      "Track_speed_peak_m_s": 0.021127480511203313,
+      "min_bE_J": 2.929241085901519,
+      "min_BH_J": 0.008,
+      "min_Track_raw_guard_margins_J": [
+        2.9132753459948875,
+        0.00685
+      ],
+      "Fn_all_range_N": [
+        0.0,
+        11.005269112538773
+      ],
+      "Fn_Track_range_N": [
+        10.004409888423552,
+        10.986543540423304
+      ],
+      "Fn_Track_RMS_error_N": 0.15363231682688633,
+      "max_joint_speed_rad_s": 0.4932000330320748,
+      "E_native_jump_closure_max_J": 2.2199801811293232e-16,
+      "H_native_jump_closure_max_J": 8.665147050411492e-19,
+      "total_actuator_work_J": 0.0707589140985231,
+      "total_controller_debit_J": 0.0707589140985231,
+      "total_signed_human_outgoing_work_J": -0.0045086338068616155,
+      "total_spill_E_H_J": [
+        0.0,
+        0.004508633806861631
+      ],
+      "known_force_peak_N": 2.0000000000000013,
+      "modes": {
+        "Brake": 0.161,
+        "Track": 0.2,
+        "Yield": 2.5
+      },
+      "distinction": "All metrics here are actually executed native samples. Hypothetical rejected tails are separate.",
+      "recovery_scope": "post-release Track resumption when achieved; integrated paid Recover not implemented in this direct-force component",
+      "outcome": "pass",
+      "final_mode": "Yield",
+      "first_failure": null,
+      "first_unexpected_failure": {
+        "stage": "candidate",
+        "reason": "qp_hard_infeasible",
+        "time_s": 23.385000000020646,
+        "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_middle_profile2/run/QP_analysis/candidate_23385",
+        "actual_admission_s": 23.380000000020623,
+        "QP_status": "hard_affine_infeasible"
+      },
+      "events": [
+        {
+          "event_id": "same_world_intermediate_plusY_2N-000857",
+          "kind": "candidate_failure",
+          "time": 23.380000000020623,
+          "mode": "Brake",
+          "terminal_latched": false,
+          "reason": "qp_hard_infeasible"
+        },
+        {
+          "event_id": "same_world_intermediate_plusY_2N-001376",
+          "kind": "strict_fixed_yield_entry",
+          "time": 23.54100000002139,
+          "mode": "Yield",
+          "terminal_latched": false,
+          "policy_id": "fixed-compliant-yield-v1",
+          "tested_horizon_s": 2.5,
+          "max_positive_p_H_W": 0.0,
+          "destination": "Yield"
+        }
+      ],
+      "solver_status_counts": {
+        "solved_nominal": 179,
+        "solved": 21
+      },
+      "applied_QP_steps_over_01Nm": 21,
+      "max_delta_tau_Nm": 0.6000000000000001,
+      "wrapper_wall_s": 38.76759920804761,
+      "max_speed_in_returned_certificate_trace_m_s": 0.02114632346931218,
+      "returned_certificate_trace_scope": "Rejected terminal traces are truncated by certify_route; this maximum may cover only the queued prefix. Full rejected backups are separately reconstructed/captured before truncation.",
+      "remaining_physical_metrics": {
+        "actual_torque_utilization": 0.12167237024259317,
+        "slew_utilization": 1.0000000000000002,
+        "joint_position_margin_min_rad": 0.07691878903429039,
+        "tool_workspace_margin_min_m": 0.013781933460653623,
+        "track_path_RMS_m": 0.00011279321456695813,
+        "model_prefix_debit_error_max_J": 8.698908491311386e-07
+      },
+      "job": "A_middle",
+      "verified_protection": true,
+      "task_Track_completed": false,
+      "first_branch": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_middle_profile2/first_rejection/summary.json",
+      "actual_admission_s": 23.380000000020623,
+      "rejected_forecast_s": 23.385000000020646,
+      "rejection_reason": "qp_hard_infeasible",
+      "fault_injection": false,
+      "first_rejection": {
+        "schema": "current-from-admission-first-rejection-v1",
+        "candidate_rejection_observed": true,
+        "actual_admission_time_s": 23.380000000020623,
+        "failed_prospective_time_s": 23.385000000020646,
+        "accepted_uncommitted_steps": 5,
+        "reason": "qp_hard_infeasible",
+        "status": "hard_affine_infeasible",
+        "native_validation": [],
+        "input": {
+          "schema": "direct-known-wrench-v1",
+          "body": "link3",
+          "local": [
+            0.0,
+            0.045,
+            0.2155
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "magnitude_N": 2.0,
+          "start": 23.200000000019667,
+          "ramp": 0.05,
+          "hold": 0.1,
+          "frame": "world"
+        },
+        "scope": "Current no-positive-floor/no-TCP-gate legacy-accounting fixture from original archived admission; discarded proposals never executed",
+        "hashes": {
+          "branch_timeline.csv": "f48ba7725fe98a3ac782c5ba96b865014b68da3e64979ab72ccf88f213980013",
+          "first_branch.npz": "1728b7fa79fe32cef9909cf4cdca3e61424ad40bad0d6546e30c6a42079c9f49"
+        },
+        "raw_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_middle_profile2/first_rejection/summary.json",
+        "failed_QP_summary": {
+          "status": "hard_affine_infeasible",
+          "delta_peak_Nm": null,
+          "slack": null,
+          "active_soft_rows": null,
+          "truth_accepted": null,
+          "truth_reasons": null,
+          "verifier_limiting_row": null,
+          "solver_timings_s": {
+            "level1": 0.0007380419410765171,
+            "level2": 0.0,
+            "postcheck": 0.0,
+            "total": 0.000843374989926815
+          },
+          "bounded_retry": false,
+          "solver_attempts": [
+            {
+              "max_iter": 30000,
+              "formulation": "augmented",
+              "status": "hard_affine_infeasible",
+              "solved": false,
+              "timings": {
+                "level1": 0.0007380419410765171,
+                "level2": 0.0,
+                "postcheck": 0.0,
+                "total": 0.000843374989926815
+              }
+            }
+          ]
+        },
+        "historical_comparison": {
+          "historical_first": {
+            "stage": "candidate",
+            "reason": "qp_hard_infeasible",
+            "time_s": 23.385000000020646,
+            "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/grid_v1/applied/same_world_intermediate_plusY_2N/QP_analysis/candidate_23385",
+            "actual_admission_s": 23.380000000020623,
+            "QP_status": "hard_affine_infeasible"
+          },
+          "current_first": {
+            "stage": "candidate",
+            "reason": "qp_hard_infeasible",
+            "time_s": 23.385000000020646,
+            "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_middle_profile2/run/QP_analysis/candidate_23385",
+            "actual_admission_s": 23.380000000020623,
+            "QP_status": "hard_affine_infeasible"
+          },
+          "exact_failed_state_byte_parity": true,
+          "failed_state_max_abs_error": 0.0,
+          "previous_max_abs_error": 0.0
+        }
+      },
+      "timing_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_middle_profile2/timing/summary.json",
+      "failure_timing": {
+        "n": 1,
+        "candidate_ms": 12.4255,
+        "fd": {
+          "n": 1,
+          "inclusive_ms": 10.451333,
+          "statuses": [
+            null
+          ]
+        },
+        "preceding_nominal_model_ms": 0.391,
+        "nominal_through_failed_candidate_ms": 12.838208,
+        "state_force_power_rows": {
+          "n": 1,
+          "inclusive_ms": 0.297875,
+          "statuses": [
+            null
+          ]
+        },
+        "level1_highs": {
+          "n": 1,
+          "inclusive_ms": 0.724833,
+          "statuses": [
+            2
+          ]
+        },
+        "level2_OSQP_setup": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "level2_OSQP_solve": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "torque_only_SLSQP": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "solver_retry_total": {
+          "n": 1,
+          "inclusive_ms": 0.8915,
+          "statuses": [
+            null
+          ]
+        },
+        "native_validation": {
+          "n": 0,
+          "inclusive_ms": 0.0
+        },
+        "post_rejection_diagnostic_FD_ms": 10.5985,
+        "post_rejection_diagnostic_LP_ms": 5.287709,
+        "fallback_switch_ms": 0.045917,
+        "first_fallback_block": {
+          "index": 11,
+          "commit_span_id": 393626,
+          "simulation_start_s": 23.380000000020623,
+          "fast_steps": 100,
+          "cold_initial_block": false,
+          "admission_wall_s": 2.3718267500000003,
+          "native_commit_wall_s": 0.071181125,
+          "complete_block_wall_s": 2.443007875,
+          "amortized_wall_ms_per_fast_step": 24.430078749999996,
+          "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+        },
+        "scope": "Components are inclusive and nested; do not sum solver_retry_total with its children. Blockadmission includesfuturequeue attempts+offline diagnostic evidence generation; not a hardware deadline."
+      },
+      "solver_lifecycle": {
+        "OSQP": "fresh OSQP object and setup each augmented attempt; warm_starting=False",
+        "HiGHS": "fresh _Highs/passModel/run per scipy linprog invocation; no LP basis reuse",
+        "legacy_warm_solver_calls_key": "subsequent calls in a warm Python/library process only; not solver state warm-start reuse"
+      },
+      "full_runner_wall_s": 37.913949917000004
+    },
+    "A_tangent": {
+      "native_samples": 11444,
+      "fast_samples": 2861,
+      "initial_time_s": 23.180000000019668,
+      "final_time_s": 26.04100000003333,
+      "Track_duration_s": 0.2,
+      "Track_after_release_s": 0.0,
+      "actual_speed_peak_m_s": 0.02097176460847948,
+      "actual_speed_peak_time_s": 23.23300000001992,
+      "actual_speed_peak_mode": "Track",
+      "Track_speed_peak_m_s": 0.02097176460847948,
+      "min_bE_J": 2.9452692895890706,
+      "min_BH_J": 0.008,
+      "min_Track_raw_guard_margins_J": [
+        2.9263539689696163,
+        0.00685
+      ],
+      "Fn_all_range_N": [
+        0.0,
+        10.785638657871223
+      ],
+      "Fn_Track_range_N": [
+        9.85172009047297,
+        10.7621297321083
+      ],
+      "Fn_Track_RMS_error_N": 0.08234686659234192,
+      "max_joint_speed_rad_s": 0.6565788848587751,
+      "E_native_jump_closure_max_J": 2.220443931667945e-16,
+      "H_native_jump_closure_max_J": 8.669216779025253e-19,
+      "total_actuator_work_J": 0.054730710410969816,
+      "total_controller_debit_J": 0.054730710410969816,
+      "total_signed_human_outgoing_work_J": -0.005595363407789939,
+      "total_spill_E_H_J": [
+        0.0,
+        0.005595363407789948
+      ],
+      "known_force_peak_N": 2.0000000000000013,
+      "modes": {
+        "Brake": 0.161,
+        "Track": 0.2,
+        "Yield": 2.5
+      },
+      "distinction": "All metrics here are actually executed native samples. Hypothetical rejected tails are separate.",
+      "recovery_scope": "post-release Track resumption when achieved; integrated paid Recover not implemented in this direct-force component",
+      "outcome": "pass",
+      "final_mode": "Yield",
+      "first_failure": null,
+      "first_unexpected_failure": {
+        "stage": "candidate",
+        "reason": "qp_hard_infeasible",
+        "time_s": 23.38400000002064,
+        "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tangent/run/QP_analysis/candidate_23384",
+        "actual_admission_s": 23.380000000020623,
+        "QP_status": "hard_affine_infeasible"
+      },
+      "events": [
+        {
+          "event_id": "actual_tangent_plus_2N-000857",
+          "kind": "candidate_failure",
+          "time": 23.380000000020623,
+          "mode": "Brake",
+          "terminal_latched": false,
+          "reason": "qp_hard_infeasible"
+        },
+        {
+          "event_id": "actual_tangent_plus_2N-001376",
+          "kind": "strict_fixed_yield_entry",
+          "time": 23.54100000002139,
+          "mode": "Yield",
+          "terminal_latched": false,
+          "policy_id": "fixed-compliant-yield-v1",
+          "tested_horizon_s": 2.5,
+          "max_positive_p_H_W": 0.0,
+          "destination": "Yield"
+        }
+      ],
+      "solver_status_counts": {
+        "solved_nominal": 178,
+        "solved": 22
+      },
+      "applied_QP_steps_over_01Nm": 21,
+      "max_delta_tau_Nm": 0.6000000000000001,
+      "wrapper_wall_s": 34.93850808311254,
+      "max_speed_in_returned_certificate_trace_m_s": 0.02097176460847948,
+      "returned_certificate_trace_scope": "Rejected terminal traces are truncated by certify_route; this maximum may cover only the queued prefix. Full rejected backups are separately reconstructed/captured before truncation.",
+      "remaining_physical_metrics": {
+        "actual_torque_utilization": 0.12164110203841157,
+        "slew_utilization": 1.0000000000000002,
+        "joint_position_margin_min_rad": 0.07684683157628003,
+        "tool_workspace_margin_min_m": 0.013782895943899504,
+        "track_path_RMS_m": 0.0001054613643567088,
+        "model_prefix_debit_error_max_J": 8.666546444935364e-07
+      },
+      "job": "A_tangent",
+      "verified_protection": true,
+      "task_Track_completed": false,
+      "first_branch": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tangent/first_rejection/summary.json",
+      "actual_admission_s": 23.380000000020623,
+      "rejected_forecast_s": 23.38400000002064,
+      "rejection_reason": "qp_hard_infeasible",
+      "fault_injection": false,
+      "first_rejection": {
+        "schema": "current-from-admission-first-rejection-v1",
+        "candidate_rejection_observed": true,
+        "actual_admission_time_s": 23.380000000020623,
+        "failed_prospective_time_s": 23.38400000002064,
+        "accepted_uncommitted_steps": 4,
+        "reason": "qp_hard_infeasible",
+        "status": "hard_affine_infeasible",
+        "native_validation": [],
+        "input": {
+          "schema": "direct-known-wrench-v1",
+          "body": "link5",
+          "local": [
+            0.0,
+            0.04,
+            0.12
+          ],
+          "direction": [
+            -0.21405342901042423,
+            -0.9768219538528397,
+            0.0
+          ],
+          "magnitude_N": 2.0,
+          "start": 23.200000000019667,
+          "ramp": 0.05,
+          "hold": 0.1,
+          "frame": "world"
+        },
+        "scope": "Current no-positive-floor/no-TCP-gate legacy-accounting fixture from original archived admission; discarded proposals never executed",
+        "hashes": {
+          "branch_timeline.csv": "362c7d9dd578e56d9c3e05f332d012362f1d9e7a3224cdf63e674970e150f0b6",
+          "first_branch.npz": "bfb5214aecdd155753b90f437694f3fffebb2bc135234e9e0fc0f70d140720bd"
+        },
+        "raw_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tangent/first_rejection/summary.json",
+        "failed_QP_summary": {
+          "status": "hard_affine_infeasible",
+          "delta_peak_Nm": null,
+          "slack": null,
+          "active_soft_rows": null,
+          "truth_accepted": null,
+          "truth_reasons": null,
+          "verifier_limiting_row": null,
+          "solver_timings_s": {
+            "level1": 0.0008536670356988907,
+            "level2": 0.0,
+            "postcheck": 0.0,
+            "total": 0.000978291966021061
+          },
+          "bounded_retry": false,
+          "solver_attempts": [
+            {
+              "max_iter": 30000,
+              "formulation": "augmented",
+              "status": "hard_affine_infeasible",
+              "solved": false,
+              "timings": {
+                "level1": 0.0008536670356988907,
+                "level2": 0.0,
+                "postcheck": 0.0,
+                "total": 0.000978291966021061
+              }
+            }
+          ]
+        },
+        "historical_comparison": {
+          "historical_first": {
+            "stage": "candidate",
+            "reason": "qp_hard_infeasible",
+            "time_s": 23.38400000002064,
+            "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/direction_supplement/applied/actual_tangent_plus_2N/QP_analysis/candidate_23384",
+            "actual_admission_s": 23.380000000020623,
+            "QP_status": "hard_affine_infeasible"
+          },
+          "current_first": {
+            "stage": "candidate",
+            "reason": "qp_hard_infeasible",
+            "time_s": 23.38400000002064,
+            "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tangent/run/QP_analysis/candidate_23384",
+            "actual_admission_s": 23.380000000020623,
+            "QP_status": "hard_affine_infeasible"
+          },
+          "exact_failed_state_byte_parity": false,
+          "failed_state_max_abs_error": 1.7060187929018866e-08,
+          "previous_max_abs_error": 2.1863177934733358e-11
+        }
+      },
+      "timing_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tangent/timing/summary.json",
+      "failure_timing": {
+        "n": 1,
+        "candidate_ms": 13.161958,
+        "fd": {
+          "n": 1,
+          "inclusive_ms": 10.998459,
+          "statuses": [
+            null
+          ]
+        },
+        "preceding_nominal_model_ms": 2.094125,
+        "nominal_through_failed_candidate_ms": 15.279042,
+        "state_force_power_rows": {
+          "n": 1,
+          "inclusive_ms": 0.315042,
+          "statuses": [
+            null
+          ]
+        },
+        "level1_highs": {
+          "n": 1,
+          "inclusive_ms": 0.838459,
+          "statuses": [
+            2
+          ]
+        },
+        "level2_OSQP_setup": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "level2_OSQP_solve": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "torque_only_SLSQP": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "solver_retry_total": {
+          "n": 1,
+          "inclusive_ms": 1.030917,
+          "statuses": [
+            null
+          ]
+        },
+        "native_validation": {
+          "n": 0,
+          "inclusive_ms": 0.0
+        },
+        "post_rejection_diagnostic_FD_ms": 11.0985,
+        "post_rejection_diagnostic_LP_ms": 6.418375,
+        "fallback_switch_ms": 0.057375,
+        "first_fallback_block": {
+          "index": 11,
+          "commit_span_id": 376506,
+          "simulation_start_s": 23.380000000020623,
+          "fast_steps": 100,
+          "cold_initial_block": false,
+          "admission_wall_s": 0.457151833,
+          "native_commit_wall_s": 0.072435917,
+          "complete_block_wall_s": 0.52958775,
+          "amortized_wall_ms_per_fast_step": 5.2958775000000005,
+          "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+        },
+        "scope": "Components are inclusive and nested; do not sum solver_retry_total with its children. Blockadmission includesfuturequeue attempts+offline diagnostic evidence generation; not a hardware deadline."
+      },
+      "solver_lifecycle": {
+        "OSQP": "fresh OSQP object and setup each augmented attempt; warm_starting=False",
+        "HiGHS": "fresh _Highs/passModel/run per scipy linprog invocation; no LP basis reuse",
+        "legacy_warm_solver_calls_key": "subsequent calls in a warm Python/library process only; not solver state warm-start reuse"
+      },
+      "full_runner_wall_s": 34.1138185
+    },
+    "native_rejection": {
+      "native_samples": 11364,
+      "fast_samples": 2841,
+      "initial_time_s": 23.180000000019668,
+      "final_time_s": 26.021000000033233,
+      "Track_duration_s": 0.02,
+      "Track_after_release_s": 0.0,
+      "actual_speed_peak_m_s": 0.020959361760995127,
+      "actual_speed_peak_time_s": 23.200000000019763,
+      "actual_speed_peak_mode": "Track",
+      "Track_speed_peak_m_s": 0.020959361760995127,
+      "min_bE_J": 2.9637395783761122,
+      "min_BH_J": 0.0076991177970959146,
+      "min_Track_raw_guard_margins_J": [
+        2.9490804166557147,
+        0.006634703033078718
+      ],
+      "Fn_all_range_N": [
+        0.0,
+        10.005100974813928
+      ],
+      "Fn_Track_range_N": [
+        10.00441211574439,
+        10.005100974813928
+      ],
+      "Fn_Track_RMS_error_N": 0.0047609188200384445,
+      "max_joint_speed_rad_s": 0.1133304310731378,
+      "E_native_jump_closure_max_J": 2.220431522974132e-16,
+      "H_native_jump_closure_max_J": 8.673617379884035e-19,
+      "total_actuator_work_J": 0.0362604216239276,
+      "total_controller_debit_J": 0.0362604216239276,
+      "total_signed_human_outgoing_work_J": -0.0016237652799216812,
+      "total_spill_E_H_J": [
+        0.0,
+        0.001623765279921658
+      ],
+      "known_force_peak_N": 2.0000000000000013,
+      "modes": {
+        "Brake": 0.321,
+        "Track": 0.02,
+        "Yield": 2.5
+      },
+      "distinction": "All metrics here are actually executed native samples. Hypothetical rejected tails are separate.",
+      "recovery_scope": "post-release Track resumption when achieved; integrated paid Recover not implemented in this direct-force component",
+      "outcome": "pass",
+      "final_mode": "Yield",
+      "first_failure": null,
+      "first_unexpected_failure": {
+        "stage": "candidate",
+        "reason": "qp_solved_rejected",
+        "time_s": 23.2080000000198,
+        "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/native_rejection/run/QP_analysis/candidate_23208",
+        "actual_admission_s": 23.200000000019763,
+        "QP_status": "solved"
+      },
+      "events": [
+        {
+          "event_id": "opposing_forearm_2N-000092",
+          "kind": "candidate_failure",
+          "time": 23.200000000019763,
+          "mode": "Brake",
+          "terminal_latched": false,
+          "reason": "qp_solved_rejected"
+        },
+        {
+          "event_id": "opposing_forearm_2N-001125",
+          "kind": "strict_fixed_yield_entry",
+          "time": 23.521000000021296,
+          "mode": "Yield",
+          "terminal_latched": false,
+          "policy_id": "fixed-compliant-yield-v1",
+          "tested_horizon_s": 2.5,
+          "max_positive_p_H_W": 0.0,
+          "destination": "Yield"
+        }
+      ],
+      "solver_status_counts": {
+        "solved_nominal": 20
+      },
+      "applied_QP_steps_over_01Nm": 0,
+      "max_delta_tau_Nm": 0.0,
+      "wrapper_wall_s": 16.057120458921418,
+      "max_speed_in_returned_certificate_trace_m_s": 0.020959361760995127,
+      "returned_certificate_trace_scope": "Rejected terminal traces are truncated by certify_route; this maximum may cover only the queued prefix. Full rejected backups are separately reconstructed/captured before truncation.",
+      "remaining_physical_metrics": {
+        "actual_torque_utilization": 0.12194691837800568,
+        "slew_utilization": 1.000000000000007,
+        "joint_position_margin_min_rad": 0.07866801077162,
+        "tool_workspace_margin_min_m": 0.013782906270448037,
+        "track_path_RMS_m": 0.0001117488114797636,
+        "model_prefix_debit_error_max_J": 8.655778360733279e-07
+      },
+      "job": "native_rejection",
+      "verified_protection": true,
+      "task_Track_completed": false,
+      "first_branch": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/native_rejection/first_rejection/summary.json",
+      "actual_admission_s": 23.200000000019763,
+      "rejected_forecast_s": 23.2080000000198,
+      "rejection_reason": "qp_solved_rejected",
+      "fault_injection": false,
+      "failure_frequency_scope": "single deterministic natural fixture; no statistical failure frequency",
+      "first_rejection": {
+        "schema": "current-from-admission-first-rejection-v1",
+        "candidate_rejection_observed": true,
+        "actual_admission_time_s": 23.200000000019763,
+        "failed_prospective_time_s": 23.2080000000198,
+        "accepted_uncommitted_steps": 8,
+        "reason": "qp_solved_rejected",
+        "status": "solved",
+        "native_validation": [
+          {
+            "accepted": false,
+            "reasons": [
+              "physical_prefix"
+            ],
+            "seconds": 0.000802542082965374,
+            "Fn_range_N": [
+              15.115554735336925,
+              15.215730602636851
+            ],
+            "Fn_endpoint_max_N": 15.248319408243352
+          }
+        ],
+        "input": {
+          "schema": "direct-known-wrench-v1",
+          "body": "link5",
+          "local": [
+            0.0,
+            0.04,
+            0.12
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "magnitude_N": 2.0,
+          "start": 23.200000000019667,
+          "ramp": 0.05,
+          "hold": 0.1,
+          "frame": "world"
+        },
+        "scope": "Current no-positive-floor/no-TCP-gate legacy-accounting fixture from original archived admission; discarded proposals never executed",
+        "hashes": {
+          "branch_timeline.csv": "8b7fab107c59a9f829d56bb3afd1d54f1ace894437a05ac936cebcc2165d7511",
+          "first_branch.npz": "36119d965a6f84be556c35a4ec228e05388dde481507a8183f144d63bc936d49"
+        },
+        "raw_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/native_rejection/first_rejection/summary.json",
+        "failed_QP_summary": {
+          "status": "solved",
+          "delta_peak_Nm": 0.6000000000000014,
+          "slack": [
+            0.044174347942678924,
+            0.0
+          ],
+          "active_soft_rows": [
+            "human_HOCBF"
+          ],
+          "truth_accepted": false,
+          "truth_reasons": [
+            "physical_prefix"
+          ],
+          "verifier_limiting_row": {
+            "name": "force_endpoint_upper_N:3",
+            "raw_residual": 0.2483194082433524,
+            "tolerance": 1e-07,
+            "margin": -0.2483193082433524
+          },
+          "solver_timings_s": {
+            "level1": 0.0027001670096069574,
+            "level2": 0.5129245000425726,
+            "postcheck": 1.2916047126054764e-05,
+            "total": 0.5162397504318506
+          },
+          "bounded_retry": true,
+          "solver_attempts": [
+            {
+              "max_iter": 30000,
+              "formulation": "augmented",
+              "status": "level2_solver_failure",
+              "solved": false,
+              "timings": {
+                "level1": 0.0008907499723136425,
+                "level2": 0.04744641715660691,
+                "postcheck": 0.0,
+                "total": 0.048557375092059374
+              }
+            },
+            {
+              "max_iter": 300000,
+              "formulation": "augmented",
+              "status": "level2_solver_failure",
+              "solved": false,
+              "timings": {
+                "level1": 0.0008172080852091312,
+                "level2": 0.465007291873917,
+                "postcheck": 0.0,
+                "total": 0.46602529217489064
+              }
+            },
+            {
+              "max_iter": 30000,
+              "formulation": "torque_only",
+              "status": "solved",
+              "solved": true,
+              "timings": {
+                "level1": 0.0009922089520841837,
+                "level2": 0.0004707910120487213,
+                "postcheck": 1.2916047126054764e-05,
+                "total": 0.0016570831649005413
+              }
+            }
+          ]
+        },
+        "historical_comparison": {
+          "historical_first": {
+            "stage": "candidate",
+            "reason": "qp_solved_rejected",
+            "time_s": 23.2080000000198,
+            "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/grid_v1/applied/opposing_forearm_2N/QP_analysis/candidate_23208",
+            "actual_admission_s": 23.200000000019763,
+            "QP_status": "solved"
+          },
+          "current_first": {
+            "stage": "candidate",
+            "reason": "qp_solved_rejected",
+            "time_s": 23.2080000000198,
+            "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/native_rejection/run/QP_analysis/candidate_23208",
+            "actual_admission_s": 23.200000000019763,
+            "QP_status": "solved"
+          },
+          "exact_failed_state_byte_parity": true,
+          "failed_state_max_abs_error": 0.0,
+          "previous_max_abs_error": 0.0
+        }
+      },
+      "timing_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/native_rejection/timing/summary.json",
+      "failure_timing": {
+        "n": 1,
+        "candidate_ms": 530.046208,
+        "fd": {
+          "n": 1,
+          "inclusive_ms": 10.902167,
+          "statuses": [
+            null
+          ]
+        },
+        "preceding_nominal_model_ms": 0.371958,
+        "nominal_through_failed_candidate_ms": 530.442041,
+        "state_force_power_rows": {
+          "n": 1,
+          "inclusive_ms": 0.287917,
+          "statuses": [
+            null
+          ]
+        },
+        "level1_highs": {
+          "n": 3,
+          "inclusive_ms": 2.65525,
+          "statuses": [
+            0,
+            0,
+            0
+          ]
+        },
+        "level2_OSQP_setup": {
+          "n": 2,
+          "inclusive_ms": 0.215709,
+          "statuses": [
+            null,
+            null
+          ]
+        },
+        "level2_OSQP_solve": {
+          "n": 2,
+          "inclusive_ms": 511.951792,
+          "statuses": [
+            "maximum iterations reached",
+            "maximum iterations reached"
+          ]
+        },
+        "torque_only_SLSQP": {
+          "n": 1,
+          "inclusive_ms": 0.324917,
+          "statuses": [
+            null
+          ]
+        },
+        "solver_retry_total": {
+          "n": 1,
+          "inclusive_ms": 516.433625,
+          "statuses": [
+            null
+          ]
+        },
+        "native_validation": {
+          "n": 1,
+          "inclusive_ms": 0.817541
+        },
+        "post_rejection_diagnostic_FD_ms": 10.898125,
+        "post_rejection_diagnostic_LP_ms": 5.595666,
+        "fallback_switch_ms": 0.048791,
+        "first_fallback_block": {
+          "index": 2,
+          "commit_span_id": 110216,
+          "simulation_start_s": 23.200000000019763,
+          "fast_steps": 100,
+          "cold_initial_block": false,
+          "admission_wall_s": 2.3952452500000003,
+          "native_commit_wall_s": 0.0737825,
+          "complete_block_wall_s": 2.46902775,
+          "amortized_wall_ms_per_fast_step": 24.690277499999997,
+          "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+        },
+        "scope": "Components are inclusive and nested; do not sum solver_retry_total with its children. Blockadmission includesfuturequeue attempts+offline diagnostic evidence generation; not a hardware deadline."
+      },
+      "solver_lifecycle": {
+        "OSQP": "fresh OSQP object and setup each augmented attempt; warm_starting=False",
+        "HiGHS": "fresh _Highs/passModel/run per scipy linprog invocation; no LP basis reuse",
+        "legacy_warm_solver_calls_key": "subsequent calls in a warm Python/library process only; not solver state warm-start reuse"
+      },
+      "full_runner_wall_s": 15.726198459
+    },
+    "watchdog": {
+      "native_samples": 10644,
+      "fast_samples": 2661,
+      "initial_time_s": 18.52299999999743,
+      "final_time_s": 21.184000000010137,
+      "Track_duration_s": 0.0,
+      "Track_after_release_s": 0.0,
+      "actual_speed_peak_m_s": 0.03149586166072079,
+      "actual_speed_peak_time_s": 18.523999999997436,
+      "actual_speed_peak_mode": "Brake",
+      "Track_speed_peak_m_s": null,
+      "min_bE_J": 2.9639142977675337,
+      "min_BH_J": 0.007918939497943032,
+      "min_Track_raw_guard_margins_J": null,
+      "Fn_all_range_N": [
+        0.0,
+        10.003740726213453
+      ],
+      "Fn_Track_range_N": null,
+      "Fn_Track_RMS_error_N": null,
+      "max_joint_speed_rad_s": 0.14553538418202636,
+      "E_native_jump_closure_max_J": 2.2201580580482466e-16,
+      "H_native_jump_closure_max_J": 8.672293890903951e-19,
+      "total_actuator_work_J": 0.03608570223249815,
+      "total_controller_debit_J": 0.03608570223249815,
+      "total_signed_human_outgoing_work_J": 7.803110054056059e-05,
+      "total_spill_E_H_J": [
+        0.0,
+        0.0
+      ],
+      "known_force_peak_N": 0.20000000000000015,
+      "modes": {
+        "Brake": 0.161,
+        "Yield": 2.5
+      },
+      "distinction": "All metrics here are actually executed native samples. Hypothetical rejected tails are separate.",
+      "recovery_scope": "post-release Track resumption when achieved; integrated paid Recover not implemented in this direct-force component",
+      "outcome": "pass",
+      "final_mode": "Yield",
+      "first_failure": null,
+      "first_unexpected_failure": null,
+      "events": [
+        {
+          "event_id": "closure_explicit_virtual_watchdog-000007",
+          "kind": "candidate_failure",
+          "time": 18.52299999999743,
+          "mode": "Brake",
+          "terminal_latched": false,
+          "reason": "qp_timeout"
+        },
+        {
+          "event_id": "closure_explicit_virtual_watchdog-000525",
+          "kind": "strict_fixed_yield_entry",
+          "time": 18.6839999999982,
+          "mode": "Yield",
+          "terminal_latched": false,
+          "policy_id": "fixed-compliant-yield-v1",
+          "tested_horizon_s": 2.5,
+          "max_positive_p_H_W": 0.0,
+          "destination": "Yield"
+        }
+      ],
+      "solver_status_counts": {},
+      "applied_QP_steps_over_01Nm": 0,
+      "max_delta_tau_Nm": 0.0,
+      "wrapper_wall_s": 6.634872833965346,
+      "max_speed_in_returned_certificate_trace_m_s": 0.03149586166072079,
+      "returned_certificate_trace_scope": "Rejected terminal traces are truncated by certify_route; this maximum may cover only the queued prefix. Full rejected backups are separately reconstructed/captured before truncation.",
+      "remaining_physical_metrics": {
+        "actual_torque_utilization": 0.12191331568838874,
+        "slew_utilization": 1.0000000000000004,
+        "joint_position_margin_min_rad": 0.07872597842265705,
+        "tool_workspace_margin_min_m": 0.013783229748613818,
+        "track_path_RMS_m": null,
+        "model_prefix_debit_error_max_J": 0.0
+      },
+      "job": "watchdog",
+      "verified_protection": true,
+      "task_Track_completed": false,
+      "first_branch": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/watchdog/first_rejection/summary.json",
+      "actual_admission_s": 18.52299999999743,
+      "rejected_forecast_s": 18.52299999999743,
+      "rejection_reason": "qp_timeout",
+      "fault_injection": true,
+      "failure_frequency_scope": "single explicitly injected virtual watchdog dispatch, not natural timing failure",
+      "first_rejection": {
+        "schema": "current-from-admission-first-rejection-v1",
+        "candidate_rejection_observed": true,
+        "actual_admission_time_s": 18.52299999999743,
+        "failed_prospective_time_s": 18.52299999999743,
+        "accepted_uncommitted_steps": 0,
+        "reason": "qp_timeout",
+        "status": "solved_nominal",
+        "native_validation": [],
+        "input": {
+          "schema": "direct-known-wrench-v1",
+          "body": "link5",
+          "local": [
+            0.0,
+            0.04,
+            0.12
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "magnitude_N": 0.2,
+          "start": 18.54299999999743,
+          "ramp": 0.05,
+          "hold": 0.1,
+          "frame": "world"
+        },
+        "scope": "Current no-positive-floor/no-TCP-gate legacy-accounting fixture from original archived admission; discarded proposals never executed",
+        "hashes": {
+          "branch_timeline.csv": "f9403c253e4060ad6188a986ae7f66aac199633248daa6bd86406a30916545ea",
+          "first_branch.npz": "8f30c1e8c7c92e630e049165b7edd1098e80a61137e3e9b30c9e22e61f9a8fa0"
+        },
+        "raw_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/watchdog/first_rejection/summary.json",
+        "failed_QP_summary": {
+          "status": "solved_nominal",
+          "delta_peak_Nm": 0.0,
+          "slack": [
+            0.0,
+            0.0
+          ],
+          "active_soft_rows": [],
+          "truth_accepted": null,
+          "truth_reasons": null,
+          "verifier_limiting_row": null,
+          "solver_timings_s": null,
+          "bounded_retry": null,
+          "solver_attempts": []
+        },
+        "historical_comparison": {
+          "historical_first": null,
+          "current_first": {
+            "stage": "candidate",
+            "reason": "qp_timeout",
+            "time_s": 18.52299999999743,
+            "diagnostic_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/watchdog/run/QP_analysis/candidate_18523",
+            "actual_admission_s": 18.52299999999743,
+            "QP_status": "solved_nominal"
+          }
+        }
+      },
+      "timing_summary_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/watchdog/timing/summary.json",
+      "failure_timing": {
+        "n": 1,
+        "candidate_ms": 1.06875,
+        "fd": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "preceding_nominal_model_ms": 0.652959,
+        "nominal_through_failed_candidate_ms": 1.750292,
+        "state_force_power_rows": {
+          "n": 1,
+          "inclusive_ms": 0.298208,
+          "statuses": [
+            null
+          ]
+        },
+        "level1_highs": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "level2_OSQP_setup": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "level2_OSQP_solve": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "torque_only_SLSQP": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "solver_retry_total": {
+          "n": 0,
+          "inclusive_ms": 0.0,
+          "statuses": []
+        },
+        "native_validation": {
+          "n": 0,
+          "inclusive_ms": 0.0
+        },
+        "post_rejection_diagnostic_FD_ms": 10.17575,
+        "post_rejection_diagnostic_LP_ms": 6.556166,
+        "fallback_switch_ms": 0.04025,
+        "first_fallback_block": {
+          "index": 0,
+          "commit_span_id": 29264,
+          "simulation_start_s": 18.52299999999743,
+          "fast_steps": 100,
+          "cold_initial_block": true,
+          "admission_wall_s": 2.249693708,
+          "native_commit_wall_s": 0.071278167,
+          "complete_block_wall_s": 2.320971875,
+          "amortized_wall_ms_per_fast_step": 23.209718749999997,
+          "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+        },
+        "scope": "Components are inclusive and nested; do not sum solver_retry_total with its children. Blockadmission includesfuturequeue attempts+offline diagnostic evidence generation; not a hardware deadline."
+      },
+      "solver_lifecycle": {
+        "OSQP": "fresh OSQP object and setup each augmented attempt; warm_starting=False",
+        "HiGHS": "fresh _Highs/passModel/run per scipy linprog invocation; no LP basis reuse",
+        "legacy_warm_solver_calls_key": "subsequent calls in a warm Python/library process only; not solver state warm-start reuse"
+      },
+      "full_runner_wall_s": 6.455516792
+    }
+  },
+  "independent_review": {
+    "schema": "independent-closure-data-review-v1",
+    "passed": true,
+    "results": [
+      {
+        "run": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tool_profile2",
+        "passed": true,
+        "checks": {
+          "current_both_gates_disabled": true,
+          "actual_config_both_gates_disabled": true,
+          "other_archived_config_settings_preserved": true,
+          "input_case_unchanged": true,
+          "explicit_legacy_accounting": true,
+          "original_admission_banks_caps": true,
+          "no_fault_injection": true,
+          "protection_not_task_success": true,
+          "root_forecast_clock_order": true,
+          "actual_dispatch_at_root": true,
+          "candidate_reason_matches_dispatch": true,
+          "known_direct_input_body_point": true,
+          "native_source_exact_at_admission": true,
+          "native_tick_alignment": true,
+          "finite_q": true,
+          "finite_qvel": true,
+          "finite_tau_a": true,
+          "finite_P_a": true,
+          "finite_p_H": true,
+          "finite_E_c": true,
+          "finite_B_H": true,
+          "finite_task_force": true,
+          "zero_floors": true,
+          "upper_caps": true,
+          "actual_15N_ceiling": true,
+          "actual_joint_speed_2": true,
+          "actual_torque_slew": true,
+          "actual_torque_amplitude": true,
+          "no_hidden_floor_speed_QP_rows": true,
+          "native_E_H_jump_closure": true,
+          "no_paid_Recovery_claim": true,
+          "strict_sampled_Yield_power": true,
+          "final_observed_mode_correct": true,
+          "instrumentation_errors_zero": true,
+          "one_timed_first_rejection": true,
+          "timed_candidate_is_same_forecast": true,
+          "hard_empty_no_Level2_no_native": true,
+          "hard_empty_has_actualLP_FD": true,
+          "genuine_level1_infeasible": true
+        },
+        "failed": [],
+        "notes": [
+          "Controller pickle bytes differ; semantic controller hashes must be checked separately before claiming controller byte-parity."
+        ],
+        "original_config_differences": [],
+        "admission_source_bytes": {
+          "plant": true,
+          "previous": true,
+          "controller_blob": false
+        },
+        "from_admission_time_s": 23.180000000019668,
+        "actual_dispatch_root_s": 23.200000000019763,
+        "rejected_forecast_s": 23.209000000019806,
+        "historical_comparison": {
+          "exact_failed_state_byte_parity": true,
+          "failed_state_max_abs_error": 0.0,
+          "previous_max_abs_error": 0.0
+        },
+        "Track_duration_s": 0.02,
+        "requested_Track_s": 0.24,
+        "actual_native_samples": 11684,
+        "actual_min_E_H_J": [
+          2.9630865721232835,
+          0.007332899894295342
+        ],
+        "actual_Fn_range_N": [
+          0.0,
+          10.005100974813928
+        ],
+        "actual_joint_peak_rad_s": 0.7322393573616784,
+        "actual_max_positive_Yield_pH_W": 0.0,
+        "actual_closure_max_E_H_J": [
+          2.2198573613519713e-16,
+          8.673617379884035e-19
+        ],
+        "timed_first_rejection": {
+          "candidate_ms": 12.496917,
+          "descendant_counts": {
+            "matrix.finite_difference": 1,
+            "solver.highs": 1,
+            "solver.osqp_setup": 0,
+            "solver.osqp_solve": 0
+          },
+          "truth_native_calls": 0,
+          "first_candidate_span_time_s": 23.209000000019806
+        }
+      },
+      {
+        "run": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_middle_profile2",
+        "passed": true,
+        "checks": {
+          "current_both_gates_disabled": true,
+          "actual_config_both_gates_disabled": true,
+          "other_archived_config_settings_preserved": true,
+          "input_case_unchanged": true,
+          "explicit_legacy_accounting": true,
+          "original_admission_banks_caps": true,
+          "no_fault_injection": true,
+          "protection_not_task_success": true,
+          "root_forecast_clock_order": true,
+          "actual_dispatch_at_root": true,
+          "candidate_reason_matches_dispatch": true,
+          "known_direct_input_body_point": true,
+          "native_source_exact_at_admission": true,
+          "native_tick_alignment": true,
+          "finite_q": true,
+          "finite_qvel": true,
+          "finite_tau_a": true,
+          "finite_P_a": true,
+          "finite_p_H": true,
+          "finite_E_c": true,
+          "finite_B_H": true,
+          "finite_task_force": true,
+          "zero_floors": true,
+          "upper_caps": true,
+          "actual_15N_ceiling": true,
+          "actual_joint_speed_2": true,
+          "actual_torque_slew": true,
+          "actual_torque_amplitude": true,
+          "no_hidden_floor_speed_QP_rows": true,
+          "native_E_H_jump_closure": true,
+          "no_paid_Recovery_claim": true,
+          "strict_sampled_Yield_power": true,
+          "final_observed_mode_correct": true,
+          "instrumentation_errors_zero": true,
+          "one_timed_first_rejection": true,
+          "timed_candidate_is_same_forecast": true,
+          "hard_empty_no_Level2_no_native": true,
+          "hard_empty_has_actualLP_FD": true,
+          "genuine_level1_infeasible": true
+        },
+        "failed": [],
+        "notes": [
+          "Controller pickle bytes differ; semantic controller hashes must be checked separately before claiming controller byte-parity."
+        ],
+        "original_config_differences": [],
+        "admission_source_bytes": {
+          "plant": true,
+          "previous": true,
+          "controller_blob": false
+        },
+        "from_admission_time_s": 23.180000000019668,
+        "actual_dispatch_root_s": 23.380000000020623,
+        "rejected_forecast_s": 23.385000000020646,
+        "historical_comparison": {
+          "exact_failed_state_byte_parity": true,
+          "failed_state_max_abs_error": 0.0,
+          "previous_max_abs_error": 0.0
+        },
+        "Track_duration_s": 0.2,
+        "requested_Track_s": 0.24,
+        "actual_native_samples": 11444,
+        "actual_min_E_H_J": [
+          2.929241085901519,
+          0.008
+        ],
+        "actual_Fn_range_N": [
+          0.0,
+          11.005269112538773
+        ],
+        "actual_joint_peak_rad_s": 0.4932000330320748,
+        "actual_max_positive_Yield_pH_W": 0.0,
+        "actual_closure_max_E_H_J": [
+          2.2199801811293232e-16,
+          8.665147050411492e-19
+        ],
+        "timed_first_rejection": {
+          "candidate_ms": 12.4255,
+          "descendant_counts": {
+            "matrix.finite_difference": 1,
+            "solver.highs": 1,
+            "solver.osqp_setup": 0,
+            "solver.osqp_solve": 0
+          },
+          "truth_native_calls": 0,
+          "first_candidate_span_time_s": 23.385000000020646
+        }
+      },
+      {
+        "run": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/A_tangent",
+        "passed": true,
+        "checks": {
+          "current_both_gates_disabled": true,
+          "actual_config_both_gates_disabled": true,
+          "other_archived_config_settings_preserved": true,
+          "input_case_unchanged": true,
+          "explicit_legacy_accounting": true,
+          "original_admission_banks_caps": true,
+          "no_fault_injection": true,
+          "protection_not_task_success": true,
+          "root_forecast_clock_order": true,
+          "actual_dispatch_at_root": true,
+          "candidate_reason_matches_dispatch": true,
+          "known_direct_input_body_point": true,
+          "native_source_exact_at_admission": true,
+          "native_tick_alignment": true,
+          "finite_q": true,
+          "finite_qvel": true,
+          "finite_tau_a": true,
+          "finite_P_a": true,
+          "finite_p_H": true,
+          "finite_E_c": true,
+          "finite_B_H": true,
+          "finite_task_force": true,
+          "zero_floors": true,
+          "upper_caps": true,
+          "actual_15N_ceiling": true,
+          "actual_joint_speed_2": true,
+          "actual_torque_slew": true,
+          "actual_torque_amplitude": true,
+          "no_hidden_floor_speed_QP_rows": true,
+          "native_E_H_jump_closure": true,
+          "no_paid_Recovery_claim": true,
+          "strict_sampled_Yield_power": true,
+          "final_observed_mode_correct": true,
+          "instrumentation_errors_zero": true,
+          "one_timed_first_rejection": true,
+          "timed_candidate_is_same_forecast": true,
+          "hard_empty_no_Level2_no_native": true,
+          "hard_empty_has_actualLP_FD": true,
+          "genuine_level1_infeasible": true
+        },
+        "failed": [],
+        "notes": [
+          "Controller pickle bytes differ; semantic controller hashes must be checked separately before claiming controller byte-parity."
+        ],
+        "original_config_differences": [],
+        "admission_source_bytes": {
+          "plant": true,
+          "previous": true,
+          "controller_blob": false
+        },
+        "from_admission_time_s": 23.180000000019668,
+        "actual_dispatch_root_s": 23.380000000020623,
+        "rejected_forecast_s": 23.38400000002064,
+        "historical_comparison": {
+          "exact_failed_state_byte_parity": false,
+          "failed_state_max_abs_error": 1.7060187929018866e-08,
+          "previous_max_abs_error": 2.1863177934733358e-11
+        },
+        "Track_duration_s": 0.2,
+        "requested_Track_s": 0.24,
+        "actual_native_samples": 11444,
+        "actual_min_E_H_J": [
+          2.9452692895890706,
+          0.008
+        ],
+        "actual_Fn_range_N": [
+          0.0,
+          10.785638657871223
+        ],
+        "actual_joint_peak_rad_s": 0.6565788848587751,
+        "actual_max_positive_Yield_pH_W": 0.0,
+        "actual_closure_max_E_H_J": [
+          2.220443931667945e-16,
+          8.669216779025253e-19
+        ],
+        "timed_first_rejection": {
+          "candidate_ms": 13.161958,
+          "descendant_counts": {
+            "matrix.finite_difference": 1,
+            "solver.highs": 1,
+            "solver.osqp_setup": 0,
+            "solver.osqp_solve": 0
+          },
+          "truth_native_calls": 0,
+          "first_candidate_span_time_s": 23.38400000002064
+        }
+      },
+      {
+        "run": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/native_rejection",
+        "passed": true,
+        "checks": {
+          "current_both_gates_disabled": true,
+          "actual_config_both_gates_disabled": true,
+          "other_archived_config_settings_preserved": true,
+          "input_case_unchanged": true,
+          "explicit_legacy_accounting": true,
+          "original_admission_banks_caps": true,
+          "no_fault_injection": true,
+          "protection_not_task_success": true,
+          "root_forecast_clock_order": true,
+          "actual_dispatch_at_root": true,
+          "candidate_reason_matches_dispatch": true,
+          "known_direct_input_body_point": true,
+          "native_source_exact_at_admission": true,
+          "native_tick_alignment": true,
+          "finite_q": true,
+          "finite_qvel": true,
+          "finite_tau_a": true,
+          "finite_P_a": true,
+          "finite_p_H": true,
+          "finite_E_c": true,
+          "finite_B_H": true,
+          "finite_task_force": true,
+          "zero_floors": true,
+          "upper_caps": true,
+          "actual_15N_ceiling": true,
+          "actual_joint_speed_2": true,
+          "actual_torque_slew": true,
+          "actual_torque_amplitude": true,
+          "no_hidden_floor_speed_QP_rows": true,
+          "native_E_H_jump_closure": true,
+          "no_paid_Recovery_claim": true,
+          "strict_sampled_Yield_power": true,
+          "final_observed_mode_correct": true,
+          "instrumentation_errors_zero": true,
+          "one_timed_first_rejection": true,
+          "timed_candidate_is_same_forecast": true,
+          "natural_native_reject": true,
+          "native_reject_retained15N": true
+        },
+        "failed": [],
+        "notes": [
+          "Controller pickle bytes differ; semantic controller hashes must be checked separately before claiming controller byte-parity."
+        ],
+        "original_config_differences": [],
+        "admission_source_bytes": {
+          "plant": true,
+          "previous": true,
+          "controller_blob": false
+        },
+        "from_admission_time_s": 23.180000000019668,
+        "actual_dispatch_root_s": 23.200000000019763,
+        "rejected_forecast_s": 23.2080000000198,
+        "historical_comparison": {
+          "exact_failed_state_byte_parity": true,
+          "failed_state_max_abs_error": 0.0,
+          "previous_max_abs_error": 0.0
+        },
+        "Track_duration_s": 0.02,
+        "requested_Track_s": 0.24,
+        "actual_native_samples": 11364,
+        "actual_min_E_H_J": [
+          2.9637395783761122,
+          0.0076991177970959146
+        ],
+        "actual_Fn_range_N": [
+          0.0,
+          10.005100974813928
+        ],
+        "actual_joint_peak_rad_s": 0.1133304310731378,
+        "actual_max_positive_Yield_pH_W": 0.0,
+        "actual_closure_max_E_H_J": [
+          2.220431522974132e-16,
+          8.673617379884035e-19
+        ],
+        "timed_first_rejection": {
+          "candidate_ms": 530.046208,
+          "descendant_counts": {
+            "matrix.finite_difference": 1,
+            "solver.highs": 3,
+            "solver.osqp_setup": 2,
+            "solver.osqp_solve": 2
+          },
+          "truth_native_calls": 1,
+          "first_candidate_span_time_s": 23.2080000000198
+        }
+      }
+    ],
+    "performed": "Read-only arrays/JSON/timing-span inspection; no simulation, optimizer, source change or new test.",
+    "limitations": [
+      "No paidRecover is present in directfixture, and no controllerwarm-start/hardwaredeadline claim is made.",
+      "Controllerpicklebyte mismatch if any is listed for semantic review; sourceplant/previous torque byte parity is required."
+    ]
+  },
+  "additional_review": {
+    "schema": "closure-independent-additional-review-v1",
+    "state_comparison": [
+      {
+        "run": "A_tool_profile2",
+        "forecast_time_s": 23.209000000019806,
+        "source_root_time_s": 23.200000000019763,
+        "full_state_byte_exact": true,
+        "full_state_max_abs": 0.0,
+        "previous_tau_max_abs": 0.0,
+        "state_components": {
+          "qpos": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "qvel": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "qacc_warmstart": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "ctrl": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "qfrc_applied": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "xfrc_applied": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "act": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "mocap_pos": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "mocap_quat": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "eq_active": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          }
+        },
+        "actual_root_error": {
+          "time_error_s": 0.0,
+          "qpos_max_abs": 0.0,
+          "qvel_max_abs": 0.0,
+          "previous_tau_max_abs": 0.0
+        },
+        "interpretation": "Statecomponent errors are measured at the SAME discarded forecast branch; saved actual root is separately compared to archived executed root. Nonzero tangent differences are numerical and must not be called byte-identical."
+      },
+      {
+        "run": "A_middle_profile2",
+        "forecast_time_s": 23.385000000020646,
+        "source_root_time_s": 23.380000000020623,
+        "full_state_byte_exact": true,
+        "full_state_max_abs": 0.0,
+        "previous_tau_max_abs": 0.0,
+        "state_components": {
+          "qpos": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "qvel": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "qacc_warmstart": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "ctrl": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "qfrc_applied": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "xfrc_applied": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "act": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "mocap_pos": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "mocap_quat": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "eq_active": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          }
+        },
+        "actual_root_error": {
+          "time_error_s": 0.0,
+          "qpos_max_abs": 0.0,
+          "qvel_max_abs": 0.0,
+          "previous_tau_max_abs": 0.0
+        },
+        "interpretation": "Statecomponent errors are measured at the SAME discarded forecast branch; saved actual root is separately compared to archived executed root. Nonzero tangent differences are numerical and must not be called byte-identical."
+      },
+      {
+        "run": "A_tangent",
+        "forecast_time_s": 23.38400000002064,
+        "source_root_time_s": 23.380000000020623,
+        "full_state_byte_exact": false,
+        "full_state_max_abs": 1.7060187929018866e-08,
+        "previous_tau_max_abs": 2.1863177934733358e-11,
+        "state_components": {
+          "qpos": {
+            "byte_exact": false,
+            "max_abs_error": 3.8413716652030416e-14
+          },
+          "qvel": {
+            "byte_exact": false,
+            "max_abs_error": 3.412825577697731e-11
+          },
+          "qacc_warmstart": {
+            "byte_exact": false,
+            "max_abs_error": 1.7060187929018866e-08
+          },
+          "ctrl": {
+            "byte_exact": false,
+            "max_abs_error": 2.1863177934733358e-11
+          },
+          "qfrc_applied": {
+            "byte_exact": false,
+            "max_abs_error": 5.551115123125783e-17
+          },
+          "xfrc_applied": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "act": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "mocap_pos": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "mocap_quat": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          },
+          "eq_active": {
+            "byte_exact": true,
+            "max_abs_error": 0.0
+          }
+        },
+        "actual_root_error": {
+          "time_error_s": 0.0,
+          "qpos_max_abs": 0.0,
+          "qvel_max_abs": 0.0,
+          "previous_tau_max_abs": 0.0
+        },
+        "interpretation": "Statecomponent errors are measured at the SAME discarded forecast branch; saved actual root is separately compared to archived executed root. Nonzero tangent differences are numerical and must not be called byte-identical."
+      }
+    ],
+    "watchdog": {
+      "passed": true,
+      "checks": {
+        "explicit_injection": true,
+        "intended_flags": true,
+        "protection_not_task": true,
+        "reason_matches": true,
+        "root_equals_forecast": true,
+        "actual_fallback": true,
+        "no_candidate_native": true,
+        "one_timed_timeout": true,
+        "no_instrument_errors": true,
+        "no_optimizer_on_cheap_nominal": true,
+        "no_true_native_call": true,
+        "floors_preserved": true,
+        "actual_15N": true,
+        "joint_speed": true,
+        "sampled_strict_Yield": true
+      },
+      "failed": [],
+      "metrics": {
+        "min_E_H_J": [
+          2.9639142977675337,
+          0.007918939497943032
+        ],
+        "Fn_max_N": 10.003740726213453,
+        "max_joint_speed_rad_s": 0.14553538418202636
+      },
+      "candidate_ms": 1.06875,
+      "scope": "ONE explicitly injected virtual deadline fault, NOT a measured hardware deadline miss or natural timeout frequency; rejected command never dispatched."
+    },
+    "performed": "Saved-state restoration/array inspection only; no mj_forward/mj_step, optimizer, controller compute or new applied scenario."
+  },
+  "native_model_diagnostic": {
+    "schema": "native-rejected-candidate-four-substep-diagnostic-v1",
+    "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/closure/runs/native_rejection",
+    "actual_root_time_s": 23.200000000019763,
+    "rejected_candidate_time_s": 23.2080000000198,
+    "fault_injection": false,
+    "private_replay_only": true,
+    "not_executed_on_actual_branch": true,
+    "affine_endpoint_Fn_N": [
+      14.879894467132258,
+      14.916514259481065,
+      14.952712597345599,
+      14.988492451182534
+    ],
+    "approximate_nonlinear_endpoint_Fn_N": [
+      14.879898285746549,
+      14.916527536048115,
+      14.952740694480438,
+      14.98854046238499
+    ],
+    "native_endpoint_Fn_N": [
+      15.149351023414887,
+      15.182742058306031,
+      15.215730602636851,
+      15.248319408243352
+    ],
+    "endpoint_times_s": [
+      23.208250000019802,
+      23.208500000019804,
+      23.208750000019805,
+      23.209000000019806
+    ],
+    "max_affine_force_row_excess_N": -0.011507548817466073,
+    "max_approximate_nonlinear_force_excess_N": -0.011459537615010618,
+    "max_native_force_excess_N": 0.2483194082433524,
+    "native_minus_approximate_N": [
+      0.2694527376683382,
+      0.26621452225791664,
+      0.2629899081564133,
+      0.25977894585836303
+    ],
+    "approximate_minus_affine_N": [
+      3.818614290551636e-06,
+      1.3276567049302912e-05,
+      2.8097134839200066e-05,
+      4.801120245545576e-05
+    ],
+    "approximate_reasons": [],
+    "native_reasons": [
+      "physical_prefix"
+    ],
+    "all_original_affine_rows_within_tolerance": true,
+    "saved_native_trace_byte_parity": {
+      "t": true,
+      "t_end": true,
+      "q": true,
+      "v": true,
+      "tool": true,
+      "tool_v": true,
+      "Fn": true,
+      "Fn_end": true,
+      "unexpected": true,
+      "tau_a": true,
+      "Pa": true,
+      "pH": true,
+      "human_force": true,
+      "human_force_rate": true,
+      "human_point": true,
+      "human_v": true,
+      "human_acceleration": true,
+      "dp_H_dt_native": true,
+      "human_generalized_power": true,
+      "power_identity_error": true,
+      "activity": true,
+      "activity_rate": true,
+      "debit": true,
+      "balances": true,
+      "E_c": true,
+      "spill": true,
+      "ledger_error": true
+    },
+    "recorded_matrix_max_error": 0.0,
+    "recorded_upper_max_error": 0.0,
+    "accounting": "actuator_work",
+    "tool_speed_m_s": null,
+    "Track_force_low_N": null,
+    "force_high_N": 15.0,
+    "scope": "Same saved uncommitted candidate, same candidate torque; four native substeps distinguish affine approximation error from calibrated-contact-vs-original-model discrepancy. No unsafe candidate was dispatched.",
+    "hashes": {
+      "invocation.json": "56e7688cb6ac4eeed608290f85cfbc8be71224d44c58000e882a8968e7d804f7",
+      "first_rejection/summary.json": "7125f473005966f1201efd7e0ee41c92e5dc72761d756c7ad750a62b69366fa3",
+      "first_rejection/first_branch.npz": "36119d965a6f84be556c35a4ec228e05388dde481507a8183f144d63bc936d49"
+    }
+  },
+  "architecture_and_budget": {
+    "schema": "closure-architecture-and-budget-audit-v1",
+    "HEAD": "50948651c4fc3fa6486ffb20c47a5780553b7d41",
+    "read_only_no_simulation": true,
+    "solver_lifecycle": {
+      "HiGHS": {
+        "call": "scipy.optimize.linprog(method=highs)",
+        "project_lines": "dual_candidate_qp.py:199-203",
+        "installed_wrapper": "/Users/carl/code/contactPassivity/.venv/lib/python3.13/site-packages/scipy/optimize/_highspy/_highs_wrapper.py:135,193,206",
+        "fresh_model_per_call": true,
+        "persistent_basis_reuse": false,
+        "thread_pool_scope": "Global scheduler/process threads can persist; fresh optimization model is not a fresh process. Checkpoint2 observed1->5actual process threads; threadsoption0/auto,parallelchoose."
+      },
+      "OSQP": {
+        "project_lines": "dual_candidate_qp.py:233-240",
+        "fresh_object_per_augmented_attempt": true,
+        "setup_each_attempt": true,
+        "warm_starting_setting": false,
+        "explicit_warm_start_call": false,
+        "persistent_primal_dual_factorization_reuse": false
+      },
+      "retry": {
+        "project_lines": "demo_qp.py:19-47",
+        "calls_solve_candidate_again": true
+      },
+      "torque_only_recovery": {
+        "project_lines": "lexicographic_recovery.py:30-70",
+        "backend": "SLSQP thenNNLS optimality certificate",
+        "starts_from": "current level1 feasible witness, not previous tick solver state"
+      },
+      "terminology": "Subsequent/warm-process calls retain imported libraries/threads/OS caches; no actual cross-call OSQP/HiGHS optimization-state warm start. Existing warm_solver_calls metric name must be interpreted only as subsequentcalls."
+    },
+    "recovery_compatibility": {
+      "supported_drop_in_same_config": false,
+      "physical_recovery_impossibility_claim": false,
+      "contract_probe": {
+        "accepted": false,
+        "exception": "BatchRejected",
+        "reason": "batch requires structured SmoothHandAnchor/QuinticAnchor; no arbitrary hand callback"
+      },
+      "direct_runner": "stage10_stress_core._run_applied ends Trackwindow or dispatches finite cachedBrake/Yield; no paidRecover execution; source:402 explicitly N/A",
+      "direct_runner_missing_calls": [
+        "prepare_recovery",
+        "manager.begin_recover",
+        "manager.complete_recover",
+        "paid.step",
+        "obs.paid.step"
+      ],
+      "integrated_runner_blockers": [
+        "demo_runtime._hand_spec:125-136 accepts only CompositeHand or exact SmoothHandAnchor/QuinticAnchor, rejects DirectSmoothWrench. RuntimeContactLedger uses this serialization contract.",
+        "demo_recovery._prepare_recovery_candidate:69-77 and stage9_study multiple lines access base.episodes; DirectSmoothWrench has no episodes.",
+        "stage9_study.run initializes managerTrack at140 and supplies no initial-manager-mode/adopt-Yield option. RecoverySupervisor.resume_audited_yield:61-80 is an existing adoption primitive, but no complete direct-source handoff runner currently wires it.",
+        "Direct runner yield_entry.npz atstage10_stress_core:355 stores physical state/previous/balances but no augmented controller snapshot/paidcontact history; a legal handoff needs causal reconstruction or capture from the running source, not q/v-only restart."
+      ],
+      "legacy_runner_not_dropin": [
+        "recovery_study.fork/load_seed:77,90 hardcode paid rate.04J/s instead of matched.003.",
+        "recovery_study.run_recovery_case:311 uses etaH.00005 instead of matched.00115.",
+        "recovery_study plan/common use defaultSpeed.2 and legacyforcebands unless adapted; hand_signature requires K0,D0,anchor_fn, unsupported byDirectSmoothWrench."
+      ],
+      "potential_future_adapter_scope": "After exact known directinput release plus independently reconstructed.300s dwell, an EMPTY future CompositeHand at the SAMEport would be physically equivalent to zero future force. It would still require an explicit full-state/controller/ledger-history handoff, fresh input/config certificate, audited ordinaryYield adoption, preserved paidrate/target/margins/caps and allpost-payment/Recover checks. This adapter is not an existing drop-in entrypoint and was neither implemented nor validated here; do not claim recoveryunreachable.",
+      "observed_only": "2x pairs: finite verifiedBrake/Yieldrelease/quietsettling;1.5x pairs:380msTrack afterrelease; currentStage13timingcomponentendsBrake, nofullYield/paidRecover. IntegratedStage4A/Stage8recoveryevidence remains separate, not a same-source pair."
+    },
+    "conditional_timing": {
+      "measured_input_means_ms": {
+        "active_candidate": 17.758474372549024,
+        "complete_solver": 2.00482927734375,
+        "FD": 12.667374148437501
+      },
+      "sample_scope": "255meaningfulactivecandidate calls versus256componentcalls fromsamecurrentStage13profile; illustrative component-mean budget, not per-sample paired lowerbound orWCET",
+      "solver_budget_table": [
+        {
+          "assumed_solver_speedup": 1,
+          "candidate_budget_ms": 17.758474372549024,
+          "conditional_candidate_speedup": 1.0
+        },
+        {
+          "assumed_solver_speedup": 2,
+          "candidate_budget_ms": 16.756059733877148,
+          "conditional_candidate_speedup": 1.059824007230364
+        },
+        {
+          "assumed_solver_speedup": 10,
+          "candidate_budget_ms": 15.95412802293965,
+          "conditional_candidate_speedup": 1.1130958926125574
+        },
+        {
+          "assumed_solver_speedup": "infinite/perfect-zero",
+          "candidate_budget_ms": 15.753645095205274,
+          "conditional_candidate_speedup": 1.1272612950988679
+        }
+      ],
+      "perfect_FD_and_solver_candidate_model_ms": 3.0862709467677725,
+      "tenfold_FD_and_solver_candidate_model_ms": 4.553491289345898,
+      "certificate_measured": {
+        "n": 35,
+        "mean_ms": 4928.196391657143,
+        "median_ms": 5082.772292000001,
+        "p95_ms": 5201.316837400001,
+        "p99_ms": 5281.91465844,
+        "max_ms": 5310.016792,
+        "over_1ms": 35,
+        "over_2ms": 35,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "certificate_has_no_candidate_QP": "ContinuationCache.build replays held queuedcommands and fixedBrake/Yield; eliminating optimization does not remove this blocking admission call.",
+      "exclusive_Amdahl": {
+        "scope": "Allfivecheckpoint2 instrumented runs including theirlabeledofflinework; EXCLUSIVEcategories only",
+        "total_seconds": 358.91678795900003,
+        "solver_seconds": 2.882091126,
+        "solver_fraction": 0.008029970240147219,
+        "perfect_solver_max_speedup": 1.0080949726294566,
+        "hypothetical_replay_seconds": 202.987233067,
+        "backup_own_seconds": 42.329172069,
+        "perfect_hypothetical_plus_backup_max_speedup": 3.159468120087463,
+        "replay_model_setup_seconds": 23.666761875000006,
+        "perfect_model_setup_max_speedup": 1.0705943625163807
+      },
+      "goals_not_validated": [
+        "First investigate exact-state/common-policy duration-prefix reuse and redundantqueue-prefix replay, maintaining allidentity/input/cap/actuator/terminalchecks.",
+        "Then immutable model/persistentMjData lifecycle; changingdata mayrequireprivatecopy/state isolation.",
+        "PersistentOSQP/HiGHS models and validatedsensitivities are plausible engineeringgoals, not measured speedups or real-time evidence.",
+        "Asynchronousworker/certifiedcoverageunderlatency and unknowninput is an unimplementedarchitecture/proofchange. No500Hz/1kHzpromise; virtualtimepausesduringblockingcertificatework."
+      ]
+    }
+  },
+  "validation": {
+    "prior_full_regression": 913,
+    "current_focused": 60,
+    "focused_seconds": 21.87,
+    "scope": "overlapping suites, not973distinct tests"
+  },
+  "remaining_authorized_runs": [],
+  "limitations": [
+    "No drop-in same-source/same-policy paid Recover owner for direct-wrench fixtures; release/settling observed, paid transfer/connector/rejoin unverified for these speed-source pairs.",
+    "Finite deterministic sampled simulation; no uniform/intersample/unknown-input/hardware/realtime guarantee.",
+    "Failure timing n1each; watchdog explicitly injected; no natural frequency or reliable rare-tail p99.",
+    "CurrentStage13 timing component ends inBrake; doesnotclaimfullYield/Recover.",
+    "No solver/controller redesign, limit or tolerance relaxation, push or hardware."
+  ],
+  "excluded_profiles": [
+    "A_tool andA_middle initialphysicsreplays have correct outcome but candidate outerspan was obscured by branch-capturealias; finalC usesprofile2 replacements.",
+    "Earlier checkpoint2 invalid profiler prototype and checkpoint1 future-known fixture remain excluded."
+  ],
+  "task_closure": "Allrequestedboundedrunsfinished. Remaininglimitations are explicit unverifieddomains, not pendingpromised experiments."
+}
