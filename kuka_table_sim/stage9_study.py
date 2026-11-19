@@ -97,18 +97,24 @@ def make_episode(sim,name,config):
     return revised,record
 
 
-def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
+def run(out,config=RoundsConfig(),*,stop_after_recovery=False,initialize_fn=None,episode_factory=None):
     from .demo_supervision import preflight_block,route_ref,route_verifier
-    out=Path(out);out.mkdir(parents=True,exist_ok=False);started=perf_counter();sim,base=initialize(config)
+    out=Path(out);out.mkdir(parents=True,exist_ok=False);started=perf_counter()
+    sim,base=(initialize if initialize_fn is None else initialize_fn)(config)
+    make_input=make_episode if episode_factory is None else episode_factory
     t0=float(sim.data.time);initial=state(sim);initial_phase=float(sim.controller.circle_phase)
-    warm=sim.stage9_warmup_arrays
-    np.savez_compressed(out/'controlled_warmup_native.npz',**warm)
-    write(out/'controlled_entry.json',dict(metadata=sim.stage9_entry_metadata,
-        force_peak_N=float(warm['task_force'][:,2].max()),
-        whole_tool_edge_margin_min_m=float(warm['footprint_margin_m'].min()),
-        force_amplitude_N=sim.controller.circle.force_amplitude_N,
-        state_resets_after_home=0,scope='controlled physical startup before the single explicit mission admission'))
-    del sim.stage9_warmup_arrays
+    warm=getattr(sim,'stage9_warmup_arrays',None)
+    if warm is not None:
+        np.savez_compressed(out/'controlled_warmup_native.npz',**warm)
+        write(out/'controlled_entry.json',dict(metadata=sim.stage9_entry_metadata,
+            force_peak_N=float(warm['task_force'][:,2].max()),
+            whole_tool_edge_margin_min_m=float(warm['footprint_margin_m'].min()),
+            force_amplitude_N=sim.controller.circle.force_amplitude_N,
+            state_resets_after_home=0,scope='controlled physical startup before the single explicit mission admission'))
+        del sim.stage9_warmup_arrays
+    else:
+        write(out/'controlled_entry.json',dict(metadata=sim.stage9_entry_metadata,
+            scope=sim.initialization_scope))
 
     (out/'runner_source.py').write_bytes(Path(__file__).read_bytes())
     write(out/'source_hashes.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob('demo_*.py') }|{Path(__file__).name:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()})
@@ -122,7 +128,7 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
             scope='actual mission admission after controlled entry; capacity is an upper bound, never an initial deposit'))
     write(out/'config.json',dict(config=asdict(config),source_base_commit='302770c7e50da06715c8100db4f89c4b2f1a4649',
         initial_time_s=t0,circle=asdict(sim.controller.circle),reference_origin_m=sim.controller.x_ref,
-        normal_predictor_solref_s=.021,plant_solref_s=.020,initialization='explicit budget at actual audited on-cycle snapshot; no in-run assignments'))
+        normal_predictor_solref_s=.021,plant_solref_s=.020,initialization=getattr(sim,'initialization_scope','explicit budget at actual audited on-cycle snapshot; no in-run assignments')))
     manager=RecoverySupervisor(SupervisorConfig(eta_E_J=config.eta_E_J,eta_H_J=config.eta_H_J,
         gamma_E_J_s=config.gamma_E_J_s,gamma_H_J_s=config.gamma_H_J_s,yield_power_tolerance_W=1e-7),event_prefix='continuous')
     cache=ContinuationCache();built,failure=cache.build(sim,base,np.empty((0,7)),config)
@@ -200,7 +206,7 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
                 gate=onset_gate(s,obs.paid.contact,manager.mode,manager.terminal_latched,
                     config.H_cap_J,coverage.valid,previous_end,now,capture_ready=True)
                 if gate['ready'] and np.all(s.balances>manager.theta_sw):
-                    hand,record=make_episode(sim,schedule[episode_index][0],config)
+                    hand,record=make_input(sim,schedule[episode_index][0],config)
                     revised_base=base.with_episode(hand)
                     fresh,error=cache.build(sim,revised_base,np.empty((0,7)),config)
                     if error:
