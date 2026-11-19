@@ -262,11 +262,12 @@ def audit(source,out,*,model_path):
     # exact archived compiled plant, never to a later/current scene XML.
     from . import scene
     from .stage9_evidence import physical_checks
+    from .dual_fast_step import force_lower_satisfied
     original_loader=scene.load_model
     try:
         scene.load_model=lambda *args,**kwargs:mujoco.MjModel.from_binary_path(str(model_path))
         with np.load(source/'initial.npz',allow_pickle=False) as z:previous=z['previous'].copy()
-        physical=physical_checks(a,native_modes,previous,Track_force_low_N=float(cfg.get('Track_force_low_N',6.)))
+        physical=physical_checks(a,native_modes,previous,Track_force_low_N=cfg.get('Track_force_low_N',6.))
     finally:scene.load_model=original_loader
     fn=a['task_force'][:,2];track=native_modes=='Track'
     checks=dict(native_gravity_mode=bool(np.all(a['controller_accounting']=='gravity_settled')),
@@ -287,7 +288,7 @@ def audit(source,out,*,model_path):
         native_Yield_power=bool(np.max(a['p_H'][yielding],initial=0)<=1e-7))
     checks.update(physical['checks'])
     checks['actual_native_task_force_cap']=bool(fn.max()<=15.+1e-7)
-    checks['actual_native_Track_force_floor']=bool(not track.any() or fn[track].min()>=float(cfg.get('Track_force_low_N',6.))-1e-7)
+    checks['actual_native_Track_force_floor']=force_lower_satisfied(fn[track],cfg.get('Track_force_low_N',6.))
     checks['mapped_human_point_clear_of_table']=bool(point_table_gap>=0.)
     if force_checked:checks['independent_known_spring_force']=errors['script_force_N']<=1e-9
     result=dict(schema='stage11-independent-native-gravity-audit-v1',passed=all(checks.values()),checks=checks,

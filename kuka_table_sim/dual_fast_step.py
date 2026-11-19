@@ -47,12 +47,22 @@ class FastLimits:
     tool_low_m: tuple = (.35, -.35, .145)
     tool_high_m: tuple = (.95, .35, .35)
     tool_speed_m_s: float = .2
-    force_low_N: float = 5.
+    force_low_N: float | None = 5.
     force_high_N: float = 15.
     slew_Nm_s: tuple = (300., 300., 250., 250., 200., 150., 150.)
     energy_tolerance_J: float = 1e-10
     geometry_tolerance: float = 1e-7
     torque_tolerance_Nm: float = 1e-7
+
+
+def force_lower_satisfied(force,lower,*,tolerance=1e-7):
+    """Optional policy floor; None removes this restriction, not the upper cap."""
+    return lower is None or bool(np.all(np.asarray(force)>=lower-tolerance))
+
+
+def force_lower_margin(force,lower):
+    values=np.asarray(force)
+    return None if lower is None or not values.size else float(values.min()-lower)
 
 
 @dataclass(frozen=True)
@@ -249,9 +259,11 @@ class FastReplay:
         add('tool_lower_m',np.asarray(cfg.tool_low_m)-trace['tool'],cfg.geometry_tolerance)
         add('tool_speed_m_s',np.linalg.norm(trace['tool_v'],axis=1)-cfg.tool_speed_m_s,cfg.geometry_tolerance)
         add('force_upper_N',trace['Fn']-cfg.force_high_N,cfg.geometry_tolerance)
-        add('force_lower_N',cfg.force_low_N-trace['Fn'],cfg.geometry_tolerance)
+        if cfg.force_low_N is not None:
+            add('force_lower_N',cfg.force_low_N-trace['Fn'],cfg.geometry_tolerance)
         add('force_endpoint_upper_N',trace['Fn_end']-cfg.force_high_N,cfg.geometry_tolerance)
-        add('force_endpoint_lower_N',cfg.force_low_N-trace['Fn_end'],cfg.geometry_tolerance)
+        if cfg.force_low_N is not None:
+            add('force_endpoint_lower_N',cfg.force_low_N-trace['Fn_end'],cfg.geometry_tolerance)
         vals=np.asarray(values);tolerances=np.asarray(tols)
         return vals-tolerances,names,tolerances,vals
 

@@ -22,6 +22,7 @@ from .continuous_demo import plan_prefix as legacy_plan_prefix
 from .stage8_circle import prepare_enlarged_entry
 from .stage9_rounds import TrackRefill, onset_gate
 from .stage9_candidate import realized_candidate
+from .dual_fast_step import force_lower_satisfied
 
 
 def plan_prefix(*args, **kwargs):
@@ -568,7 +569,7 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False,initialize_fn=None
         actual_native_rows=len(arrays['t']),actual_fast_steps=len(rows))
     checks=dict(actual_tick_native_alignment=aligned,physical_channels_finite=all(np.isfinite(arrays[k]).all() for k in ('q','qvel','tau_a','P_a','p_H','b_E','B_H','task_force','ledger_error')),no_actual_floor_crossing=bool(arrays['b_E'].min()>=0 and arrays['B_H'].min()>=0),
         ledger_work_and_jump_closure=summary['ledger_closure_max_J']<=1e-10,
-        Track_force_hard_band=bool(not track.any() or np.all((arrays['task_force'][track,2]>=config.Track_force_low_N-1e-7)&(arrays['task_force'][track,2]<=15.+1e-7))),
+        Track_force_hard_band=bool(not track.any() or (force_lower_satisfied(arrays['task_force'][track,2],config.Track_force_low_N) and np.all(arrays['task_force'][track,2]<=15.+1e-7))),
         no_unverified_dissipation_credits=not np.any(arrays['c_T']) and not np.any(arrays['c_R']),
         no_paid_transfer_in_contact=all(not p['contact_active'] and p['mode'] in ('Track','Yield') and p.get('no_contact_duration_s',0.)>=config.no_contact_dwell_s-1e-9 for p in paid_jumps),
         paid_jump_conservation=all(abs(p['sum_error_J'])<=1e-12 for p in paid_jumps),

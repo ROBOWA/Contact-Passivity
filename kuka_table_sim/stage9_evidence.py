@@ -16,6 +16,7 @@ import numpy as np
 
 from .continuous_demo_visuals import applied_qp_delta
 from .stage8_capacity_sizing import analyse_arrays
+from .dual_fast_step import force_lower_satisfied,force_lower_margin
 
 
 def read(path, default=None):
@@ -154,7 +155,9 @@ def physical_checks(arrays,modes,previous,*,Track_force_low_N=6.):
     slewmargin=float((slew-abs(changes)).min());fn=arrays['task_force'][:,2];track=modes=='Track'
     metrics=dict(native_samples=n,Fn_range_N=[float(fn.min()),float(fn.max())],
         force_upper_margin_N=float(limits.force_high_N-fn.max()),
-        Track_force_lower_margin_N=float(fn[track].min()-Track_force_low_N) if track.any() else None,
+        Track_force_lower_margin_N=force_lower_margin(fn[track],Track_force_low_N),
+        Track_force_lower_bound_N=Track_force_low_N,
+        Track_force_lower_bound_enabled=Track_force_low_N is not None,
         joint_position_min_margin_rad=qmargin,joint_speed_peak_rad_s=float(abs(arrays['qvel']).max()),joint_speed_min_margin_rad_s=qdmargin,
         torque_peak_utilization=float((abs(arrays['tau_a'])/arm.torque_limit).max()),torque_min_margin_Nm=taumargin,
         slew_peak_Nm_s=float(abs(changes).max()),slew_peak_utilization=float((abs(changes)/slew).max()),slew_min_margin_Nm_s=slewmargin,
@@ -369,7 +372,7 @@ def audit(run):
     with np.load(run/'initial.npz',allow_pickle=False) as initial:
         initial_previous=initial['previous'].copy()
         actual_admission=dict(actual_E_c_J=float(initial['energy']),actual_B_H_J=float(initial['B_H']))
-    physical=physical_checks(a,native_modes,initial_previous,Track_force_low_N=float(cfg.get('Track_force_low_N',6.)))
+    physical=physical_checks(a,native_modes,initial_previous,Track_force_low_N=cfg.get('Track_force_low_N',6.))
     sources=source_provenance(run)
     checks=dict(exact_200mm_config=doc.get('circle',{}).get('radius_m')==.1 and doc.get('circle',{}).get('period_s')==30.,
         constant_force_config=doc.get('circle',{}).get('force_amplitude_N')==0.,
@@ -393,7 +396,7 @@ def audit(run):
         paid_jump_conservation=profile['transfer_jump_conservation'],
         slow_rate_payments=all(b['time_s']-a0['time_s']>=.01-1e-9 for a0,b in zip(transfers,transfers[1:])),
         physical_force_cap=bool(np.max(a['task_force'][:,2])<=15.+1e-7),
-        Track_force_floor=bool(np.min(a['task_force'][track,2])>=float(cfg.get('Track_force_low_N',6.))-1e-7),
+        Track_force_floor=force_lower_satisfied(a['task_force'][track,2],cfg.get('Track_force_low_N',6.)),
         no_unverified_dissipation_credit=not np.any(a['c_T']) and not np.any(a['c_R']),
         human_power_identity=float(np.max(abs(a['power_identity_error'])))<=1e-10,
         observed_Yield_power=not yi.any() or float(np.max(a['p_H'][yi]))<=1e-7,

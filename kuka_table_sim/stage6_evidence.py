@@ -153,7 +153,7 @@ def audit(accepted,run,*,kinematics=True):
     joint_lo=model.jnt_range[arm.joint_ids,0]+limits.joint_margin_rad;joint_hi=model.jnt_range[arm.joint_ids,1]-limits.joint_margin_rad
     physical=dict(native_sampling='actual recorded native pre-integration channels; endpoint/intersample bounds are not reconstructed here',
         Fn_range_N=[float(a['task_force'][:,2].min()),float(a['task_force'][:,2].max())],force_upper_margin_N=float(limits.force_high_N-a['task_force'][:,2].max()),
-        Track_force_lower_margin_N=float(a['task_force'][native_modes=='Track',2].min()-cfg['Track_force_low_N']) if np.any(native_modes=='Track') else None,
+        Track_force_lower_margin_N=float(a['task_force'][native_modes=='Track',2].min()-cfg['Track_force_low_N']) if cfg['Track_force_low_N'] is not None and np.any(native_modes=='Track') else None,
         actual_torque_peak_utilization=float((abs(a['tau_a'])/torque).max()),actual_torque_min_margin_Nm=float((torque-abs(a['tau_a'])).min()),
         actual_slew_peak_Nm_s=float(abs(changes).max()),actual_slew_peak_utilization=float((abs(changes)/slew).max()),actual_slew_min_margin_Nm_s=float((slew-abs(changes)).min()),
         joint_position_min_margin_rad=float(np.minimum(a['q']-joint_lo,joint_hi-a['q']).min()),joint_speed_max_rad_s=float(abs(a['qvel']).max()),

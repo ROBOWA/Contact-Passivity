@@ -20,7 +20,7 @@ from .demo_hand_calibration import LinearAnchor
 from .demo_runtime import RuntimeContactLedger,batch_commit,controller_state_hash
 from .dual_candidate_qp import advance_shaping
 from .dual_candidate_study import write as _strict_write
-from .dual_fast_step import FastReplay,FastSnapshot,FastLimits,snapshot_signature
+from .dual_fast_step import FastReplay,FastSnapshot,FastLimits,snapshot_signature,force_lower_satisfied
 from .dual_ledger import LedgerConfig
 from .dual_supervisor import SupervisorConfig,ReserveMessage,SettledBalances,ContinuationRef,ContinuationVerification,Mode,YieldEntryVerification
 from .energy_state import HybridSnapshot,controller_bytes,controller_from_bytes
@@ -65,7 +65,7 @@ class DemoConfig:
     weak_medium_offset_m: float = .005
     strong_offset_m: float = .01
     strong_ramp_s: float = .25
-    Track_force_low_N: float = 6.
+    Track_force_low_N: float | None = 6.
     circle_scale: float = 1.
     recovery_policy: str = 'legacy'
     brake_durations_s: tuple = (.08,)
@@ -226,7 +226,9 @@ class ContinuationCache:
         self.misses+=1;started=perf_counter()
         # Replay prefix only once to locate its terminal source. Its actual
         # commands may contain QP corrections; no ideal state is imposed.
-        replay=FastReplay(sim,hand=base,sim_truth=True,limits=FastLimits(force_low_N=0.))
+        track_floor_disabled=reference=='Track' and config.Track_force_low_N is None
+        replay=FastReplay(sim,hand=base,sim_truth=True,
+            limits=FastLimits(force_low_N=None if track_floor_disabled else 0.))
         source=s
         for tau in queue:
             r=replay.replay(source,tau)
@@ -263,8 +265,14 @@ class ContinuationCache:
                 up=None;program=base
             if failure is None:
                 common=CommonBrakeRollout(sim,hand=program,config=brake_config)
-                identity=RouteIdentity.capture(common,hand_trace_id=program.fingerprint(),reference_id=reference+'-'+key[1],pending_id=key[3])
-                cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',ledger_independent_policy=True)
+                # None is an explicit Track-policy revision, including empty
+                # prefixes: bind its omitted force row into the route identity.
+                # Brake/Yield (and Recover capture) keep their original limits.
+                prefix_replay=(FastReplay(sim,hand=program,sim_truth=True,
+                    limits=replace(common.config.limits,force_low_N=None))
+                    if track_floor_disabled else None)
+                identity=RouteIdentity.capture(common,hand_trace_id=program.fingerprint(),reference_id=reference+'-'+key[1],pending_id=key[3],prefix_replay=prefix_replay)
+                cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',prefix_replay=prefix_replay,ledger_independent_policy=True)
                 if not cert.feasible:failure=dict(stage='joint_prefix_termination',first_failure=cert.first_failure)
             trials.append(dict(brake_duration_s=brake_config.brake_duration_s,brake_strategy=brake_config.strategy,
                 accepted=failure is None,first_failure=failure))
@@ -652,7 +660,7 @@ def run(out,config=DemoConfig(),*,stop_after_recovery=False):
         actual_native_rows=len(arrays['t']),actual_fast_steps=len(rows))
     checks=dict(actual_tick_native_alignment=aligned,physical_channels_finite=all(np.isfinite(arrays[k]).all() for k in ('q','qvel','tau_a','P_a','p_H','b_E','B_H','task_force','ledger_error')),no_actual_floor_crossing=bool(arrays['b_E'].min()>=0 and arrays['B_H'].min()>=0),
         ledger_work_and_jump_closure=summary['ledger_closure_max_J']<=1e-10,
-        Track_force_hard_band=bool(not track.any() or np.all((arrays['task_force'][track,2]>=config.Track_force_low_N-1e-7)&(arrays['task_force'][track,2]<=15.+1e-7))),
+        Track_force_hard_band=bool(not track.any() or (force_lower_satisfied(arrays['task_force'][track,2],config.Track_force_low_N) and np.all(arrays['task_force'][track,2]<=15.+1e-7))),
         no_unverified_dissipation_credits=not np.any(arrays['c_T']) and not np.any(arrays['c_R']),
         no_paid_transfer_in_contact=all(not p['contact_active'] and p['mode']=='Yield' for p in paid_jumps),
         paid_jump_conservation=all(abs(p['sum_error_J'])<=1e-12 for p in paid_jumps),
