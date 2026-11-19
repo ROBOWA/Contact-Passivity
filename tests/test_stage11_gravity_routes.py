@@ -6,6 +6,7 @@ admits its budget at that state; no in-run reset or imposed trajectory is used.
 from dataclasses import replace
 import copy
 import hashlib
+from types import SimpleNamespace
 
 import mujoco
 import numpy as np
@@ -14,7 +15,8 @@ import pytest
 from kuka_table_sim.circular_reference import make_circle_sim
 from kuka_table_sim.common_brake import BrakeConfig,CommonBrakeRollout
 from kuka_table_sim.dual_fast_step import FastReplay,FastSnapshot,FastLimits,snapshot_signature,execute_verified_candidate
-from kuka_table_sim.dual_ledger import LedgerConfig,DualLedgerObserver,KnownHumanForce,gravity_power
+from kuka_table_sim.dual_ledger import (LedgerConfig,DualLedgerObserver,KnownHumanForce,
+    gravity_power,gravity_potential_at_q)
 from kuka_table_sim.energy_state import HybridSnapshot
 from kuka_table_sim.oracle_physics import integration_state,restore_state,HumanPort
 from kuka_table_sim.recovery_certificate import RouteIdentity,certify_route,rebase_certificate,_settle_cached_accounts
@@ -198,3 +200,26 @@ def test_new_account_refuses_unverified_gravity_settings_without_changing_legacy
     assert FastReplay(sim,sim_truth=True,controller_accounting='actuator_work')
     with pytest.raises(ValueError,match='gravity|gravcomp'):
         FastReplay(sim,sim_truth=True)
+
+
+def test_gravity_power_matches_independent_signed_directional_potential_derivative(source):
+    base,entry=source;d=mujoco.MjData(base.model);restore_state(base.model,d,entry.plant)
+    mujoco.mj_kinematics(base.model,d);mujoco.mj_comPos(base.model,d)
+    q,v=d.qpos.copy(),d.qvel.copy();epsilon=1e-3
+    private=mujoco.MjData(base.model)
+    forward=gravity_potential_at_q(base.model,q+epsilon*v,data=private)
+    backward=gravity_potential_at_q(base.model,q-epsilon*v,data=private)
+    finite=(forward-backward)/(2*epsilon)
+    assert abs(finite)>1e-5
+    assert gravity_power(base.model,d,v)==pytest.approx(finite,rel=1e-7,abs=1e-8)
+    assert gravity_power(base.model,d,-v)==pytest.approx(-finite,rel=1e-7,abs=1e-8)
+
+
+def test_legacy_recovery_fixture_rejects_new_account_before_artifacts_or_dynamics(tmp_path):
+    from kuka_table_sim.recovery_study import run_recovery_case
+    seed=SimpleNamespace(power_observer=SimpleNamespace(ledger=SimpleNamespace(
+        config=SimpleNamespace(controller_accounting='gravity_settled'))))
+    out=tmp_path/'never-created'
+    with pytest.raises(ValueError,match='legacy recovery fixture.*Stage11 supported runner'):
+        run_recovery_case(seed,None,None,out)
+    assert not out.exists()

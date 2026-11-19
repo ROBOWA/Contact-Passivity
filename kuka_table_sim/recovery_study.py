@@ -294,6 +294,8 @@ def funding_budget(cert,cursor,snapshot,now):
 
 
 def run_recovery_case(seed,plan,detail,out,*,name='rejoin',recontact=None,low_funding=False):
+    if seed.power_observer.ledger.config.controller_accounting!='actuator_work':
+        raise ValueError('legacy recovery fixture supports actuator_work only; use the Stage11 supported runner for gravity_settled')
     out=Path(out);out.mkdir(parents=True,exist_ok=False);started=perf_counter()
     paid=copy.deepcopy(seed.power_observer.paid);paid.events=[]
     budget=None

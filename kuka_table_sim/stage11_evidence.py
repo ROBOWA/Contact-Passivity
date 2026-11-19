@@ -349,11 +349,74 @@ def compare_actual_nominal(source,out,*,seconds=30.,legacy=None):
     return result
 
 
+def audit_protocol(source,out):
+    """Mode-independent input/dwell/payment checks using actual new-bank logs.
+
+    This deliberately does not call the legacy whole-Pa account profiler.
+    The separate native audit checks the gravity-settled chronology itself.
+    """
+    from .stage9_evidence import gate_checks,raw_primary_input_coverage,applied_input_windows,error_metrics
+    source,out=Path(source),Path(out)
+    if out.exists():raise FileExistsError(out)
+    read=lambda name:json.loads((source/name).read_text())
+    config=read('config.json')['config'];ticks=read('ticks.json');inputs=read('inputs.json')
+    gates=read('rounds.json');payments=read('transfers.json');summary=read('summary.json')
+    if config.get('controller_accounting')!='gravity_settled':raise ValueError('actual new-mode protocol required')
+    with np.load(source/'physical_log.npz',allow_pickle=False) as raw:
+        a={k:raw[k].copy() for k in ('t','t_end','E_c_start','B_H_start','E_c','b_E','B_H','human_force','task_force')}
+    tt=np.asarray([x['t_s'] for x in ticks]);modes=np.repeat(np.asarray([x['mode'] for x in ticks]),4)
+    if len(modes)!=len(a['t']):raise ValueError('native and controller clocks do not align')
+    cap=float(config['H_cap_J']);dwell=float(config['no_contact_dwell_s']);emin=float(np.median(a['E_c']-a['b_E']))
+    gate_results=gate_checks(gates,inputs,ticks,a['B_H_start'][::4],cap_J=cap,dwell_s=dwell)
+    coverage=raw_primary_input_coverage(a['t'],a['human_force'],inputs,gate_results)
+    windows=applied_input_windows(source,inputs,ticks,float(a['t'][0]),float(a['t_end'][-1]),gate_results)
+    begin=float(a['t'][0]);latch=summary.get('latch_time_s');payment_checks=[]
+    for p in payments:
+        t=float(p['time_s']);amount=float(p['delta_J']);before=np.asarray(p['before_J']);after=np.asarray(p['after_J'])
+        active=any(float(e['time_s'])-1e-9<=t<=float(e['end_s'])+1e-9 for e in inputs)
+        cleared=max([begin]+[float(e['end_s']) for e in inputs if float(e['end_s'])<t-1e-9])
+        native=np.flatnonzero(abs(a['t']-t)<=1e-9)
+        if len(native):
+            actual=np.array([a['E_c_start'][native[0]]-emin,a['B_H_start'][native[0]]])
+        elif abs(t-float(a['t_end'][-1]))<=1e-9:actual=np.asarray(summary['final_balances_J'])
+        else:actual=np.array([np.nan,np.nan])
+        checks=dict(allowed_mode=p.get('mode') in ('Track','Yield'),independently_input_off=not active,
+            independent_contiguous_dwell=t-cleared>=dwell-1e-9,reported_inactive=p.get('contact_active') is False,
+            reported_dwell=float(p.get('no_contact_duration_s',-1))>=dwell-1e-9,
+            paired_continuation=p.get('continuation_verified') is True,
+            rate_bound=0.<amount<=float(config['transfer_rate_J_s'])*.01+1e-12,
+            exactly_conserved_jump=bool(np.max(abs(after-before-[-amount,amount]))<=1e-12),
+            actual_post_payment=bool(np.max(abs(after-actual))<=1e-10),
+            caps_and_floors=bool(np.all(after>=0) and after[1]<=cap+1e-12 and after[0]<=float(config['b_E_cap_J'])+1e-12),
+            before_terminal_latch=latch is None or t<float(latch)-1e-9)
+        payment_checks.append(dict(time_s=t,amount_J=amount,passed=all(checks.values()),checks=checks))
+    checks=dict(all_onsets_full_captured_certified=bool(inputs) and all(x['passed'] for x in gate_results),
+        installed_input_window_coverage=windows['passed'],raw_force_zero_outside_gated_windows=coverage['passed'],
+        every_payment_admitted=all(x['passed'] for x in payment_checks),
+        payments_at_slow_rate=all(b['time_s']-a0['time_s']>=.01-1e-9 for a0,b in zip(payments,payments[1:])))
+    tracking={}
+    if float(config.get('force_amplitude_N',float('nan')))==0.:
+        fn=a['task_force'][:,2];track=modes=='Track'
+        def errors(mask):return error_metrics(fn[mask],np.full(int(mask.sum()),10.),a['t'][mask])
+        tracking=dict(reference_N=10.,reference_provenance='fixed declared10N scenario and frozen CircularForceController.force_reference; native Fd channel not separately logged',
+            scope='raw native task normal force minus constant Track reference; Brake/Yield excluded; Recover approach/ramp not assigned10N',
+            first30_no_human_Track=errors(track&(a['t']<begin+30.-1e-9)&np.all(a['human_force']==0.,axis=1)),
+            in_Track_inputs={e['name']:errors(track&(a['t']>=float(e['time_s'])-1e-9)&(a['t']<float(e['end_s'])-1e-9)) for e in inputs},
+            all_Track=errors(track))
+    result=dict(schema='stage11-independent-gates-payments-v1',passed=all(checks.values()),checks=checks,
+        run=str(source.resolve()),actual_onsets=gate_results,known_input_windows=windows,raw_force_coverage=coverage,
+        payments=payment_checks,paid_J=sum(float(x['delta_J']) for x in payments),force_tracking=tracking,
+        scope='saved-data checks of actual scheduled activity, full-bank onset and conservative paid jumps; new-bank native closure/continuation is separately audited',
+        sources={name:sha(source/name) for name in ('physical_log.npz','ticks.json','inputs.json','rounds.json','transfers.json','summary.json')})
+    out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');return result
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('shadow');p.add_argument('--results',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--seconds',type=float,default=30.)
     p=sub.add_parser('audit');p.add_argument('--results',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--model',required=True,type=Path)
     p=sub.add_parser('compare');p.add_argument('--results',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--seconds',type=float,default=30.);p.add_argument('--legacy',type=Path)
+    p=sub.add_parser('protocol');p.add_argument('--results',required=True,type=Path);p.add_argument('--out',required=True,type=Path)
     args=parser.parse_args(argv)
     if args.command=='shadow':
         result=shadow(args.results,args.out,seconds=args.seconds)
@@ -361,9 +424,12 @@ def main(argv=None):
     elif args.command=='audit':
         result=audit(args.results,args.out,model_path=args.model)
         print(json.dumps({k:result[k] for k in ('passed','checks','native_samples','minimum_banks_J','actual_actuator_work_J','conservative_exchange_J','residual_work_J','actual_guard_events','wall_seconds')}))
-    else:
+    elif args.command=='compare':
         result=compare_actual_nominal(args.results,args.out,seconds=args.seconds,legacy=args.legacy)
         print(json.dumps({k:result[k] for k in ('scope','native_samples','actual_new_start_peak_min_end_J','diagnostic_old_shadow_start_peak_min_end_J','actual_new_vs_independent_reaccount_error_J','actual_new_upper_spill_J','diagnostic_old_upper_spill_J','actual_work_J','signed_conservative_exchange_J','residual_debit_J')}))
+    else:
+        result=audit_protocol(args.results,args.out)
+        print(json.dumps({k:result[k] for k in ('passed','checks','paid_J','force_tracking')}))
 
 
 if __name__=='__main__':main()
