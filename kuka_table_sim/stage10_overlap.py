@@ -69,6 +69,8 @@ def compare(actual,shadow,out):
     inputs=json.loads((actual/'inputs.json').read_text());record=next(r for r in inputs if r['name']=='medium')
     cross=np.asarray(record['cross_direction_world']);dpcross=dp@cross
     fn=a.a['task_force'][ia,2];fh=a.a['human_force'][ia];fm=np.linalg.norm(fh,axis=1)
+    radial=np.column_stack([np.cos(phi),np.sin(phi),np.zeros(len(phi))])
+    f_tangent=np.einsum('ij,ij->i',fh,tangent);f_radial=np.einsum('ij,ij->i',fh,radial)
     incoming=np.einsum('ij,ij->i',fh,a.a['human_velocity'][ia]);pH=a.a['p_H'][ia]
     nominal_speed=.1*2*np.pi/30
     correction=track&phase_match&(qp>.01)
@@ -98,6 +100,7 @@ def compare(actual,shadow,out):
             applied_QP_peak_Nm=stats(qp[progress]),tool_progress_m_s=stats(vt[progress]),
             native_task_contact_point_tangent_speed_m_s=stats(contact_vt[progress]),
             material_point_cross_delta_m=stats(dpcross[progress]),force_magnitude_N=stats(fm[progress]),
+            force_reference_tangent_N=stats(f_tangent[progress]),force_reference_radial_N=stats(f_radial[progress]),force_world_normal_N=stats(fh[:,2][progress]),
             task_normal_force_N=stats(fn[progress]),incoming_human_power_W=stats(incoming[progress]),outgoing_pH_W=stats(pH[progress]),
             vH_along_force_m_s=stats(np.divide(incoming,fm,out=np.full_like(fm,np.nan),where=fm>0)[progress]),
             BH_start_J=stats(a.a['B_H_start'][ia][progress]),raw_H_margin_J=stats(margins[:,1][progress]),
@@ -106,6 +109,9 @@ def compare(actual,shadow,out):
             active_soft_rows=sorted(set(n for r,m in zip(rows,progress) if m for n in r.get('qp',{}).get('active_soft_rows',[]))),
             slack_peak=np.max(np.asarray([r.get('qp_slack',[0.,0.]) for r in rows])[progress],axis=0).tolist() if progress.any() else None),
         signed_power_identity_max_W=float(abs(incoming+pH).max()),
+        sampling='all window statistics use exact matched1kHz control nodes; saved native physical logs are4kHz and audited separately',
+        peak_scope='unqualified global delta peaks cover all common modes/times; only meaningful_samples and material_point_delta_during_QP_progress_m are simultaneous Track/QP/progress claims',
+        active_error_scope='active_force_tracking_error_N spans the input window even if reference-free modes occur; meaningful_samples is Track-qualified',
         same_state_nominal_power_scope='QP logged nominal_Nm is the amplitude/slew-realized nominal torque, dotted with actual qdot; missing records remain unavailable, no requested-torque substitution',
         scope='raw exact-time component actual-minus-no-human comparison; same-state nominal power is accounting, not another closed-loop ablation; no continuous or robust theorem')
     (out/'overlap.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')

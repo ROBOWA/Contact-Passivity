@@ -16,6 +16,8 @@ def run(root,out):
     root=Path(root);began=perf_counter();cases=[]
     reports=json.loads((root/'grid_v1/applied_grid.json').read_text())
     reports+=json.loads((root/'applied_5_8N/cases.json').read_text())
+    supplement=root/'direction_supplement/cases.json'
+    if supplement.exists():reports+=json.loads(supplement.read_text())
     for report in reports:
         folder=Path(report['artifact_dir']);metadata=report['source_record']
         with np.load(folder/'physical_log.npz') as z:a={k:z[k].copy() for k in z.files}

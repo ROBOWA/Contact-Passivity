@@ -50,9 +50,10 @@ def test_repeated_latched_E_condition_does_not_replace_actual_first_trigger():
 
 def test_task_speed_human_projection_and_output_power_are_distinct():
     run=SimpleNamespace(t=np.array([1.,1.00025]),tt=np.array([1.]),ticks=[dict(mode='Track',phase=0.)],config=dict(circle=dict(orientation_rad=0.)),
-        a=dict(task_velocity=np.array([[0.,.02,0.],[0.,.02,0.]]),human_force=np.array([[1.,0.,0.],[0.,0.,0.]]),human_velocity=np.array([[.1,.2,0.],[.1,.2,0.]]),p_H=np.array([-.1,0.])))
+        a=dict(task_velocity=np.array([[0.,.02,0.],[0.,.02,0.]]),verified_tool_velocity=np.array([[0.,.021,0.],[0.,.021,0.]]),human_force=np.array([[1.,0.,0.],[0.,0.,0.]]),human_velocity=np.array([[.1,.2,0.],[.1,.2,0.]]),p_H=np.array([-.1,0.])))
     s=v.aligned_signals(run)
     assert np.array_equal(s['task_tangent_velocity_m_s'],[.02,.02])
+    assert np.array_equal(s['TCP_tangent_velocity_m_s'],[.021,.021])
     assert s['human_velocity_along_force_m_s'][0]==.1
     assert np.isnan(s['human_velocity_along_force_m_s'][1])
     assert np.array_equal(s['human_force_dot_velocity_W'],[.1,0.])
@@ -61,7 +62,7 @@ def test_task_speed_human_projection_and_output_power_are_distinct():
 
 def test_suspended_task_reference_has_no_invented_task_tangent_speed():
     run=SimpleNamespace(t=np.array([1.]),tt=np.array([1.]),ticks=[dict(mode='Yield',phase=0.)],config={},
-        a=dict(task_velocity=np.array([[0.,.02,0.]]),human_force=np.zeros((1,3)),human_velocity=np.ones((1,3)),p_H=np.zeros(1)))
+        a=dict(task_velocity=np.array([[0.,.02,0.]]),verified_tool_velocity=np.array([[0.,.021,0.]]),human_force=np.zeros((1,3)),human_velocity=np.ones((1,3)),p_H=np.zeros(1)))
     assert np.isnan(v.aligned_signals(run)['task_tangent_velocity_m_s'][0])
 
 

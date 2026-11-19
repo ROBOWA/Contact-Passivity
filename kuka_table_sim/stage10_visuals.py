@@ -79,16 +79,23 @@ def aligned_signals(run):
     tangent=np.c_[-np.sin(angle),np.cos(angle),np.zeros(len(angle))]
     active_reference=np.isin(modes[ids],['Track','Recover'])&np.isfinite(angle)
     vt=np.einsum('ij,ij->i',a['task_velocity'],tangent);vt[~active_reference]=np.nan
+    if 'verified_tool_velocity' in a:
+        tcp_velocity=np.asarray(a['verified_tool_velocity'],float);tcp_source='saved native verified_tool_velocity'
+    else:
+        from .continuous_demo_diagnostics import derive_tcp
+        _,tcp_velocity,_=derive_tcp(a);tcp_source='FK/Jacobian of saved native q/qd at TCP; no dynamics'
+    if tcp_velocity.shape!=(len(t),3) or not np.isfinite(tcp_velocity).all():raise ValueError('finite actual native TCP velocity required')
+    tcp_tangent=np.einsum('ij,ij->i',tcp_velocity,tangent);tcp_tangent[~active_reference]=np.nan
     force=np.asarray(a['human_force'],float);velocity=np.asarray(a['human_velocity'],float)
     magnitude=np.linalg.norm(force,axis=1);fdirection=np.full_like(force,np.nan)
     nonzero=magnitude>0.;fdirection[nonzero]=force[nonzero]/magnitude[nonzero,None]
     projected=np.einsum('ij,ij->i',velocity,fdirection)
     dot=np.einsum('ij,ij->i',force,velocity)
-    return dict(t=t,mode=modes[ids],reference_tangent=tangent,task_tangent_velocity_m_s=vt,
+    return dict(t=t,mode=modes[ids],reference_tangent=tangent,task_tangent_velocity_m_s=vt,TCP_tangent_velocity_m_s=tcp_tangent,TCP_velocity_source=tcp_source,
         human_velocity_along_force_m_s=projected,human_velocity_norm_m_s=np.linalg.norm(velocity,axis=1),
         human_force_norm_N=magnitude,human_force_dot_velocity_W=dot,p_H_W=np.asarray(a['p_H']),
         power_sign_closure_max_W=float(np.max(abs(dot+a['p_H']))),
-        scope='raw actual native channels; vt=task_velocity dot reference-phase tangent; vH projection uses instantaneous actual fH direction (undefined at fH=0); fH acts on robot and pH=-fH dot vH')
+        scope='raw actual native channels; physical contact-point vT and TRUE TCP tangent progress are distinct; vH projection uses instantaneous actual fH direction (undefined at fH=0); fH acts on robot and pH=-fH dot vH')
 
 
 def _rounded_card(draw,box):draw.rounded_rectangle(box,radius=9,fill='white',outline='#dce5ef',width=1)
@@ -105,6 +112,7 @@ class PresentationLayout:
         self.raw=np.array([_vec(r,'raw_theta_J','theta_sw_J') for r in run.ticks]);self.shaped=np.array([_vec(r,'theta_qp_J','qp_theta_J') for r in run.ticks]);self.R=np.array([_vec(r,'reserves_J') for r in run.ticks])
         self.delta=np.array([base.applied_qp_delta(r) for r in run.ticks]);self.font=base._font(12);self.small=base._font(10);self.title=base._font(17,True)
         a=run.a;endtimes=a.get('t_end',run.t)
+        self.H_spill_before=np.r_[0.,np.cumsum(a.get('spill_H_J',np.zeros(len(run.t))))]
         specs=[('Normal contact force [N]',[(run.t,a['task_force'][:,2],INK,'Fn',False),(run.tt,self.fd,COLORS['reference'],'Fd',True)]),
             ('Actually executed QP deviation [Nm]',[(run.tt,self.delta,COLORS['force'],'max |delta tau|',True)]),
             ('Available controller bank bE [J]',[(endtimes,a['b_E'],COLORS['E'],'bE',False),(run.tt,self.R[:,0],COLORS['R'],'R',True),(run.tt,self.raw[:,0],COLORS['switch'],'switch',True),(run.tt,self.shaped[:,0],COLORS['QP'],'QP',True)]),
@@ -221,8 +229,9 @@ class PresentationLayout:
         d.text((657,519),f"clear {status['quiet_s']:.3f} / {self.cfg.get('no_contact_dwell_s',.3):g}s",font=self.small,fill=MUTED)
         paid=[p for p in self.payments if p['time_s']<=frame['t']+1e-9];total=sum(p['delta_J'] for p in paid)
         d.text((657,536),f'paid E -> H {total*1e3:.3f} mJ',font=self.small,fill='#21865e')
+        d.text((657,553),f"H upper spill {self.H_spill_before[frame['index']]*1e3:.3f} mJ",font=self.small,fill=MUTED)
         if paid and frame['t']-paid[-1]['time_s']<.2:
-            d.text((657,553),f"jump +{paid[-1]['delta_J']*1e3:.3f}mJ at {paid[-1]['time_s']:.3f}",font=self.small,fill='#21865e')
+            d.text((657,568),f"jump +{paid[-1]['delta_J']*1e3:.3f}mJ at {paid[-1]['time_s']:.3f}",font=self.small,fill='#21865e')
         hit=[h for h in self.hits if h['time_s']<=frame['t']+1e-9]
         if hit:
             h=hit[-1];scale=1e3 if h['channel']=='H' else 1.;unit='mJ' if scale==1e3 else 'J'
@@ -232,7 +241,7 @@ class PresentationLayout:
         else:d.text((657,584),'Guard reads RAW switch;',font=self.small,fill=MUTED);d.text((657,601),'QP reads shaped threshold.',font=self.small,fill=MUTED)
         d.text((657,642),'E priority; floors never move.',font=self.small,fill=MUTED)
         d.text((14,677),'Magenta marker/leader: known body point (always). Arrow: nonzero force ON robot, raw direction, 0.30 m/N, cap 0.18 m.',font=base._font(11),fill=MUTED)
-        d.text((14,696),'Glyph world offset (+100,-100,+100) mm for visibility. Recorded left poses; no integration/interpolation. No ghost.',font=base._font(11),fill=MUTED)
+        d.text((14,696),'Gold: nominal XY reference, height projected to current TCP. Glyph offset(+100,-100,+100)mm; recorded poses, no ghost.',font=base._font(11),fill=MUTED)
         return np.asarray(im)
 
 
@@ -252,6 +261,7 @@ def render(results,out,*,fps=20,start=None,end=None,playback_rate=1.):
     metadata['frozen_renderer_sources']=dict(directory=str(frozen.resolve()),sha256=frozen_hashes)
     metadata['energy_semantics']='available bE=Ec-Emin J and BH mJ, each floor0; logged R, actual raw R+eta and shaped QP separate; proportional cap bars'
     metadata['shadow']='none: actual material-point displacement from actual onset includes wiping/coast; no counterfactual ghost'
+    metadata['gold_reference_scope']='nominal XY reference circle projected at actual current TCP height; not a fixed desired normal position or table-contact target'
     run=base.RecordedDemo(results);metadata['actual_guard_hits']=guard_hits(run)
     metadata['input_sources']={name:dict(path=str((Path(results)/name).resolve()),sha256=sha(Path(results)/name)) for name in ('physical_log.npz','ticks.json','config.json','events.json','inputs.json','transfers.json')}
     Path(out).with_suffix('.json').write_text(json.dumps(metadata,indent=2,allow_nan=False)+'\n');return metadata
@@ -279,7 +289,7 @@ def plot_signals(results,out,*,start=None,end=None):
     keep=(signals['t']>=start)&(signals['t']<end)
     signals={k:(value[keep] if isinstance(value,np.ndarray) and len(value)==len(run.t) else value) for k,value in signals.items()}
     t=signals['t'];fig,axes=plt.subplots(4,1,figsize=(13,11),sharex=True,constrained_layout=True)
-    axes[0].plot(t,signals['task_tangent_velocity_m_s']*1e3,label='vT dot reference tangent',color=COLORS['actual']);axes[0].plot(t,signals['human_velocity_along_force_m_s']*1e3,label='vH dot instantaneous force direction',color=COLORS['force']);axes[0].set(ylabel='Raw velocity [mm/s]')
+    axes[0].plot(t,signals['TCP_tangent_velocity_m_s']*1e3,label='TRUE TCP dot reference tangent',color=COLORS['actual']);axes[0].plot(t,signals['task_tangent_velocity_m_s']*1e3,'--',label='Physical task contact-point vT dot tangent',color='#8998a7');axes[0].plot(t,signals['human_velocity_along_force_m_s']*1e3,label='vH dot instantaneous force direction',color=COLORS['force']);axes[0].set(ylabel='Raw velocity [mm/s]')
     axes[1].plot(t,signals['human_force_norm_N'],label='Actual |fH|',color=COLORS['force']);axes[1].set(ylabel='Force [N]')
     axes[2].plot(t,signals['human_force_dot_velocity_W']*1e3,label='fH dot vH (input positive)',color=COLORS['actual']);axes[2].plot(t,signals['p_H_W']*1e3,label='pH (output positive)',color=COLORS['force']);axes[2].set(ylabel='Power [mW]')
     axes[3].plot(t,(signals['human_force_dot_velocity_W']+signals['p_H_W'])*1e9,label='fH dot vH + pH');axes[3].set(ylabel='Closure [nW]',xlabel='Actual simulation time [s]')
@@ -290,10 +300,46 @@ def plot_signals(results,out,*,start=None,end=None):
     for ax in axes:ax.grid(alpha=.2);ax.legend(loc='best',fontsize=9);ax.set_xlim(start,end)
     fig.suptitle('Physical task tangent / known human material-point motion and work\nRaw aligned native samples; no filtering. Force direction undefined when fH=0. Distinct contact points.')
     out=Path(out);out.parent.mkdir(parents=True,exist_ok=True);fig.savefig(out,dpi=150);plt.close(fig)
-    csvpath=out.with_suffix('.csv');keys=('task_tangent_velocity_m_s','human_velocity_along_force_m_s','human_velocity_norm_m_s','human_force_norm_N','human_force_dot_velocity_W','p_H_W')
+    csvpath=out.with_suffix('.csv');keys=('TCP_tangent_velocity_m_s','task_tangent_velocity_m_s','human_velocity_along_force_m_s','human_velocity_norm_m_s','human_force_norm_N','human_force_dot_velocity_W','p_H_W')
     with csvpath.open('w') as stream:
         writer=csv.writer(stream);writer.writerow(['actual_time_s',*keys]);control=np.isin(t,run.tt);writer.writerows(zip(t[control],*[signals[k][control] for k in keys]))
     metadata=dict(plot=str(out.resolve()),csv=str(csvpath.resolve()),requested_interval_s=[start,end],plot_native_samples=len(t),CSV_raw_control_samples=int(control.sum()),power_sign_closure_max_W=signals['power_sign_closure_max_W'],scope=signals['scope'],physical_log_sha256=sha(run.root/'physical_log.npz'),reader_sha256=sha(__file__))
+    out.with_suffix('.json').write_text(json.dumps(metadata,indent=2)+'\n');return metadata
+
+
+def plot_timeline(results,out):
+    """Retain force/input/QP/power/payment series with all three reserve channels."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from .continuous_demo_diagnostics import COLORS as MODE_SHADES
+    run=base.RecordedDemo(results);a=run.a;tt=run.tt;cfg=run.config.get('config',{});modes=np.array([r['mode'] for r in run.ticks]);fd,_,_=force_references(run.root,run.ticks,cfg)
+    raw=np.array([_vec(r,'raw_theta_J','theta_sw_J') for r in run.ticks]);shaped=np.array([_vec(r,'theta_qp_J','qp_theta_J') for r in run.ticks]);reserve=np.array([_vec(r,'reserves_J') for r in run.ticks]);delta=np.array([base.applied_qp_delta(r) for r in run.ticks]);payments=read(run.root/'transfers.json',[])
+    fig,axes=plt.subplots(7,1,figsize=(15,17),sharex=True,constrained_layout=True)
+    axes[0].plot(run.t,a['task_force'][:,2],color=INK,label='Actual native Fn');axes[0].step(tt,fd,where='post',color=COLORS['reference'],label='Current active Fd');axes[0].axhline(15,color='#b45e5e',ls=':',label='Hard cap15N');axes[0].set(ylabel='Force [N]')
+    axes[1].plot(run.t,np.linalg.norm(a['human_force'],axis=1),color=COLORS['force'],label='Actual known |fH|');axes[1].set(ylabel='Human force [N]')
+    axes[2].step(tt,delta,where='post',color=COLORS['force'],label='Actually executed max |delta tau|');axes[2].axhline(.01,color='gray',ls=':',label='0.01Nm display threshold');axes[2].set(ylabel='QP [Nm]')
+    for index,column,bank,mult,title in [(3,0,'b_E',1.,'Available bE [J]'),(4,1,'B_H',1e3,'Human BH [mJ]')]:
+        axes[index].plot(a.get('t_end',run.t),a[bank]*mult,color=COLORS['E'] if column==0 else COLORS['H'],label='Actual settled bank')
+        axes[index].step(tt,reserve[:,column]*mult,where='post',color=COLORS['R'],label='Logged common backup R')
+        axes[index].step(tt,raw[:,column]*mult,where='post',color=COLORS['switch'],label='Actual raw switch = R+eta')
+        axes[index].step(tt,shaped[:,column]*mult,where='post',color=COLORS['QP'],label='Separately shaped QP')
+        axes[index].axhline(0,color='#b45e5e',ls=':',label='Hard floor0');cap=cfg.get('b_E_cap_J',8.) if column==0 else cfg.get('H_cap_J',.008)
+        axes[index].axhline(cap*mult,color='#9aa6b4',ls='--',label='Actual upper cap');axes[index].set(ylabel=title)
+    axes[5].plot(run.t,a['P_a'],color=COLORS['E'],label='Actually applied actuator Pa');axes[5].plot(run.t,a['p_H'],color=COLORS['force'],label='Outgoing human pH');axes[5].set(ylabel='Raw power [W]')
+    pay_t=np.r_[run.start,[p['time_s'] for p in payments],run.end];paid=np.r_[0.,np.cumsum([p['delta_J']*1e3 for p in payments])]
+    axes[6].step(pay_t,np.r_[paid,paid[-1]],where='post',color='#21865e',label='Actual paid E→H jumps');axes[6].plot(a.get('t_end',run.t),np.cumsum(a['spill_H_J'])*1e3,color=COLORS['H'],label='Actual H upper spill');axes[6].set(ylabel='Bookkeeping [mJ]',xlabel='Actual simulation time [s]')
+    starts=np.r_[0,np.flatnonzero(modes[1:]!=modes[:-1])+1];stops=np.r_[starts[1:],len(tt)]
+    for lo,hi in zip(starts,stops):
+        right=tt[hi] if hi<len(tt) else run.end
+        for ax in axes:ax.axvspan(tt[lo],right,color=MODE_SHADES.get(modes[lo],'#ddd'),alpha=.12,zorder=-10)
+        axes[0].text((tt[lo]+right)/2,1.01,str(modes[lo]),ha='center',fontsize=8,transform=axes[0].get_xaxis_transform())
+    for episode in read(run.root/'inputs.json',[]):
+        axes[1].axvspan(episode['time_s'],episode['end_s'],color=COLORS['force'],alpha=.12);axes[1].text(episode['time_s'],1.02,episode['name'],fontsize=9,transform=axes[1].get_xaxis_transform())
+    for ax in axes:ax.grid(alpha=.2);ax.legend(fontsize=8,loc='upper right',ncol=3)
+    fig.suptitle('Actual uninterrupted 200mm / 10N mission: physical channels, budgets and supervisor\nRaw curves; thresholds are steps at recorded packet/tick times. Reference-free modes have no desired-force target.')
+    out=Path(out);out.parent.mkdir(parents=True,exist_ok=True);fig.savefig(out,dpi=145);plt.close(fig)
+    metadata=dict(plot=str(out.resolve()),bytes=out.stat().st_size,sha256=sha(out),actual_interval_s=[run.start,run.end],source_physical_sha256=sha(run.root/'physical_log.npz'),reader_sha256=sha(__file__),scope='saved actual native and control records; no smoothing, dynamic replay or new experiment')
     out.with_suffix('.json').write_text(json.dumps(metadata,indent=2)+'\n');return metadata
 
 
@@ -374,8 +420,8 @@ def pose_deviation_plot(actual,shadow,out,*,proof=None,csv_path=None,start=None,
     axes[1,0].set(ylabel='Actual - shadow [mm]',title='Paired material-point displacement')
     for col in range(7):axes[1,1].plot(common,np.rad2deg(dq[:,col]),label=f'q{col+1}')
     axes[1,1].set(ylabel='Actual - shadow [deg]',title='Actual joint response')
-    axes[2,0].plot(common,sa['task_tangent_velocity_m_s'][ia]*1e3,color=COLORS['actual'],label='Actual vT dot task tangent')
-    axes[2,0].plot(common,sb['task_tangent_velocity_m_s'][ib]*1e3,'--',color='#73808e',label='No-human vT dot task tangent')
+    axes[2,0].plot(common,sa['TCP_tangent_velocity_m_s'][ia]*1e3,color=COLORS['actual'],label='Actual TRUE TCP tangent progress')
+    axes[2,0].plot(common,sb['TCP_tangent_velocity_m_s'][ib]*1e3,'--',color='#73808e',label='No-human TRUE TCP tangent progress')
     axes[2,0].plot(common,sa['human_velocity_along_force_m_s'][ia]*1e3,color=COLORS['force'],label='Actual vH dot force direction')
     axes[2,0].set(xlabel='Actual common time [s]',ylabel='Raw projection [mm/s]',title='Task and human points use different velocity maps')
     axes[2,1].plot(common,sa['human_force_dot_velocity_W'][ia]*1e3,color=COLORS['actual'],label='fH dot vH: robot input positive')
@@ -391,11 +437,11 @@ def pose_deviation_plot(actual,shadow,out,*,proof=None,csv_path=None,start=None,
     tick_indices=np.searchsorted(a.tt,common+1e-9,side='right')-1
     actual_modes=np.array([a.ticks[j]['mode'] for j in tick_indices]);actual_QP=np.array([base.applied_qp_delta(a.ticks[j]) for j in tick_indices]);actual_raw_H=np.array([_vec(a.ticks[j],'raw_theta_J','theta_sw_J')[1] for j in tick_indices])
     columns=[common,actual_modes,actual_QP,a.a['B_H_start'][ia],a.a['B_H_start'][ia]-actual_raw_H,*dp.T,np.linalg.norm(dp,axis=1),cross,*dq.T,*pa.T,*pb.T,*xa[:,:2].T,*xb[:,:2].T,
-        sa['task_tangent_velocity_m_s'][ia],sb['task_tangent_velocity_m_s'][ib],sa['human_velocity_along_force_m_s'][ia],
+        sa['TCP_tangent_velocity_m_s'][ia],sb['TCP_tangent_velocity_m_s'][ib],sa['task_tangent_velocity_m_s'][ia],sb['task_tangent_velocity_m_s'][ib],sa['human_velocity_along_force_m_s'][ia],
         sa['human_force_dot_velocity_W'][ia],sa['p_H_W'][ia],*a.a['human_force'][ia].T]
     header=['actual_time_s','actual_mode','actual_executed_QP_delta_Nm','actual_B_H_start_J','actual_H_raw_margin_J','delta_point_x_m','delta_point_y_m','delta_point_z_m','delta_point_norm_m','delta_point_declared_cross_m',*[f'delta_q{k+1}_rad' for k in range(7)],
         'actual_point_x_m','actual_point_y_m','actual_point_z_m','shadow_point_x_m','shadow_point_y_m','shadow_point_z_m',
-        'actual_TCP_x_m','actual_TCP_y_m','shadow_TCP_x_m','shadow_TCP_y_m','actual_vT_tangent_m_s','shadow_vT_tangent_m_s',
+        'actual_TCP_x_m','actual_TCP_y_m','shadow_TCP_x_m','shadow_TCP_y_m','actual_TRUE_TCP_tangent_m_s','shadow_TRUE_TCP_tangent_m_s','actual_contact_vT_tangent_m_s','shadow_contact_vT_tangent_m_s',
         'actual_vH_along_force_m_s','actual_fH_dot_vH_W','actual_pH_W','actual_fH_x_N','actual_fH_y_N','actual_fH_z_N']
     with csv_path.open('w') as stream:
         writer=csv.writer(stream);writer.writerow(header);writer.writerows(zip(*[x[ci] for x in columns]))
@@ -409,7 +455,9 @@ def pose_deviation_plot(actual,shadow,out,*,proof=None,csv_path=None,start=None,
         material_point_cross_abs_peak_control_m=None if cross_axis is None else float(abs(cross[ci]).max()),
         selected_actual_modes=sorted(set(actual_modes.tolist())),actual_source_complete=a.completed,
         selected_control_QP_min_Nm=float(actual_QP[ci].min()),selected_control_QP_max_Nm=float(actual_QP[ci].max()),
-        selected_control_task_progress_min_m_s=float(sa['task_tangent_velocity_m_s'][ia][ci].min()),
+        selected_control_task_progress_min_m_s=float(sa['TCP_tangent_velocity_m_s'][ia][ci].min()),
+        selected_control_contact_port_tangent_min_m_s=float(sa['task_tangent_velocity_m_s'][ia][ci].min()),
+        actual_TCP_velocity_source=sa['TCP_velocity_source'],shadow_TCP_velocity_source=sb['TCP_velocity_source'],
         human_power_sign_closure_max_W=sa['power_sign_closure_max_W'],plot=str(out.resolve()),csv=str(csv_path.resolve()),reader_sha256=sha(__file__),
         scope='paired actual-minus-matched-no-human closed-loop trajectory response at exact common samples; excludes nonoverlap and does not claim universal causality/passivity/hardware or realtime guarantee')
     metadata['outputs']={path.name:dict(bytes=path.stat().st_size,sha256=sha(path)) for path in (out,csv_path)}
@@ -417,15 +465,16 @@ def pose_deviation_plot(actual,shadow,out,*,proof=None,csv_path=None,start=None,
 
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--results',type=Path,required=True);p.add_argument('--out',type=Path);p.add_argument('--plot',type=Path);p.add_argument('--fps',type=int,default=20);p.add_argument('--start',type=float);p.add_argument('--end',type=float);p.add_argument('--playback-rate',type=float,default=1.);p.add_argument('--stills-dir',type=Path);p.add_argument('--times',help='comma-separated actual simulation timestamps for existing-pose PNGs');p.add_argument('--shadow',type=Path);p.add_argument('--shadow-proof',type=Path);p.add_argument('--pose-plot',type=Path);p.add_argument('--csv',type=Path)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--results',type=Path,required=True);p.add_argument('--out',type=Path);p.add_argument('--plot',type=Path);p.add_argument('--timeline',type=Path);p.add_argument('--fps',type=int,default=20);p.add_argument('--start',type=float);p.add_argument('--end',type=float);p.add_argument('--playback-rate',type=float,default=1.);p.add_argument('--stills-dir',type=Path);p.add_argument('--times',help='comma-separated actual simulation timestamps for existing-pose PNGs');p.add_argument('--shadow',type=Path);p.add_argument('--shadow-proof',type=Path);p.add_argument('--pose-plot',type=Path);p.add_argument('--csv',type=Path)
     a=p.parse_args(argv)
     if a.out:print(json.dumps(render(a.results,a.out,fps=a.fps,start=a.start,end=a.end,playback_rate=a.playback_rate)))
     if a.plot:print(json.dumps(plot_signals(a.results,a.plot,start=a.start,end=a.end)))
+    if a.timeline:print(json.dumps(plot_timeline(a.results,a.timeline)))
     if a.stills_dir:print(json.dumps(dict(stills=render_stills(a.results,a.stills_dir,[float(t) for t in a.times.split(',')]))))
     if a.pose_plot:
         if not a.shadow:p.error('--pose-plot requires --shadow and exact augmented-state proof')
         print(json.dumps(pose_deviation_plot(a.results,a.shadow,a.pose_plot,proof=a.shadow_proof,csv_path=a.csv,start=a.start,end=a.end)))
-    if not a.out and not a.plot and not a.stills_dir and not a.pose_plot:p.error('select --out, --plot, --pose-plot or --stills-dir')
+    if not a.out and not a.plot and not a.timeline and not a.stills_dir and not a.pose_plot:p.error('select --out, --plot, --timeline, --pose-plot or --stills-dir')
 
 
 if __name__=='__main__':main()
