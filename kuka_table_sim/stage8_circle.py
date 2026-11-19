@@ -81,11 +81,15 @@ def enlarged_circle(scale=1.25):
     return replace(old, radius_m=old.radius_m*scale, period_s=old.period_s*scale)
 
 
-def make_enlarged_sim(scale=1.25, *, center_xy_shift_m=(0.,0.), entry_shift_s=2.):
+def make_enlarged_sim(scale=1.25, *, center_xy_shift_m=(0.,0.), entry_shift_s=2.,
+                      force_amplitude_N=None):
     timing = TimingConfig()
     model = load_model(timing)
+    circle = enlarged_circle(scale)
+    if force_amplitude_N is not None:
+        circle = replace(circle, force_amplitude_N=float(force_amplitude_N))
     ctl = CenteredCircularForceController(model, ArmIndex.from_model(model),
-        timing.control_period, circle=enlarged_circle(scale),
+        timing.control_period, circle=circle,
         center_xy_shift_m=center_xy_shift_m, entry_shift_s=entry_shift_s)
     sim = Simulation(model, timing, ctl)
     sim.oracle = _WarmupSlew(sim)
@@ -107,7 +111,7 @@ def _elapsed_for_phase(phase, circle):
 
 
 def prepare_enlarged_entry(scale=1.25, *, center_xy_shift_m=(0.,0.),
-                           target_phase_rad=None, entry_shift_s=2.):
+                           target_phase_rad=None, entry_shift_s=2., force_amplitude_N=None):
     """Same API as Stage3 prepare_entry, same phase to nearest fast tick.
 
     Reproduces the legacy 12s warmup solely to measure its entry phase; it does
@@ -120,7 +124,8 @@ def prepare_enlarged_entry(scale=1.25, *, center_xy_shift_m=(0.,0.),
     target_phase = phase if target_phase_rad is None else float(target_phase_rad)
     _elapsed_for_phase(target_phase, enlarged_circle(scale))
     old_omega = 2*np.pi/legacy.controller.circle.period_s
-    sim = make_enlarged_sim(scale, center_xy_shift_m=center_xy_shift_m, entry_shift_s=entry_shift_s)
+    sim = make_enlarged_sim(scale, center_xy_shift_m=center_xy_shift_m, entry_shift_s=entry_shift_s,
+                            force_amplitude_N=force_amplitude_N)
     obs = GeometryObserver(sim, LedgerConfig(20., 1., .05, 20., .1))
     sim.power_observer = obs
     while sim.controller.circle_start is None:
