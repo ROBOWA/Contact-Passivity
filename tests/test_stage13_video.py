@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from kuka_table_sim.stage13_evidence import active_samples
-from kuka_table_sim.stage13_video import active_schedule,exact_frame,force_arrow_points
+from kuka_table_sim.stage13_video import active_schedule,exact_frame,force_arrow_points,selected_preview_frames,compile_video,held_window_curve
 
 
 def test_schedule_never_encodes_inactive_gap_zero_endpoint_or_unexecuted_step():
@@ -65,3 +65,28 @@ def test_arrow_attaches_to_true_point_without_sign_flip(force):
     assert delta@F>0 and np.linalg.norm(delta)<=.15+1e-15
     if F@normal<0:np.testing.assert_array_equal(b,point)
     else:np.testing.assert_array_equal(a,point)
+
+
+def test_encoded_case_previews_cover_first_middle_last_without_extra_endpoint():
+    shots=[dict(compiled_frame_start=0,compiled_frame_stop=10),
+           dict(compiled_frame_start=10,compiled_frame_stop=15)]
+    assert selected_preview_frames(shots,15)==[0,4,9,10,12,14]
+    with pytest.raises(ValueError):selected_preview_frames([dict(compiled_frame_start=1,compiled_frame_stop=1)],2)
+
+
+def test_empty_or_unexecuted_case_never_creates_dummy_video(tmp_path):
+    import json
+    plan=tmp_path/'plan.json';plan.write_text(json.dumps(dict(cases=[dict(case_id='EMPTY',run_path=str(tmp_path/'missing'))])))
+    target=tmp_path/'final.mp4'
+    with pytest.raises(ValueError,match='no genuinely executed active'):compile_video(plan,target,work_dir=tmp_path/'owned_temp')
+    assert not target.exists()
+
+
+def test_threshold_window_uses_known_past_packet_not_future_or_interpolation():
+    t,y=held_window_curve([1.,1.01,1.02],[2.,4.,6.],1.005,1.015)
+    np.testing.assert_array_equal(t,[1.005,1.01,1.015])
+    np.testing.assert_array_equal(y,[2.,4.,4.])
+    # The raw threshold remains visible even when no packet arrives inside a
+    # very short active bout; it is the already recorded held packet.
+    t,y=held_window_curve([1.,1.01],[2.,4.],1.005,1.006)
+    np.testing.assert_array_equal(t,[1.005,1.006]);np.testing.assert_array_equal(y,[2.,2.])

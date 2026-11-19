@@ -1,0 +1,536 @@
+{
+  "schema": "stage13-actual-surface-catalog-v1",
+  "time_s": 60.879000000199675,
+  "sites": {
+    "S3": {
+      "body": "link3",
+      "local_m": [
+        0.02757566695712539,
+        0.007621999968943457,
+        0.13925799721274645
+      ],
+      "world_m": [
+        0.20686535817394974,
+        0.0021234686967395626,
+        0.6360258817713166
+      ],
+      "velocity_world_m_s": [
+        0.010436473895572233,
+        -0.0020668541763986235,
+        -0.007805630386940804
+      ],
+      "JH": [
+        [
+          -0.0021234686967395618,
+          0.27601301721508864,
+          -0.0003831000728706409,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.20686535817394974,
+          0.0026649081515104185,
+          0.028607010189549448,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.2068762180903762,
+          6.703734819100624e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "JH_N": [
+        [
+          -0.01848286651228364
+        ],
+        [
+          -0.08167137657459325
+        ],
+        [
+          0.014480132758101283
+        ]
+      ],
+      "JH_N_norm_m_per_rad": 0.08497943486980926,
+      "JH_N_max_singular_m_per_rad": 0.08497943486980926,
+      "null_velocity_direction_world": [
+        -0.2174981104616649,
+        -0.9610722488295664,
+        0.17039572904062295
+      ],
+      "normal_local": [
+        0.3277426672683732,
+        -0.9399863815267475,
+        0.09492284549076846
+      ],
+      "outward_normal_world": [
+        0.11919280485415563,
+        -0.9919263160784266,
+        0.04330425778233761
+      ],
+      "mesh_name": "link_3",
+      "mesh_id": 4,
+      "geom_id": 24,
+      "face_index": 1850,
+      "triangle_local_m": [
+        [
+          0.02822699942518258,
+          0.007992999301783803,
+          0.14068299537168846
+        ],
+        [
+          0.02651100114362245,
+          0.00712900030646274,
+          0.1380520013877121
+        ],
+        [
+          0.02798900030257115,
+          0.007744000298583824,
+          0.13903899487883883
+        ]
+      ],
+      "barycentric": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "vertical_table_clearance_m": 0.48602588177131656,
+      "point_to_table_box_signed_distance_m": 0.5066642709351603,
+      "visual_surface_ray_check": {
+        "offset_m": 0.01,
+        "first_geom_id": 24,
+        "distance_m": 0.010000000000000052,
+        "expected_geom_id": 24,
+        "passed": true
+      },
+      "native_collision_normal_probe": {
+        "offset_m": 0.01,
+        "outward_signed_union_distance_m": 0.0009373732836648538,
+        "inward_signed_union_distance_m": -0.018556219244878026,
+        "outward_increases_signed_distance": true
+      },
+      "generalized_wrench_map": [
+        [
+          -0.0021234686967395618,
+          0.20686535817394974,
+          0.0
+        ],
+        [
+          0.27601301721508864,
+          0.0026649081515104185,
+          -0.2068762180903762
+        ],
+        [
+          -0.0003831000728706409,
+          0.028607010189549448,
+          6.703734819100624e-05
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "JH_rank": 2,
+      "JH_singular_values": [
+        0.34494650451621717,
+        0.20884507143921896,
+        1.2059791707561214e-17
+      ],
+      "signed_union_distance_m": -0.008863577915038418,
+      "nearest_collision_geom_id": 29,
+      "scope": "native union-of-spheres envelope; negative is inside its conservative collision approximation",
+      "site_id": "S3"
+    },
+    "S4": {
+      "body": "link4",
+      "local_m": [
+        0.0035663333701911916,
+        0.036660331846798816,
+        0.11215833317286493
+      ],
+      "world_m": [
+        0.22328265139590237,
+        -0.11540299443994996,
+        0.7050266121762242
+      ],
+      "velocity_world_m_s": [
+        0.0142949293165989,
+        -0.0025794994874064714,
+        -0.007267381730412664
+      ],
+      "JH": [
+        [
+          0.11540299443994996,
+          0.34501053174846147,
+          0.09953730299110623,
+          0.026809732107422823,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.22328265139590237,
+          0.0033310797718534386,
+          0.005857047086640962,
+          -0.0022754324328584097,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          -0.2221580799940347,
+          -0.06245614509663111,
+          0.025154708036398826,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "JH_N": [
+        [
+          -0.015390258074099597
+        ],
+        [
+          -0.10439340519015987
+        ],
+        [
+          -0.02495730365829643
+        ]
+      ],
+      "JH_N_norm_m_per_rad": 0.10843297513522675,
+      "JH_N_max_singular_m_per_rad": 0.10843297513522675,
+      "null_velocity_direction_world": [
+        -0.14193337455609245,
+        -0.9627459272418826,
+        -0.23016341317917527
+      ],
+      "normal_local": [
+        0.040201133628837815,
+        0.16956727681715078,
+        0.9846983332410856
+      ],
+      "outward_normal_world": [
+        -0.1141333423930385,
+        -0.9934615731273598,
+        -0.0027717996867528405
+      ],
+      "mesh_name": "link_4_orange",
+      "mesh_id": 7,
+      "geom_id": 36,
+      "face_index": 3237,
+      "triangle_local_m": [
+        [
+          1.165091779921936e-13,
+          0.03915699964077221,
+          0.11187399988508098
+        ],
+        [
+          0.005350000270537988,
+          0.03152399868531396,
+          0.1129700016490141
+        ],
+        [
+          0.005348999839919128,
+          0.03929999721431027,
+          0.11163099798449967
+        ]
+      ],
+      "barycentric": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "vertical_table_clearance_m": 0.5550266121762242,
+      "point_to_table_box_signed_distance_m": 0.5693082000648412,
+      "visual_surface_ray_check": {
+        "offset_m": 0.01,
+        "first_geom_id": 36,
+        "distance_m": 0.009999999999999974,
+        "expected_geom_id": 36,
+        "passed": true
+      },
+      "native_collision_normal_probe": {
+        "offset_m": 0.01,
+        "outward_signed_union_distance_m": 0.003219572114736044,
+        "inward_signed_union_distance_m": -0.016321679191953195,
+        "outward_increases_signed_distance": true
+      },
+      "generalized_wrench_map": [
+        [
+          0.11540299443994996,
+          0.22328265139590237,
+          -0.0
+        ],
+        [
+          0.34501053174846147,
+          0.0033310797718534386,
+          -0.2221580799940347
+        ],
+        [
+          0.09953730299110623,
+          0.005857047086640962,
+          -0.06245614509663111
+        ],
+        [
+          0.026809732107422823,
+          -0.0022754324328584097,
+          0.025154708036398826
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "JH_rank": 3,
+      "JH_singular_values": [
+        0.4426525826549114,
+        0.22272687395402269,
+        0.0349492239772218
+      ],
+      "signed_union_distance_m": -0.006582795657484777,
+      "nearest_collision_geom_id": 38,
+      "scope": "native union-of-spheres envelope; negative is inside its conservative collision approximation",
+      "site_id": "S4"
+    },
+    "S5": {
+      "body": "link5",
+      "local_m": [
+        0.03764899977985581,
+        0.089051664462812,
+        0.19973033312294705
+      ],
+      "world_m": [
+        0.4930959103308799,
+        -0.18660038169939436,
+        0.4956493479016743
+      ],
+      "velocity_world_m_s": [
+        0.01998521521041849,
+        -0.0033443866978024044,
+        0.00033761959941913883
+      ],
+      "JH": [
+        [
+          0.18660038169939436,
+          0.1356430257819798,
+          0.1587805507931921,
+          0.23922022722265956,
+          -0.06686037646147812,
+          0.0,
+          0.0
+        ],
+        [
+          0.4930959103308799,
+          0.0013096346279214508,
+          0.34567543626523056,
+          -0.009243565260411243,
+          -0.01645880475997835,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          -0.4912713845469278,
+          -0.10166559661611638,
+          0.30124619758147086,
+          -0.06787078851260765,
+          0.0,
+          0.0
+        ]
+      ],
+      "JH_N": [
+        [
+          0.03371722711280325
+        ],
+        [
+          -0.0070448318119865905
+        ],
+        [
+          -0.0005754095751227886
+        ]
+      ],
+      "JH_N_norm_m_per_rad": 0.03445014013926033,
+      "JH_N_max_singular_m_per_rad": 0.03445014013926033,
+      "null_velocity_direction_world": [
+        0.9787253978214783,
+        -0.2044935603602409,
+        -0.0167026773417109
+      ],
+      "normal_local": [
+        0.5008915296229833,
+        0.8655098625892558,
+        -0.0005944011066664231
+      ],
+      "outward_normal_world": [
+        0.019741814586252765,
+        -0.9240610553414168,
+        0.3817347596933598
+      ],
+      "mesh_name": "link_5",
+      "mesh_id": 9,
+      "geom_id": 44,
+      "face_index": 1251,
+      "triangle_local_m": [
+        [
+          0.03692599974793606,
+          0.08947599903033857,
+          0.20834599898999093
+        ],
+        [
+          0.04058499925839819,
+          0.08734899817266976,
+          0.19458700986411678
+        ],
+        [
+          0.035436000333233166,
+          0.09032999618542768,
+          0.19625799051473347
+        ]
+      ],
+      "barycentric": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "vertical_table_clearance_m": 0.34564934790167434,
+      "point_to_table_box_signed_distance_m": 0.3456493479016743,
+      "visual_surface_ray_check": {
+        "offset_m": 0.01,
+        "first_geom_id": 44,
+        "distance_m": 0.009999999999999816,
+        "expected_geom_id": 44,
+        "passed": true
+      },
+      "native_collision_normal_probe": {
+        "offset_m": 0.01,
+        "outward_signed_union_distance_m": 0.012031620790265214,
+        "inward_signed_union_distance_m": -0.005576558432123312,
+        "outward_increases_signed_distance": true
+      },
+      "generalized_wrench_map": [
+        [
+          0.18660038169939436,
+          0.4930959103308799,
+          -0.0
+        ],
+        [
+          0.1356430257819798,
+          0.0013096346279214508,
+          -0.4912713845469278
+        ],
+        [
+          0.1587805507931921,
+          0.34567543626523056,
+          -0.10166559661611638
+        ],
+        [
+          0.23922022722265956,
+          -0.009243565260411243,
+          0.30124619758147086
+        ],
+        [
+          -0.06686037646147812,
+          -0.01645880475997835,
+          -0.06787078851260765
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "JH_rank": 3,
+      "JH_singular_values": [
+        0.6695260770383008,
+        0.5782877612214912,
+        0.25976342672227715
+      ],
+      "signed_union_distance_m": 0.0029322571689160137,
+      "nearest_collision_geom_id": 55,
+      "scope": "native union-of-spheres envelope; negative is inside its conservative collision approximation",
+      "site_id": "S5"
+    }
+  },
+  "pairwise_distinctness": [
+    {
+      "a": "S3",
+      "b": "S4",
+      "world_distance_m": 0.13727016373038226,
+      "JH_frobenius_difference": 0.18666581886171074
+    },
+    {
+      "a": "S3",
+      "b": "S5",
+      "world_distance_m": 0.3704729301280436,
+      "JH_frobenius_difference": 0.7153701589683812
+    },
+    {
+      "a": "S4",
+      "b": "S5",
+      "world_distance_m": 0.34886544891229804,
+      "JH_frobenius_difference": 0.6673782160755075
+    }
+  ],
+  "task_Jacobian": {
+    "rank": 6,
+    "nullity": 1,
+    "singular_values": [
+      1.883418141253657,
+      1.8476112385790582,
+      1.0803010690999835,
+      0.38232525416902735,
+      0.29441418308156503,
+      0.23438395964937425
+    ],
+    "null_residual_max": 1.1102230246251565e-16,
+    "scope": "full 6D position+orientation TCP Jacobian, Euclidean joint-velocity basis; no contact-constraint or finite-motion guarantee"
+  },
+  "selection_rule": "link3/link5 exposed visual-mesh midspan, common-facing outwardworld(+.1,-1,0); link4 exact Stage12 baseline; selection uses geometry only, not simulated outcomes",
+  "physical_scope": "fixed body-local centroids of actual compiled visual mesh triangles; actual known wrench uses the corresponding body/material-point Jacobian; native collision-sphere union is a separate approximation (selected S5 visual patch lies2.932mm outside it, S3/S4 inside); no native human collision contact is claimed",
+  "force_scope": "same world-direction grid can be outward during later motion; virtual bilateral Kelvin-Voigt actual inward/outward fractions must be measured, not assumed from initial face",
+  "model_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/continuous_gravity_link4/native_model.mjb",
+  "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+  "anchor_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/anchor_prethird/anchor.npz",
+  "anchor_sha256": "e0cc5a3a704d2b9c6ff2a270c00e6b0742a6ebe0d16afb27885944e0a4c712e4"
+}

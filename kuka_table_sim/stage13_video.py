@@ -23,6 +23,40 @@ from . import stage10_visuals as visual
 from .stage11_visuals import validate_gravity_channels
 
 
+SELECTED_SWIFT = r'''
+import Foundation
+import AVFoundation
+import ImageIO
+import CoreImage
+let a=CommandLine.arguments
+let asset=AVURLAsset(url:URL(fileURLWithPath:a[1]))
+let folder=URL(fileURLWithPath:a[2],isDirectory:true)
+try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+let indices=Set(a[3].split(separator:",").map{Int($0)!});let fps=Double(a[4])!
+let track=asset.tracks(withMediaType:.video).first!
+let reader=try AVAssetReader(asset:asset)
+let output=AVAssetReaderTrackOutput(track:track,outputSettings:[kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_32ARGB])
+reader.add(output);reader.startReading();let context=CIContext();var frame=0
+var rows:[[String:Any]]=[]
+while let sample=output.copyNextSampleBuffer() {
+  if indices.contains(frame) {
+    let requested=Double(frame)/fps;let seconds=CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sample))
+    guard abs(seconds-requested)<0.00001 else {fatalError("unexpected sequential frame PTS \(frame):\(seconds) vs \(requested)")}
+    let pixel=CMSampleBufferGetImageBuffer(sample)!
+    let image=CIImage(cvPixelBuffer:pixel);let cg=context.createCGImage(image,from:image.extent)!
+    let url=folder.appendingPathComponent(String(format:"decoded_%06d.png",frame))
+    let target=CGImageDestinationCreateWithURL(url as CFURL,"public.png" as CFString,1,nil)!
+    CGImageDestinationAddImage(target,cg,nil);CGImageDestinationFinalize(target)
+    rows.append(["encoded_frame":frame,"requested_video_time_s":requested,"actual_video_time_s":seconds,"path":url.path])
+  }
+  frame += 1
+}
+guard reader.status == .completed && rows.count == indices.count else {fatalError("incomplete index decode")}
+let data=try JSONSerialization.data(withJSONObject:rows,options:[.sortedKeys])
+print(String(data:data,encoding:.utf8)!)
+'''
+
+
 def sha(path):
     h=hashlib.sha256()
     with Path(path).open('rb') as stream:
@@ -87,6 +121,32 @@ def force_arrow_points(point,force,outward_normal):
     return (point-delta,point) if force@normal<0 else (point,point+delta)
 
 
+def selected_preview_frames(shots,total):
+    ids={0,total-1}
+    for shot in shots:
+        lo,hi=shot['compiled_frame_start'],shot['compiled_frame_stop']
+        if not 0<=lo<hi<=total:raise ValueError('valid nonempty encoded shot required')
+        ids.update([lo,(lo+hi-1)//2,hi-1])
+        for guard in shot.get('guard_bracketing_encoded_frames',[]):
+            ids.add(guard['before_frame'])
+            if guard['at_or_after_frame'] is not None:ids.add(guard['at_or_after_frame'])
+    return sorted(ids)
+
+
+def held_window_curve(times,values,start,end):
+    """Clip a recorded sample/hold channel, carrying only its known past value."""
+    times,values=np.asarray(times,float),np.asarray(values,float)
+    if times.shape!=values.shape or times.ndim!=1 or np.any(np.diff(times)<=0):
+        raise ValueError('aligned increasing held-channel samples required')
+    first=int(np.searchsorted(times,start,side='right')-1)
+    inside=np.flatnonzero((times>=start)&(times<=end))
+    tx=times[inside].tolist();y=values[inside].tolist()
+    if first>=0 and (not tx or tx[0]>start):tx.insert(0,float(start));y.insert(0,float(values[first]))
+    last=int(np.searchsorted(times,end,side='right')-1)
+    if last>=0 and (not tx or tx[-1]<end):tx.append(float(end));y.append(float(values[last]))
+    return np.asarray(tx),np.asarray(y)
+
+
 class ActiveLayout(visual.PresentationLayout):
     """Truthful account plots, fixed cross-case scales, same active window."""
     def __init__(self,run,start,end,case,scales,force_tolerance_N=.001):
@@ -98,7 +158,8 @@ class ActiveLayout(visual.PresentationLayout):
         # native step, at the same timestamp as applied force/pose.
         E=a.get('E_c_start',a['E_c'])-run.Emin;H=a.get('B_H_start',a['B_H'])*1e3
         specs=[('Actual normal force [N]',[(run.t,a['task_force'][:,2],visual.INK,'Fn',False),
-                  (run.tt,self.fd,visual.COLORS['reference'],'active Fd',True)]),
+                  (run.tt,self.fd,visual.COLORS['reference'],'active Fd',True),
+                  (np.array([start,end]),np.array([15.,15.]),'#a64b4b','15N cap',False)]),
             ('Actually applied QP deviation [Nm]',[(run.tt,self.delta,visual.COLORS['force'],'max |delta tau|',True)]),
             ('Gravity-settled available E [J]',[(run.t,E,visual.COLORS['E'],'E',False),
                  (run.tt,self.raw[:,0],visual.COLORS['switch'],'RAW switch',True),
@@ -124,6 +185,7 @@ class ActiveLayout(visual.PresentationLayout):
         layer=Image.new('RGBA',(w,h),(0,0,0,0));ld=ImageDraw.Draw(layer);legend=left
         for times,ys,color,label,step in curves:
             times,ys=np.asarray(times),np.asarray(ys)
+            if step:times,ys=held_window_curve(times,ys,self.start,self.end)
             valid=np.isfinite(times)&np.isfinite(ys)&(times>=self.start-1e-9)&(times<=self.end+1e-9)
             ids=np.flatnonzero(valid)
             for group in np.split(ids,np.flatnonzero(np.diff(ids)>1)+1):
@@ -212,6 +274,8 @@ def prepare_case(case,*,force_tolerance_N=1e-6,fps=20,playback_rate=.25):
     from .stage13_evidence import active_samples
     root=Path(case['run_path'])
     if not (root/'physical_log.npz').exists():return None,dict(case_id=case['case_id'],status='no_executed_native_log',frames=0)
+    with np.load(root/'physical_log.npz',allow_pickle=False) as saved:
+        if 't' in saved and not len(saved['t']):return None,dict(case_id=case['case_id'],status='no_executed_native_samples',frames=0)
     run=base.RecordedDemo(root);validate_gravity_channels(run.a,run.config)
     inputs=base.read_json(root/'inputs.json',[])
     mask=active_samples(run.t,run.a['t_end'],run.a['human_force'],inputs,tolerance_N=force_tolerance_N)
@@ -240,6 +304,7 @@ def compile_video(plan_path,out,*,fps=20,playback_rate=.25,force_tolerance_N=1e-
         item,empty=prepare_case(case,force_tolerance_N=force_tolerance_N,fps=fps,playback_rate=playback_rate)
         if empty is not None:omitted.append(empty);continue
         run,mask,bouts=item;raw=np.array([_vec(row,'raw_theta_J') for row in run.ticks]);dd=np.array([base.applied_qp_delta(row) for row in run.ticks])
+        scales[0]=max(scales[0],float(run.a['task_force'][mask,2].max())*1.05)
         scales[1]=max(scales[1],float(np.nanmax(dd,initial=0.))*1.08)
         scales[2]=max(scales[2],float(run.a['b_E'][mask].max())*1.08,float(np.nanmax(raw[:,0],initial=0.))*1.08)
         scales[3]=max(scales[3],float(np.nanmax(raw[:,1],initial=0.))*1080.)
@@ -277,6 +342,16 @@ def compile_video(plan_path,out,*,fps=20,playback_rate=.25,force_tolerance_N=1e-
                             count+=1
                         shot={k:v for k,v in bout.items() if k!='sampled_indices'}
                         shot.update(case_id=case['case_id'],site_id=case.get('site_id'),site=case['site'],direction_id=case.get('direction_id'),direction_world=case.get('direction_world'),phase_id=case.get('phase_id','main'),shot=len(shots),case_bout=bout_no,compiled_frame_start=shot_start,compiled_frame_stop=count,compiled_start_s=shot_start/fps,compiled_end_s=count/fps,source_run=str(run.root.resolve()),source_summary=_result(run.summary),sources=_sources(run),material_point_mapping_error_max_m=scene.point_mapping_error_max_m)
+                        shot['actual_guard_events']=visual.guard_hits(run)
+                        shot['guard_bracketing_encoded_frames']=[]
+                        sampled_t=run.t[bout['sampled_indices']]
+                        for hit in shot['actual_guard_events']:
+                            at=hit['time_s']
+                            if bout['source_start_s']<=at<bout['source_end_s']:
+                                position=int(np.searchsorted(sampled_t,at,side='left'))
+                                shot['guard_bracketing_encoded_frames'].append(dict(actual_guard_time_s=at,channel=hit['channel'],
+                                    before_frame=shot_start+max(0,position-1),at_or_after_frame=None if position==len(sampled_t) else shot_start+position,
+                                    note='uniform native-stride video; dated actual guard annotation on first sampled frame at/after event'))
                         shots.append(shot)
                         print(json.dumps(dict(case=case['case_id'],frames=count-shot_start,total_frames=count,active_source=[bout['source_start_s'],bout['source_end_s']])),flush=True)
                 finally:scene.close()
@@ -305,16 +380,89 @@ def compile_video(plan_path,out,*,fps=20,playback_rate=.25,force_tolerance_N=1e-
         qa=json.loads(checked.stdout.strip().splitlines()[-1])
     if not qa['decode_ok'] or qa['decoded_frames']!=count:raise RuntimeError(f'compiled decode QA failed: {qa}')
     partial.rename(out)
+    return finalize_video(plan_path,out,work,shots,count,scales,omitted,frames_csv,qa,started,fps,playback_rate,force_tolerance_N)
+
+
+def finalize_video(plan_path,out,work,shots,count,scales,omitted,frames_csv,qa,started,fps,playback_rate,force_tolerance_N):
+    selected=selected_preview_frames(shots,count);selected_dir=work/'encoded_case_keyframes'
+    if shutil.which('swift'):
+        selected_helper=work/'decode_selected.swift';selected_helper.write_text(SELECTED_SWIFT)
+        check=subprocess.run([shutil.which('swift'),str(selected_helper),str(out.resolve()),str(selected_dir.resolve()),','.join(map(str,selected)),str(fps)],capture_output=True,text=True)
+        if check.returncode:raise RuntimeError(check.stderr[-1800:])
+        decoded=json.loads(check.stdout.strip().splitlines()[-1])
+        for item in decoded:
+            shot=next(s for s in shots if s['compiled_frame_start']<=item['encoded_frame']<s['compiled_frame_stop'])
+            item.update(case_id=shot['case_id'],shot=shot['shot'],sha256=sha(item['path']))
+        (work/'encoded_case_keyframes.json').write_text(json.dumps(decoded,indent=2)+'\n')
+        thumbs=[]
+        for shot in shots:
+            index=(shot['compiled_frame_start']+shot['compiled_frame_stop']-1)//2
+            item=next(r for r in decoded if r['encoded_frame']==index)
+            im=Image.open(item['path']).convert('RGB');im.thumbnail((480,270));thumbs.append(im)
+        cols=3;rows=int(np.ceil(len(thumbs)/cols));sheet=Image.new('RGB',(cols*480,rows*270),'white')
+        for i,im in enumerate(thumbs):sheet.paste(im,((i%cols)*480,(i//cols)*270))
+        sheet.save(work/'all_case_contact_sheet.jpg',quality=86)
+        qa['per_shot_encoded_keyframe_manifest']=str((work/'encoded_case_keyframes.json').resolve())
+        qa['all_case_contact_sheet']=str((work/'all_case_contact_sheet.jpg').resolve())
+        qa['case_boundary_and_middle_encoded_frames_extracted']=len(decoded)
     manifest=dict(schema='stage13-active-only-compilation-v1',video=str(out.resolve()),bytes=out.stat().st_size,sha256=sha(out),fps=fps,size=[1280,720],frames=count,encoded_duration_s=count/fps,playback_rate_sim_s_per_video_s=playback_rate,force_tolerance_N=force_tolerance_N,active_definition='actual scheduled half-open window AND complete executed native substep AND ||actual force||>tolerance; Halted state excluded',per_frame_csv=str(frames_csv.resolve()),per_frame_csv_sha256=sha(frames_csv),shots=shots,omitted_cases=omitted,QA=qa,account_plot_ranges=dict(E_J=[0,scales[2]],H_mJ=[0,scales[3]]),account_plot_colors=dict(E=visual.COLORS['E'],H=visual.COLORS['H'],raw_switch=visual.COLORS['switch'],shaping=visual.COLORS['QP']),account_plot_semantics='native start balances and actual logged RAW thresholds on same active window, moving actual timestamp cursor; no fabricated guard',plot_policy='E/H visible everyframe; fixed common scales across comparable cases',force_arrow=dict(attachment='inward arrow tip or outward arrow origin equals actual mapped material point; world vector always actual F',display_offset_m=[0,0,0],scale_m_per_N=.10,maximum_length_m=.15),source_plan=dict(path=str(plan_path.resolve()),sha256=sha(plan_path)),renderer=dict(path=str(Path(__file__).resolve()),sha256=sha(__file__)),render_wall_s=time.perf_counter()-started,scope='compilation of independent actual applied interaction bouts; not a single continuous experiment, no inactive transition/title/fade/afterhalt frame, no dynamics or interpolation')
     out.with_suffix('.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n')
     (out.parent/'shot_index.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n')
     return manifest
 
 
+def finalize_existing(plan_path,out,work,*,fps=20,playback_rate=.25,force_tolerance_N=.001):
+    """Recover QA/metadata only; encoded master bytes are never rewritten."""
+    plan_path,out,work=map(Path,(plan_path,out,work));before=sha(out);started=time.perf_counter()
+    cases=json.loads(plan_path.read_text())['cases'];rows=list(csv.DictReader(out.with_suffix('.frames.csv').open()))
+    count=len(rows);shots=[];omitted=[];scales=[15.5,.5,2.3,8.5];cursor=0
+    for case in cases:
+        item,empty=prepare_case(case,force_tolerance_N=force_tolerance_N,fps=fps,playback_rate=playback_rate)
+        if empty is not None:omitted.append(empty);continue
+        run,mask,bouts=item;raw=np.array([_vec(r,'raw_theta_J') for r in run.ticks]);dd=np.array([base.applied_qp_delta(r) for r in run.ticks])
+        scales[0]=max(scales[0],float(run.a['task_force'][mask,2].max())*1.05)
+        scales[1]=max(scales[1],float(np.nanmax(dd,initial=0.))*1.08)
+        scales[2]=max(scales[2],float(run.a['b_E'][mask].max())*1.08,float(np.nanmax(raw[:,0],initial=0.))*1.08)
+        scales[3]=max(scales[3],float(np.nanmax(raw[:,1],initial=0.))*1080.)
+        for bout_no,bout in enumerate(bouts):
+            n=len(bout['sampled_indices']);part=rows[cursor:cursor+n]
+            if len(part)!=n:raise ValueError('encoded-source CSV shorter than actual schedule')
+            errors=[]
+            for j,(record,index) in enumerate(zip(part,bout['sampled_indices'])):
+                frame=exact_frame(run,index)
+                if int(record['compiled_frame'])!=cursor+j or record['case_id']!=case['case_id'] or int(record['source_native_index'])!=index or float(record['actual_sim_time_s'])!=frame['t']:
+                    raise ValueError('actual encoded-source CSV differs from recomputed active schedule')
+                for field,expected in [('force_norm_N',np.linalg.norm(frame['force'])),('available_E_start_J',frame['Ec']-run.Emin),('H_start_J',frame['BH'])]:
+                    if float(record[field])!=float(expected):raise ValueError('encoded-source CSV physical value changed')
+                errors.append(float(record['site_mapping_error_m']))
+            shot={k:v for k,v in bout.items() if k!='sampled_indices'}
+            shot.update(case_id=case['case_id'],site_id=case.get('site_id'),site=case['site'],direction_id=case.get('direction_id'),direction_world=case.get('direction_world'),phase_id=case.get('phase_id','main'),shot=len(shots),case_bout=bout_no,compiled_frame_start=cursor,compiled_frame_stop=cursor+n,compiled_start_s=cursor/fps,compiled_end_s=(cursor+n)/fps,source_run=str(run.root.resolve()),source_summary=_result(run.summary),sources=_sources(run),material_point_mapping_error_max_m=max(errors,default=0.))
+            shot['actual_guard_events']=visual.guard_hits(run);shot['guard_bracketing_encoded_frames']=[];sampled_t=run.t[bout['sampled_indices']]
+            for hit in shot['actual_guard_events']:
+                at=hit['time_s']
+                if bout['source_start_s']<=at<bout['source_end_s']:
+                    position=int(np.searchsorted(sampled_t,at,side='left'))
+                    shot['guard_bracketing_encoded_frames'].append(dict(actual_guard_time_s=at,channel=hit['channel'],before_frame=cursor+max(0,position-1),at_or_after_frame=None if position==n else cursor+position,note='uniform native-stride video; dated actual guard annotation on first sampled frame at/after event'))
+            shots.append(shot);cursor+=n
+    if cursor!=count:raise ValueError('encoded source CSV has unexpected extra frames')
+    helper=work/'inspect_final.swift';helper.write_text(base.SWIFT_HELPER)
+    result=subprocess.run([shutil.which('swift'),str(helper),'inspect',str(out.resolve())],capture_output=True,text=True)
+    if result.returncode:raise RuntimeError(result.stderr[-1800:])
+    qa=json.loads(result.stdout.strip().splitlines()[-1]);assert qa['decode_ok'] and qa['decoded_frames']==count
+    manifest=finalize_video(plan_path,out,work,shots,count,scales,omitted,out.with_suffix('.frames.csv'),qa,started,fps,playback_rate,force_tolerance_N)
+    if sha(out)!=before:raise ValueError('QA recovery must not change master video')
+    manifest['QA_recovery']=dict(no_reencoding=True,master_sha256_unchanged=before,reason='AVAssetImageGenerator time-seek selected adjacent frame; replaced QA with exact sequential AVAssetReader index extraction',executed_render_source=str((work/'executed_render_source_before_QA_repair.py').resolve()),executed_render_source_sha256=sha(work/'executed_render_source_before_QA_repair.py'))
+    out.with_suffix('.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n');(out.parent/'shot_index.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n')
+    return manifest
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',required=True,type=Path);p.add_argument('--out',required=True,type=Path)
     p.add_argument('--work-dir',type=Path);p.add_argument('--fps',type=int,default=20);p.add_argument('--playback-rate',type=float,default=.25);p.add_argument('--force-tolerance-N',type=float,default=1e-6)
-    a=p.parse_args(argv);result=compile_video(a.plan,a.out,fps=a.fps,playback_rate=a.playback_rate,force_tolerance_N=a.force_tolerance_N,work_dir=a.work_dir)
+    p.add_argument('--finalize-existing',action='store_true')
+    a=p.parse_args(argv)
+    result=(finalize_existing(a.plan,a.out,a.work_dir,fps=a.fps,playback_rate=a.playback_rate,force_tolerance_N=a.force_tolerance_N)
+        if a.finalize_existing else compile_video(a.plan,a.out,fps=a.fps,playback_rate=a.playback_rate,force_tolerance_N=a.force_tolerance_N,work_dir=a.work_dir))
     print(json.dumps({k:result[k] for k in ('video','bytes','sha256','frames','encoded_duration_s','QA')}))
 
 
