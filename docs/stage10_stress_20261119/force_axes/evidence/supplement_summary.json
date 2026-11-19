@@ -1,0 +1,16 @@
+{
+  "cases": 2,
+  "all_actual_checks_pass": true,
+  "source_manifest": "results/stage10_stress_20261119/force_axes/sources/sources.json",
+  "case_ids": [
+    "opposing_forearm_5N",
+    "opposing_forearm_8N"
+  ],
+  "native_rows": 22728,
+  "regimes": {
+    "opposing_forearm_5N": "verified_candidate_failure_fallback",
+    "opposing_forearm_8N": "verified_candidate_failure_fallback"
+  },
+  "wall_seconds": 40.51048554200679,
+  "scope": "matched original source, direct +Y forearm window .02s delay/.05ramp/.1hold/.05release; only declared magnitude differs; finite actual supervisor evidence"
+}

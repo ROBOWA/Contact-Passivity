@@ -1,0 +1,8 @@
+axis,label,screen_records,applied_records,requested_Track_complete,actual_native_protected_cases,initial_no_native_cases,actual_native_samples
+force_magnitude,Force magnitude / 力幅值,10,6,2,5,1,35212
+force_direction,World direction / 方向,17,6,3,6,0,37452
+material_point_phase,Material point + phase / 位置相位,26,3,1,3,0,24088
+account_headroom,Account headroom / 储能裕量,0,7,1,6,1,52108
+wiping_speed,Wiping speed / 速度,0,4,3,4,0,14564
+contact_model,Plant contact model / 接触模型,0,10,10,10,0,9600
+causal_FT_noise,Causal FT sensing / 因果测量,0,8,8,8,0,1920

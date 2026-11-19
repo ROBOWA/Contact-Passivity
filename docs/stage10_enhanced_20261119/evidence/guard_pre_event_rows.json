@@ -1,0 +1,108 @@
+[
+  {
+    "pre": {
+      "t_s": 61.72800000020373,
+      "mode": "Track",
+      "guard": null,
+      "actual_balances_J": [
+        3.9980890271414493,
+        0.0019826997881404506
+      ],
+      "raw_theta_J": [
+        0.021241569265084123,
+        0.0019823667112672206
+      ],
+      "theta_qp_J": [
+        0.021241569265084123,
+        0.0011554699999999675
+      ],
+      "reserves_J": [
+        0.006241569265084124,
+        0.0008323667112672207
+      ],
+      "reserve_order": 3854,
+      "reserve_age_s": 0.008000000000038199,
+      "pending_command": false,
+      "qp_allowed": true
+    },
+    "event": {
+      "t_s": 61.72900000020373,
+      "mode": "Brake",
+      "guard": "human",
+      "actual_balances_J": [
+        3.9988318739029998,
+        0.0019652788563595644
+      ],
+      "raw_theta_J": [
+        0.021241569265084123,
+        0.0019823667112672206
+      ],
+      "theta_qp_J": [
+        0.021241569265084123,
+        0.0011554699999999675
+      ],
+      "reserves_J": [
+        0.006241569265084124,
+        0.0008323667112672207
+      ],
+      "reserve_order": 3854,
+      "reserve_age_s": 0.009000000000042974,
+      "pending_command": null,
+      "qp_allowed": false
+    },
+    "kind": "human_guard_brake"
+  },
+  {
+    "pre": {
+      "t_s": 114.23899999902657,
+      "mode": "Track",
+      "guard": null,
+      "actual_balances_J": [
+        0.06432464917542857,
+        0.008
+      ],
+      "raw_theta_J": [
+        0.06423609101235571,
+        0.00115
+      ],
+      "theta_qp_J": [
+        0.06423609101235571,
+        0.00115
+      ],
+      "reserves_J": [
+        0.04923609101235571,
+        0.0
+      ],
+      "reserve_order": 9105,
+      "reserve_age_s": 0.008999999999787178,
+      "pending_command": false,
+      "qp_allowed": true
+    },
+    "event": {
+      "t_s": 114.23999999902655,
+      "mode": "Brake",
+      "guard": "controller",
+      "actual_balances_J": [
+        0.06405973393214293,
+        0.008
+      ],
+      "raw_theta_J": [
+        0.06423609101235571,
+        0.00115
+      ],
+      "theta_qp_J": [
+        0.06423609101235571,
+        0.00115
+      ],
+      "reserves_J": [
+        0.04923609101235571,
+        0.0
+      ],
+      "reserve_order": 9105,
+      "reserve_age_s": 0.009999999999763531,
+      "pending_command": null,
+      "qp_allowed": false
+    },
+    "kind": "controller_guard_terminal_latch"
+  }
+]

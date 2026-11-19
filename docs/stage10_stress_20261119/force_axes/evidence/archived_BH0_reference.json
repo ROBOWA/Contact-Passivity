@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "evidence_kind": "archived hard-row matrix reference, not new200mm applied experiment",
+  "fixture": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/tests/fixtures/stage6_lexicographic/BH0",
+  "fixture_sha256": {
+    "problem.npz": "7676adbc423280d163528c4ae0fce2bb6aaa23f761fe88ded376249ac73b5959",
+    "problem.json": "cdef37ac69bd3b9aa822bbf23b1eeb9a8b96eeabbddd4e99249f93dc5b846d61"
+  },
+  "historical_source_summary": "results/stage5_boundaries_20261118/canonical_candidates/genuine_human_floor_boundary/summary.json",
+  "historical_physical_sample": {
+    "t_s": 11.999999999994708,
+    "point_world_m": [
+      0.4369722048144896,
+      -0.036474447309338576,
+      0.5205044033357986
+    ],
+    "velocity_world_m_s": [
+      -0.0070835045664054035,
+      -0.015987411875517582,
+      0.0005218732101237996
+    ],
+    "anchor_world_m": [
+      0.4389967385704962,
+      -0.03190509117922874,
+      0.520355246951364
+    ],
+    "hand_body": "link5",
+    "hand_local_m": [
+      0.0,
+      0.04,
+      0.12
+    ],
+    "K_N_m": 40.0,
+    "D_Ns_m": 5.0,
+    "circle_phase_rad": 2.9269171555864486,
+    "circle_phase_rate_rad_s": 1.0471975511965976,
+    "nominal_force_target_N": 10.06390911588485,
+    "nominal_tangential_error_m": 0.0017122190524796555
+  },
+  "first_human_debit_J": 1.2572652916805338e-06,
+  "first_human_torque_gradient_max_J_Nm": 0.0,
+  "first_human_row_tolerance_J": 1e-10,
+  "solver_status": "hard_affine_infeasible",
+  "hard_affine_feasible": false,
+  "phase_one": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "LP_status": 0,
+    "objective_normalized": 1.0,
+    "delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "largest_original_row_violations": [
+      {
+        "name": "energy_J:1",
+        "group": "account_prefix",
+        "violation": 1.2572652916805338e-06,
+        "tolerance": 1e-10,
+        "scale_in_original_units": 1.2572652916805338e-06,
+        "normalized_violation": 1.0
+      },
+      {
+        "name": "energy_J:3",
+        "group": "account_prefix",
+        "violation": 2.5142485695245666e-06,
+        "tolerance": 1e-10,
+        "scale_in_original_units": 6.062338099073265e-06,
+        "normalized_violation": 0.4147324890884779
+      },
+      {
+        "name": "energy_J:5",
+        "group": "account_prefix",
+        "violation": 3.7709463835782164e-06,
+        "tolerance": 1e-10,
+        "scale_in_original_units": 1.819103617951419e-05,
+        "normalized_violation": 0.20729695364054426
+      },
+      {
+        "name": "energy_J:7",
+        "group": "account_prefix",
+        "violation": 5.02735528855823e-06,
+        "tolerance": 1e-10,
+        "scale_in_original_units": 3.6390060920895385e-05,
+        "normalized_violation": 0.13815187887392333
+      }
+    ]
+  },
+  "coarse_conflict_groups": [
+    [
+      "account_prefix"
+    ]
+  ],
+  "constant_inconsistent_rows": [
+    {
+      "name": "energy_J:1",
+      "group": "account_prefix",
+      "original_upper": -1.2572652916805338e-06,
+      "tolerance": 1e-10,
+      "coefficient_max_abs": 0.0
+    }
+  ],
+  "actuator_slew_only": {
+    "groups": [
+      "actuator_slew"
+    ],
+    "feasible": true,
+    "status": "hard_affine_feasible",
+    "LP_status": 0,
+    "delta": [
+      0.2998848293572982,
+      0.2999920273325998,
+      -0.24950344494391574,
+      0.24886433050858336,
+      0.19997301994039293,
+      -0.14936892916912364,
+      0.14999999116801338
+    ],
+    "max_original_violation": 0.0,
+    "max_violation_beyond_declared_tolerance": 0.0
+  },
+  "no_simulation_or_initial_state_modification": true,
+  "original_metadata": {
+    "source": "results/stage5_boundaries_20261118/canonical_candidates",
+    "source_summary": "results/stage5_boundaries_20261118/canonical_candidates/genuine_human_floor_boundary/summary.json",
+    "genuine_BH0_from_start": true,
+    "not_an_in_run_reset": true,
+    "matrix_source": "read-only regenerated original linearization from saved canonical no-human physical sample; no 12s warmup rerun",
+    "first_human_debit_J": 1.2572652916805338e-06,
+    "first_human_gradient_max_J_Nm": 0.0,
+    "first_energy_row_upper_J": -1.2572652916805338e-06,
+    "first_debit_matches_canonical_exactly": true,
+    "hard_names_match_canonical_exactly": true
+  },
+  "wall_seconds": 0.015164999989792705,
+  "interpretation": "The account_prefix group alone conflicts at this archived sampled input/state. Soft shaping slack cannot alter the physical floor; no universal physical-impossibility or hardware guarantee follows."
+}

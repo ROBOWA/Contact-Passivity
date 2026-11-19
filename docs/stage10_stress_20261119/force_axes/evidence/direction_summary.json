@@ -1,0 +1,50 @@
+{
+  "screen_cases": 7,
+  "open_complete": 7,
+  "open_and_backup": 7,
+  "applied_cases": 4,
+  "actual_Track_completed": 3,
+  "verified_candidate_failure_fallbacks": 1,
+  "all_actual_native_checks_pass": true,
+  "actual_native_rows": 14324,
+  "basis": {
+    "reference_phase_rad": 2.925869958046914,
+    "orientation_rad": 0.0,
+    "tangent_world": [
+      -0.21405342901042423,
+      -0.9768219538528397,
+      0.0
+    ],
+    "radial_world": [
+      -0.9768219538528397,
+      0.21405342901042423,
+      0.0
+    ],
+    "normal_world": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "basis_radial_tangent_normal": [
+      [
+        -0.9768219538528397,
+        -0.21405342901042423,
+        0.0
+      ],
+      [
+        0.21405342901042423,
+        -0.9768219538528397,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "direction_definition": "fixed world vectors at saved last-computed reference phase; frozen during pulse, not moving task-frame forces"
+  },
+  "source_manifest": "results/stage10_stress_20261119/force_axes/sources/sources.json",
+  "wall_seconds": 200.06874545803294,
+  "scope": "fixed initial task-basis directions in world coordinates, not moving directions; screening and actual supervisor outcomes are independent finite evidence"
+}

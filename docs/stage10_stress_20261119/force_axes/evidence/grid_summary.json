@@ -1,0 +1,103 @@
+{
+  "base_commit": "3d38cc1",
+  "screens": 46,
+  "open_complete": 39,
+  "open_and_backup": 35,
+  "open_first_failures": 7,
+  "applied_cases": 16,
+  "actual_Track_completed": 4,
+  "protected_fallback_cases": 5,
+  "unsupported_initial_cases": 2,
+  "all_applied_native_checks_pass": true,
+  "actual_native_rows": 111808,
+  "wall_seconds": 403.5165679580532,
+  "source_records": [
+    {
+      "phase_index": 0,
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/sources/phase0.npz",
+      "sha256": "6e39fd4e3a3d07d6b2976730fe7f9775bdc118e846fc595914c759a9506fc4c8",
+      "model_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/sources/model_e000a2f824c8ded2.mjb",
+      "model_file_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "timing": {
+        "timestep": 0.00025,
+        "control_period": 0.001,
+        "render_hz": 60.0
+      },
+      "actual_time_s": 23.180000000019668,
+      "circle_phase_rad": 2.925869958046914,
+      "circle": {
+        "radius_m": 0.1,
+        "period_s": 30.0,
+        "entry_ramp_s": 1.0,
+        "orientation_rad": 0.0,
+        "force_amplitude_N": 0.0
+      },
+      "reference_origin_m": [
+        0.6286063531982613,
+        3.522604543461037e-18,
+        0.2994168407527381
+      ],
+      "extras": {
+        "source_nominal_offset_s": 0.0,
+        "requested_phase_rad": 2.925869958046914,
+        "no_human_source": true,
+        "controlled_initial_entry": true
+      },
+      "declared_initial_admission": {
+        "b_E_J": 3.0,
+        "B_H_J": 0.008,
+        "b_E_cap_J": 8.0,
+        "B_H_cap_J": 0.008
+      },
+      "scope": "actual controlled HOME-to-on-circle physical state; each independent case explicitly admits its own ledger budget"
+    },
+    {
+      "phase_index": 1,
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/sources/phase1.npz",
+      "sha256": "dc69add23233e370317dec45f51275030fe8de4d07e9f34792e7e38662b2d22d",
+      "model_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/sources/model_e000a2f824c8ded2.mjb",
+      "model_file_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "timing": {
+        "timestep": 0.00025,
+        "control_period": 0.001,
+        "render_hz": 60.0
+      },
+      "actual_time_s": 30.68000000005548,
+      "circle_phase_rad": 4.4966662848493115,
+      "circle": {
+        "radius_m": 0.1,
+        "period_s": 30.0,
+        "entry_ramp_s": 1.0,
+        "orientation_rad": 0.0,
+        "force_amplitude_N": 0.0
+      },
+      "reference_origin_m": [
+        0.6286063531982613,
+        3.522604543461037e-18,
+        0.2994168407527381
+      ],
+      "extras": {
+        "source_nominal_offset_s": 7.5,
+        "requested_phase_rad": 4.49666628484181,
+        "no_human_source": true,
+        "controlled_initial_entry": true
+      },
+      "declared_initial_admission": {
+        "b_E_J": 3.0,
+        "B_H_J": 0.008,
+        "b_E_cap_J": 8.0,
+        "B_H_cap_J": 0.008
+      },
+      "scope": "actual controlled HOME-to-on-circle physical state; each independent case explicitly admits its own ledger budget"
+    }
+  ],
+  "limitations": [
+    "Finite selected grid, not a uniform theorem or hardware envelope.",
+    "Screened nominal failures are not failures of an applied supervisor.",
+    "Initial backup rejection proves only inability to verify the selected known-input policy family.",
+    "A simulated scenario halt cannot deny an actual external human force on hardware.",
+    "Native dissipation credit remains zero; no continuous/intersample/realtime guarantee."
+  ]
+}

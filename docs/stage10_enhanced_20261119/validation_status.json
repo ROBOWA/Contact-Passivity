@@ -1,0 +1,27 @@
+{
+  "source_commit": "4812a834b0543dd6adb3e83048b4be2207ba0571",
+  "full_regression": {
+    "passed": 802,
+    "seconds": 514.73,
+    "command": "python -m pytest -q",
+    "log": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_enhanced_20261119/final_full_regression.log",
+    "sha256": "4f1c6e4a8f3e859b8ef7ed0d15a56d46c59a532566bfe1cbd8ecf9498ff1a0f5"
+  },
+  "Stage10_focused_runtime": {
+    "passed": 49,
+    "seconds": 58.44,
+    "log": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_enhanced_20261119/final_focused_runtime.log",
+    "sha256": "3d40b304713599558008824ccb636e0257c8b2ada3aff2de10bae1efd87cf2d6"
+  },
+  "Stage10_focused_presentation": {
+    "passed": 30,
+    "seconds": 0.05,
+    "log": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_enhanced_20261119/final_focused_presentation.log",
+    "sha256": "a3876c920f7b9fcf266289f8dbccb8a48e2b862b908b2a84c04cbe6e9cf3a4bf"
+  },
+  "unique_Stage10_focused": 79,
+  "evidence_checks": 40,
+  "native_named_checks": 17,
+  "all_passed": true,
+  "scope": "Full regression preceded eight later readout-only tests; all current Stage10 tests are separately covered by49+30. Counts are not added to form independent trials."
+}

@@ -1,0 +1,264 @@
+{
+  "schema": "stage10-independent-enhanced-native-audit-v1",
+  "passed": true,
+  "checks": {
+    "executed_controller_floor": true,
+    "native_control_count": true,
+    "native_control_times": true,
+    "chronological_native_settlement_exact": true,
+    "actual_start_accounts_within_logging_precision": true,
+    "payment_before_after_consistent": true,
+    "upper_spill_exact": true,
+    "material_point_kinematics": true,
+    "body_point_velocity": true,
+    "point_power_and_independent_generalized_work": true,
+    "applied_actuator_power": true,
+    "scripted_known_spring_force": true,
+    "actual_Track_QP_delta_matches_logged": true,
+    "actual_Track_QP_torque_matches_candidate": true,
+    "both_zero_floors": true,
+    "physical_account_caps": true,
+    "sampled_Yield_power": true
+  },
+  "run": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_enhanced_20261119/enhanced_three_rounds",
+  "native_rows": 374724,
+  "control_ticks": 93681,
+  "wall_seconds": 10.434757124865428,
+  "native_settlement_max_error_J": 0.0,
+  "actual_start_max_error_J": 8.881784197001252e-16,
+  "actual_start_log_scope": "dual_ledger.py logs E_c_start by inverse settlement arithmetic; one-ulp differences from chronological pre-state are retained/reported, not rounded to equality",
+  "payment_before_after_max_error_J": 0.0,
+  "spill_max_error_J": 0.0,
+  "material_point_max_error_m": 1.1102230246251565e-16,
+  "body_point_velocity_max_error_m_s": 1.734723475976807e-17,
+  "human_power_max_error_W": 6.938893903907228e-17,
+  "applied_actuator_power_max_error_W": 6.661338147750939e-16,
+  "independently_recomputed_script_force_max_error_N": 4.440892098500626e-14,
+  "actual_nonpending_Track_QP_delta_max_error_Nm": 0.0,
+  "actual_nonpending_Track_QP_torque_max_error_Nm": 0.0,
+  "episodes": [
+    {
+      "name": "weak",
+      "Track_nonpending_ticks": 600,
+      "actual_QP_above_0p01Nm_ticks": 0,
+      "actual_QP_above_0p01Nm_s": 0.0,
+      "actual_QP_peak_Nm": 0.0,
+      "B_H_min_during_meaningful_J": null,
+      "first_s": null,
+      "last_s": null
+    },
+    {
+      "name": "medium",
+      "Track_nonpending_ticks": 400,
+      "actual_QP_above_0p01Nm_ticks": 189,
+      "actual_QP_above_0p01Nm_s": 0.189,
+      "actual_QP_peak_Nm": 0.09569037744782494,
+      "B_H_min_during_meaningful_J": 0.004987498866672624,
+      "first_s": 57.31800000018267,
+      "last_s": 57.50600000018357
+    },
+    {
+      "name": "strong",
+      "Track_nonpending_ticks": 548,
+      "actual_QP_above_0p01Nm_ticks": 445,
+      "actual_QP_above_0p01Nm_s": 0.445,
+      "actual_QP_peak_Nm": 0.21306399991427583,
+      "B_H_min_during_meaningful_J": 0.0019826997881404506,
+      "first_s": 61.28400000020161,
+      "last_s": 61.72800000020373
+    }
+  ],
+  "pending_Track_ticks": 0,
+  "pending_not_counted_as_new_QP": true,
+  "minimum_native_post_balances_J": [
+    0.04177487316111028,
+    0.0011285947154433228
+  ],
+  "final_chronological_banks_J": [
+    0.04708743960262307,
+    0.008
+  ],
+  "paid_transfer_count": 318,
+  "paid_transfer_J": 0.009480115347388967,
+  "Yield_max_positive_pH_W": 0.0,
+  "Yield_positive_work_J": 0.0,
+  "E_guard_dispatch": {
+    "time_s": 114.23999999902655,
+    "previous_tick_mode": "Track",
+    "dispatch_mode": "Brake",
+    "raw_theta_J": [
+      0.06423609101235571,
+      0.00115
+    ],
+    "actual_start_balances_J": [
+      0.06405973393214293,
+      0.008
+    ],
+    "shaped_theta_J": [
+      0.06423609101235571,
+      0.00115
+    ],
+    "reserves_J": [
+      0.04923609101235571,
+      0.0
+    ],
+    "reserve_order": 9105,
+    "reserve_age_s": 0.009999999999763531,
+    "latest_received_packet": {
+      "event_id": "continuous-380690",
+      "kind": "reserve_received",
+      "time": 114.23299999902672,
+      "mode": "Track",
+      "terminal_latched": false,
+      "order": 9105,
+      "sampled_at": 114.22999999902679,
+      "sent_at": 114.22999999902679,
+      "available_at": 114.23299999902679,
+      "age_s": 0.0029999999999290594,
+      "theta_sw_J": [
+        0.06423609101235571,
+        0.00115
+      ],
+      "trajectory_id": "accepted-successor"
+    },
+    "E_guard_condition": true,
+    "H_guard_condition": false,
+    "guard": "controller",
+    "pending_command": false,
+    "event_kinds": [
+      "continuation_installed",
+      "reserve_scheduled",
+      "actual_balance_sample",
+      "controller_guard_terminal_latch",
+      "qp_shaping_suspended",
+      "verified_suffix_dispatch",
+      "continuation_installed"
+    ],
+    "no_post_latch_Track_Recover": true,
+    "no_post_latch_transfer": true
+  },
+  "H_guard_dispatch": {
+    "time_s": 61.72900000020373,
+    "previous_tick_mode": "Track",
+    "dispatch_mode": "Brake",
+    "raw_theta_J": [
+      0.021241569265084123,
+      0.0019823667112672206
+    ],
+    "actual_start_balances_J": [
+      3.9988318739029998,
+      0.0019652788563595644
+    ],
+    "shaped_theta_J": [
+      0.021241569265084123,
+      0.0011554699999999675
+    ],
+    "reserves_J": [
+      0.006241569265084124,
+      0.0008323667112672207
+    ],
+    "reserve_order": 3854,
+    "reserve_age_s": 0.009000000000042974,
+    "latest_received_packet": {
+      "event_id": "continuous-162468",
+      "kind": "reserve_received",
+      "time": 61.7220000002037,
+      "mode": "Track",
+      "terminal_latched": false,
+      "order": 3854,
+      "sampled_at": 61.72000000020369,
+      "sent_at": 61.72000000020369,
+      "available_at": 61.72200000020369,
+      "age_s": 0.0020000000000095497,
+      "theta_sw_J": [
+        0.021241569265084123,
+        0.0019823667112672206
+      ],
+      "trajectory_id": "accepted-successor"
+    },
+    "E_guard_condition": false,
+    "H_guard_condition": true,
+    "guard": "human",
+    "pending_command": false,
+    "event_kinds": [
+      "continuation_installed",
+      "actual_balance_sample",
+      "human_guard_brake",
+      "qp_shaping_suspended",
+      "verified_suffix_dispatch",
+      "continuation_installed"
+    ]
+  },
+  "baseline_pre_enhancement_prefix": {
+    "comparable": true,
+    "until_before_s": 57.18000000018201,
+    "native_samples": 136000,
+    "arrays": {
+      "q": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "qvel": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "tau_a": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "human_force": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "E_c": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "B_H": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "task_force": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      }
+    },
+    "all_compared_bitwise_equal": true
+  },
+  "sources": {
+    "initial.npz": {
+      "bytes": 5541,
+      "sha256": "226482c164a3ae92cebe3e4ef82985b6c803dd530afec0a89b1a83be27106a58"
+    },
+    "config.json": {
+      "bytes": 2186,
+      "sha256": "14911bb8c6f1a831f7200ce264c9dd395cf3f7f46e5ea7ced9ef5f7823b69f3b"
+    },
+    "physical_log.npz": {
+      "bytes": 120149453,
+      "sha256": "e6e4634c31534fa23fe165969648ac08aab7f0edcd2db91111ca7b5296aa84da"
+    },
+    "ticks.json": {
+      "bytes": 368381874,
+      "sha256": "09fffc94fe93c30bc7101ad02c39d412ff9932566ec3a3df402e634dc8b6c1eb"
+    },
+    "transfers.json": {
+      "bytes": 440795,
+      "sha256": "03a50c6ebff30005641c520fccd57aa3a15c1fd03f07bc6b0e112dbc87dbad07"
+    },
+    "inputs.json": {
+      "bytes": 4105,
+      "sha256": "79c78294b79c18e4dc26891c2c51802c8217dcc1d2b38a0b14f04638b5b1452d"
+    },
+    "entry_Yield.json": {
+      "bytes": 7104,
+      "sha256": "1402bca72610f1a3f510a6ece89edda81ffd266f132ab80acb0adb5acb5bd34b"
+    },
+    "summary.json": {
+      "bytes": 13132,
+      "sha256": "554419390801d7b8ec3450328ac6e26e4968147276ce14200e5c77a46b30aef1"
+    }
+  },
+  "audit_source_sha256": "e4c706e02a84b53ebaa17d2cbb3d8cb5330108e9deff64155f4ad965df006957",
+  "scope": "Read-only archived native samples and kinematics; no simulation/controller rerun. Input is known scripted spring-damper, not force estimation. Strict finite sample scope; no uniform safety, realtime or hardware guarantee. Meaningful QP duration counts actual nonpending Track torque only. No3mm causal displacement acceptance is asserted."
+}

@@ -1,0 +1,12 @@
+{
+  "code_checkpoint": "cb08d7c",
+  "executed_source_count": 124,
+  "exact_match_count": 121,
+  "different": [
+    "stage10_model_axes.py",
+    "stage10_overlap.py",
+    "stage10_stress_core.py"
+  ],
+  "not_in_commit": [],
+  "scope": "Frozen execution copy compared with later checkpoint; entry source_head alone is not claimed as new-code commit."
+}

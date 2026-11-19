@@ -1,0 +1,124 @@
+{
+  "source_record": {
+    "phase_index": 0,
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/sources/phase0.npz",
+    "sha256": "6e39fd4e3a3d07d6b2976730fe7f9775bdc118e846fc595914c759a9506fc4c8",
+    "model_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/sources/model_e000a2f824c8ded2.mjb",
+    "model_file_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+    "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+    "timing": {
+      "timestep": 0.00025,
+      "control_period": 0.001,
+      "render_hz": 60.0
+    },
+    "actual_time_s": 23.180000000019668,
+    "circle_phase_rad": 2.925869958046914,
+    "circle": {
+      "radius_m": 0.1,
+      "period_s": 30.0,
+      "entry_ramp_s": 1.0,
+      "orientation_rad": 0.0,
+      "force_amplitude_N": 0.0
+    },
+    "reference_origin_m": [
+      0.6286063531982613,
+      3.522604543461037e-18,
+      0.2994168407527381
+    ],
+    "extras": {
+      "source_nominal_offset_s": 0.0,
+      "requested_phase_rad": 2.925869958046914,
+      "no_human_source": true,
+      "controlled_initial_entry": true
+    },
+    "declared_initial_admission": {
+      "b_E_J": 3.0,
+      "B_H_J": 0.008,
+      "b_E_cap_J": 8.0,
+      "B_H_cap_J": 0.008
+    },
+    "scope": "actual controlled HOME-to-on-circle physical state; each independent case explicitly admits its own ledger budget"
+  },
+  "basis": {
+    "reference_phase_rad": 2.925869958046914,
+    "orientation_rad": 0.0,
+    "tangent_world": [
+      -0.21405342901042423,
+      -0.9768219538528397,
+      0.0
+    ],
+    "radial_world": [
+      -0.9768219538528397,
+      0.21405342901042423,
+      0.0
+    ],
+    "normal_world": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "basis_radial_tangent_normal": [
+      [
+        -0.9768219538528397,
+        -0.21405342901042423,
+        0.0
+      ],
+      [
+        0.21405342901042423,
+        -0.9768219538528397,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "direction_definition": "fixed world vectors at saved last-computed reference phase; frozen during pulse, not moving task-frame forces"
+  },
+  "native_input_profile": {
+    "onset_delay_s": 0.02,
+    "ramp_s": 0.05,
+    "hold_s": 0.1,
+    "release_s": 0.05,
+    "observation_s": 0.24
+  },
+  "directions_world": {
+    "tangent_plus": [
+      -0.21405342901042423,
+      -0.9768219538528397,
+      0.0
+    ],
+    "tangent_minus": [
+      0.21405342901042423,
+      0.9768219538528397,
+      -0.0
+    ],
+    "radial_plus": [
+      -0.9768219538528397,
+      0.21405342901042423,
+      0.0
+    ],
+    "radial_minus": [
+      0.9768219538528397,
+      -0.21405342901042423,
+      -0.0
+    ],
+    "normal_plus": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "normal_minus": [
+      -0.0,
+      -0.0,
+      -1.0
+    ],
+    "oblique45": [
+      -0.5393587963917315,
+      0.8420760587707399,
+      0.0
+    ]
+  },
+  "not_rotating_during_pulse": true
+}

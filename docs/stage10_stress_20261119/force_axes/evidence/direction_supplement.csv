@@ -1,0 +1,12 @@
+evidence_kind,case_id,direction,magnitude_N,open_complete,backup_feasible,regime,native_rows,QP_ticks_over_01Nm,min_BH_J,first_failure
+unfiltered_screen_plus_separate_backup,screen_tangent_plus_2N,tangent_plus,2.0,True,True,,960,,0.008,null
+unfiltered_screen_plus_separate_backup,screen_tangent_minus_2N,tangent_minus,2.0,True,True,,960,,0.0034656681210828853,null
+unfiltered_screen_plus_separate_backup,screen_radial_plus_2N,radial_plus,2.0,True,True,,960,,0.008,null
+unfiltered_screen_plus_separate_backup,screen_radial_minus_2N,radial_minus,2.0,True,True,,960,,0.0071567596010517305,null
+unfiltered_screen_plus_separate_backup,screen_normal_plus_2N,normal_plus,2.0,True,True,,960,,0.008,null
+unfiltered_screen_plus_separate_backup,screen_normal_minus_2N,normal_minus,2.0,True,True,,960,,0.00792052259134126,null
+unfiltered_screen_plus_separate_backup,screen_oblique45_2N,oblique45,2.0,True,True,,960,,0.005805513126063747,null
+actual_supervisor,actual_oblique45_0.2N,oblique45,0.2,,,Track_completed,960,0,0.007738124033539893,null
+actual_supervisor,actual_oblique45_2N,oblique45,2.0,,,Track_completed,960,161,0.007143960866650209,null
+actual_supervisor,actual_tangent_plus_2N,tangent_plus,2.0,,,verified_candidate_failure_fallback,11444,21,0.008,null
+actual_supervisor,actual_radial_plus_2N,radial_plus,2.0,,,Track_completed,960,33,0.008,null

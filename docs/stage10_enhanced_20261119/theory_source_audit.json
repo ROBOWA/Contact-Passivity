@@ -1,0 +1,39 @@
+{
+  "baseline_head": "3d38cc1a5dd6f0dda37670fae7e5d0dd59822d67",
+  "sources": [
+    {
+      "name": "Track_QP.pdf",
+      "path": "/Users/carl/Downloads/Track_QP.pdf",
+      "bytes": 111964,
+      "sha256": "cbb5573378749b0dab08d456bd1437f442247d33fbe3e063c8c7de2e55080405",
+      "pages": 1,
+      "bytes_seen": true,
+      "text_read_via": "pdftotext -layout",
+      "scope": "one-H-slack lex objective and hard prefix rows; no E shaping/shifted reserve/uncertainty theorem on this page"
+    },
+    {
+      "name": "FOH_Dual_Tank_Derivation_ZH.pdf",
+      "found": false,
+      "bytes_seen": false,
+      "scope": "user description only; bounded project/Downloads/Documents/Desktop filename search"
+    }
+  ],
+  "implemented": [
+    "signed actual native power and dual-ledger zero-floor settlement",
+    "zero valid dissipation credits and explicit upper spill",
+    "sampled H and E soft shaping; exact weighted-slack-then-tracking lex",
+    "hard finite-node E/H prefix/geometry/actual actuator limits",
+    "independent native prefix plus joint successor; fallback only valid unused continuation",
+    "raw E-first guards independent of shaped thresholds",
+    "same fixed finite-horizon ordinary/terminal piY with permanent terminal latch"
+  ],
+  "not_established": [
+    "native task storage/dissipation/impact passivity certificate",
+    "f/g/contact-point and joint uncertainty work-bound estimator",
+    "uniform asynchronous/intersample/recursive-feasibility or realtime guarantee",
+    "unknown-force/unknown-plant deployable truth verifier",
+    "arbitrary-direction or indefinite strict-Yield guarantee"
+  ],
+  "noise_known_tape_excluded": "results/stage10_stress_20261119/model_axes/noise_v1/SCOPE_CORRECTION.json",
+  "crosswalk": "docs/stage10_enhanced_20261119/theory_crosswalk.md"
+}

@@ -1,0 +1,6384 @@
+{
+  "schema": "stage9-constant-force-independent-rounds-evidence-v1",
+  "run": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_enhanced_20261119/enhanced_three_rounds",
+  "passed": true,
+  "checks": {
+    "exact_200mm_config": true,
+    "constant_force_config": true,
+    "initial_banks_and_cap": true,
+    "actual_initial_banks": true,
+    "executed_source_copies_match": true,
+    "exact_constant_Track_reference": true,
+    "actual_tick_native_alignment": true,
+    "both_hard_zero_floors": true,
+    "physical_upper_caps": true,
+    "independent_E_reconstruction": true,
+    "independent_H_reconstruction": true,
+    "ledger_closure": true,
+    "all_actual_rounds_full_dwelled_captured_certified": true,
+    "all_applied_known_input_onsets_gated": true,
+    "recorded_complete_continuous_run": true,
+    "raw_human_force_zero_outside_gated_primary_windows": true,
+    "at_least_two_rounds": true,
+    "no_recorded_runner_failure": true,
+    "each_round_restored_before_next": true,
+    "visible_QP_with_meaningful_budget": true,
+    "all_payments_admissible": true,
+    "paid_jump_conservation": true,
+    "slow_rate_payments": true,
+    "physical_force_cap": true,
+    "Track_force_floor": true,
+    "no_unverified_dissipation_credit": true,
+    "human_power_identity": true,
+    "observed_Yield_power": true,
+    "recovery_reference_reconstruction": true,
+    "no_post_latch_transfer": true,
+    "no_post_latch_restart": true,
+    "native_joint_positions": true,
+    "native_joint_velocities": true,
+    "actual_actuator_torque": true,
+    "actual_actuator_slew": true,
+    "actual_torque_held_over_native_substeps": true,
+    "native_tool_workspace": true,
+    "native_tool_speed": true,
+    "native_whole_tool_footprint": true,
+    "no_unexpected_contacts": true
+  },
+  "source_files": {
+    "physical_log.npz": {
+      "bytes": 120149453,
+      "sha256": "e6e4634c31534fa23fe165969648ac08aab7f0edcd2db91111ca7b5296aa84da"
+    },
+    "ticks.json": {
+      "bytes": 368381874,
+      "sha256": "09fffc94fe93c30bc7101ad02c39d412ff9932566ec3a3df402e634dc8b6c1eb"
+    },
+    "events.json": {
+      "bytes": 111303411,
+      "sha256": "83fcc0c49fcb646a09d90c05769c6fe9bfe235d1ff6ac387a2730acb327badef"
+    },
+    "config.json": {
+      "bytes": 2186,
+      "sha256": "14911bb8c6f1a831f7200ce264c9dd395cf3f7f46e5ea7ced9ef5f7823b69f3b"
+    },
+    "inputs.json": {
+      "bytes": 4105,
+      "sha256": "79c78294b79c18e4dc26891c2c51802c8217dcc1d2b38a0b14f04638b5b1452d"
+    },
+    "transfers.json": {
+      "bytes": 440795,
+      "sha256": "03a50c6ebff30005641c520fccd57aa3a15c1fd03f07bc6b0e112dbc87dbad07"
+    },
+    "rounds.json": {
+      "bytes": 7721,
+      "sha256": "fb445ea02406adca41198534a4e11b7d9ea6b0b30a4d6e65b5761f88c8cadcf6"
+    }
+  },
+  "reader_sha256": "0bb4ab9b380a79c5692accac602e3fa8401f7034cf3d8007e820e4f50a295af8",
+  "physical": {
+    "metrics": {
+      "native_samples": 374724,
+      "Fn_range_N": [
+        0.0,
+        10.216480161977486
+      ],
+      "force_upper_margin_N": 4.783519838022514,
+      "Track_force_lower_margin_N": 0.24469881619994016,
+      "joint_position_min_margin_rad": 0.07168010002228087,
+      "joint_speed_peak_rad_s": 0.13199206351650894,
+      "joint_speed_min_margin_rad_s": 1.8680079364834912,
+      "torque_peak_utilization": 0.17168793368418236,
+      "torque_min_margin_Nm": 38.80407023733099,
+      "slew_peak_Nm_s": 300.00000000000006,
+      "slew_peak_utilization": 1.0000000000000018,
+      "slew_min_margin_Nm_s": -4.263256414560601e-13,
+      "tool_workspace_min_margin_m": 0.013779715710543872,
+      "tool_speed_peak_m_s": 0.027904516737177174,
+      "tool_speed_margin_m_s": 0.17209548326282284,
+      "whole_tool_footprint_min_margin_m": 0.040842672184146056,
+      "footprint_limiting_native_index": 4099,
+      "footprint_limiting_time_s": 24.20475000002456,
+      "actual_Track_XY_spans_m": [
+        0.20009136299842906,
+        0.20005381232241864
+      ],
+      "actual_Track_tangent_speed_mean_m_s": 0.020954042626258194,
+      "unexpected_native_contact_samples": 0,
+      "wall_seconds": 32.273556125117466,
+      "scope": "All saved native pre-integration q/qd, FK/Jacobian only; exact collision and visual-mesh support against oriented finite table edges; no dynamics/contact recalculation or intersample guarantee"
+    },
+    "checks": {
+      "native_joint_positions": true,
+      "native_joint_velocities": true,
+      "actual_actuator_torque": true,
+      "actual_actuator_slew": true,
+      "actual_torque_held_over_native_substeps": true,
+      "native_tool_workspace": true,
+      "native_tool_speed": true,
+      "native_whole_tool_footprint": true,
+      "no_unexpected_contacts": true
+    },
+    "passed": true
+  },
+  "source_provenance": {
+    "recorded_source_head": "3d38cc1a5dd6f0dda37670fae7e5d0dd59822d67",
+    "source_directory": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_enhanced_20261119/enhanced_three_rounds_sources",
+    "declared_source_count": 124,
+    "missing": [],
+    "mismatched": [],
+    "frozen_copies_match": true,
+    "scope": "Executed frozen copy integrity, not equality to the later evidence-reader source"
+  },
+  "actual_admission": {
+    "actual_E_c_J": 4.0,
+    "actual_B_H_J": 0.008
+  },
+  "actual_interval_s": [
+    23.180000000019668,
+    116.86099999896457
+  ],
+  "duration_s": 93.68099999894491,
+  "wall_seconds": 2014.8511154591106,
+  "native_rows": 374724,
+  "fast_ticks": 93681,
+  "nominal_Track_force": {
+    "samples": 30001,
+    "first_s": 23.180000000019668,
+    "last_s": 53.18000000016291,
+    "bias_N": 3.4553813506841385e-05,
+    "MAE_N": 0.008959021533766588,
+    "RMS_N": 0.009956591194263292,
+    "peak_abs_N": 0.014326771644412872,
+    "peak_s": 48.998000000142945,
+    "peak_Fn_N": 10.014326771644413,
+    "peak_Fd_N": 10.0,
+    "Fn_range_N": [
+      9.985898220484676,
+      10.014326771644413
+    ],
+    "Fd_range_N": [
+      10.0,
+      10.0
+    ]
+  },
+  "force_tracking_by_phase": {
+    "Recover_capture": {
+      "samples": 407,
+      "first_s": 66.59300000015325,
+      "last_s": 66.99900000014365,
+      "bias_N": -0.0026572382033389543,
+      "MAE_N": 0.0068681764691542165,
+      "RMS_N": 0.007740765774581674,
+      "peak_abs_N": 0.012623304100657151,
+      "peak_s": 66.99900000014365,
+      "peak_Fn_N": 9.987376695899343,
+      "peak_Fd_N": 10.0,
+      "Fn_range_N": [
+        9.987376695899343,
+        10.009874205099305
+      ],
+      "Fd_range_N": [
+        10.0,
+        10.0
+      ]
+    },
+    "Recover_force_ramp": {
+      "samples": 1200,
+      "first_s": 65.39300000018163,
+      "last_s": 66.59200000015328,
+      "bias_N": -0.12054351307303236,
+      "MAE_N": 0.14319155079251117,
+      "RMS_N": 0.23952390468779738,
+      "peak_abs_N": 1.0034124801620194,
+      "peak_s": 65.40800000018127,
+      "peak_Fn_N": 0.016736567129555,
+      "peak_Fd_N": 1.0201490472915744,
+      "Fn_range_N": [
+        0.016736567129555,
+        10.018701186163687
+      ],
+      "Fd_range_N": [
+        1.019976928355723,
+        9.999999948097209
+      ]
+    },
+    "Track": {
+      "samples": 85789,
+      "first_s": 23.180000000019668,
+      "last_s": 114.23899999902657,
+      "bias_N": -0.003020125415359571,
+      "MAE_N": 0.012363959785455255,
+      "RMS_N": 0.04558796278037847,
+      "peak_abs_N": 3.689825181531062,
+      "peak_s": 114.23899999902657,
+      "peak_Fn_N": 6.310174818468938,
+      "peak_Fd_N": 10.0,
+      "Fn_range_N": [
+        6.310174818468938,
+        10.21474375043408
+      ],
+      "Fd_range_N": [
+        10.0,
+        10.0
+      ]
+    },
+    "post_Recover_Track_0": {
+      "samples": 47240,
+      "first_s": 67.00000000014363,
+      "last_s": 114.23899999902657,
+      "bias_N": 0.0011478692224648817,
+      "MAE_N": 0.009069197277230377,
+      "RMS_N": 0.03019485640215217,
+      "peak_abs_N": 3.689825181531062,
+      "peak_s": 114.23899999902657,
+      "peak_Fn_N": 6.310174818468938,
+      "peak_Fd_N": 10.0,
+      "Fn_range_N": [
+        6.310174818468938,
+        10.020528551836884
+      ],
+      "Fd_range_N": [
+        10.0,
+        10.0
+      ]
+    }
+  },
+  "force_error_scope": "Fn-Fd at exactly aligned actual native first sample of each 1ms control tick; no smoothing/interpolation; position-only approach and Brake/Yield have no active force tracking error",
+  "force_reference_provenance": [
+    {
+      "path": "results/stage10_enhanced_20261119/enhanced_three_rounds/recovery_plan_0.json",
+      "start_s": 65.39300000018163,
+      "duration_s": 1.2,
+      "inferred_start_N": 1.019976928355723,
+      "end_N": 10.0,
+      "start_derivatives_N_s_N_s2": [
+        0.0,
+        0.0
+      ],
+      "end_derivatives_N_s_N_s2": [
+        0.0,
+        0.0
+      ],
+      "post_target_reconstruction_max_error_N": 3.9968028886505635e-13,
+      "reconstructed": true,
+      "formula": "F0+(10-F0)*(10u^3-15u^4+6u^5), u=clip((t-t0)/T,0,1)",
+      "scope": "saved pure-reference algebra; no model/controller replay"
+    }
+  ],
+  "rounds": [
+    {
+      "name": "weak",
+      "time_s": 53.18100000016291,
+      "passed": true,
+      "checks": {
+        "actual_onset_gate_record": true,
+        "actual_tick_time": true,
+        "actual_Track": true,
+        "independently_inactive": true,
+        "full_actual_H": true,
+        "full_logged_H": true,
+        "continuous_dwell": true,
+        "previous_input_ended": true,
+        "captured_ready": true,
+        "pair_continuation": true,
+        "gate_passed": true,
+        "input_installed_before_onset": true,
+        "actual_onset_continuation": true,
+        "actual_onset_checked": true,
+        "actual_onset_BH": true,
+        "preactivation_contact_record": true,
+        "preactivation_contact_at_install": true,
+        "actual_installed_prefix_nonempty": true,
+        "no_force_before_actual_onset": true,
+        "human_bank_flat_before_onset": true
+      },
+      "actual_B_H_J": 0.008,
+      "record": {
+        "ready": true,
+        "reasons": [],
+        "time_s": 53.18100000016291,
+        "B_H_J": 0.008,
+        "cap_J": 0.008,
+        "previous_end_s": 23.180000000019668,
+        "capture_ready": true,
+        "continuation_ready": true,
+        "contact": {
+          "time_s": 53.18000000016291,
+          "contact_active": false,
+          "recontact": false,
+          "continuity_reset": false,
+          "no_contact_since_s": 23.180000000019668,
+          "no_contact_duration_s": 30.000000000143245,
+          "dwell_ready": true
+        },
+        "balance_tolerance_J": 1e-12,
+        "name": "weak",
+        "end_s": 53.78100000016291,
+        "point": [
+          0.36996955643990714,
+          -0.025524091216572228,
+          0.5265037960227456
+        ],
+        "velocity": [
+          -0.007900276606658924,
+          -0.015317272944190413,
+          0.00048272744698343666
+        ],
+        "K": [
+          [
+            4.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.0
+          ]
+        ],
+        "D": [
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5
+          ]
+        ],
+        "ramp_s": 0.1,
+        "hold_s": 0.4,
+        "anchor": [
+          0.3722606324701751,
+          -0.02108209017803548,
+          0.5263638053188753
+        ],
+        "installed_s": 53.18000000016291,
+        "strength_scale": 1.0,
+        "anchor_state_sample_s": 53.18000000016291,
+        "pending_install_delay_s": 0.001,
+        "actual_gate_pass": true,
+        "gate_time_s": 53.18000000016291,
+        "b_E_J": 1.2138286544344057,
+        "no_contact_since_s": 23.180000000019668,
+        "no_contact_duration_s": 30.000000000143245,
+        "contact_active": false,
+        "continuation_verified": true,
+        "program_sha256": "e68c90a2165324ad098a6d283a8f244cc33382b9737f692b4f477244d8b4c7a6",
+        "certified_install_snapshot_sha256": "c4918cc350ede2044c9e22aba87804dadda28af85aee39054e5520d03fd98300",
+        "actual_B_H_J": 0.008,
+        "actual_b_E_J": 1.2136356038929708,
+        "actual_onset_checked_s": 53.18100000016292,
+        "actual_continuation_verified": true,
+        "actual_onset_snapshot_sha256": "ce48f013c6015404fdeb015c791f6cb8507c4c5e7d76182377925ba49f0f9fb5"
+      },
+      "installed_prefix_native_samples": 4
+    },
+    {
+      "name": "medium",
+      "time_s": 57.18100000018201,
+      "passed": true,
+      "checks": {
+        "actual_onset_gate_record": true,
+        "actual_tick_time": true,
+        "actual_Track": true,
+        "independently_inactive": true,
+        "full_actual_H": true,
+        "full_logged_H": true,
+        "continuous_dwell": true,
+        "previous_input_ended": true,
+        "captured_ready": true,
+        "pair_continuation": true,
+        "gate_passed": true,
+        "input_installed_before_onset": true,
+        "actual_onset_continuation": true,
+        "actual_onset_checked": true,
+        "actual_onset_BH": true,
+        "preactivation_contact_record": true,
+        "preactivation_contact_at_install": true,
+        "actual_installed_prefix_nonempty": true,
+        "no_force_before_actual_onset": true,
+        "human_bank_flat_before_onset": true
+      },
+      "actual_B_H_J": 0.008,
+      "record": {
+        "ready": true,
+        "reasons": [],
+        "time_s": 57.18100000018201,
+        "B_H_J": 0.008,
+        "cap_J": 0.008,
+        "previous_end_s": 53.78100000016291,
+        "capture_ready": true,
+        "continuation_ready": true,
+        "contact": {
+          "time_s": 57.18000000018201,
+          "contact_active": false,
+          "recontact": false,
+          "continuity_reset": false,
+          "no_contact_since_s": 53.78100000016578,
+          "no_contact_duration_s": 3.3990000000162297,
+          "dwell_ready": true
+        },
+        "balance_tolerance_J": 1e-12,
+        "name": "medium",
+        "end_s": 57.58100000018201,
+        "point": [
+          0.3726274133942228,
+          -0.0819302332361278,
+          0.5249178904313461
+        ],
+        "velocity": [
+          0.009460873245906576,
+          -0.011942273000514864,
+          -0.0012317549341998842
+        ],
+        "installed_s": 57.18000000018201,
+        "anchor_state_sample_s": 57.18000000018201,
+        "pending_install_delay_s": 0.001,
+        "K": [
+          [
+            400.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            400.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            400.0
+          ]
+        ],
+        "D": [
+          [
+            5.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            5.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5.0
+          ]
+        ],
+        "ramp_s": 0.15,
+        "hold_s": 0.1,
+        "anchor": [
+          0.3563279965589013,
+          -0.0935633325011451,
+          0.5249214002307812
+        ],
+        "anchor_final": [
+          0.3601123458572639,
+          -0.09834024170135104,
+          0.5244286982571013
+        ],
+        "anchor_duration_s": 0.4,
+        "body": "link5",
+        "local": [
+          0.0,
+          0.04,
+          0.12
+        ],
+        "reference_phase_rad": 10.04681330621778,
+        "reference_tangent_world": [
+          0.5826904796991508,
+          -0.8126941644111723,
+          0.0
+        ],
+        "reference_radial_world": [
+          -0.8126941644111723,
+          -0.5826904796991508,
+          0.0
+        ],
+        "onset_velocity_direction_world": [
+          0.6189486582323094,
+          -0.7812866379021353,
+          -0.08058379432616418
+        ],
+        "cross_direction_world": [
+          -0.7840234088544598,
+          -0.6207192951459714,
+          -0.00385369974455604
+        ],
+        "anchor_offset_world_m": [
+          -0.016299416835321507,
+          -0.011633099265017292,
+          3.5097994350433745e-06
+        ],
+        "opposition_offset_m": 0.001,
+        "cross_offset_m": 0.02,
+        "anchor_follow_fraction": 1.0,
+        "anchor_kind": "linear",
+        "direction_scope": "known C2 moving spring-damper anchor; actual force direction varies with measured point/velocity, not a constant wrench",
+        "strength_scope": "K/D/offset are declared input settings; stronger claim requires measured force/progress/deviation",
+        "actual_gate_pass": true,
+        "gate_time_s": 57.18000000018201,
+        "b_E_J": 1.5640122804831305,
+        "no_contact_since_s": 53.78100000016578,
+        "no_contact_duration_s": 3.3990000000162297,
+        "contact_active": false,
+        "continuation_verified": true,
+        "program_sha256": "591d9319622548108887e1ae67b2f4085eba8014ff570b9f7e5186a7e086f258",
+        "certified_install_snapshot_sha256": "e2f553ffeddca990f0fba455debcf7b97055c8b9f8d2a55cddd757f255d6e02e",
+        "actual_B_H_J": 0.008,
+        "actual_b_E_J": 1.5643680816906724,
+        "actual_onset_checked_s": 57.18100000018202,
+        "actual_continuation_verified": true,
+        "actual_onset_snapshot_sha256": "bb802f62ecebad28d5d7197ece841f16517befed35a758e42a2fc633435cfcc8"
+      },
+      "installed_prefix_native_samples": 4
+    },
+    {
+      "name": "strong",
+      "time_s": 61.18100000020111,
+      "passed": true,
+      "checks": {
+        "actual_onset_gate_record": true,
+        "actual_tick_time": true,
+        "actual_Track": true,
+        "independently_inactive": true,
+        "full_actual_H": true,
+        "full_logged_H": true,
+        "continuous_dwell": true,
+        "previous_input_ended": true,
+        "captured_ready": true,
+        "pair_continuation": true,
+        "gate_passed": true,
+        "input_installed_before_onset": true,
+        "actual_onset_continuation": true,
+        "actual_onset_checked": true,
+        "actual_onset_BH": true,
+        "preactivation_contact_record": true,
+        "preactivation_contact_at_install": true,
+        "actual_installed_prefix_nonempty": true,
+        "no_force_before_actual_onset": true,
+        "human_bank_flat_before_onset": true
+      },
+      "actual_B_H_J": 0.008,
+      "record": {
+        "ready": true,
+        "reasons": [],
+        "time_s": 61.18100000020111,
+        "B_H_J": 0.008,
+        "cap_J": 0.008,
+        "previous_end_s": 57.58100000018201,
+        "capture_ready": true,
+        "continuation_ready": true,
+        "contact": {
+          "time_s": 61.18000000020111,
+          "contact_active": false,
+          "recontact": false,
+          "continuity_reset": false,
+          "no_contact_since_s": 57.58100000018393,
+          "no_contact_duration_s": 3.5990000000171847,
+          "dwell_ready": true
+        },
+        "balance_tolerance_J": 1e-12,
+        "name": "strong",
+        "end_s": 62.48100000020111,
+        "point": [
+          0.43472364713740097,
+          -0.11308862743373782,
+          0.518006746325009
+        ],
+        "velocity": [
+          0.019333966825756072,
+          -0.0024510764848800965,
+          -0.002031902867427338
+        ],
+        "K": [
+          [
+            40.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            40.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            40.0
+          ]
+        ],
+        "D": [
+          [
+            5.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            5.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5.0
+          ]
+        ],
+        "ramp_s": 0.25,
+        "hold_s": 0.8,
+        "anchor": [
+          0.42485653562779546,
+          -0.1118377178189212,
+          0.5190437302171549
+        ],
+        "installed_s": 61.18000000020111,
+        "strength_scale": 1.0,
+        "anchor_state_sample_s": 61.18000000020111,
+        "pending_install_delay_s": 0.001,
+        "actual_gate_pass": true,
+        "gate_time_s": 61.18000000020111,
+        "b_E_J": 3.628192940002509,
+        "no_contact_since_s": 57.58100000018393,
+        "no_contact_duration_s": 3.5990000000171847,
+        "contact_active": false,
+        "continuation_verified": true,
+        "program_sha256": "d0197fef3abd90d22ef967a5aebefe98de7bbb395ec7eab4b0adc9caf97c428a",
+        "certified_install_snapshot_sha256": "bff5e61e1449f9f31b6303c8ed2cdd953538911980e111cd2be1cc702d0b595d",
+        "actual_B_H_J": 0.008,
+        "actual_b_E_J": 3.628809438933149,
+        "actual_onset_checked_s": 61.18100000020112,
+        "actual_continuation_verified": true,
+        "actual_onset_snapshot_sha256": "ddb4f8d318af11b7d2f7fea067adf8f133d128c67fd77e0d294c6f1dbb49fba1"
+      },
+      "installed_prefix_native_samples": 4
+    }
+  ],
+  "episodes": [
+    {
+      "name": "weak",
+      "onset_s": 53.18100000016291,
+      "end_s": 53.78100000016291,
+      "Track_error": {
+        "samples": 600,
+        "first_s": 53.18100000016292,
+        "last_s": 53.78000000016578,
+        "bias_N": 0.005195853800046898,
+        "MAE_N": 0.005234269202380845,
+        "RMS_N": 0.0054631301421351535,
+        "peak_abs_N": 0.0076158439371933895,
+        "peak_s": 53.29200000016345,
+        "peak_Fn_N": 10.007615843937193,
+        "peak_Fd_N": 10.0,
+        "Fn_range_N": [
+          9.998843603695168,
+          10.007615843937193
+        ],
+        "Fd_range_N": [
+          10.0,
+          10.0
+        ]
+      },
+      "actual_meaningful_correction_steps": 0,
+      "actual_meaningful_correction_s": 0.0,
+      "ample_budget_correction_steps": 0,
+      "ample_budget_correction_s": 0.0,
+      "ample_budget_display_criterion": {
+        "B_H_at_least_fraction_of_cap": 0.25,
+        "H_raw_margin_at_least_J": 0.0001
+      },
+      "correction_epsilon_Nm": 0.01,
+      "correction_intervals_s": [],
+      "correction_peak_Nm": 0.0,
+      "B_H_during_correction_min_J": null,
+      "H_raw_margin_during_correction_min_J": null,
+      "E_raw_margin_during_correction_min_J": null,
+      "full_after_end_s": 54.211000000167836,
+      "full_after_end_source": "actual_native_start",
+      "modes": [
+        "Track"
+      ]
+    },
+    {
+      "name": "medium",
+      "onset_s": 57.18100000018201,
+      "end_s": 57.58100000018201,
+      "Track_error": {
+        "samples": 400,
+        "first_s": 57.18100000018202,
+        "last_s": 57.58000000018392,
+        "bias_N": -0.37763449971844537,
+        "MAE_N": 0.40222794008167484,
+        "RMS_N": 0.47904293085190647,
+        "peak_abs_N": 0.7068663375124213,
+        "peak_s": 57.3450000001828,
+        "peak_Fn_N": 9.293133662487579,
+        "peak_Fd_N": 10.0,
+        "Fn_range_N": [
+          9.293133662487579,
+          10.211878958251322
+        ],
+        "Fd_range_N": [
+          10.0,
+          10.0
+        ]
+      },
+      "actual_meaningful_correction_steps": 189,
+      "actual_meaningful_correction_s": 0.189,
+      "ample_budget_correction_steps": 189,
+      "ample_budget_correction_s": 0.189,
+      "ample_budget_display_criterion": {
+        "B_H_at_least_fraction_of_cap": 0.25,
+        "H_raw_margin_at_least_J": 0.0001
+      },
+      "correction_epsilon_Nm": 0.01,
+      "correction_intervals_s": [
+        [
+          57.31800000018267,
+          57.50700000018357
+        ]
+      ],
+      "correction_peak_Nm": 0.09569037744782494,
+      "B_H_during_correction_min_J": 0.004987498866672624,
+      "H_raw_margin_during_correction_min_J": 0.00338192012251734,
+      "E_raw_margin_during_correction_min_J": 1.5971781181422224,
+      "full_after_end_s": 59.231000000191806,
+      "full_after_end_source": "actual_native_start",
+      "modes": [
+        "Track"
+      ]
+    },
+    {
+      "name": "strong",
+      "onset_s": 61.18100000020111,
+      "end_s": 62.48100000020111,
+      "Track_error": {
+        "samples": 548,
+        "first_s": 61.18100000020112,
+        "last_s": 61.72800000020373,
+        "bias_N": -0.2284951271692272,
+        "MAE_N": 0.2284951271692272,
+        "RMS_N": 0.26226222830495816,
+        "peak_abs_N": 0.42440659384116763,
+        "peak_s": 61.72800000020373,
+        "peak_Fn_N": 9.575593406158832,
+        "peak_Fd_N": 10.0,
+        "Fn_range_N": [
+          9.575593406158832,
+          9.98641292649585
+        ],
+        "Fd_range_N": [
+          10.0,
+          10.0
+        ]
+      },
+      "actual_meaningful_correction_steps": 445,
+      "actual_meaningful_correction_s": 0.445,
+      "ample_budget_correction_steps": 439,
+      "ample_budget_correction_s": 0.439,
+      "ample_budget_display_criterion": {
+        "B_H_at_least_fraction_of_cap": 0.25,
+        "H_raw_margin_at_least_J": 0.0001
+      },
+      "correction_epsilon_Nm": 0.01,
+      "correction_intervals_s": [
+        [
+          61.28400000020161,
+          61.729000000203726
+        ]
+      ],
+      "correction_peak_Nm": 0.21306399991427583,
+      "B_H_during_correction_min_J": 0.0019826997881404506,
+      "H_raw_margin_during_correction_min_J": 3.330768732299344e-07,
+      "E_raw_margin_during_correction_min_J": 3.6581052447704603,
+      "full_after_end_s": 64.50000000020275,
+      "full_after_end_source": "actual_native_start",
+      "modes": [
+        "Brake",
+        "Track",
+        "Yield"
+      ]
+    }
+  ],
+  "applied_known_input_windows": {
+    "passed": true,
+    "actual_known_window_count": 3,
+    "named_round_count": 3,
+    "windows": [
+      {
+        "onset_s": 53.18100000016291,
+        "end_s": 53.78100000016291,
+        "body": "link5",
+        "local_m": [
+          0.0,
+          0.04,
+          0.12
+        ],
+        "name": "weak",
+        "sources": [
+          "inputs.json"
+        ],
+        "matched_named_round": "weak",
+        "actual_full_Track_gate_verified": true,
+        "activity_basis": "independently known scheduled active branch, including zero-force ramp start; not inferred from force or power"
+      },
+      {
+        "onset_s": 57.18100000018201,
+        "end_s": 57.58100000018201,
+        "body": "link5",
+        "local_m": [
+          0.0,
+          0.04,
+          0.12
+        ],
+        "name": "medium",
+        "sources": [
+          "inputs.json"
+        ],
+        "matched_named_round": "medium",
+        "actual_full_Track_gate_verified": true,
+        "activity_basis": "independently known scheduled active branch, including zero-force ramp start; not inferred from force or power"
+      },
+      {
+        "onset_s": 61.18100000020111,
+        "end_s": 62.48100000020111,
+        "body": "link5",
+        "local_m": [
+          0.0,
+          0.04,
+          0.12
+        ],
+        "name": "strong",
+        "sources": [
+          "inputs.json"
+        ],
+        "matched_named_round": "strong",
+        "actual_full_Track_gate_verified": true,
+        "activity_basis": "independently known scheduled active branch, including zero-force ramp start; not inferred from force or power"
+      }
+    ],
+    "ungated_windows": [],
+    "scope": "Executed onsets only; saved future windows not reached in their applied entry-mode interval are excluded"
+  },
+  "recorded_completion": {
+    "passed": true,
+    "summary_file_exists": true,
+    "complete_continuous_pass": true,
+    "aborted_diagnostic_markers": []
+  },
+  "raw_primary_input_coverage": {
+    "passed": true,
+    "human_force_finite": true,
+    "gated_primary_rounds": [
+      "weak",
+      "medium",
+      "strong"
+    ],
+    "uncovered_nonzero_native_samples": 0,
+    "first_uncovered_force": null,
+    "scope": "raw applied human_force exactly zero outside actual fully gated inputs.json primary windows; inclusive boundaries with 1ns clock tolerance, no force threshold"
+  },
+  "transfers": [
+    {
+      "time_s": 54.081000000167215,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.09100000016726,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.10100000016731,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.11100000016736,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.121000000167406,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.131000000167454,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.1410000001675,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.15100000016755,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.1610000001676,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.171000000167645,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.18100000016769,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.19100000016774,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.20100000016779,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 54.211000000167836,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.88100000018536,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.89100000018541,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.901000000185455,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.9110000001855,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.92100000018555,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.9310000001856,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.941000000185646,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.951000000185694,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.96100000018574,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.97100000018579,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.98100000018584,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 57.991000000185885,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.00100000018593,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.01100000018598,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.02100000018603,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.031000000186076,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.04100000018612,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.05100000018617,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.06100000018622,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.07100000018627,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.081000000186314,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.09100000018636,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.10100000018641,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.11100000018646,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.121000000186505,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.13100000018655,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.1410000001866,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.15100000018665,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.1610000001867,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.171000000186744,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.18100000018679,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.19100000018684,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.20100000018689,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.211000000186935,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.22100000018698,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.23100000018703,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.24100000018708,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.251000000187126,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.261000000187174,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.27100000018722,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.28100000018727,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.29100000018732,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.301000000187365,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.31100000018741,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.32100000018746,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.33100000018751,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.341000000187556,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.351000000187604,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.36100000018765,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.3710000001877,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.38100000018775,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.391000000187795,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.40100000018784,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.41100000018789,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.42100000018794,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.431000000187986,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.44100000018803,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.45100000018808,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.46100000018813,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.47100000018818,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.481000000188224,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.49100000018827,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.50100000018832,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.51100000018837,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.521000000188415,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.53100000018846,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.54100000018851,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.55100000018856,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.561000000188606,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.571000000188654,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.5810000001887,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.59100000018875,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.6010000001888,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.611000000188845,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.62100000018889,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.63100000018894,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.64100000018899,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.651000000189036,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.661000000189084,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.67100000018913,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.68100000018918,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.69100000018923,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.701000000189275,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.71100000018932,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.72100000018937,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.73100000018942,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.741000000189466,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.751000000189514,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.76100000018956,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.77100000018961,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.78100000018966,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.791000000189705,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.80100000018975,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.8110000001898,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.82100000018985,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.831000000189896,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.84100000018994,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.85100000018999,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.86100000019004,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.87100000019009,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.881000000190134,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.89100000019018,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.90100000019023,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.91100000019028,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.921000000190325,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.93100000019037,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.94100000019042,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.95100000019047,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.961000000190516,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.971000000190564,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.98100000019061,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 58.99100000019066,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.00100000019071,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.011000000190755,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.0210000001908,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.03100000019085,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.0410000001909,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.051000000190946,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.061000000190994,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.07100000019104,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.08100000019109,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.09100000019114,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.101000000191185,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.11100000019123,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.12100000019128,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.13100000019133,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.141000000191376,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.151000000191424,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.16100000019147,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.17100000019152,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.18100000019157,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.191000000191615,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.20100000019166,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.21100000019171,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.22100000019176,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 59.231000000191806,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.83000000020899,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.84000000020904,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.850000000209086,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.86000000020913,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.87000000020918,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.88000000020923,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.89000000020928,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.900000000209324,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.91000000020937,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.92000000020942,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.93000000020947,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.940000000209515,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.95000000020956,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.96000000020961,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.97000000020966,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.98000000020971,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 62.990000000209754,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.0000000002098,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.01000000020985,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.0200000002099,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.030000000209945,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.04000000020999,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.05000000021004,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.06000000021009,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.070000000210136,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.080000000210184,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.09000000021023,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.10000000021028,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.11000000021033,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.120000000210375,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.13000000021042,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.14000000021047,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.15000000021052,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.160000000210566,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.170000000210614,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.18000000021066,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.19000000021071,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.20000000021076,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.210000000210805,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.22000000021085,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.2300000002109,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.24000000021095,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.250000000210996,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.26000000021104,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.27000000021109,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.28000000021114,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.29000000021119,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.300000000211234,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.31000000021128,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.32000000021133,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.33000000021138,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.340000000211425,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.35000000021147,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.36000000021152,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.37000000021157,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.380000000211616,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.390000000211664,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.40000000021171,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.41000000021176,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.42000000021181,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.430000000211855,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.4400000002119,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.45000000021195,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.460000000212,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.470000000212046,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.480000000212094,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.49000000021214,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.50000000021219,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.51000000021224,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.520000000212285,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.53000000021233,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.54000000021238,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.55000000021243,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.560000000212476,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.570000000212524,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.58000000021257,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.59000000021262,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.60000000021267,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.610000000212715,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.62000000021276,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.63000000021281,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.64000000021286,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.650000000212906,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.66000000021295,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.670000000213,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.68000000021305,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.6900000002131,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.700000000213144,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.71000000021319,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.72000000021324,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.73000000021329,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.740000000213335,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.75000000021338,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.76000000021343,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.77000000021348,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.780000000213526,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.790000000213574,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.80000000021362,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.81000000021367,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.82000000021372,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.830000000213765,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.84000000021381,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.85000000021386,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.86000000021391,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.870000000213956,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.880000000214004,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.89000000021405,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.9000000002141,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.91000000021415,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.920000000214195,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.93000000021424,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.94000000021429,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.95000000021434,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.960000000214386,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.970000000214434,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.98000000021448,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 63.99000000021453,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.00000000021457,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.01000000021433,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.0200000002141,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.03000000021386,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.04000000021362,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.05000000021339,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.06000000021315,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.07000000021291,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.08000000021268,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.09000000021244,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.1000000002122,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.11000000021197,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.12000000021173,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.1300000002115,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.14000000021126,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.15000000021102,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.16000000021079,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.17000000021055,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.18000000021031,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.19000000021008,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.20000000020984,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.2100000002096,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.22000000020937,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.23000000020913,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.2400000002089,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.25000000020866,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.26000000020842,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.27000000020819,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.28000000020795,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.29000000020771,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.30000000020748,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.31000000020724,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.320000000207,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.33000000020677,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.34000000020653,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.3500000002063,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.36000000020606,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.37000000020582,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.38000000020558,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.39000000020535,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.40000000020511,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.41000000020487,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.42000000020464,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.4300000002044,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.44000000020417,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.45000000020393,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.46000000020369,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.47000000020346,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.48000000020322,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.49000000020298,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    },
+    {
+      "time_s": 64.50000000020275,
+      "passed": true,
+      "checks": {
+        "allowed_mode": true,
+        "inactive": true,
+        "dwell": true,
+        "pair_continuation": true,
+        "positive_bounded_payment": true,
+        "conserved_jump": true,
+        "post_payment_H_cap": true,
+        "both_post_payment_floors": true,
+        "actual_current_post_H": true,
+        "payment_not_after_physical_end": true
+      },
+      "actual_post_balance_source": "native_start"
+    }
+  ],
+  "paid_transfer_count": 318,
+  "paid_transfer_J": 0.009480115347388978,
+  "independent_E_reconstruction_max_error_J": 1.0680345496894006e-13,
+  "independent_H_reconstruction_max_error_J": 4.85722573273506e-17,
+  "minimum_banks_J": [
+    0.04177487316106987,
+    0.0011285947154433236
+  ],
+  "final_banks_J": [
+    0.04708743960254669,
+    0.008
+  ],
+  "last_native_post_banks_J": [
+    0.04708743960262307,
+    0.008
+  ],
+  "final_balance_scope": "independently reconstructed chronological work/caps/paid jumps, including a final bookkeeping-only jump when logged; never a fabricated physical sample",
+  "controller_spill_J": 0.7682009149751003,
+  "human_spill_J": 0.0036246451116699087,
+  "signed_actuator_work_J": 2.175231530074856,
+  "signed_human_work_J": 0.005855470235718963,
+  "max_ledger_closure_J": 1.6697754290362354e-13,
+  "Yield_max_positive_pH_W": 0.0,
+  "Yield_positive_work_J": 0.0,
+  "global_force_peak": {
+    "time_s": 57.58575000018395,
+    "Fn_N": 10.216480161977486,
+    "mode": "Track",
+    "Fd_N": 10.0
+  },
+  "events": [
+    {
+      "event_id": "continuous-162498",
+      "kind": "human_guard_brake",
+      "time": 61.72900000020373,
+      "mode": "Brake",
+      "terminal_latched": false,
+      "theta_sw_J": [
+        0.021241569265084123,
+        0.0019823667112672206
+      ]
+    },
+    {
+      "event_id": "continuous-380721",
+      "kind": "controller_guard_terminal_latch",
+      "time": 114.23999999902655,
+      "mode": "Brake",
+      "terminal_latched": true,
+      "both_near": false,
+      "theta_sw_J": [
+        0.06423609101235571,
+        0.00115
+      ],
+      "actual_balances_J": [
+        0.06405973393214293,
+        0.008
+      ]
+    },
+    {
+      "event_id": "continuous-380727",
+      "kind": "controller_guard_terminal_latch",
+      "time": 114.24099999902653,
+      "mode": "Brake",
+      "terminal_latched": true,
+      "both_near": false,
+      "theta_sw_J": [
+        0.06423609101235571,
+        0.00115
+      ],
+      "actual_balances_J": [
+        0.06379716893158416,
+        0.008
+      ]
+    }
+  ],
+  "terminal_latch_s": 114.23999999902655,
+  "summary_passed": true,
+  "summary_first_failure": null,
+  "scope": "Finite deterministic saved-data evidence. Logged continuation admission is cross-checked against actual accounts; no new policy proof, continuous guarantee, hardware or realtime claim."
+}
