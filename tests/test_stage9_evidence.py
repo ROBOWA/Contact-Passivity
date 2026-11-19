@@ -4,7 +4,8 @@ import json
 import numpy as np
 import pytest
 
-from kuka_table_sim.stage9_evidence import error_metrics,force_references,gate_checks
+from kuka_table_sim.stage9_evidence import (applied_input_windows,error_metrics,force_references,
+    gate_checks,raw_primary_input_coverage,run_completion)
 
 
 def test_signed_force_errors_are_not_force_range_or_absolute_bias():
@@ -100,3 +101,90 @@ def test_preinstall_does_not_replace_actual_onset_admission(key,value):
 def test_preactivation_contact_must_be_sampled_at_install():
     gates,inputs,ticks,bh=installed_gate_fixture();gates[1]['contact']['time_s']=1.998
     assert not gate_checks(gates,inputs,ticks,bh)[1]['passed']
+
+
+def window_fixture(tmp_path,episodes):
+    inputs=[dict(name='weak',time_s=1.,end_s=1.6)]
+    ticks=[dict(t_s=t,mode=mode) for t,mode in [(1.,'Track'),(1.5,'Track'),(2.,'Yield'),(2.5,'Yield'),(3.,'Yield'),(3.5,'Recover')]]
+    (tmp_path/'entry_Yield.json').write_text(json.dumps(dict(time_s=2.,actual_program=dict(body='link5',local=[0.,.04,.12],episodes=episodes))))
+    gates=[dict(name='weak',time_s=1.,passed=True)]
+    return inputs,ticks,gates
+
+
+def test_ungated_yield_followup_is_not_a_full_tank_round(tmp_path):
+    inputs,ticks,gates=window_fixture(tmp_path,[dict(start=1.,ramp=.1,hold=.4),dict(start=2.5,ramp=.1,hold=.3)])
+    r=applied_input_windows(tmp_path,inputs,ticks,1.,4.,gates)
+    assert not r['passed'] and r['actual_known_window_count']==2
+    assert r['ungated_windows'][0]['onset_s']==2.5
+    assert r['ungated_windows'][0]['sources']==['entry_Yield.json']
+
+
+def test_known_ramp_zero_force_start_counts_as_ungated_active_window(tmp_path):
+    # No measured force is needed: activity starts at the inclusive window start.
+    inputs,ticks,gates=window_fixture(tmp_path,[dict(start=3.,ramp=.1,hold=.3)])
+    r=applied_input_windows(tmp_path,inputs,ticks,1.,4.,gates)
+    assert not r['passed'] and r['ungated_windows'][0]['onset_s']==3.
+
+
+def test_future_yield_forecast_not_reached_before_mode_exit_is_not_applied(tmp_path):
+    inputs,ticks,gates=window_fixture(tmp_path,[dict(start=3.7,ramp=.1,hold=.3)])
+    r=applied_input_windows(tmp_path,inputs,ticks,1.,4.,gates)
+    assert r['passed'] and r['actual_known_window_count']==1
+
+
+def test_window_at_recorded_end_has_no_executed_native_sample(tmp_path):
+    inputs,ticks,gates=window_fixture(tmp_path,[dict(start=4.,ramp=.1,hold=.3)])
+    assert applied_input_windows(tmp_path,inputs,ticks,1.,4.,gates)['passed']
+
+
+def test_named_input_duplicate_in_program_history_counts_once(tmp_path):
+    inputs,ticks,gates=window_fixture(tmp_path,[dict(start=1.,ramp=.1,hold=.4)])
+    r=applied_input_windows(tmp_path,inputs,ticks,1.,4.,gates)
+    assert r['passed'] and r['actual_known_window_count']==1
+
+
+def test_named_round_without_actual_gate_still_fails(tmp_path):
+    inputs,ticks,gates=window_fixture(tmp_path,[]);gates[0]['passed']=False
+    r=applied_input_windows(tmp_path,inputs,ticks,1.,4.,gates)
+    assert not r['passed'] and len(r['ungated_windows'])==1
+
+
+@pytest.mark.parametrize('exists,summary,aborted,expected',[
+    (False,{},False,False),(True,{},False,False),
+    (True,dict(complete_continuous_pass=False),False,False),
+    (True,dict(complete_continuous_pass=True),False,True),
+    (True,dict(complete_continuous_pass=True),True,False),
+    (True,dict(complete_continuous_pass='true'),False,False)])
+def test_complete_run_needs_actual_final_summary_and_no_aborted_marker(tmp_path,exists,summary,aborted,expected):
+    if exists:(tmp_path/'summary.json').write_text(json.dumps(summary))
+    if aborted:(tmp_path/'ABORTED_DIAGNOSTIC.txt').write_text('interrupted')
+    assert run_completion(tmp_path,summary)['passed'] is expected
+
+
+def coverage_fixture():
+    return [dict(name='medium',time_s=.4,end_s=.6)],[dict(name='medium',time_s=.4,passed=True)]
+
+
+def test_raw_force_coverage_uses_exact_zero_outside_gated_primary_windows():
+    inputs,gates=coverage_fixture();t=np.array([.2,.4,.5,.6,.8]);f=np.zeros((5,3));f[1:4,0]=.2
+    assert raw_primary_input_coverage(t,f,inputs,gates)['passed']
+    f[-1,1]=1e-30
+    r=raw_primary_input_coverage(t,f,inputs,gates)
+    assert not r['passed'] and r['uncovered_nonzero_native_samples']==1
+    assert r['first_uncovered_force']['time_s']==.8
+
+
+def test_ungated_named_window_does_not_authorize_applied_force():
+    inputs,gates=coverage_fixture();gates[0]['passed']=False
+    assert not raw_primary_input_coverage([.5],[[.01,0.,0.]],inputs,gates)['passed']
+
+
+def test_coverage_clock_roundoff_is_bounded_not_force_thresholded():
+    inputs,gates=coverage_fixture()
+    assert raw_primary_input_coverage([.4-1e-10],[[.01,0.,0.]],inputs,gates)['passed']
+    assert not raw_primary_input_coverage([.4-2e-9],[[.01,0.,0.]],inputs,gates)['passed']
+
+
+def test_nonfinite_raw_force_never_passes_inside_an_allowed_window():
+    inputs,gates=coverage_fixture()
+    assert not raw_primary_input_coverage([.5],[[float('nan'),0.,0.]],inputs,gates)['passed']

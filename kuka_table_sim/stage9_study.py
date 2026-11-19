@@ -49,6 +49,7 @@ class RoundsConfig(DemoConfig):
     medium_strength_scale: float = 2.
     strong_strength_scale: float = 1.
     finish_after_rounds: bool = False
+    include_yield_followup: bool = True  # historical configs lacking this field retain their input
 
 
 def candidate_dispatch_mode(row):
@@ -607,9 +608,29 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
             first=candidates[0];end=first
             while end<len(rows) and rows[end]['mode']==kind:end+=1
             horizon=min(config.yield_s,(end-first)*.001)
+        if not config.include_yield_followup:
+            dt=float(entry_cert.metadata['native_step_s']);n=entry_cert._prefix_replay.timing.control_interval
+            count=round(horizon/dt);expected=slice(entry_cursor*n,entry_cursor*n+count)
+            indices=np.flatnonzero((arrays['t']>=begin-1e-9)&(arrays['t']<begin+horizon-1e-9))
+            matched=(len(indices)==count and count>0 and all(np.array_equal(arrays[a][indices],entry_cert.trace[b][expected])
+                for a,b in [('t','t'),('human_point','human_point'),('human_force','human_force'),('tau_a','tau_a'),('p_H','pH')]))
+            points=arrays['human_point'][indices];power=arrays['p_H'][indices]
+            compliance[kind]=dict(verified=bool(matched),actual_strict_yield_coverage_verified=bool(matched),
+                horizon_s=horizon,native_samples=count,entry_time_s=begin,
+                actual_deflection_peak_m=float(np.linalg.norm(points-points[0],axis=1).max()) if len(points) else None,
+                actual_max_positive_p_H_W=float(max(0.,power.max())) if len(power) else None,
+                actual_positive_human_work_J=float(np.maximum(power,0).sum()*dt),
+                actual_signed_human_work_J=float(power.sum()*dt),
+                actual_minimum_E_c_J=float(arrays['E_c'][indices].min()) if len(indices) else None,
+                actual_minimum_B_H_J=float(arrays['B_H'][indices].min()) if len(indices) else None,
+                scope='actual finite fixed-piY observation only; displacement includes coast; no new input or counterfactual',
+                active_terminal_backdrive_trial=False if kind=='TerminalYield' else None)
+            continue
+        comparison='same entry without added secondary window'
         try:
             metrics,counter=compare_yield_without_secondary(sim,entry_cert,entry_cursor,without,arrays,
                 horizon_s=horizon,return_trace=True)
+            metrics['comparison_scope']=comparison
             np.savez_compressed(out/('counterfactual_'+kind+'.npz'),**counter)
             compliance[kind]=metrics
         except (ValueError,RuntimeError) as exc:
@@ -617,8 +638,24 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
     write(out/'yield_compliance.json',compliance)
     summary['yield_compliance']=compliance
     # Declare a one-millimetre extra-displacement threshold, distinct from coast.
-    full['ordinary_Yield_movable']=compliance.get('Yield',{}).get('actual_minus_without_secondary_peak_m',0.)>=.001
-    full['terminal_Yield_movable']=compliance.get('TerminalYield',{}).get('actual_minus_without_secondary_peak_m',0.)>=.001
+    motion=dict(ordinary=compliance.get('Yield',{}).get('actual_minus_without_secondary_peak_m',0.),
+        terminal=compliance.get('TerminalYield',{}).get('actual_minus_without_secondary_peak_m',0.))
+    if config.include_yield_followup:
+        full['ordinary_Yield_movable']=motion['ordinary']>=.001
+        full['terminal_Yield_movable']=motion['terminal']>=.001
+    else:
+        # A new post-latch touch would violate the requested all-onsets-full-
+        # Track gate. Preserve piY and its physical/power checks; active motion
+        # coverage remains an explicitly reported comparison, not a new input.
+        full['fixed_Yield_dispatch_retained']=bool(yi.any() and all(
+            r['policy_mode']=='fixed_yield' for r in rows if r['mode'] in ('Yield','TerminalYield'))
+            and all(v.get('verified',False) for v in compliance.values()))
+        full['only_gated_primary_input_windows']=all(
+            any(abs(ep.start-i['time_s'])<=1e-9 and abs(ep.end-i['end_s'])<=1e-9 for i in inputs)
+            for ep in sim.power_observer.known_hand.episodes)
+        summary['Yield_motion_scope']=dict(secondary_windows_added=False,
+            actual_deflection_peak_m={k:v.get('actual_deflection_peak_m') for k,v in compliance.items()},no_counterfactual=True,
+            terminal_scope='quiet finite observation; previous Stage8 active compliance evidence retained; same piY')
     full['all_actual_rounds_full_and_dwelled']=(len(round_records)==len(schedule) and all(r['actual_gate_pass'] and r['no_contact_duration_s']>=config.no_contact_dwell_s-1e-9 for r in round_records))
     summary['rounds']=round_records
     summary['checks']=checks;summary['demo_checks']=full
@@ -634,8 +671,8 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
 
 
 
-def configured_rounds(*,brake_duration_profile='extended',**kwargs):
-    c=RoundsConfig(**kwargs)
+def configured_rounds(*,brake_duration_profile='extended',include_yield_followup=False,**kwargs):
+    c=replace(RoundsConfig(**kwargs),include_yield_followup=bool(include_yield_followup))
     if brake_duration_profile=='extended':
         return replace(c,brake_durations_s=(.08,.12,.16,.24,.32,.40,.48,.64))
     if brake_duration_profile=='legacy':return c
@@ -650,8 +687,9 @@ def main(argv=None):
     p.add_argument('--strong-strength-scale',type=float,default=1.)
     p.add_argument('--maximum-s',type=float,default=150.)
     p.add_argument('--brake-duration-profile',choices=('legacy','extended'),default='extended')
+    p.add_argument('--yield-followup',action='store_true',help='legacy diagnostic only: add un-gated fixed-Yield compliance touches')
     a=p.parse_args(argv)
-    c=configured_rounds(brake_duration_profile=a.brake_duration_profile,medium_strength_scale=a.medium_strength_scale,strong_strength_scale=a.strong_strength_scale,maximum_s=a.maximum_s)
+    c=configured_rounds(brake_duration_profile=a.brake_duration_profile,include_yield_followup=a.yield_followup,medium_strength_scale=a.medium_strength_scale,strong_strength_scale=a.strong_strength_scale,maximum_s=a.maximum_s)
     if a.probe_medium:
         c=replace(c,episode_names=('medium',),medium_start_s=.301,entry_phase_rad=3.7,
             finish_after_rounds=True,maximum_s=min(a.maximum_s,6.))

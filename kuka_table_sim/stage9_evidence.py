@@ -188,6 +188,91 @@ def source_provenance(run):
         scope='Executed frozen copy integrity, not equality to the later evidence-reader source')
 
 
+def applied_input_windows(root,inputs,ticks,start,end,gates):
+    """Inventory independently known active windows, including zero-force onset.
+
+    Named input records are actually installed rounds. Entry programs identify
+    additional inputs in the actual certified fixed-Yield suffix. A future
+    program window counts only when its onset was reached while that saved
+    entry's contiguous actual Yield mode remained applied; merely forecast
+    future episodes past the observed mode/horizon are not executed coverage.
+    """
+    tt=np.array([r['t_s'] for r in ticks],float);modes=np.array([r['mode'] for r in ticks])
+    windows=[]
+    def add(onset,stop,source,body='link5',local=(0.,.04,.12),name=None):
+        onset,stop=float(onset),float(stop)
+        if onset<start-1e-9 or onset>=end-1e-9:return
+        match=next((w for w in windows if abs(w['onset_s']-onset)<=1e-9 and
+            abs(w['end_s']-stop)<=1e-9 and w['body']==body and np.array_equal(w['local_m'],local)),None)
+        if match is None:
+            match=dict(onset_s=onset,end_s=stop,body=body,local_m=list(local),name=name,sources=[])
+            windows.append(match)
+        match['sources'].append(source)
+    for episode in inputs:
+        add(episode['time_s'],episode['end_s'],'inputs.json',episode.get('body','link5'),
+            episode.get('local',(0.,.04,.12)),episode.get('name'))
+    for path in sorted(Path(root).glob('entry_*.json')):
+        entry=read(path,{})
+        program=entry.get('actual_program',{});mode=path.stem.removeprefix('entry_')
+        if mode not in ('Yield','TerminalYield') or not len(tt):continue
+        entered=float(entry.get('time_s',entry.get('entry_time_s',-1.)))
+        candidates=np.flatnonzero((tt>=entered-1e-9)&(modes==mode))
+        if not len(candidates):continue
+        first=int(candidates[0]);last=first
+        while last<len(tt) and modes[last]==mode:last+=1
+        observed_end=float(tt[last]) if last<len(tt) else float(end)
+        for episode in program.get('episodes',[]):
+            onset=float(episode['start']);stop=onset+2*float(episode['ramp'])+float(episode['hold'])
+            if entered-1e-9<=onset<observed_end-1e-9:
+                add(onset,stop,path.name,program.get('body',episode.get('body','link5')),
+                    program.get('local',episode.get('local',(0.,.04,.12))))
+    for window in windows:
+        episode=next((r for r in inputs if abs(float(r['time_s'])-window['onset_s'])<=1e-9 and
+            abs(float(r['end_s'])-window['end_s'])<=1e-9),None)
+        gate=next((g for g in gates if abs(float(g['time_s'])-window['onset_s'])<=1e-9 and g.get('passed') is True),None)
+        window['matched_named_round']=episode.get('name') if episode else None
+        window['actual_full_Track_gate_verified']=episode is not None and gate is not None
+        window['activity_basis']='independently known scheduled active branch, including zero-force ramp start; not inferred from force or power'
+    windows.sort(key=lambda r:r['onset_s'])
+    return dict(passed=bool(windows) and all(w['actual_full_Track_gate_verified'] for w in windows),
+        actual_known_window_count=len(windows),named_round_count=len(inputs),windows=windows,
+        ungated_windows=[w for w in windows if not w['actual_full_Track_gate_verified']],
+        scope='Executed onsets only; saved future windows not reached in their applied entry-mode interval are excluded')
+
+
+def run_completion(root,summary):
+    """A passing observed prefix or missing summary is never a complete run."""
+    root=Path(root);markers=sorted(str(p) for p in root.glob('ABORTED_DIAGNOSTIC*'))
+    exists=(root/'summary.json').is_file()
+    return dict(passed=exists and summary.get('complete_continuous_pass') is True and not markers,
+        summary_file_exists=exists,complete_continuous_pass=summary.get('complete_continuous_pass') is True,
+        aborted_diagnostic_markers=markers)
+
+
+def raw_primary_input_coverage(times,human_force,inputs,gates):
+    """Actual force must be exactly zero outside the fully gated primary rounds.
+
+    The separate program-window inventory still checks zero-force active
+    branch onsets; this physical-channel test cannot replace that activity
+    check. The 1ns allowance only aligns recorded clocks, not force magnitude.
+    """
+    times=np.asarray(times,float);human_force=np.asarray(human_force,float)
+    if human_force.shape!=(len(times),3):raise ValueError('native three-vector human force required')
+    covered=np.zeros(len(times),bool);accepted=[]
+    for episode in inputs:
+        valid=any(g.get('passed') is True and abs(float(g['time_s'])-float(episode['time_s']))<=1e-9 for g in gates)
+        if not valid:continue
+        covered|=(times>=float(episode['time_s'])-1e-9)&(times<=float(episode['end_s'])+1e-9)
+        accepted.append(episode.get('name'))
+    unexpected=np.flatnonzero((~covered)&np.any(human_force!=0.,axis=1))
+    finite=bool(np.isfinite(human_force).all())
+    return dict(passed=finite and not len(unexpected),human_force_finite=finite,
+        gated_primary_rounds=accepted,uncovered_nonzero_native_samples=len(unexpected),
+        first_uncovered_force=None if not len(unexpected) else dict(time_s=float(times[unexpected[0]]),
+            force_N=human_force[unexpected[0]].tolist()),
+        scope='raw applied human_force exactly zero outside actual fully gated inputs.json primary windows; inclusive boundaries with 1ns clock tolerance, no force threshold')
+
+
 def audit(run):
     run=Path(run);doc=read(run/'config.json',{});cfg=doc.get('config',{});summary=read(run/'summary.json',{})
     ticks=read(run/'ticks.json',[]);inputs=read(run/'inputs.json',[]);transfers=read(run/'transfers.json',[])
@@ -215,6 +300,9 @@ def audit(run):
         checks['human_bank_flat_before_onset']=bool(quiet.any() and np.all(abs(a['B_H'][quiet]-cap)<=1e-12))
         result['installed_prefix_native_samples']=int(quiet.sum())
         result['passed']=all(checks.values())
+    input_windows=applied_input_windows(run,inputs,ticks,float(a['t'][0]),float(a['t_end'][-1]),gates_result)
+    complete=run_completion(run,summary)
+    input_coverage=raw_primary_input_coverage(a['t'],a['human_force'],inputs,gates_result)
     fd,force_phase,reference_provenance=force_references(run,ticks,cfg)
     fn=a['task_force'][::4,2];raw=np.array([r.get('raw_theta_J',[np.nan,np.nan]) for r in ticks],float)
     bh=a['B_H_start'][::4];be=a['E_c_start'][::4]-float(np.median(a['E_c']-a['b_E']))
@@ -294,6 +382,9 @@ def audit(run):
         independent_E_reconstruction=eerr<=1e-10,independent_H_reconstruction=herr<=1e-10,
         ledger_closure=float(np.max(abs(a['ledger_error'])))<=1e-10,
         all_actual_rounds_full_dwelled_captured_certified=bool(inputs) and all(g['passed'] for g in gates_result),
+        all_applied_known_input_onsets_gated=input_windows['passed'],
+        recorded_complete_continuous_run=complete['passed'],
+        raw_human_force_zero_outside_gated_primary_windows=input_coverage['passed'],
         at_least_two_rounds=len(inputs)>=2,
         no_recorded_runner_failure=summary.get('first_failure') is None,
         each_round_restored_before_next=bool(episodes) and all(e['full_after_end_s'] is not None for e in episodes),
@@ -328,6 +419,8 @@ def audit(run):
         nominal_Track_force=error_metrics(fn[nominal],fd[nominal],tt[nominal]),force_tracking_by_phase=force_metrics,
         force_error_scope='Fn-Fd at exactly aligned actual native first sample of each 1ms control tick; no smoothing/interpolation; position-only approach and Brake/Yield have no active force tracking error',
         force_reference_provenance=reference_provenance,rounds=gates_result,episodes=episodes,
+        applied_known_input_windows=input_windows,
+        recorded_completion=complete,raw_primary_input_coverage=input_coverage,
         transfers=transfer_checks,paid_transfer_count=len(transfers),paid_transfer_J=sum(p['delta_J'] for p in transfers),
         independent_E_reconstruction_max_error_J=eerr,independent_H_reconstruction_max_error_J=herr,
         minimum_banks_J=[float(profile['E']['balance'].min()),float(profile['H']['balance'].min())],

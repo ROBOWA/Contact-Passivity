@@ -236,22 +236,30 @@ class ContinuationCache:
         configurations=brake_candidate_configs(BrakeConfig(yield_duration_s=config.yield_s,strategy=config.brake_strategy),
             getattr(config,'brake_durations_s',(.08,)),fast_period_s=sim.timing.control_period)
         for brake_config in configurations:
-            # The same selected duration is used for the preview, conditional
-            # hand timing and ORIGINAL complete prefix+Brake+fixed-Yield gate.
-            entry=t+brake_config.initial_delay_steps*sim.timing.control_period+brake_config.brake_duration_s
-            last_end=max([episode.end for episode in base.episodes],default=-1e6)
-            up_start=max(entry+.5,last_end+.2)
-            preview_duration=max(.501,np.ceil((up_start-entry+.001)/.001)*.001)
-            preview=CommonBrakeRollout(sim,hand=base,config=replace(brake_config,yield_duration_s=preview_duration))
-            plan=preview.plan(AugmentedBrakeState(source,t,task_mode=reference,task_phase_rad=float(sim.controller.circle_phase)))
             failure=None
-            if not plan.feasible:failure=dict(stage='pre_continued_push_brake',first_failure=plan.first_failure)
-            elif up_start+.75>entry+config.yield_s+1e-8:
-                failure=dict(stage='continued_push_outside_horizon',up_start_s=up_start,entry_s=entry)
+            if getattr(config,'include_yield_followup',True):
+                # Legacy default: the same selected duration is used for the
+                # preview, conditional hand timing and full original gate.
+                entry=t+brake_config.initial_delay_steps*sim.timing.control_period+brake_config.brake_duration_s
+                last_end=max([episode.end for episode in base.episodes],default=-1e6)
+                up_start=max(entry+.5,last_end+.2)
+                preview_duration=max(.501,np.ceil((up_start-entry+.001)/.001)*.001)
+                preview=CommonBrakeRollout(sim,hand=base,config=replace(brake_config,yield_duration_s=preview_duration))
+                plan=preview.plan(AugmentedBrakeState(source,t,task_mode=reference,task_phase_rad=float(sim.controller.circle_phase)))
+                if not plan.feasible:failure=dict(stage='pre_continued_push_brake',first_failure=plan.first_failure)
+                elif up_start+.75>entry+config.yield_s+1e-8:
+                    failure=dict(stage='continued_push_outside_horizon',up_start_s=up_start,entry_s=entry)
+                if failure is None:
+                    j=int(np.argmin(abs(plan.trace['t']-up_start)));point=plan.trace['human_point'][j]
+                    up=SmoothHandAnchor(QuinticAnchor(point+[0,0,.005],point+[0,0,config.continued_push_final_m],up_start+.3,.2),40.,5.,start=up_start,ramp=.15,hold=.45)
+                    program=base.with_episode(up)
+            else:
+                # Opt-in independent rounds: no additional human onset is
+                # synthesized inside Yield. The preview only located that
+                # optional anchor; the complete native common-policy gate
+                # below remains mandatory, including its full Yield horizon.
+                up=None;program=base
             if failure is None:
-                j=int(np.argmin(abs(plan.trace['t']-up_start)));point=plan.trace['human_point'][j]
-                up=SmoothHandAnchor(QuinticAnchor(point+[0,0,.005],point+[0,0,config.continued_push_final_m],up_start+.3,.2),40.,5.,start=up_start,ramp=.15,hold=.45)
-                program=base.with_episode(up)
                 common=CommonBrakeRollout(sim,hand=program,config=brake_config)
                 identity=RouteIdentity.capture(common,hand_trace_id=program.fingerprint(),reference_id=reference+'-'+key[1],pending_id=key[3])
                 cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',ledger_independent_policy=True)

@@ -66,3 +66,16 @@ def test_extended_stop_family_changes_no_law_gains_limits_banks_or_inputs():
     assert b.pop('brake_durations_s')==(.08,.12,.16,.24,.32,.40,.48,.64)
     assert a==b and old.brake_strategy==new.brake_strategy=='yield_damping'
     with pytest.raises(ValueError):configured_rounds(brake_duration_profile='other')
+
+
+def test_requested_scenario_has_only_gated_rounds_and_legacy_followup_is_explicit():
+    from kuka_table_sim.stage9_study import configured_rounds
+    new=configured_rounds()
+    assert new.include_yield_followup is False
+    legacy=configured_rounds(include_yield_followup=True)
+    assert legacy.include_yield_followup is True
+    assert new.B_H0_J==legacy.B_H0_J==.008
+    assert new.b_E0_J==legacy.b_E0_J==3.
+    assert new.brake_durations_s==legacy.brake_durations_s
+    # Raw historical config documents omit this field and retain old inputs.
+    assert RoundsConfig().include_yield_followup is True
