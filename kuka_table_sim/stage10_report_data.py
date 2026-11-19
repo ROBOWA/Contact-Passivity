@@ -567,7 +567,7 @@ def report_text(data):
         f"FullA: `{enh.get('path','PENDING')}`; compact authoritative `independent_audit_readout.json`,40-check `final_evidence.json`,additional native `independent_native_audit.json`,raw logs/config/commands and frozen executed sources remain there. Native pre-medium 136000 rows are bitwise equal across 7 physical channels to the baseline until57.180 s; later enhanced trajectory is not claimed identical.",
         'Visuals: results/stage10_visuals_20261119/enhanced_final/{KUKA_200mm_10N_enhanced_three_rounds.mp4,KUKA_enhanced_QP_refill_010x.mp4,diagnostic_timeline.png,guard_zooms_final/,encoded_key_frames/}. Component matched plot+CSV: results/stage10_visuals_20261119/selected_probe6/qualifying_window_pose_true_TCP.{png,csv}.',
         'CanonicalC: results/stage10_stress_20261119/force_axes/{grid_v1,applied_5_8N,direction_supplement,independent_audit_with_directions.json}; model_axes/{speed_repro_v1,friction_v1,stiffness_v1,noise_causal_final,human_force_candidate_sensitivity,final_evidence.json}. Full case first failure/LPdiagnostic/native hashes/commands live in those folders.',
-        'This fresh snapshot contains report_data.json,cases.csv,seven_axis_summary.{csv,png},NUMERIC_APPENDIX.md andsource_manifest.json. It references large raw logs rather than duplicating them. Reading this report never runs a simulation or optimizer.',
+        f"Authoritative report snapshot: `{data.get('snapshot_path','PENDING')}`. This directory contains `report_data.json`, `cases.csv`, `seven_axis_summary.{{csv,png}}`, `NUMERIC_APPENDIX.md` and `source_manifest.json`; these are not assumed to live beside the public docs copy. It references large raw logs rather than duplicating them. Reading this report never runs a simulation or optimizer.",
         '```sh','python -m kuka_table_sim.stage10_report_data --out results/NEW_report_snapshot \\',
         '  --enhanced results/stage10_enhanced_20261119/enhanced_three_rounds \\',
         '  --overlap results/stage10_enhanced_20261119/probe6_analysis_v2/overlap.json','```','',
@@ -587,7 +587,7 @@ def aggregate(out,*,baseline=Path('results/stage9_constant_rounds_20261119'),str
     rows=force_rows+model_rows+candidate_rows
     for path in (Path(__file__),Path('docs/stage10_enhanced_20261119/theory_crosswalk.md'),Path('docs/stage10_enhanced_20261119/model_axes_results.md')):sources.add(path,'reader_or_source_audit')
     data=dict(schema='stage10-saved-evidence-report-v1',generated_utc=datetime.now(timezone.utc).isoformat(),
-        reader_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),source_HEAD=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+        reader_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),source_HEAD=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),snapshot_path=str(out.resolve()),
         baseline=baseline_data,enhanced=collect_enhanced(enhanced,overlap,sources),force=force,model_axes=models,candidate_only=candidate_metadata,rows=rows,axis_summary=axis_summary(rows),
         scope='saved deterministic records, not statistical independence or continuous robust certification; applied/screen/candidate-only evidence remains separate')
     write(out/'report_data.json',data)
