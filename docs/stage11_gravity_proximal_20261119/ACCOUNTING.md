@@ -117,3 +117,33 @@ on that nominal interval. The potential varies6.400848558J peak-to-peak while
 the gravity-settled permission bank declines by the actual residual debit.
 Only the separately executed new-mode trajectory can establish its applied
 QP/guard/continuation behavior.
+
+## Executed new-mode first30s
+
+The separate uninterrupted controlled-entry mission now supplies that check:
+`continuous_gravity_link4`, actual23.180–53.180s,120,000 native steps. Its actual
+new bank is3→1.981944230620317J with zero upper spill; H is exactly8mJ.
+The independent chronological reconstruction differs by at most1.64e−14J.
+The actual q, qdot, applied torque, Pa, human force and task force arrays are
+**bitwise identical** to the accepted Stage10 first30s. This verifies unchanged
+nominal physical behavior, rather than inferring it from an account shadow.
+The old-account curve on the new trace is explicitly a diagnostic shadow.
+
+On this same interval Pa ranges−.6233270…+.6826581W, while the actual settled
+residual `(Wa−deltaUg)/dt` ranges.03373165….03423230W. The conservative potential
+still varies6.400848558J peak-to-peak. Instantaneous `Pa−G(q)dotq` is
+.03372069….03422393W, and
+`sum(dt*G(q)dotq)−sum(deltaUg)=−4.18807759e−5J`. The endpoint difference is the
+actual ledger increment; this measured quadrature discrepancy is neither
+cancelled nor counted as dissipation credit.
+
+The first30 nominal native normal-force error against the constant10N target
+has RMS.00950106N and peak absolute.01432677N. The task material-point XY spans
+200.075324×200.053811mm. Its contact-point speed is20.940361–20.964599mm/s;
+this is explicitly distinct from the true TCP Jacobian speed used for the
+active QP/progress metric.
+
+The milestone artifacts are `actual_nominal30_comparison/{summary.json,
+gravity_actual_nominal.png}` in the Stage11 results root. Their source hash
+names the captured30s checkpoint. The final report additionally references
+the immutable completed-run comparison and full native audit.

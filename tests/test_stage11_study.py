@@ -35,3 +35,9 @@ def test_verified_component_is_never_labeled_completed_full_demo(tmp_path):
     (tmp_path/'rounds.json').write_text('[]')
     result=protocol_summary(tmp_path,raw(),GravityProximalConfig(episode_names=()),True)
     assert result['passed'] and result['component'] and not result['completed']
+
+def test_legacy_comparison_metadata_does_not_claim_gravity_settlement(tmp_path):
+    result=protocol_summary(tmp_path,raw(),GravityProximalConfig(
+        controller_accounting='actuator_work',episode_names=()),True)
+    assert result['controller_accounting']=='actuator_work'
+    assert 'no gravitational exchange' in result['gravity_settlement_scope']

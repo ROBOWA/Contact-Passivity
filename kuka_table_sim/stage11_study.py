@@ -87,7 +87,9 @@ def protocol_summary(out,raw,config,component):
     all_rounds=actual==requested
     result=dict(raw,controller_accounting=config.controller_accounting,
         physical_actuator_work_J=raw.get('controller_work_J'),
-        gravity_settlement_scope='actual native signedUg_end−Ug_start once beforecaps; task/robot verified credits unchangedzero',
+        gravity_settlement_scope=('actual native signedUg_end−Ug_start once beforecaps; task/robot verified credits unchangedzero'
+            if config.controller_accounting=='gravity_settled' else
+            'legacy whole actual actuator work; no gravitational exchange enters this diagnostic account'),
         component=bool(component),protocol_completed=bool(not component and raw.get('first_failure') is None and hard and all_rounds and reached),
         requested_observation_s=config.maximum_s,actual_gated_rounds=actual,requested_gated_rounds=requested,
         E_terminal_required=False,finite_horizon_scope='natural actual guard if reached; otherwise healthy declared observation with verified joint continuation')

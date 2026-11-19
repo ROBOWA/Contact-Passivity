@@ -1,4 +1,15 @@
-# Stage11 checkpoint — continuous native run in progress
+# Stage11 checkpoint — native run complete; final media QA pending
+
+Final actual run:23.180–116.173s,92.993s uninterrupted, first_failure=null.
+Medium334ms applied QP/progress; strong uses a valid stored fallback rather
+than H guard; Track rejoined66.461s; genuine direct E guard113.552s and
+permanent same-policy TerminalYield113.673–116.173s. Independent native29,
+protocol5 and supervisor18 checks pass. Full857 regressions pass; final50
+focused checks pass. Full/slow rendering and decoding are the only remaining
+delivery-preparation steps. RESULTS.md supersedes the historical checkpoint
+below; final ARTIFACTS/manifest records delivery-ready local files.
+
+## Preserved earlier checkpoint
 
 Accepted Stage10 baseline remains `310499699353c3b472eaa74711215950fd40965c`.
 The opt-in Stage11 implementation is locally committed at
