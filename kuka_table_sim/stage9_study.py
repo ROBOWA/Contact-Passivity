@@ -44,6 +44,20 @@ class RoundsConfig(DemoConfig):
     finish_after_rounds: bool = False
 
 
+def candidate_dispatch_mode(row):
+    """Exact cheap optimum vs a verified solved candidate, independent of size.
+
+    Reporting epsilon (.01Nm) and solver roundoff are not permission to replay
+    a nonzero QP command as the unmodified nominal controller. The physical
+    executor retains its original1e-10Nm equality check for nominal dispatch.
+    """
+    if row['qp_status']=='solved_nominal':
+        if row['qp_delta_peak_Nm']!=0.:
+            raise ValueError('cheap nominal witness must have exactly zero correction')
+        return 'nominal'
+    return 'candidate'
+
+
 def initialize(config):
     source,snapshot,warm=prepare_enlarged_entry(config.circle_scale,
         target_phase_rad=config.entry_phase_rad,force_amplitude_N=config.force_amplitude_N)
@@ -420,7 +434,7 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
                     for k,row in enumerate(pre.rows):
                         if pre.policy_modes[k] in ('nominal','candidate'):
                             old=theta[k];new=np.array(row['theta_qp_J'])
-                            if planned['rows'][k]['qp_delta_peak_Nm']>1e-8 and np.max(abs(old-new))>1e-10:
+                            if candidate_dispatch_mode(planned['rows'][k])=='candidate' and np.max(abs(old-new))>1e-10:
                                 mismatch=True;break
                     if N>config.active_block_steps and (pre.first_guard_index is not None or mismatch):
                         attempts.append(dict(time_s=now,N=N,reason='shorten_before_queue_commit'));N=100 if N>100 else config.active_block_steps;continue
@@ -428,7 +442,7 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
                     # Recheck exact zero-optimum rows with the ACTUAL preflight theta.
                     predictor=Predictor(sim,hand=built['program'],normal_time_scale=1.05,config=config,limits=proposed._prefix_replay.limits)
                     for k,r in enumerate(planned['rows']):
-                        if r['qp_delta_peak_Nm']>1e-8 or pre.policy_modes[k]=='pending':continue
+                        if candidate_dispatch_mode(r)=='candidate' or pre.policy_modes[k]=='pending':continue
                         sp=proposed.snapshots[k];tau=proposed.commands[k]
                         pred=predictor.replay(sp,tau);_,upper,_=predictor.local_power_rows(sp,tau,np.array(pre.rows[k]['theta_qp_J']))
                         if not pred.accepted or np.any(upper<-1e-8):failure=dict(stage='nominal_zero_optimum_failed',time_s=now+.001*k,reasons=pred.reasons,soft_upper=upper);break
@@ -448,7 +462,7 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
                 activate_hand(sim,built['program']);cert=proposed;cursor=0
                 # Policy modes distinguish commands computed while Track from an
                 # unavoidable ready queue after a raw guard. No new QP in Brake.
-                modes=['candidate' if r['qp_delta_peak_Nm']>1e-8 else 'nominal' for r in planned['rows']]
+                modes=[candidate_dispatch_mode(r) for r in planned['rows']]
                 if pre.first_guard_index is not None:
                     modes[pre.first_guard_index:]=['pending']*(N-pre.first_guard_index)
                 if (manager.mode==Mode.TRACK and not active and obs.paid.contact.dwell_ready
