@@ -1,4 +1,12 @@
-# Stage11 checkpoint — native run complete; final media QA pending
+# Stage11 checkpoint — local run, audits and media QA complete
+
+Full1860/1860 and slow140/140 encoded frames decode; incoming/QP/refill/
+Yield/Recover/Eguard/Terminal keyframes are inspected. Full/slow MP4 and
+diagnostic/gravity/guard/paired figures are local and hashed in ARTIFACTS.json.
+RESULTS.md and METRICS.json contain the final qualified evidence. No upload,
+push, hardware execution or external receiver acceptance is claimed.
+
+## Preserved native-complete checkpoint
 
 Final actual run:23.180–116.173s,92.993s uninterrupted, first_failure=null.
 Medium334ms applied QP/progress; strong uses a valid stored fallback rather

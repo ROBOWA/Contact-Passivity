@@ -1,0 +1,261 @@
+{
+  "schema": "stage11-verified-compact-report-v1",
+  "baseline_commit": "310499699353c3b472eaa74711215950fd40965c",
+  "code_commit": "6bb1998f7e324f1558b7985a7fb99de4a3551990",
+  "runtime_head": "da70cb15d2445e77ee5ff0261592dc7e36172cef",
+  "runtime_manifest": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/continuous_gravity_link4_invocation.json",
+  "run": {
+    "passed": true,
+    "protocol_completed": true,
+    "complete_continuous_pass": false,
+    "first_failure": null,
+    "initial_time_s": 23.180000000019668,
+    "end_time_s": 116.17299999898084,
+    "duration_s": 92.99299999896118,
+    "final_mode": "TerminalYield",
+    "minimum_balances_J": [
+      0.015000725836773032,
+      0.003567843280265986
+    ],
+    "final_balances_J": [
+      0.016529487907164242,
+      0.008
+    ],
+    "latch_time_s": 113.55199999904282,
+    "wall_seconds": 1957.9229447501712,
+    "actual_native_rows": 371972,
+    "actual_fast_steps": 92993,
+    "paid_J": 0.0015665626650407827,
+    "controller_spill_J": 0.0,
+    "human_spill_J": 0.01249625288755529,
+    "ledger_closure_max_J": 9.459100169806334e-14,
+    "max_positive_Yield_power_W": 0.0,
+    "positive_Yield_work_J": 0.0,
+    "controller_residual_work_J": 2.981903949427862,
+    "signed_gravity_exchange_J": -0.8792679356847657,
+    "physical_actuator_work_J": 2.102636013743052,
+    "yield_compliance": {
+      "Yield": {
+        "verified": true,
+        "actual_strict_yield_coverage_verified": true,
+        "horizon_s": 0.78,
+        "native_samples": 3120,
+        "entry_time_s": 62.081000000205414,
+        "actual_deflection_peak_m": 0.002008527337340702,
+        "actual_max_positive_p_H_W": 0.0,
+        "actual_positive_human_work_J": 0.0,
+        "actual_signed_human_work_J": -0.0021058432836387132,
+        "actual_minimum_E_c_J": 2.653887075627912,
+        "actual_minimum_B_H_J": 0.00633363750916372,
+        "scope": "actual finite fixed-piY observation only; displacement includes coast; no new input or counterfactual",
+        "active_terminal_backdrive_trial": null
+      },
+      "TerminalYield": {
+        "verified": true,
+        "actual_strict_yield_coverage_verified": true,
+        "horizon_s": 2.5,
+        "native_samples": 10000,
+        "entry_time_s": 113.67299999903996,
+        "actual_deflection_peak_m": 6.947179636639038e-05,
+        "actual_max_positive_p_H_W": 0.0,
+        "actual_positive_human_work_J": 0.0,
+        "actual_signed_human_work_J": 0.0,
+        "actual_minimum_E_c_J": 1.0165294879068834,
+        "actual_minimum_B_H_J": 0.008,
+        "scope": "actual finite fixed-piY observation only; displacement includes coast; no new input or counterfactual",
+        "active_terminal_backdrive_trial": false
+      }
+    }
+  },
+  "native_audit": {
+    "passed": true,
+    "checks": {
+      "native_gravity_mode": true,
+      "actual_compiled_Ug_endpoints": true,
+      "signed_deltaUg_once": true,
+      "actual_physical_Pa": true,
+      "conservative_instantaneous_power": true,
+      "actual_residual_work": true,
+      "chronological_ledger_and_upper_caps": true,
+      "actual_logged_start_balances": true,
+      "atomic_paid_exchange": true,
+      "physical_pose_continuity": true,
+      "same_actual_material_point": true,
+      "independently_signed_human_power": true,
+      "no_actual_lower_clipping_or_floor_crossing": true,
+      "exact_applied_QP_delta": true,
+      "no_unverified_dissipation_credit": true,
+      "native_Yield_power": true,
+      "native_joint_positions": true,
+      "native_joint_velocities": true,
+      "actual_actuator_torque": true,
+      "actual_actuator_slew": true,
+      "actual_torque_held_over_native_substeps": true,
+      "native_tool_workspace": true,
+      "native_tool_speed": true,
+      "native_whole_tool_footprint": true,
+      "no_unexpected_contacts": true,
+      "actual_native_task_force_cap": true,
+      "actual_native_Track_force_floor": true,
+      "mapped_human_point_clear_of_table": true,
+      "independent_known_spring_force": true
+    },
+    "physical": {
+      "metrics": {
+        "native_samples": 371972,
+        "Fn_range_N": [
+          0.0,
+          11.747852776206383
+        ],
+        "force_upper_margin_N": 3.2521472237936173,
+        "Track_force_lower_margin_N": 0.0208896080946257,
+        "joint_position_min_margin_rad": 0.07168010002228087,
+        "joint_speed_peak_rad_s": 0.2901778697085052,
+        "joint_speed_min_margin_rad_s": 1.7098221302914949,
+        "torque_peak_utilization": 0.1716879318231196,
+        "torque_min_margin_Nm": 38.06356660902514,
+        "slew_peak_Nm_s": 300.0,
+        "slew_peak_utilization": 1.000000000000007,
+        "slew_min_margin_Nm_s": -1.7621459846850485e-12,
+        "tool_workspace_min_margin_m": 0.013772033753654794,
+        "tool_speed_peak_m_s": 0.0554558710244642,
+        "tool_speed_margin_m_s": 0.1445441289755358,
+        "whole_tool_footprint_min_margin_m": 0.040842672184146056,
+        "footprint_limiting_native_index": 4099,
+        "footprint_limiting_time_s": 24.20475000002456,
+        "actual_Track_XY_spans_m": [
+          0.20009741164468864,
+          0.20215302446305175
+        ],
+        "actual_Track_tangent_speed_mean_m_s": 0.021014257620539923,
+        "unexpected_native_contact_samples": 0,
+        "wall_seconds": 29.208662417018786,
+        "scope": "All saved native pre-integration q/qd, FK/Jacobian only; exact collision and visual-mesh support against oriented finite table edges; no dynamics/contact recalculation or intersample guarantee"
+      },
+      "checks": {
+        "native_joint_positions": true,
+        "native_joint_velocities": true,
+        "actual_actuator_torque": true,
+        "actual_actuator_slew": true,
+        "actual_torque_held_over_native_substeps": true,
+        "native_tool_workspace": true,
+        "native_tool_speed": true,
+        "native_whole_tool_footprint": true,
+        "no_unexpected_contacts": true
+      },
+      "passed": true
+    },
+    "max_chronological_closure_J": 9.414691248821327e-14,
+    "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/continuous_gravity_link4/independent_gravity_audit.json"
+  },
+  "protocol_audit": {
+    "passed": true,
+    "checks": {
+      "all_onsets_full_captured_certified": true,
+      "installed_input_window_coverage": true,
+      "raw_force_zero_outside_gated_windows": true,
+      "every_payment_admitted": true,
+      "payments_at_slow_rate": true
+    },
+    "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/continuous_gravity_link4/independent_protocol_audit.json"
+  },
+  "actual_nominal30": {
+    "schema": "stage11-actual-nominal-gravity-comparison-v1",
+    "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/continuous_gravity_link4",
+    "interval_s": [
+      23.180000000019668,
+      53.18000000016291
+    ],
+    "native_samples": 120000,
+    "controller_accounting": "gravity_settled",
+    "actual_new_start_peak_min_end_J": [
+      3.0,
+      3.0,
+      1.981944230620317,
+      1.981944230620317
+    ],
+    "diagnostic_old_shadow_start_peak_min_end_J": [
+      3.0,
+      8.0,
+      1.213828654434487,
+      1.213828654434487
+    ],
+    "actual_new_vs_independent_reaccount_error_J": 1.6431300764452317e-14,
+    "actual_new_upper_spill_J": 0.0,
+    "diagnostic_old_upper_spill_J": 0.7682009149750861,
+    "actual_work_J": 1.0179704305904185,
+    "signed_conservative_exchange_J": -8.533878929029015e-05,
+    "residual_debit_J": 1.0180557693797088,
+    "potential_peak_to_peak_J": 6.400848557575273,
+    "human_work_J": 0.0,
+    "paid_J": 0.0,
+    "credits_J": 0.0,
+    "BH_min_max_J": [
+      0.008,
+      0.008
+    ],
+    "old_Stage10_physical_prefix_parity": {
+      "q": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "qvel": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "tau_a": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "P_a": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "human_force": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      },
+      "task_force": {
+        "bitwise_equal": true,
+        "max_abs_error": 0.0
+      }
+    },
+    "scope": "ACTUAL new-mode no-human native prefix; old mode is a diagnostic same-tape account only, unless the independently saved legacy physical-parity fields explicitly match",
+    "source_sha256": "82bf529ffadd9861068b51ffec0b7774ef0ef193bc8acad96f00a80cb96170ea",
+    "plot": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/actual_nominal30_final/gravity_actual_nominal.png"
+  },
+  "main_medium_prefix_source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/full_medium_prefix_metrics.json",
+  "fair_component_comparison_source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/fair_cross_link_comparison.json",
+  "supervisor_source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/continuous_gravity_link4/supervisor_readback.json",
+  "tests": {
+    "baseline": "310499699353c3b472eaa74711215950fd40965c",
+    "execution_runtime_checkpoint": "da70cb15d2445e77ee5ff0261592dc7e36172cef",
+    "full_regression": {
+      "passed": 857,
+      "wall_seconds": 573.35,
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 caffeinate -i /Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q",
+      "log": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/final_full_regression.log",
+      "scope": "full suite collected before three final targeted additions; historical defaults included"
+    },
+    "final_focused": {
+      "passed": 50,
+      "wall_seconds": 12.56,
+      "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q tests/test_stage11_*.py",
+      "log": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage11_gravity_proximal_20261119/final_focused_regression.log",
+      "covers_later_additions": [
+        "signed model-gravity power directional derivative",
+        "early refusal of gravity mode in legacy Stage4A fixture before side effects",
+        "old-account comparison metadata does not claim gravity settlement"
+      ]
+    },
+    "continuous_status": "completed_independently_audited"
+  },
+  "limitations": [
+    "third input uses a verified force-floor fallback, not H guard",
+    "all53 E-to-H payments are inTrack; ordinaryRecover startsalreadyfull, noHtopup",
+    "terminal2.5s isquiet; notnewactiveproximalbackdriveevidence",
+    "same-pointcausaldeflection5.379\u20138.388mm ismatchedcomponent; full sinceonsetisunpaired",
+    "model-basedconservativeaccounting, notmotorbatteryregeneration",
+    "finiteknownscript/modelnative-nodeverification; noformalcontinuous/robust/hardware/realtimeclaim"
+  ]
+}
