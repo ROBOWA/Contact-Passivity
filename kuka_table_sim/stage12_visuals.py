@@ -15,6 +15,12 @@ from . import continuous_demo_visuals as base
 from .stage12_evidence import sha,plot
 
 
+def validate_output_paths(video,figure):
+    """Each artifact owns its JSON sidecar; reject collisions before writes."""
+    if video is not None and figure is not None and Path(video).resolve().with_suffix('.json')==Path(figure).resolve().with_suffix('.json'):
+        raise ValueError('video and plot require distinct stems so their JSON metadata cannot overwrite')
+
+
 class Stage12Layout(previous.GravityLayout):
     table_normal_world=None
 
@@ -70,6 +76,8 @@ def render(results,out,*,model_path,fps=20,start=None,end=None,playback_rate=1.)
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--results',required=True,type=Path);p.add_argument('--model',required=True,type=Path)
     p.add_argument('--out',type=Path);p.add_argument('--plot',type=Path);p.add_argument('--start',type=float);p.add_argument('--end',type=float);p.add_argument('--playback-rate',type=float,default=1.);p.add_argument('--fps',type=int,default=20);a=p.parse_args(argv)
+    try:validate_output_paths(a.out,a.plot)
+    except ValueError as exc:p.error(str(exc))
     if a.out:
         r=render(a.results,a.out,model_path=a.model,fps=a.fps,start=a.start,end=a.end,playback_rate=a.playback_rate)
         print(json.dumps({k:r.get(k) for k in ('video','bytes','sha256','frames','fps','actual_time_range_s')}))

@@ -57,3 +57,11 @@ def test_reference_domain_failure_is_not_reported_as_solved_QP_rejection():
     a,b=rejection_records(rows)
     assert a['category']=='nominal_reference_domain_failure' and not a['optimizer_evidence_present']
     assert b['category']=='solved_candidate_native_or_successor_rejection' and b['optimizer_level2_status']=='solved'
+
+
+def test_video_and_plot_metadata_cannot_share_a_stem(tmp_path):
+    from kuka_table_sim.stage12_visuals import validate_output_paths
+    with pytest.raises(ValueError,match='distinct stems'):
+        validate_output_paths(tmp_path/'run.mp4',tmp_path/'run.png')
+    assert not list(tmp_path.iterdir())
+    validate_output_paths(tmp_path/'run.mp4',tmp_path/'diagnostic.png')

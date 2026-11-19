@@ -1,0 +1,153 @@
+{
+  "schema": "stage12-final-local-artifacts-v1",
+  "branch": "research/kuka-dual-ledger-stage1-20261118",
+  "baseline_commit": "b0aeed63a90d861d4d25dd37088f5b04c7d6e539",
+  "validated_control_commit": "1ab8a18f19a62b98a9e17533c2fecc6a09294eaf",
+  "native_trials": 6,
+  "H_guard_observed": false,
+  "one_overall_fixture_failed": true,
+  "scope": "fivefiniteobservationprefixesandonehaltedfinite-Yield-coveragecase; allsafelyexecutedprefixesaudited; noformal/hardware/realtimeguarantee",
+  "tests": {
+    "targeted_passed": 130,
+    "wall_seconds": 31.22,
+    "post_render_readback_UI_passed": 15,
+    "post_render_wall_seconds": 0.06
+  },
+  "media_QA": {
+    "primary_decoded": 153,
+    "primary_expected": 153,
+    "slow_decoded": 100,
+    "slow_expected": 100,
+    "width": 1280,
+    "height": 720,
+    "fps": 20
+  },
+  "artifacts": {
+    "primary_video": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/visuals/inward_oblique120_no_floor/stage12_planar_primary_verified.mp4",
+      "bytes": 1211027,
+      "sha256": "a51668bffe44ad6b1132598f4ab638b265174d866506427147a83987fa6caba0"
+    },
+    "primary_video_metadata": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/visuals/inward_oblique120_no_floor/stage12_planar_primary_verified.json",
+      "bytes": 8641,
+      "sha256": "ef2dd107b723b59faad41593c4ca2e110de0c30aae3d381df098a07a43a520b2"
+    },
+    "slow_video": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/visuals/inward_oblique120_no_floor/stage12_planar_primary_slow010x.mp4",
+      "bytes": 649900,
+      "sha256": "db15fed8bafc4c39e9a827cc417ed6e2a21cce443e732a66936c26caaa060dd2"
+    },
+    "diagnostic_plot": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/visuals/inward_oblique120_no_floor/stage12_planar_primary_diagnostic.png",
+      "bytes": 264753,
+      "sha256": "cd86df8132b36c8ad4d7f759fc978841278fdd519c0d27d6d121dfe1f6b8acd4"
+    },
+    "matched_floor_plot": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/prior120_matched_floor_comparison.png",
+      "bytes": 247805,
+      "sha256": "d1b3254733b5fa16e5ddf680b761d9a3aae8303a4d0ede54dc482b33c93d7073"
+    },
+    "matched_floor_proof": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/prior120_floor_comparison.json",
+      "bytes": 6389,
+      "sha256": "2f3ee0364f04ab972194a6f512465aefa55802fcd424ef325ab56cd46e6a30df"
+    },
+    "visual_manifest": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/visual_manifest.json",
+      "bytes": 14200,
+      "sha256": "d398710cfcc7689f55c435491fe903ecf1db76ce07523dd0d2c7ca77ac5976d8"
+    },
+    "encoded_keyframes": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/visuals/inward_oblique120_no_floor/encoded_key_frames/manifest.json",
+      "bytes": 8979,
+      "sha256": "0d26ac104c4e9343839c44de48e841652c2262cb17b84e8f5b3497cc10f08529"
+    },
+    "case_table": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/case_table.json",
+      "bytes": 75173,
+      "sha256": "034c9ceea34679143058722be7317fafc6a9d9be57ae91bd3cf35cb79b4f741d"
+    },
+    "compact_data": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/report_data.json",
+      "bytes": 30067,
+      "sha256": "c21a77c663ecea5313e8e4c271ef77a8bca8115e21ecd45926431227c3b16747"
+    },
+    "report": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/docs/stage12_planar_no_force_floor_20261119/RESULTS.md",
+      "bytes": 9511,
+      "sha256": "a6cbd7f15849bdab7d3e320137a2697aaeeb90faf60ad0a2c85b73ebc6b28e9a"
+    },
+    "reproduction": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/docs/stage12_planar_no_force_floor_20261119/REPRODUCE.md",
+      "bytes": 3467,
+      "sha256": "db080efe6021be5321295c69e0ef3794ae5d4b056786edef72e6e68aac159b76"
+    },
+    "test_log": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/final_targeted_tests.log",
+      "bytes": 181,
+      "sha256": "9593d543d976317ed051fc03dd21d3a0cd38185c7300f61f5325bf5788610d1d"
+    },
+    "UI_readback_test_log": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/audit_visual_tests.log",
+      "bytes": 99,
+      "sha256": "1bcc44011bf78a58bc505eb612ef283786f7b4e7ea8747b915963e5b06958e4c"
+    },
+    "runtime_parity": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/runtime_source_parity.json",
+      "bytes": 1597,
+      "sha256": "6c99a074f6d0f98c9f6ec81cb9f5fd9e8ce1f0d90ab734fe69f48c2b737034e7"
+    },
+    "source_anchor": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/anchor_prethird/anchor.npz",
+      "bytes": 6127,
+      "sha256": "e0cc5a3a704d2b9c6ff2a270c00e6b0742a6ebe0d16afb27885944e0a4c712e4"
+    },
+    "source_anchor_provenance": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/anchor_prethird/source.json",
+      "bytes": 1776,
+      "sha256": "671f014d40ef93d75ef0e0a822fbf2353f02b5605380deb92a96213ea64bc3c3"
+    },
+    "native_model": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/inward_oblique120_no_floor/native_model.mjb",
+      "bytes": 35274482,
+      "sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f"
+    },
+    "primary_native_log": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/inward_oblique120_no_floor/physical_log.npz",
+      "bytes": 12033913,
+      "sha256": "03cb839f08d7545afec12adba9398d506d6943d75ce1d70fd2778a0d1ba09aaf"
+    },
+    "primary_audit": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/inward_oblique120_no_floor/independent_stage12_audit.json",
+      "bytes": 22620,
+      "sha256": "027f1f870c673b93ebbe3c3396699627016ac8e928e5c10af9864c2f6143209b"
+    },
+    "primary_config": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/inward_oblique120_no_floor/config.json",
+      "bytes": 3550,
+      "sha256": "6026626b406f24de83fb71f13d3da2f53ba04de696a2cc43224655242f4de698"
+    },
+    "primary_inputs": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/inward_oblique120_no_floor/inputs.json",
+      "bytes": 5343,
+      "sha256": "3008d25460360eef469816ed348c1e45f536692933471944883493429de4c244"
+    },
+    "primary_invocation": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/inward_oblique120_no_floor_invocation.json",
+      "bytes": 16877,
+      "sha256": "a3efb2ac9a3328fa0f7b8fbe82363ea8b7b75fb6581d7c15b23438bbffdba20d"
+    },
+    "failed_gentle_summary": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/opposition120_gentle_no_floor/summary.json",
+      "bytes": 11526,
+      "sha256": "eef4cabf3be4cabe1d5f13165e1cb647e003b5d1a9364fcb3760b699923354a5"
+    },
+    "phase50_video": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/visuals/phase50_inward120_no_floor/stage12_planar_no_floor.mp4",
+      "bytes": 1226509,
+      "sha256": "4f33b9e9afae0fd0a864aaded7dab478d746ccb550b7c4804017fdc45f0abc27"
+    }
+  },
+  "local_only": true
+}

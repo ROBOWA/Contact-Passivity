@@ -1,0 +1,858 @@
+{
+  "schema": "stage12-compact-experiment-report-v1",
+  "accepted_baseline": "b0aeed63a90d861d4d25dd37088f5b04c7d6e539",
+  "validated_control_commit": "1ab8a18f19a62b98a9e17533c2fecc6a09294eaf",
+  "tested_native_cases": 6,
+  "any_genuine_H_guard": false,
+  "Track_lower_policy": "None disables onlylowerrows; legacydefault6N unchanged",
+  "normal_N": [
+    0,
+    0,
+    1
+  ],
+  "hand_equation": "F=activity*Pi*(k*(xh-xc)+d*(vh-vc)); Pi=I-n*nT; exactfullmatrix derivative andactor",
+  "contact_predicate": "native Fn>0.001N",
+  "tests": {
+    "passed": 130,
+    "wall_seconds": 31.22,
+    "log": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/final_targeted_tests.log"
+  },
+  "cases": [
+    {
+      "case_id": "prior120_floor6",
+      "source_start_s": 60.879000000199675,
+      "source_available_E_J": 1.72941831920431,
+      "source_BH_J": 0.008,
+      "source_reference_phase_rad": 10.821739494106962,
+      "Track_force_low_N": 6.0,
+      "actual_initial_direction_world": [
+        -0.984592129373906,
+        0.17486663139363517,
+        0.0
+      ],
+      "actual_duration_s": 2.0000000000095497,
+      "case_outcome_passed": true,
+      "actual_final_mode": "Yield",
+      "H_guard_observed": false,
+      "native_minimum_BH_J": 0.0034945363285650674,
+      "native_minimum_BE_J": 1.649028097135095,
+      "native_signed_human_work_J": 0.0007167449519444942,
+      "native_positive_outgoing_work_J": 0.004505463671434925,
+      "native_incoming_positive_work_J": 0.0037887187194904316,
+      "E_to_H_paid_J": 0,
+      "H_upper_spill_J": 0.0,
+      "native_max_ledger_closure_J": 2.2648549702353193e-14,
+      "closest_H_margin_Track": {
+        "time_s": 61.77800000020397,
+        "mode": "Track",
+        "BH_J": 0.0035712806192526704,
+        "raw_H_switch_J": 0.0012102153855705743,
+        "raw_R_H_J": 6.021538557057435e-05,
+        "implemented_eta_H_J": 0.00115,
+        "shaped_QP_H_J": 0.0011558699999999651,
+        "margin_J": 0.002361065233682096,
+        "reserve_order": 89,
+        "reserve_age_s": 0.009000000000042974,
+        "QP_allowed": true,
+        "scope": "same actual settled fast-tick balance minus same-time RAW switch; no independently selected extrema"
+      },
+      "actual_QP_progress_duration_s": 0.537,
+      "actual_QP_peak_Nm": 0.38620265635603346,
+      "rejection_categories": [
+        {
+          "actual_dispatch_time_s": 61.77900000020397,
+          "future_candidate_time_s": 61.788000000204015,
+          "proposal_stage": "candidate",
+          "category": "solved_candidate_native_or_successor_rejection",
+          "reason": "qp_solved_rejected",
+          "optimizer_evidence_present": true,
+          "truth_reasons": [
+            "physical_prefix"
+          ],
+          "limiting_row": {
+            "name": "force_endpoint_lower_N:3",
+            "raw_residual": 0.00023364185013985406,
+            "tolerance": 1e-07,
+            "margin": -0.00023354185013985405
+          },
+          "optimizer_level2_status": "solved",
+          "active_rows": [
+            "force_endpoint_lower_N:3"
+          ],
+          "active_soft_rows": [
+            "human_HOCBF"
+          ]
+        }
+      ],
+      "actual_first_failure": null,
+      "finite_coverage_boundary": null,
+      "force_peak_N": 1.7679044294712807,
+      "force_RMS_N": 1.387017404488107,
+      "actual_force_dot_table_normal_max_N": 0.0,
+      "Fn_all_range_N": [
+        0.0,
+        9.987613381868044
+      ],
+      "contact_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 3600,
+        "positive_native_samples": 3600,
+        "positive_duration_s": 0.9,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          6.019955313202614,
+          9.987613381868044
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 60.879000000199675,
+            "end_s": 61.77900000020397,
+            "native_samples": 3600,
+            "duration_s": 0.9
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "contact_active_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 2392,
+        "positive_native_samples": 2392,
+        "positive_duration_s": 0.598,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          6.019955313202614,
+          9.987613381868044
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 61.18100000020112,
+            "end_s": 61.77900000020397,
+            "native_samples": 2392,
+            "duration_s": 0.598
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "actual_Track_below_legacy6N": {
+        "native_samples": 0,
+        "duration_s": 0.0,
+        "intervals": []
+      },
+      "actual_pulse_interval_s": [
+        61.18100000020111,
+        62.48100000020111
+      ],
+      "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/prior120_floor6"
+    },
+    {
+      "case_id": "prior120_no_floor",
+      "source_start_s": 60.879000000199675,
+      "source_available_E_J": 1.72941831920431,
+      "source_BH_J": 0.008,
+      "source_reference_phase_rad": 10.821739494106962,
+      "Track_force_low_N": null,
+      "actual_initial_direction_world": [
+        -0.984592129373906,
+        0.17486663139363517,
+        0.0
+      ],
+      "actual_duration_s": 7.727999999905954,
+      "case_outcome_passed": true,
+      "actual_final_mode": "Track",
+      "H_guard_observed": false,
+      "native_minimum_BH_J": 0.007372137363624051,
+      "native_minimum_BE_J": 1.584105512731878,
+      "native_signed_human_work_J": -0.003571630969700262,
+      "native_positive_outgoing_work_J": 0.0006278626363759403,
+      "native_incoming_positive_work_J": 0.0041994936060762034,
+      "E_to_H_paid_J": 0,
+      "H_upper_spill_J": 0.003571630969700224,
+      "native_max_ledger_closure_J": 3.68594044175552e-14,
+      "closest_H_margin_Track": {
+        "time_s": 61.31800000020177,
+        "mode": "Track",
+        "BH_J": 0.0075850256721208265,
+        "raw_H_switch_J": 0.0013739159965930527,
+        "raw_R_H_J": 0.00022391599659305275,
+        "implemented_eta_H_J": 0.00115,
+        "shaped_QP_H_J": 0.0011512699999999924,
+        "margin_J": 0.006211109675527774,
+        "reserve_order": 43,
+        "reserve_age_s": 0.009000000000042974,
+        "QP_allowed": true,
+        "scope": "same actual settled fast-tick balance minus same-time RAW switch; no independently selected extrema"
+      },
+      "actual_QP_progress_duration_s": 0.077,
+      "actual_QP_peak_Nm": 0.37538007249901995,
+      "rejection_categories": [
+        {
+          "actual_dispatch_time_s": 61.319000000201775,
+          "future_candidate_time_s": 61.319000000201775,
+          "proposal_stage": "nominal_reference",
+          "category": "nominal_reference_domain_failure",
+          "reason": "circular reference requires uninterrupted contact after entry",
+          "optimizer_evidence_present": false,
+          "truth_reasons": null,
+          "limiting_row": null,
+          "optimizer_level2_status": null,
+          "active_rows": null,
+          "active_soft_rows": null
+        }
+      ],
+      "actual_first_failure": null,
+      "finite_coverage_boundary": null,
+      "force_peak_N": 1.3839796268372504,
+      "force_RMS_N": 1.0350337392548867,
+      "actual_force_dot_table_normal_max_N": 0.0,
+      "Fn_all_range_N": [
+        0.0,
+        10.022682877451011
+      ],
+      "contact_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 1760,
+        "positive_native_samples": 1760,
+        "positive_duration_s": 0.44,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          4.104628394768561,
+          9.987613381868044
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 60.879000000199675,
+            "end_s": 61.319000000201775,
+            "native_samples": 1760,
+            "duration_s": 0.44
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "contact_active_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 552,
+        "positive_native_samples": 552,
+        "positive_duration_s": 0.138,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          4.104628394768561,
+          9.987613381868044
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 61.18100000020112,
+            "end_s": 61.319000000201775,
+            "native_samples": 552,
+            "duration_s": 0.138
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "actual_Track_below_legacy6N": {
+        "native_samples": 84,
+        "duration_s": 0.021,
+        "intervals": [
+          {
+            "start_s": 61.298000000201675,
+            "end_s": 61.319000000201775,
+            "native_samples": 84,
+            "duration_s": 0.021
+          }
+        ]
+      },
+      "actual_pulse_interval_s": [
+        61.18100000020111,
+        62.48100000020111
+      ],
+      "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/prior120_no_floor"
+    },
+    {
+      "case_id": "inward_oblique120_no_floor",
+      "source_start_s": 60.879000000199675,
+      "source_available_E_J": 1.72941831920431,
+      "source_BH_J": 0.008,
+      "source_reference_phase_rad": 10.821739494106962,
+      "Track_force_low_N": null,
+      "actual_initial_direction_world": [
+        -0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "actual_duration_s": 7.622999999908437,
+      "case_outcome_passed": true,
+      "actual_final_mode": "Track",
+      "H_guard_observed": false,
+      "native_minimum_BH_J": 0.006801136199868651,
+      "native_minimum_BE_J": 1.5793353692520165,
+      "native_signed_human_work_J": -0.0029161669639907197,
+      "native_positive_outgoing_work_J": 0.0011988638001313402,
+      "native_incoming_positive_work_J": 0.00411503076412206,
+      "E_to_H_paid_J": 0,
+      "H_upper_spill_J": 0.0029161669639907357,
+      "native_max_ledger_closure_J": 1.4210854715202004e-14,
+      "closest_H_margin_Track": {
+        "time_s": 61.388000000202105,
+        "mode": "Track",
+        "BH_J": 0.007024725595864365,
+        "raw_H_switch_J": 0.0013703367614527782,
+        "raw_R_H_J": 0.00022033676145277823,
+        "implemented_eta_H_J": 0.00115,
+        "shaped_QP_H_J": 0.0011519699999999883,
+        "margin_J": 0.0056543888344115865,
+        "reserve_order": 50,
+        "reserve_age_s": 0.009000000000042974,
+        "QP_allowed": true,
+        "scope": "same actual settled fast-tick balance minus same-time RAW switch; no independently selected extrema"
+      },
+      "actual_QP_progress_duration_s": 0.14100000000000001,
+      "actual_QP_peak_Nm": 0.3813099383486289,
+      "rejection_categories": [
+        {
+          "actual_dispatch_time_s": 61.38900000020211,
+          "future_candidate_time_s": 61.39700000020215,
+          "proposal_stage": "nominal_reference",
+          "category": "nominal_reference_domain_failure",
+          "reason": "circular reference requires uninterrupted contact after entry",
+          "optimizer_evidence_present": false,
+          "truth_reasons": null,
+          "limiting_row": null,
+          "optimizer_level2_status": null,
+          "active_rows": null,
+          "active_soft_rows": null
+        }
+      ],
+      "actual_first_failure": null,
+      "finite_coverage_boundary": null,
+      "force_peak_N": 1.4538494747766808,
+      "force_RMS_N": 1.0239786433423927,
+      "actual_force_dot_table_normal_max_N": 0.0,
+      "Fn_all_range_N": [
+        0.0,
+        10.023087049472489
+      ],
+      "contact_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 2040,
+        "positive_native_samples": 2040,
+        "positive_duration_s": 0.51,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          4.925238336724519,
+          9.98761338649544
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 60.879000000199675,
+            "end_s": 61.38900000020211,
+            "native_samples": 2040,
+            "duration_s": 0.51
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "contact_active_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 832,
+        "positive_native_samples": 832,
+        "positive_duration_s": 0.20800000000000002,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          4.925238336724519,
+          9.98761338649544
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 61.18100000020112,
+            "end_s": 61.38900000020211,
+            "native_samples": 832,
+            "duration_s": 0.20800000000000002
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "actual_Track_below_legacy6N": {
+        "native_samples": 68,
+        "duration_s": 0.017,
+        "intervals": [
+          {
+            "start_s": 61.37200000020203,
+            "end_s": 61.38900000020211,
+            "native_samples": 68,
+            "duration_s": 0.017
+          }
+        ]
+      },
+      "actual_pulse_interval_s": [
+        61.18100000020111,
+        62.48100000020111
+      ],
+      "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/inward_oblique120_no_floor"
+    },
+    {
+      "case_id": "opposition180_no_floor",
+      "source_start_s": 60.879000000199675,
+      "source_available_E_J": 1.72941831920431,
+      "source_BH_J": 0.008,
+      "source_reference_phase_rad": 10.821739494106962,
+      "Track_force_low_N": null,
+      "actual_initial_direction_world": [
+        -0.9845921293739062,
+        0.1748666313936352,
+        0.0
+      ],
+      "actual_duration_s": 4.0109999999938495,
+      "case_outcome_passed": true,
+      "actual_final_mode": "Recover",
+      "H_guard_observed": false,
+      "native_minimum_BH_J": 0.007549621676260955,
+      "native_minimum_BE_J": 1.7165965750083623,
+      "native_signed_human_work_J": -0.008340969570150443,
+      "native_positive_outgoing_work_J": 0.0004503783237390523,
+      "native_incoming_positive_work_J": 0.008791347893889493,
+      "E_to_H_paid_J": 0,
+      "H_upper_spill_J": 0.008340969570150462,
+      "native_max_ledger_closure_J": 1.7763568394002505e-14,
+      "closest_H_margin_Track": {
+        "time_s": 61.28800000020163,
+        "mode": "Track",
+        "BH_J": 0.007735715193960929,
+        "raw_H_switch_J": 0.0013549295000462652,
+        "raw_R_H_J": 0.0002049295000462652,
+        "implemented_eta_H_J": 0.00115,
+        "shaped_QP_H_J": 0.0011509699999999942,
+        "margin_J": 0.0063807856939146635,
+        "reserve_order": 40,
+        "reserve_age_s": 0.009000000000042974,
+        "QP_allowed": true,
+        "scope": "same actual settled fast-tick balance minus same-time RAW switch; no independently selected extrema"
+      },
+      "actual_QP_progress_duration_s": 0.06,
+      "actual_QP_peak_Nm": 0.4094795716362114,
+      "rejection_categories": [
+        {
+          "actual_dispatch_time_s": 61.28900000020163,
+          "future_candidate_time_s": 61.29300000020165,
+          "proposal_stage": "nominal_reference",
+          "category": "nominal_reference_domain_failure",
+          "reason": "circular reference requires uninterrupted contact after entry",
+          "optimizer_evidence_present": false,
+          "truth_reasons": null,
+          "limiting_row": null,
+          "optimizer_level2_status": null,
+          "active_rows": null,
+          "active_soft_rows": null
+        }
+      ],
+      "actual_first_failure": null,
+      "finite_coverage_boundary": null,
+      "force_peak_N": 1.923343065885707,
+      "force_RMS_N": 1.2770769547692966,
+      "actual_force_dot_table_normal_max_N": 0.0,
+      "Fn_all_range_N": [
+        0.0,
+        9.987613346851
+      ],
+      "contact_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 1640,
+        "positive_native_samples": 1640,
+        "positive_duration_s": 0.41000000000000003,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          4.362575100313621,
+          9.987613346851
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 60.879000000199675,
+            "end_s": 61.28900000020163,
+            "native_samples": 1640,
+            "duration_s": 0.41000000000000003
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "contact_active_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 432,
+        "positive_native_samples": 432,
+        "positive_duration_s": 0.108,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          4.362575100313621,
+          9.987613346851
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 61.18100000020112,
+            "end_s": 61.28900000020163,
+            "native_samples": 432,
+            "duration_s": 0.108
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "actual_Track_below_legacy6N": {
+        "native_samples": 61,
+        "duration_s": 0.01525,
+        "intervals": [
+          {
+            "start_s": 61.27375000020156,
+            "end_s": 61.28900000020163,
+            "native_samples": 61,
+            "duration_s": 0.01525
+          }
+        ]
+      },
+      "actual_pulse_interval_s": [
+        61.18100000020111,
+        62.88100000020111
+      ],
+      "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/opposition180_no_floor"
+    },
+    {
+      "case_id": "phase50_inward120_no_floor",
+      "source_start_s": 50.00000000014773,
+      "source_available_E_J": 2.089602819415108,
+      "source_BH_J": 0.008,
+      "source_reference_phase_rad": 8.543247062202525,
+      "Track_force_low_N": null,
+      "actual_initial_direction_world": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "actual_duration_s": 7.982000000038113,
+      "case_outcome_passed": true,
+      "actual_final_mode": "Track",
+      "H_guard_observed": false,
+      "native_minimum_BH_J": 0.0071049902993858645,
+      "native_minimum_BE_J": 1.9146150886635542,
+      "native_signed_human_work_J": -0.004588621949003081,
+      "native_positive_outgoing_work_J": 0.0008950097006141312,
+      "native_incoming_positive_work_J": 0.0054836316496172125,
+      "E_to_H_paid_J": 0,
+      "H_upper_spill_J": 0.004588621949003006,
+      "native_max_ledger_closure_J": 2.7533531010703882e-14,
+      "closest_H_margin_Track": {
+        "time_s": 50.44900000014987,
+        "mode": "Track",
+        "BH_J": 0.007485155494162141,
+        "raw_H_switch_J": 0.001512137420552533,
+        "raw_R_H_J": 0.0003621374205525331,
+        "implemented_eta_H_J": 0.00115,
+        "shaped_QP_H_J": 0.0011513699999999918,
+        "margin_J": 0.005973018073609608,
+        "reserve_order": 44,
+        "reserve_age_s": 0.009000000000042974,
+        "QP_allowed": true,
+        "scope": "same actual settled fast-tick balance minus same-time RAW switch; no independently selected extrema"
+      },
+      "actual_QP_progress_duration_s": 0.08700000000000001,
+      "actual_QP_peak_Nm": 0.378679461730826,
+      "rejection_categories": [
+        {
+          "actual_dispatch_time_s": 50.45000000014988,
+          "future_candidate_time_s": 50.456000000149906,
+          "proposal_stage": "candidate",
+          "category": "solved_candidate_native_or_successor_rejection",
+          "reason": "qp_solved_rejected",
+          "optimizer_evidence_present": true,
+          "truth_reasons": [
+            "physical_prefix"
+          ],
+          "limiting_row": {
+            "name": "force_endpoint_upper_N:3",
+            "raw_residual": 0.049172870736788,
+            "tolerance": 1e-07,
+            "margin": -0.049172770736787996
+          },
+          "optimizer_level2_status": "solved",
+          "active_rows": [],
+          "active_soft_rows": [
+            "human_HOCBF"
+          ]
+        }
+      ],
+      "actual_first_failure": null,
+      "finite_coverage_boundary": null,
+      "force_peak_N": 1.4017783467677385,
+      "force_RMS_N": 0.9829261108356285,
+      "actual_force_dot_table_normal_max_N": 0.0,
+      "Fn_all_range_N": [
+        0.0,
+        14.4497795040585
+      ],
+      "contact_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 1800,
+        "positive_native_samples": 1800,
+        "positive_duration_s": 0.45,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          10.012271262270186,
+          14.42460365229029
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 50.00000000014773,
+            "end_s": 50.45000000014988,
+            "native_samples": 1800,
+            "duration_s": 0.45
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "contact_active_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 592,
+        "positive_native_samples": 592,
+        "positive_duration_s": 0.148,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          10.012271262270186,
+          14.42460365229029
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 50.30200000014917,
+            "end_s": 50.45000000014988,
+            "native_samples": 592,
+            "duration_s": 0.148
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "actual_Track_below_legacy6N": {
+        "native_samples": 0,
+        "duration_s": 0.0,
+        "intervals": []
+      },
+      "actual_pulse_interval_s": [
+        50.302000000149164,
+        52.00200000014917
+      ],
+      "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/phase50_inward120_no_floor"
+    },
+    {
+      "case_id": "opposition120_gentle_no_floor",
+      "source_start_s": 60.879000000199675,
+      "source_available_E_J": 1.72941831920431,
+      "source_BH_J": 0.008,
+      "source_reference_phase_rad": 10.821739494106962,
+      "Track_force_low_N": null,
+      "actual_initial_direction_world": [
+        -0.9845921293739062,
+        0.1748666313936352,
+        0.0
+      ],
+      "actual_duration_s": 3.2610000000115846,
+      "case_outcome_passed": false,
+      "actual_final_mode": "Halted",
+      "H_guard_observed": false,
+      "native_minimum_BH_J": 0.00629195539866963,
+      "native_minimum_BE_J": 1.7056619110943432,
+      "native_signed_human_work_J": -0.009081071733189287,
+      "native_positive_outgoing_work_J": 0.0017080446013303635,
+      "native_incoming_positive_work_J": 0.010789116334519651,
+      "E_to_H_paid_J": 0,
+      "H_upper_spill_J": 0.009081071733189321,
+      "native_max_ledger_closure_J": 1.7319479184152442e-14,
+      "closest_H_margin_Track": {
+        "time_s": 61.55800000020292,
+        "mode": "Track",
+        "BH_J": 0.006588081863093171,
+        "raw_H_switch_J": 0.0014590488296578703,
+        "raw_R_H_J": 0.0003090488296578703,
+        "implemented_eta_H_J": 0.00115,
+        "shaped_QP_H_J": 0.0011536699999999782,
+        "margin_J": 0.0051290330334353,
+        "reserve_order": 67,
+        "reserve_age_s": 0.009000000000042974,
+        "QP_allowed": true,
+        "scope": "same actual settled fast-tick balance minus same-time RAW switch; no independently selected extrema"
+      },
+      "actual_QP_progress_duration_s": 0.131,
+      "actual_QP_peak_Nm": 0.3414316291720141,
+      "rejection_categories": [
+        {
+          "actual_dispatch_time_s": 61.55900000020292,
+          "future_candidate_time_s": 61.56100000020293,
+          "proposal_stage": "nominal_reference",
+          "category": "nominal_reference_domain_failure",
+          "reason": "circular reference requires uninterrupted contact after entry",
+          "optimizer_evidence_present": false,
+          "truth_reasons": null,
+          "limiting_row": null,
+          "optimizer_level2_status": null,
+          "active_rows": null,
+          "active_soft_rows": null
+        }
+      ],
+      "actual_first_failure": "forecast route state/time mismatch",
+      "finite_coverage_boundary": {
+        "halt_event": {
+          "event_id": "continuous-011189",
+          "kind": "halted_failed_fixture",
+          "time": 64.14000000021126,
+          "mode": "Halted",
+          "terminal_latched": false,
+          "first_failure": "forecast route state/time mismatch"
+        },
+        "last_verified_dispatch": {
+          "event_id": "continuous-011187",
+          "kind": "verified_suffix_dispatch",
+          "time": 64.13900000021128,
+          "mode": "Yield",
+          "terminal_latched": false,
+          "reason": "fixed_yield",
+          "continuation_id": "forecast-route-2590",
+          "valid_through": 64.14000000021129
+        },
+        "strict_Yield_entry": {
+          "event_id": "continuous-003165",
+          "kind": "strict_fixed_yield_entry",
+          "time": 61.64000000020331,
+          "mode": "Yield",
+          "terminal_latched": false,
+          "policy_id": "fixed-compliant-yield-v1",
+          "tested_horizon_s": 2.5,
+          "max_positive_p_H_W": 0.0,
+          "destination": "Yield"
+        },
+        "actual_final_native_end_s": 64.14000000021126,
+        "last_recorded_fast_tick": {
+          "index": 2590,
+          "block_offset": 80,
+          "t_s": 64.13900000021128,
+          "mode": "Yield",
+          "policy_mode": "fixed_yield",
+          "scheduled_phase": "Yield",
+          "raw_theta_J": [
+            0.015000261010194346,
+            0.00115
+          ],
+          "theta_qp_J": [
+            0.01508662386437841,
+            0.0011536799999999781
+          ],
+          "reserves_J": [
+            2.6101019434676687e-07,
+            0.0
+          ],
+          "reserve_order": 325,
+          "reserve_age_s": 0.009999999999763531,
+          "guard": null,
+          "terminal_latched": false,
+          "qp_allowed": false,
+          "actual_balances_J": [
+            1.7173701357460764,
+            0.008
+          ],
+          "failure": null,
+          "first_tick_reused": false,
+          "qp_activation": false,
+          "shaping_update": "suspended",
+          "phase": 10.963948921560139,
+          "qp_delta_peak_Nm": 0.0,
+          "qp_status": "not_run",
+          "reference_x": null,
+          "force_target_N": null
+        },
+        "human_input_still_active": true,
+        "input_remaining_s": 0.040999999989850267,
+        "explicit_grace_flag_logged": false,
+        "scope": "finite logged same-input certificate ends at halt; no next command dispatched. This is not physical impossibility, a floor crossing or H guard."
+      },
+      "force_peak_N": 1.6553016313519529,
+      "force_RMS_N": 1.0756430701846933,
+      "actual_force_dot_table_normal_max_N": 0.0,
+      "Fn_all_range_N": [
+        0.0,
+        9.987615164109059
+      ],
+      "contact_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 2720,
+        "positive_native_samples": 2720,
+        "positive_duration_s": 0.68,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          4.416437271468516,
+          9.987615164109059
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 60.879000000199675,
+            "end_s": 61.55900000020292,
+            "native_samples": 2720,
+            "duration_s": 0.68
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "contact_active_Track": {
+        "predicate": "native task Fn > 0.001 N",
+        "threshold_N": 0.001,
+        "total_native_samples": 1512,
+        "positive_native_samples": 1512,
+        "positive_duration_s": 0.378,
+        "nonpositive_duration_s": 0.0,
+        "positive_fraction": 1.0,
+        "force_range_N": [
+          4.416437271468516,
+          9.987615164109059
+        ],
+        "positive_intervals": [
+          {
+            "start_s": 61.18100000020112,
+            "end_s": 61.55900000020292,
+            "native_samples": 1512,
+            "duration_s": 0.378
+          }
+        ],
+        "nonpositive_intervals": []
+      },
+      "actual_Track_below_legacy6N": {
+        "native_samples": 92,
+        "duration_s": 0.023,
+        "intervals": [
+          {
+            "start_s": 61.53600000020281,
+            "end_s": 61.55900000020292,
+            "native_samples": 92,
+            "duration_s": 0.023
+          }
+        ]
+      },
+      "actual_pulse_interval_s": [
+        61.18100000020111,
+        64.18100000020111
+      ],
+      "source": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage12_planar_no_force_floor_20261119/opposition120_gentle_no_floor"
+    }
+  ],
+  "scope": "6shortactuallyappliedclosedloopcomponenttrials; fivevalidobservationprefixes andonefinitecontinuationcoveragehalt; noHguardorphysicalimpossibilityclaim"
+}
