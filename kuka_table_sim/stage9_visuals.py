@@ -18,6 +18,13 @@ from . import continuous_demo_visuals as visuals
 from .stage9_evidence import field,force_references,read,records
 
 
+def playback_label(rate):
+    if not np.isfinite(rate) or rate<=0:
+        raise ValueError('positive finite playback rate required')
+    if rate==1.:return ''
+    return f"CONTIGUOUS {'SLOW' if rate<1. else 'FAST'} PLAYBACK {rate:g}x"
+
+
 def current_round_state(run,now):
     """Display actual past gates and payments, never future admission as fact."""
     inputs=read(run.root/'inputs.json',[])
@@ -33,17 +40,22 @@ def current_round_state(run,now):
     row=run.tick(now)
     # Runtime independently sampled dwell, when logged, supersedes just the
     # three named pulses (the certified Yield suffix may include another push).
+    # Activity labels must use that complete known program too: a secondary
+    # window remains active at zero ramp force or zero instantaneous power.
+    windows=[(r['time_s'],r['end_s']) for r in inputs]
+    for entry in run.root.glob('entry_*.json'):
+        program=read(entry,{}).get('actual_program',{})
+        for e in program.get('episodes',[]):
+            windows.append((e['start'],e['start']+2*e['ramp']+e['hold']))
+    known_active=any(lo-1e-10<=now<=hi+1e-10 for lo,hi in windows)
+    if known_active and not active:
+        label='bounded Yield follow-up: known human window ACTIVE'
     sampled=field(row,'no_contact_duration_s','contact_free_duration_s')
     if sampled is not None:quiet=float(sampled)
     else:
         # These entry records identify the ACTUALLY admitted fixed-policy
         # programs, including continued-push windows absent from inputs.json.
-        windows=[(r['time_s'],r['end_s']) for r in inputs]
-        for entry in run.root.glob('entry_*.json'):
-            program=read(entry,{}).get('actual_program',{})
-            for e in program.get('episodes',[]):
-                windows.append((e['start'],e['start']+2*e['ramp']+e['hold']))
-        if any(lo-1e-10<=now<=hi+1e-10 for lo,hi in windows):quiet=0.
+        if known_active:quiet=0.
         else:
             last_end=max((hi for _,hi in windows if hi<now),default=run.start-.00025)
             quiet=max(0.,now-max(run.start,last_end+.00025))
@@ -75,9 +87,11 @@ class RoundLayout(visuals.Layout):
 
     def compose(self,*args,**kwargs):
         frame=args[1] if len(args)>1 else kwargs['frame']
+        rate=kwargs.get('playback_rate',args[7] if len(args)>7 else 1.)
         image=Image.fromarray(super().compose(*args,**kwargs));d=ImageDraw.Draw(image)
         status=current_round_state(self.run,frame['t']);cfg=self.run.config.get('config',{})
         title='200 mm | Track goal 10.000 N | BH cap / refill target 8.000 mJ'
+        if playback_label(rate):title+=' | '+playback_label(rate)
         if not self.run.completed:title+=' | recorded prefix'
         d.rectangle((0,0,1279,40),fill='#f3f6fa');d.text((16,8),title,font=visuals._font(19,True),fill='#233244')
         d.rectangle((10,635,729,688),fill='#f3f6fa')
@@ -137,23 +151,30 @@ def plot_diagnostics(results,out):
     out.with_suffix('.json').write_text(json.dumps(meta,indent=2)+'\n');return meta
 
 
-def render(results,out,*,fps=20):
+def render(results,out,*,fps=20,start=None,end=None,playback_rate=1.):
     original=visuals.Layout
     try:
         visuals.Layout=RoundLayout
-        result=visuals.render_video(results,out,fps=fps,backend='native')
+        result=visuals.render_video(results,out,fps=fps,backend='native',start=start,end=end,
+            playback_rate=playback_rate)
     finally:visuals.Layout=original
     result['renderer_adapter_source']=dict(path=__file__,sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     result['annotation_scope']='saved actual rounds, current Track/Recover force goal, paid E->H total and 8mJ cap; mode/acceptance unchanged'
+    result['requested_recorded_interval_s']=[start,end]
+    result['playback_annotation']=playback_label(playback_rate) or 'CONTIGUOUS PLAYBACK 1x'
     Path(out).with_suffix('.json').write_text(json.dumps(result,indent=2)+'\n');return result
 
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--results',type=Path,required=True)
     p.add_argument('--out',type=Path);p.add_argument('--plot',type=Path);p.add_argument('--fps',type=int,default=20)
+    p.add_argument('--start',type=float,help='absolute saved simulation start time; no state reset')
+    p.add_argument('--end',type=float,help='absolute saved simulation end time; one contiguous window')
+    p.add_argument('--playback-rate',type=float,default=1.,help='simulation seconds per video second; .25 gives explicitly labeled 4x slow playback')
     a=p.parse_args(argv)
     if a.plot:print(json.dumps(plot_diagnostics(a.results,a.plot),sort_keys=True))
-    if a.out:print(json.dumps(render(a.results,a.out,fps=a.fps),sort_keys=True))
+    if a.out:print(json.dumps(render(a.results,a.out,fps=a.fps,start=a.start,end=a.end,
+        playback_rate=a.playback_rate),sort_keys=True))
     if not a.out and not a.plot:p.error('at least --out or --plot is required')
 
 
