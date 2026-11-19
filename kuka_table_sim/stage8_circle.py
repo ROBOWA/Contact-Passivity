@@ -17,7 +17,7 @@ import numpy as np
 
 from .circular_reference import CircleConfig, CircularForceController, make_circle_sim, circle_phase
 from .compliant_yield import apply_torque_limits
-from .dual_fast_step import FastLimits
+from .dual_fast_step import FastLimits,tool_speed_satisfied
 from .dual_ledger import DualLedgerObserver, LedgerConfig
 from .energy_state import HybridSnapshot
 from .force_control import SLIDE, smootherstep
@@ -239,7 +239,7 @@ class GeometryObserver(DualLedgerObserver):
             circle_rate=float(c.circle_phase_rate))
 
 
-def run_lap(out, scale=1.25, **entry_kwargs):
+def run_lap(out, scale=1.25, *,tool_speed_m_s=.2, **entry_kwargs):
     out = Path(out); out.mkdir(parents=True, exist_ok=False)
     start = perf_counter()
     sim, _, warm = prepare_enlarged_entry(scale, **entry_kwargs)
@@ -259,7 +259,7 @@ def run_lap(out, scale=1.25, **entry_kwargs):
     ctl_torque = a['tau_a'][::ci]
     slew = abs(np.diff(ctl_torque, axis=0))/sim.timing.control_period
     joint_lo, joint_hi = sim.model.jnt_range[:, 0], sim.model.jnt_range[:, 1]
-    limits = FastLimits()
+    limits = FastLimits(tool_speed_m_s=tool_speed_m_s)
     checks = dict(one_complete_turn=float(a['circle_phase'][-1]-a['circle_phase'][0]) >= 2*np.pi-.002,
         same_linear_reference_speed=bool(np.max(abs(requested_speed-.02*2*np.pi/6)) < 1e-12),
         same_declared_center=bool(np.max(abs(np.array(metadata['old_center_m'])[:2]+np.array(metadata['center_xy_shift_m'])-np.array(metadata['new_center_m'])[:2])) < 1e-12),
@@ -271,13 +271,14 @@ def run_lap(out, scale=1.25, **entry_kwargs):
         joint_position=bool(np.all(a['q'] >= joint_lo+limits.joint_margin_rad-limits.geometry_tolerance) and np.all(a['q'] <= joint_hi-limits.joint_margin_rad+limits.geometry_tolerance)),
         joint_speed=bool(abs(a['qvel']).max() <= limits.joint_speed_rad_s+limits.geometry_tolerance),
         tool_workspace=bool(np.all(a['tcp'] >= np.asarray(limits.tool_low_m)-limits.geometry_tolerance) and np.all(a['tcp'] <= np.asarray(limits.tool_high_m)+limits.geometry_tolerance)),
-        tool_speed=bool(np.linalg.norm(a['tcp_v'], axis=1).max() <= limits.tool_speed_m_s+limits.geometry_tolerance),
+        tool_speed=tool_speed_satisfied(np.linalg.norm(a['tcp_v'], axis=1),limits.tool_speed_m_s,tolerance=limits.geometry_tolerance),
         no_unexpected_contacts=bool(np.all(a['n_unexpected'] == 0)),
         BH_exact_flat=bool(np.array_equal(a['B_H'], np.full(len(a['t']), .05))),
         both_floors=bool(a['b_E'].min() >= 0 and a['B_H'].min() >= 0),
         ledger_closure=bool(abs(a['ledger_error']).max() < 1e-9))
     dt = float(a['t_end'][-1]-a['t'][0])
     summary = dict(passed=all(checks.values()), checks=checks, metadata=metadata,
+        tool_speed_acceptance_limit_m_s=limits.tool_speed_m_s,
         interval_s=[float(a['t'][0]), float(a['t_end'][-1])], duration_s=dt,
         commanded_radius_mm=sim.controller.circle.radius_m*1000,
         commanded_diameter_mm=sim.controller.circle.radius_m*2000,

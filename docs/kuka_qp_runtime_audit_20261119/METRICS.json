@@ -1,0 +1,5235 @@
+{
+  "schema": "kuka-qp-runtime-checkpoint2-v1",
+  "baseline": "194dfdc59f9a878607496b91bca95bcbcb7551b6",
+  "worktree": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118",
+  "branch": "research/kuka-dual-ledger-stage1-20261118",
+  "behavior_change": "Opt-in tool_speed_m_s=None omits only WORLD TCP-speed acceptance; legacy.2 selectable; Track force floorNone in both arms.",
+  "guarantee_scope": "finite known-input native-substep and joint-successor verification; no uniform intersample, unknown-input, uncertainty, hardware, asynchronous or realtime guarantee",
+  "exclusions": [
+    "checkpoint1 diagnostic_future_known_fixture: nominal successor had future input knowledge, not valid baseline",
+    "checkpoint2 ab/speed2_on: discarded partial instrumentation prototype; ndarray.data metadata bug halted fixture; no policy conclusion drawn",
+    "branch_audit/first_replay_v1..v4: superseded diagnostics; validated exact branch record isv5"
+  ],
+  "historical": [
+    {
+      "case_id": "actual_tangent_plus_2N",
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/branch_audit/first_replay_v5/actual_tangent_plus_2N/analysis.json",
+      "root_admission_s": 23.380000000020623,
+      "candidate_time_s": 23.38400000002064,
+      "candidate_qdot7": -1.8078374004662967,
+      "executed_backup_same_time_qdot7": -0.5897329026280547,
+      "previous_tau7_Nm": -0.6072105005384643,
+      "nominal_tau7_Nm": -0.45721050053846424,
+      "force_at_candidate_N": [
+        -0.08156559818472564,
+        -0.3722204654899465,
+        0.0
+      ],
+      "candidate_balances_J": [
+        2.9578872125874023,
+        0.008
+      ],
+      "nominal_native_qdot7_end": -2.2158768209661175,
+      "nominal_predictor_qdot7_end": -2.2160278434797385,
+      "singleton_conflict": {
+        "row": "joint_speed_minus:27",
+        "A": [
+          0.004075086626675883,
+          -0.0004661985363529908,
+          -0.00922307996797933,
+          0.0016360444499152749,
+          0.01706755138450866,
+          0.0026698220109366844,
+          -0.7804062184476379
+        ],
+        "upper": -0.21602784347973847,
+        "tolerance": 1e-07,
+        "min_over_actual_box": -0.004064020804244174,
+        "gap": 0.2119637226754943,
+        "required_direction": "positive delta_tau7 (less negative torque), unavailable because nominal already at upper slew bound",
+        "delta_tau7_bounds_Nm": [
+          -0.30000000000000004,
+          0.0
+        ]
+      },
+      "native_qacc7": -408.0748770710909,
+      "M77_kg_m2": 0.0013100000000000104,
+      "hard_A_exact": true,
+      "hard_upper_exact": true,
+      "predecessor_parity": {
+        "root_qvel": [
+          0.14985202278477494,
+          -0.012751914978562585,
+          -0.30890647160810236,
+          -0.003584470243451023,
+          0.32386888787308454,
+          -0.0019963475400685397,
+          -0.4160783142837528
+        ],
+        "root_q": [
+          -0.05110915901786846,
+          0.38576606709112304,
+          0.10729006862504993,
+          -2.007512020268997,
+          -0.057414500232385084,
+          0.7498601304345777,
+          0.09027281309516262
+        ],
+        "saved_state_max_error": 0.0,
+        "previous_torque_max_error": 0.0,
+        "history_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/branch_audit/first_replay_v5/actual_tangent_plus_2N/predecessor_history.json"
+      },
+      "counterfactuals": [
+        {
+          "variant": "unchanged",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        },
+        {
+          "variant": "no_positive_force_floor",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        },
+        {
+          "variant": "no_tcp_speed_gate",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        },
+        {
+          "variant": "no_joint7_speed_rows_DIAGNOSTIC",
+          "feasible": true,
+          "native_reasons": [
+            "physical_prefix"
+          ],
+          "delta_tau7_Nm": 0.0,
+          "interior": null
+        },
+        {
+          "variant": "no_joint_speed_rows_DIAGNOSTIC",
+          "feasible": true,
+          "native_reasons": [
+            "physical_prefix"
+          ],
+          "delta_tau7_Nm": 0.0,
+          "interior": null
+        },
+        {
+          "variant": "no_slew_DIAGNOSTIC",
+          "feasible": true,
+          "native_reasons": [
+            "torque_slew"
+          ],
+          "delta_tau7_Nm": 0.2768144824748511,
+          "interior": {
+            "extra_tau7_Nm": 0.001,
+            "torque_Nm": [
+              -0.15760658840434277,
+              -36.27769902817421,
+              -1.2447446078263196,
+              12.74454379582548,
+              2.202713900238557,
+              -0.540753713017657,
+              -0.17939601806361316
+            ],
+            "original_native_reasons": [
+              "torque_slew"
+            ],
+            "max_hard_row_residual": -0.0009302204729292855,
+            "final_qdot7_rad_s": -1.9990698795270707,
+            "scope": "counterfactual torque violates original slew; not an accepted operating candidate"
+          }
+        },
+        {
+          "variant": "no_magnitude_DIAGNOSTIC",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        }
+      ]
+    },
+    {
+      "case_id": "same_world_intermediate_plusY_2N",
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/branch_audit/first_replay_v5/same_world_intermediate_plusY_2N/analysis.json",
+      "root_admission_s": 23.380000000020623,
+      "candidate_time_s": 23.385000000020646,
+      "candidate_qdot7": -1.6249500424372185,
+      "executed_backup_same_time_qdot7": -0.3397810740956472,
+      "previous_tau7_Nm": -0.6003027508889748,
+      "nominal_tau7_Nm": -0.45030275088897476,
+      "force_at_candidate_N": [
+        0.0,
+        0.3261599999481776,
+        0.0
+      ],
+      "candidate_balances_J": [
+        2.94337362060617,
+        0.008
+      ],
+      "nominal_native_qdot7_end": -2.019645818230056,
+      "nominal_predictor_qdot7_end": -2.0196311676509975,
+      "singleton_conflict": {
+        "row": "joint_speed_minus:27",
+        "A": [
+          0.004300790031663837,
+          3.750361936560864e-05,
+          -0.009466079380526793,
+          0.0005431873399963649,
+          0.013726403996328074,
+          0.00048316511254142824,
+          -0.7779168837118711
+        ],
+        "upper": -0.019631167650997483,
+        "tolerance": 1e-07,
+        "min_over_actual_box": -2.2502171619364972e-05,
+        "gap": 0.01960856547937812,
+        "required_direction": "positive delta_tau7 (less negative torque), unavailable because nominal already at upper slew bound",
+        "delta_tau7_bounds_Nm": [
+          -0.30000000000000004,
+          0.0
+        ]
+      },
+      "native_qacc7": -394.72756385323385,
+      "M77_kg_m2": 0.0013099999999999345,
+      "hard_A_exact": true,
+      "hard_upper_exact": true,
+      "predecessor_parity": {
+        "root_qvel": [
+          0.26078935140214454,
+          -0.015313097441890034,
+          -0.38166280675102526,
+          -0.006960385433669923,
+          0.23741917644466362,
+          -0.004770049863466095,
+          -0.2666825732545771
+        ],
+        "root_q": [
+          -0.03807598645913397,
+          0.3853539270914669,
+          0.0925919761342841,
+          -2.0074324169157123,
+          -0.05100150825930096,
+          0.7497238129349507,
+          0.08506391296916131
+        ],
+        "saved_state_max_error": 0.0,
+        "previous_torque_max_error": 0.0,
+        "history_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/branch_audit/first_replay_v5/same_world_intermediate_plusY_2N/predecessor_history.json"
+      },
+      "counterfactuals": [
+        {
+          "variant": "unchanged",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        },
+        {
+          "variant": "no_positive_force_floor",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        },
+        {
+          "variant": "no_tcp_speed_gate",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        },
+        {
+          "variant": "no_joint7_speed_rows_DIAGNOSTIC",
+          "feasible": true,
+          "native_reasons": [
+            "physical_prefix"
+          ],
+          "delta_tau7_Nm": 0.0,
+          "interior": null
+        },
+        {
+          "variant": "no_joint_speed_rows_DIAGNOSTIC",
+          "feasible": true,
+          "native_reasons": [
+            "physical_prefix"
+          ],
+          "delta_tau7_Nm": 0.0,
+          "interior": null
+        },
+        {
+          "variant": "no_slew_DIAGNOSTIC",
+          "feasible": true,
+          "native_reasons": [
+            "torque_slew",
+            "physical_prefix"
+          ],
+          "delta_tau7_Nm": 0.025235430753638894,
+          "interior": {
+            "extra_tau7_Nm": 0.001,
+            "torque_Nm": [
+              3.6821509774710295,
+              -35.757509017926076,
+              -1.8467472855251001,
+              14.75182077048802,
+              0.026988534197166847,
+              0.5684029875932504,
+              -0.4240673201353359
+            ],
+            "original_native_reasons": [
+              "torque_slew"
+            ],
+            "max_hard_row_residual": -0.0007632660334821432,
+            "final_qdot7_rad_s": -1.9992368339665179,
+            "scope": "counterfactual torque violates original slew; not an accepted operating candidate"
+          }
+        },
+        {
+          "variant": "no_magnitude_DIAGNOSTIC",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        }
+      ]
+    },
+    {
+      "case_id": "same_world_tool_tcp_plusY_2N",
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/branch_audit/first_replay_v5/same_world_tool_tcp_plusY_2N/analysis.json",
+      "root_admission_s": 23.200000000019763,
+      "candidate_time_s": 23.209000000019806,
+      "candidate_qdot7": -1.759686981787686,
+      "executed_backup_same_time_qdot7": -0.0848937813191617,
+      "previous_tau7_Nm": -0.6694665323944373,
+      "nominal_tau7_Nm": -0.5194665323944373,
+      "force_at_candidate_N": [
+        0.0,
+        0.08741468160363117,
+        0.0
+      ],
+      "candidate_balances_J": [
+        2.992844268731334,
+        0.007996037634058574
+      ],
+      "nominal_native_qdot7_end": -2.1604623327064583,
+      "nominal_predictor_qdot7_end": -2.160446372531486,
+      "singleton_conflict": {
+        "row": "joint_speed_minus:27",
+        "A": [
+          0.004271036403524775,
+          -2.4172644685904743e-05,
+          -0.009417540421141624,
+          0.000593667930282038,
+          0.013697753292962744,
+          0.0004179046154462185,
+          -0.7778693400847914
+        ],
+        "upper": -0.16044637253148597,
+        "tolerance": 1e-07,
+        "min_over_actual_box": -0.007411267024131085,
+        "gap": 0.15303500550735488,
+        "required_direction": "positive delta_tau7 (less negative torque), unavailable because nominal already at upper slew bound",
+        "delta_tau7_bounds_Nm": [
+          -0.30000000000000004,
+          0.0
+        ]
+      },
+      "native_qacc7": -400.77676615536734,
+      "M77_kg_m2": 0.001310000000000043,
+      "hard_A_exact": true,
+      "hard_upper_exact": true,
+      "predecessor_parity": {
+        "root_qvel": [
+          0.015181675264902708,
+          -0.012543097926374978,
+          -0.07463101700381182,
+          -0.015191520858279227,
+          0.042673987069969437,
+          -0.0073617025009815925,
+          -0.08436863580139832
+        ],
+        "root_q": [
+          -0.05295535233656508,
+          0.3878355408637598,
+          0.12070234571065519,
+          -2.0050298264998063,
+          -0.06704924456307146,
+          0.7511405289835092,
+          0.1078509374306073
+        ],
+        "saved_state_max_error": 0.0,
+        "previous_torque_max_error": 0.0,
+        "history_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/branch_audit/first_replay_v5/same_world_tool_tcp_plusY_2N/predecessor_history.json"
+      },
+      "counterfactuals": [
+        {
+          "variant": "unchanged",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        },
+        {
+          "variant": "no_positive_force_floor",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        },
+        {
+          "variant": "no_tcp_speed_gate",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        },
+        {
+          "variant": "no_joint7_speed_rows_DIAGNOSTIC",
+          "feasible": true,
+          "native_reasons": [
+            "physical_prefix"
+          ],
+          "delta_tau7_Nm": 0.0,
+          "interior": null
+        },
+        {
+          "variant": "no_joint_speed_rows_DIAGNOSTIC",
+          "feasible": true,
+          "native_reasons": [
+            "physical_prefix"
+          ],
+          "delta_tau7_Nm": 0.0,
+          "interior": null
+        },
+        {
+          "variant": "no_slew_DIAGNOSTIC",
+          "feasible": true,
+          "native_reasons": [
+            "torque_slew",
+            "physical_prefix"
+          ],
+          "delta_tau7_Nm": 0.20626378269902831,
+          "interior": {
+            "extra_tau7_Nm": 0.001,
+            "torque_Nm": [
+              -1.888071156158744,
+              -33.51842159597927,
+              0.7790370605107746,
+              15.159602744068799,
+              -0.017854718407667225,
+              -0.46958509019643113,
+              -0.31220274969540895
+            ],
+            "original_native_reasons": [
+              "torque_slew"
+            ],
+            "max_hard_row_residual": -0.0007619070151567124,
+            "final_qdot7_rad_s": -1.9992381929848433,
+            "scope": "counterfactual torque violates original slew; not an accepted operating candidate"
+          }
+        },
+        {
+          "variant": "no_magnitude_DIAGNOSTIC",
+          "feasible": false,
+          "native_reasons": null,
+          "delta_tau7_Nm": null,
+          "interior": null
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "enabled": "ab/speed2_on_v2",
+      "disabled": "ab/speed2_off",
+      "config_differences": [
+        "tool_speed_m_s"
+      ],
+      "native_parity": {
+        "arrays": 53,
+        "all_byte_exact": true
+      }
+    },
+    {
+      "enabled": "ab/speed1p5_on",
+      "disabled": "ab/speed1p5_off",
+      "config_differences": [
+        "tool_speed_m_s"
+      ],
+      "native_parity": {
+        "arrays": 53,
+        "all_byte_exact": true
+      }
+    }
+  ],
+  "runs": {
+    "ab/speed2_on_v2": {
+      "audit": {
+        "native_samples": 11684,
+        "fast_samples": 2921,
+        "initial_time_s": 16.194999999986315,
+        "final_time_s": 19.116000000000263,
+        "Track_duration_s": 0.1,
+        "Track_after_release_s": 0.0,
+        "actual_speed_peak_m_s": 0.08363641019210706,
+        "actual_speed_peak_time_s": 16.307999999986855,
+        "actual_speed_peak_mode": "Brake",
+        "Track_speed_peak_m_s": 0.06622494452457604,
+        "min_bE_J": 2.7168951977132996,
+        "min_BH_J": 0.007049832270428535,
+        "min_Track_raw_guard_margins_J": [
+          2.779932645993459,
+          0.006007964799450043
+        ],
+        "Fn_all_range_N": [
+          0.0,
+          12.49445167713926
+        ],
+        "Fn_Track_range_N": [
+          8.504324605563236,
+          12.49445167713926
+        ],
+        "Fn_Track_RMS_error_N": 0.6713598986085006,
+        "max_joint_speed_rad_s": 1.6831821842725294,
+        "E_native_jump_closure_max_J": 2.2201630106132664e-16,
+        "H_native_jump_closure_max_J": 8.6714997975159e-19,
+        "total_actuator_work_J": 0.2022279533161628,
+        "total_controller_debit_J": 0.2022279533161628,
+        "total_signed_human_outgoing_work_J": 0.0009501677295714593,
+        "total_spill_E_H_J": [
+          0.0,
+          0.0
+        ],
+        "known_force_peak_N": 0.20000000000000015,
+        "modes": {
+          "Brake": 0.321,
+          "Track": 0.1,
+          "Yield": 2.5
+        },
+        "distinction": "All metrics here are actually executed native samples. Hypothetical rejected tails are separate.",
+        "recovery_scope": "post-release Track resumption when achieved; integrated paid Recover not implemented in this direct-force component",
+        "outcome": "pass",
+        "final_mode": "Yield",
+        "first_failure": null,
+        "first_unexpected_failure": {
+          "stage": "candidate_successor_common",
+          "detail": {
+            "kind": "terminal_continuation_failed",
+            "detail": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 16.314499999986886,
+              "substep": 1,
+              "residual": 0.0014072213892399599,
+              "tolerance": 1e-07
+            },
+            "boundary": 10
+          }
+        },
+        "events": [
+          {
+            "event_id": "speed_2x_p0-000436",
+            "kind": "candidate_failure",
+            "time": 16.294999999986793,
+            "mode": "Brake",
+            "terminal_latched": false,
+            "reason": "qp_solved_rejected"
+          },
+          {
+            "event_id": "speed_2x_p0-001469",
+            "kind": "strict_fixed_yield_entry",
+            "time": 16.615999999988325,
+            "mode": "Yield",
+            "terminal_latched": false,
+            "policy_id": "fixed-compliant-yield-v1",
+            "tested_horizon_s": 2.5,
+            "max_positive_p_H_W": 0.0,
+            "destination": "Yield"
+          }
+        ],
+        "solver_status_counts": {
+          "solved_nominal": 31,
+          "solved": 69
+        },
+        "applied_QP_steps_over_01Nm": 69,
+        "max_delta_tau_Nm": 0.5999999999999999,
+        "wrapper_wall_s": 38.544512083986774,
+        "remaining_physical_metrics": {
+          "actual_torque_utilization": 0.12559496393927755,
+          "slew_utilization": 1.0000000000000022,
+          "joint_position_margin_min_rad": 0.0709633818762394,
+          "tool_workspace_margin_min_m": 0.013781446484698978,
+          "track_path_RMS_m": 0.0008949473759089205,
+          "model_prefix_debit_error_max_J": 8.876587118678003e-07
+        },
+        "max_speed_in_returned_certificate_trace_m_s": 0.09022351387779756,
+        "returned_certificate_trace_scope": "failed terminal tail is truncated; full rejected native tails have separate captures"
+      },
+      "profile_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/ab/speed2_on_v2/timing/summary.json",
+      "decision_groups": {
+        "nominal": {
+          "n": 95,
+          "candidate": {
+            "n": 95,
+            "mean_ms": 2.340444273684211,
+            "median_ms": 2.3396660000000002,
+            "p95_ms": 2.454825,
+            "p99_ms": 2.602340000000003,
+            "max_ms": 3.68475,
+            "over_1ms": 95,
+            "over_2ms": 95,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "nominal_through_candidate": {
+            "n": 95,
+            "mean_ms": 3.3622863578947375,
+            "median_ms": 3.51325,
+            "p95_ms": 3.9031661,
+            "p99_ms": 4.181365000000002,
+            "max_ms": 4.97825,
+            "over_1ms": 95,
+            "over_2ms": 95,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          }
+        },
+        "active_over_01Nm": {
+          "n": 79,
+          "candidate": {
+            "n": 79,
+            "mean_ms": 26.558025759493667,
+            "median_ms": 15.294959,
+            "p95_ms": 16.445066699999998,
+            "p99_ms": 294.5020002599996,
+            "max_ms": 565.7291250000001,
+            "over_1ms": 79,
+            "over_2ms": 79,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "nominal_through_candidate": {
+            "n": 79,
+            "mean_ms": 26.984242075949357,
+            "median_ms": 15.74925,
+            "p95_ms": 16.920474999999996,
+            "p99_ms": 294.94900897999963,
+            "max_ms": 566.143667,
+            "over_1ms": 79,
+            "over_2ms": 79,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          }
+        },
+        "rejected_or_infeasible": {
+          "n": 0,
+          "candidate": {
+            "n": 0
+          },
+          "nominal_through_candidate": {
+            "n": 0
+          }
+        },
+        "retry": {
+          "n": 3,
+          "candidate": {
+            "n": 3,
+            "mean_ms": 311.4249026666667,
+            "median_ms": 218.00204200000002,
+            "p95_ms": 530.9564167000001,
+            "p99_ms": 558.77458334,
+            "max_ms": 565.7291250000001,
+            "over_1ms": 3,
+            "over_2ms": 3,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "nominal_through_candidate": {
+            "n": 3,
+            "mean_ms": 311.8418193333334,
+            "median_ms": 218.458208,
+            "p95_ms": 531.3751211000001,
+            "p99_ms": 559.18995782,
+            "max_ms": 566.143667,
+            "over_1ms": 3,
+            "over_2ms": 3,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          }
+        }
+      },
+      "decisions": 174,
+      "blocks": 39,
+      "component_distributions": {
+        "accounting.settle / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 996,
+            "mean_ms": 0.003197541164658635,
+            "median_ms": 0.0031670000000000005,
+            "p95_ms": 0.003666,
+            "p99_ms": 0.004667,
+            "max_ms": 0.014458,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 996,
+            "mean_ms": 0.003197541164658635,
+            "median_ms": 0.0031670000000000005,
+            "p95_ms": 0.003666,
+            "p99_ms": 0.004667,
+            "max_ms": 0.014458,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 996,
+            "mean_ms": 0.0028373493975903615,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.005,
+            "max_ms": 0.014000000000000002,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.0031847510000000004,
+          "exclusive_total_s": 0.0031847510000000004
+        },
+        "accounting.settle / candidate_prediction": {
+          "inclusive": {
+            "n": 7032,
+            "mean_ms": 0.002892078071672355,
+            "median_ms": 0.002875,
+            "p95_ms": 0.0032920000000000002,
+            "p99_ms": 0.003695289999999984,
+            "max_ms": 0.009875000000000002,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 7032,
+            "mean_ms": 0.002892078071672355,
+            "median_ms": 0.002875,
+            "p95_ms": 0.0032920000000000002,
+            "p99_ms": 0.003695289999999984,
+            "max_ms": 0.009875000000000002,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 7032,
+            "mean_ms": 0.0025267349260523326,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.01,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.020337093,
+          "exclusive_total_s": 0.020337093
+        },
+        "accounting.settle / executed_native": {
+          "inclusive": {
+            "n": 11684,
+            "mean_ms": 0.003087713882232112,
+            "median_ms": 0.0030420000000000004,
+            "p95_ms": 0.0032500000000000003,
+            "p99_ms": 0.00475,
+            "max_ms": 0.044834000000000006,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 11684,
+            "mean_ms": 0.003087713882232112,
+            "median_ms": 0.0030420000000000004,
+            "p95_ms": 0.0032500000000000003,
+            "p99_ms": 0.00475,
+            "max_ms": 0.044834000000000006,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 11684,
+            "mean_ms": 0.002695395412529956,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.005,
+            "max_ms": 0.044000000000000004,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.036076849,
+          "exclusive_total_s": 0.036076849
+        },
+        "accounting.settle / hypothetical_continuation": {
+          "inclusive": {
+            "n": 140140,
+            "mean_ms": 0.002745804231482803,
+            "median_ms": 0.002667,
+            "p95_ms": 0.0031670000000000005,
+            "p99_ms": 0.0033750000000000004,
+            "max_ms": 0.055083,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 140140,
+            "mean_ms": 0.002745804231482803,
+            "median_ms": 0.002667,
+            "p95_ms": 0.0031670000000000005,
+            "p99_ms": 0.0033750000000000004,
+            "max_ms": 0.055083,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 140140,
+            "mean_ms": 0.0023826887398315975,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.003,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.055,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.384797005,
+          "exclusive_total_s": 0.384797005
+        },
+        "accounting.settle / offline_counterfactual": {
+          "inclusive": {
+            "n": 10000,
+            "mean_ms": 0.0027861945000000003,
+            "median_ms": 0.0027500000000000003,
+            "p95_ms": 0.003,
+            "p99_ms": 0.004167,
+            "max_ms": 0.019458000000000003,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 10000,
+            "mean_ms": 0.0027861945000000003,
+            "median_ms": 0.0027500000000000003,
+            "p95_ms": 0.003,
+            "p99_ms": 0.004167,
+            "max_ms": 0.019458000000000003,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 10000,
+            "mean_ms": 0.0024237,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.019,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.027861945000000003,
+          "exclusive_total_s": 0.027861945000000003
+        },
+        "admission.stage10_certificate / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 12,
+            "mean_ms": 2398.5773957500005,
+            "median_ms": 2512.5068955,
+            "p95_ms": 2664.28692095,
+            "p99_ms": 2772.02895139,
+            "max_ms": 2798.964459,
+            "over_1ms": 12,
+            "over_2ms": 12,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 12,
+            "mean_ms": 111.967528,
+            "median_ms": 100.96943600000002,
+            "p95_ms": 160.37166649999995,
+            "p99_ms": 192.89043410000005,
+            "max_ms": 201.02012600000003,
+            "over_1ms": 12,
+            "over_2ms": 12,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 12,
+            "mean_ms": 2398.333333333334,
+            "median_ms": 2511.331,
+            "p95_ms": 2664.2272,
+            "p99_ms": 2771.963840000001,
+            "max_ms": 2798.898,
+            "over_1ms": 12,
+            "over_2ms": 12,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 28.782928749000003,
+          "exclusive_total_s": 1.343610336
+        },
+        "matrix.finite_difference / candidate_prediction": {
+          "inclusive": {
+            "n": 82,
+            "mean_ms": 10.633418146341464,
+            "median_ms": 10.630604,
+            "p95_ms": 10.990796450000001,
+            "p99_ms": 11.20571873,
+            "max_ms": 11.576834000000002,
+            "over_1ms": 82,
+            "over_2ms": 82,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 82,
+            "mean_ms": 0.6463973292682927,
+            "median_ms": 0.6459180000000001,
+            "p95_ms": 0.6716086,
+            "p99_ms": 0.6859657899999999,
+            "max_ms": 0.6888340000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 82,
+            "mean_ms": 10.63278048780488,
+            "median_ms": 10.630500000000001,
+            "p95_ms": 10.991900000000001,
+            "p99_ms": 11.20583,
+            "max_ms": 11.576,
+            "over_1ms": 82,
+            "over_2ms": 82,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.871940288,
+          "exclusive_total_s": 0.053004581
+        },
+        "model.stage10_nominal / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 185,
+            "mean_ms": 0.3803655567567568,
+            "median_ms": 0.351584,
+            "p95_ms": 0.5406498,
+            "p99_ms": 0.68978556,
+            "max_ms": 0.906083,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 185,
+            "mean_ms": 0.3406065513513514,
+            "median_ms": 0.31729100000000005,
+            "p95_ms": 0.4750831999999998,
+            "p99_ms": 0.6535311199999999,
+            "max_ms": 0.8655830000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 185,
+            "mean_ms": 0.3796594594594595,
+            "median_ms": 0.35100000000000003,
+            "p95_ms": 0.5404,
+            "p99_ms": 0.68852,
+            "max_ms": 0.906,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.070367628,
+          "exclusive_total_s": 0.063012212
+        },
+        "native.commit.block / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 39,
+            "mean_ms": 54.16392310256411,
+            "median_ms": 67.70045800000001,
+            "p95_ms": 68.510625,
+            "p99_ms": 68.761195,
+            "max_ms": 68.865125,
+            "over_1ms": 39,
+            "over_2ms": 39,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 39,
+            "mean_ms": 17.06507928205128,
+            "median_ms": 18.607671000000003,
+            "p95_ms": 18.844851000000002,
+            "p99_ms": 19.8978874,
+            "max_ms": 20.482658,
+            "over_1ms": 39,
+            "over_2ms": 39,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 39,
+            "mean_ms": 54.12838461538461,
+            "median_ms": 67.69200000000001,
+            "p95_ms": 68.51010000000001,
+            "p99_ms": 68.76064,
+            "max_ms": 68.864,
+            "over_1ms": 39,
+            "over_2ms": 39,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 2.112393001,
+          "exclusive_total_s": 0.665538092
+        },
+        "offline.yield_counterfactual / offline_counterfactual": {
+          "inclusive": {
+            "n": 1,
+            "mean_ms": 1093.323,
+            "median_ms": 1093.323,
+            "p95_ms": 1093.323,
+            "p99_ms": 1093.323,
+            "max_ms": 1093.323,
+            "over_1ms": 1,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 1,
+            "mean_ms": 106.571453,
+            "median_ms": 106.571453,
+            "p95_ms": 106.571453,
+            "p99_ms": 106.571453,
+            "max_ms": 106.571453,
+            "over_1ms": 1,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 1,
+            "mean_ms": 1093.017,
+            "median_ms": 1093.017,
+            "p95_ms": 1093.017,
+            "p99_ms": 1093.017,
+            "max_ms": 1093.017,
+            "over_1ms": 1,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 1.093323,
+          "exclusive_total_s": 0.10657145300000001
+        },
+        "solver.candidate / candidate_prediction": {
+          "inclusive": {
+            "n": 83,
+            "mean_ms": 12.23207131325301,
+            "median_ms": 2.0860000000000003,
+            "p95_ms": 50.8726125,
+            "p99_ms": 203.31705799999747,
+            "max_ms": 486.08483300000006,
+            "over_1ms": 83,
+            "over_2ms": 50,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 83,
+            "mean_ms": 0.4180457831325302,
+            "median_ms": 0.380126,
+            "p95_ms": 0.5140750999999999,
+            "p99_ms": 1.0586826799999998,
+            "max_ms": 1.084001,
+            "over_1ms": 2,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 83,
+            "mean_ms": 12.481240963855422,
+            "median_ms": 2.085,
+            "p95_ms": 50.8723,
+            "p99_ms": 203.31203999999747,
+            "max_ms": 486.071,
+            "over_1ms": 83,
+            "over_2ms": 50,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 1.015261919,
+          "exclusive_total_s": 0.0346978
+        },
+        "solver.highs / candidate_prediction": {
+          "inclusive": {
+            "n": 83,
+            "mean_ms": 0.9089818313253013,
+            "median_ms": 0.807125,
+            "p95_ms": 1.0493202,
+            "p99_ms": 2.087748619999959,
+            "max_ms": 6.618625000000001,
+            "over_1ms": 8,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 83,
+            "mean_ms": 0.9089818313253013,
+            "median_ms": 0.807125,
+            "p95_ms": 1.0493202,
+            "p99_ms": 2.087748619999959,
+            "max_ms": 6.618625000000001,
+            "over_1ms": 8,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 83,
+            "mean_ms": 0.9459638554216868,
+            "median_ms": 0.806,
+            "p95_ms": 1.0488000000000002,
+            "p99_ms": 2.6516199999999364,
+            "max_ms": 9.752,
+            "over_1ms": 8,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.075445492,
+          "exclusive_total_s": 0.075445492
+        },
+        "solver.osqp_setup / candidate_prediction": {
+          "inclusive": {
+            "n": 82,
+            "mean_ms": 0.11961690243902438,
+            "median_ms": 0.11052100000000001,
+            "p95_ms": 0.13318955000000002,
+            "p99_ms": 0.2333093099999989,
+            "max_ms": 0.6287910000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 82,
+            "mean_ms": 0.11961690243902438,
+            "median_ms": 0.11052100000000001,
+            "p95_ms": 0.13318955000000002,
+            "p99_ms": 0.2333093099999989,
+            "max_ms": 0.6287910000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 82,
+            "mean_ms": 0.14253658536585365,
+            "median_ms": 0.11,
+            "p95_ms": 0.13290000000000002,
+            "p99_ms": 0.5973299999999946,
+            "max_ms": 2.547,
+            "over_1ms": 1,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.009808586000000001,
+          "exclusive_total_s": 0.009808586000000001
+        },
+        "solver.osqp_solve / candidate_prediction": {
+          "inclusive": {
+            "n": 82,
+            "mean_ms": 10.909316036585366,
+            "median_ms": 0.7254585000000001,
+            "p95_ms": 49.34650205000001,
+            "p99_ms": 205.43827193999923,
+            "max_ms": 484.76970900000003,
+            "over_1ms": 7,
+            "over_2ms": 7,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 82,
+            "mean_ms": 10.909316036585366,
+            "median_ms": 0.7254585000000001,
+            "p95_ms": 49.34650205000001,
+            "p99_ms": 205.43827193999923,
+            "max_ms": 484.76970900000003,
+            "over_1ms": 7,
+            "over_2ms": 7,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 82,
+            "mean_ms": 11.069963414634147,
+            "median_ms": 0.723,
+            "p95_ms": 49.41865,
+            "p99_ms": 205.43521999999922,
+            "max_ms": 484.754,
+            "over_1ms": 7,
+            "over_2ms": 7,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.8945639150000001,
+          "exclusive_total_s": 0.8945639150000001
+        },
+        "supervisor.fast_tick / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 39,
+            "mean_ms": 0.0445673076923077,
+            "median_ms": 0.044708,
+            "p95_ms": 0.06397090000000001,
+            "p99_ms": 0.06811692000000001,
+            "max_ms": 0.06875,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 39,
+            "mean_ms": 0.04356092307692308,
+            "median_ms": 0.043791000000000004,
+            "p95_ms": 0.06296260000000001,
+            "p99_ms": 0.06703392,
+            "max_ms": 0.067667,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 39,
+            "mean_ms": 0.044256410256410264,
+            "median_ms": 0.044000000000000004,
+            "p95_ms": 0.06340000000000001,
+            "p99_ms": 0.06762,
+            "max_ms": 0.068,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.001738125,
+          "exclusive_total_s": 0.0016988760000000002
+        },
+        "supervisor.fast_tick / forecast_supervisor": {
+          "inclusive": {
+            "n": 2882,
+            "mean_ms": 0.038086452463566976,
+            "median_ms": 0.0363335,
+            "p95_ms": 0.059375000000000004,
+            "p99_ms": 0.063292,
+            "max_ms": 1.473916,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 2882,
+            "mean_ms": 0.03692637231089521,
+            "median_ms": 0.035209000000000004,
+            "p95_ms": 0.058125,
+            "p99_ms": 0.061417,
+            "max_ms": 1.473124,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 2882,
+            "mean_ms": 0.0375999306037474,
+            "median_ms": 0.036000000000000004,
+            "p95_ms": 0.059000000000000004,
+            "p99_ms": 0.063,
+            "max_ms": 1.474,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.109765156,
+          "exclusive_total_s": 0.10642180500000001
+        }
+      },
+      "thread_observations": [
+        {
+          "label": "before_run",
+          "process_threads": 1,
+          "wall_counter_ns": 1359538728131500,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_1",
+          "process_threads": 5,
+          "wall_counter_ns": 1359549938908250,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_2",
+          "process_threads": 5,
+          "wall_counter_ns": 1359549989680833,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_3",
+          "process_threads": 5,
+          "wall_counter_ns": 1359550084456958,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_run",
+          "process_threads": 5,
+          "wall_counter_ns": 1359576509042833,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        }
+      ],
+      "full_profiled_wall_s": 37.780679708,
+      "exclusive_total_s": 37.780679708,
+      "block_admission": {
+        "n": 39,
+        "mean_ms": 871.1482563846155,
+        "median_ms": 35.34541600000001,
+        "p95_ms": 3170.441392000001,
+        "p99_ms": 4731.064034499996,
+        "max_ms": 5337.441292,
+        "over_1ms": 39,
+        "over_2ms": 39,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "complete_block": {
+        "n": 39,
+        "mean_ms": 925.3121794871796,
+        "median_ms": 103.67229200000001,
+        "p95_ms": 3190.695771100001,
+        "p99_ms": 4750.951505079996,
+        "max_ms": 5357.208667,
+        "over_1ms": 39,
+        "over_2ms": 39,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "amortized_block_ms_per_fast_step": 12.354390619650806,
+      "initial_solver_call": {
+        "id": 132021,
+        "parent_id": 132020,
+        "label": "solver.candidate",
+        "detail": true,
+        "thread_id": 8606166080,
+        "role": "candidate_prediction",
+        "metadata": {
+          "torque_variables": 7,
+          "hard_rows": 156,
+          "soft_rows": 2,
+          "max_iter": 30000,
+          "formulation": "augmented",
+          "soft_enabled": [
+            true,
+            true
+          ]
+        },
+        "start_ns": 1359549931972583,
+        "cpu_start_ns": 11525837000,
+        "end_ns": 1359549988473166,
+        "inclusive_ns": 56500583,
+        "exclusive_ns": 1084001,
+        "cpu_inclusive_ns": 77962000,
+        "cpu_exclusive_ns": 3968000,
+        "result": {
+          "status": "level2_solver_failure",
+          "solved": false,
+          "solver_timings_s": {
+            "level1": 0.006727416999638081,
+            "level2": 0.049373290967196226,
+            "postcheck": 0.0,
+            "total": 0.05648591695353389
+          }
+        }
+      },
+      "warm_solver_calls": {
+        "n": 82,
+        "mean_ms": 11.692211414634148,
+        "median_ms": 2.0775415,
+        "p95_ms": 48.52399375000014,
+        "p99_ms": 206.76544549999926,
+        "max_ms": 486.08483300000006,
+        "over_1ms": 82,
+        "over_2ms": 49,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "cold_block": {
+        "index": 0,
+        "commit_span_id": 65012,
+        "simulation_start_s": 16.194999999986315,
+        "fast_steps": 10,
+        "cold_initial_block": true,
+        "admission_wall_s": 5.337441292,
+        "native_commit_wall_s": 0.019767375,
+        "complete_block_wall_s": 5.357208667,
+        "amortized_wall_ms_per_fast_step": 535.7208667,
+        "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+      }
+    },
+    "ab/speed2_off": {
+      "audit": {
+        "native_samples": 11684,
+        "fast_samples": 2921,
+        "initial_time_s": 16.194999999986315,
+        "final_time_s": 19.116000000000263,
+        "Track_duration_s": 0.1,
+        "Track_after_release_s": 0.0,
+        "actual_speed_peak_m_s": 0.08363641019210706,
+        "actual_speed_peak_time_s": 16.307999999986855,
+        "actual_speed_peak_mode": "Brake",
+        "Track_speed_peak_m_s": 0.06622494452457604,
+        "min_bE_J": 2.7168951977132996,
+        "min_BH_J": 0.007049832270428535,
+        "min_Track_raw_guard_margins_J": [
+          2.779932645993459,
+          0.006007964799450043
+        ],
+        "Fn_all_range_N": [
+          0.0,
+          12.49445167713926
+        ],
+        "Fn_Track_range_N": [
+          8.504324605563236,
+          12.49445167713926
+        ],
+        "Fn_Track_RMS_error_N": 0.6713598986085006,
+        "max_joint_speed_rad_s": 1.6831821842725294,
+        "E_native_jump_closure_max_J": 2.2201630106132664e-16,
+        "H_native_jump_closure_max_J": 8.6714997975159e-19,
+        "total_actuator_work_J": 0.2022279533161628,
+        "total_controller_debit_J": 0.2022279533161628,
+        "total_signed_human_outgoing_work_J": 0.0009501677295714593,
+        "total_spill_E_H_J": [
+          0.0,
+          0.0
+        ],
+        "known_force_peak_N": 0.20000000000000015,
+        "modes": {
+          "Brake": 0.321,
+          "Track": 0.1,
+          "Yield": 2.5
+        },
+        "distinction": "All metrics here are actually executed native samples. Hypothetical rejected tails are separate.",
+        "recovery_scope": "post-release Track resumption when achieved; integrated paid Recover not implemented in this direct-force component",
+        "outcome": "pass",
+        "final_mode": "Yield",
+        "first_failure": null,
+        "first_unexpected_failure": {
+          "stage": "candidate_successor_common",
+          "detail": {
+            "kind": "terminal_continuation_failed",
+            "detail": {
+              "kind": "physical_prefix",
+              "row": "joint_speed_minus:4",
+              "phase": "Brake",
+              "time_s": 16.316749999986897,
+              "substep": 2,
+              "residual": 0.004152565000867803,
+              "tolerance": 1e-07
+            },
+            "boundary": 10
+          }
+        },
+        "events": [
+          {
+            "event_id": "speed_2x_p0-000436",
+            "kind": "candidate_failure",
+            "time": 16.294999999986793,
+            "mode": "Brake",
+            "terminal_latched": false,
+            "reason": "qp_solved_rejected"
+          },
+          {
+            "event_id": "speed_2x_p0-001469",
+            "kind": "strict_fixed_yield_entry",
+            "time": 16.615999999988325,
+            "mode": "Yield",
+            "terminal_latched": false,
+            "policy_id": "fixed-compliant-yield-v1",
+            "tested_horizon_s": 2.5,
+            "max_positive_p_H_W": 0.0,
+            "destination": "Yield"
+          }
+        ],
+        "solver_status_counts": {
+          "solved_nominal": 31,
+          "solved": 69
+        },
+        "applied_QP_steps_over_01Nm": 69,
+        "max_delta_tau_Nm": 0.5999999999999999,
+        "wrapper_wall_s": 37.99833516590297,
+        "remaining_physical_metrics": {
+          "actual_torque_utilization": 0.12559496393927755,
+          "slew_utilization": 1.0000000000000022,
+          "joint_position_margin_min_rad": 0.0709633818762394,
+          "tool_workspace_margin_min_m": 0.013781446484698978,
+          "track_path_RMS_m": 0.0008949473759089205,
+          "model_prefix_debit_error_max_J": 8.876587118678003e-07
+        },
+        "max_speed_in_returned_certificate_trace_m_s": 0.09022351387779756,
+        "returned_certificate_trace_scope": "failed terminal tail is truncated; full rejected native tails have separate captures"
+      },
+      "profile_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/ab/speed2_off/timing/summary.json",
+      "decision_groups": {
+        "nominal": {
+          "n": 95,
+          "candidate": {
+            "n": 95,
+            "mean_ms": 2.32734472631579,
+            "median_ms": 2.312208,
+            "p95_ms": 2.4710874,
+            "p99_ms": 2.5907105400000026,
+            "max_ms": 3.6169170000000004,
+            "over_1ms": 95,
+            "over_2ms": 95,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "nominal_through_candidate": {
+            "n": 95,
+            "mean_ms": 3.340224557894737,
+            "median_ms": 3.480042,
+            "p95_ms": 3.8717089000000002,
+            "p99_ms": 4.208050000000001,
+            "max_ms": 4.87075,
+            "over_1ms": 95,
+            "over_2ms": 95,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          }
+        },
+        "active_over_01Nm": {
+          "n": 79,
+          "candidate": {
+            "n": 79,
+            "mean_ms": 26.009606481012664,
+            "median_ms": 15.24125,
+            "p95_ms": 17.018012499999998,
+            "p99_ms": 280.9672762599996,
+            "max_ms": 542.1571660000001,
+            "over_1ms": 79,
+            "over_2ms": 79,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "nominal_through_candidate": {
+            "n": 79,
+            "mean_ms": 26.449315367088612,
+            "median_ms": 15.716208000000002,
+            "p95_ms": 17.717187499999998,
+            "p99_ms": 281.3905242799997,
+            "max_ms": 542.569916,
+            "over_1ms": 79,
+            "over_2ms": 79,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          }
+        },
+        "rejected_or_infeasible": {
+          "n": 0,
+          "candidate": {
+            "n": 0
+          },
+          "nominal_through_candidate": {
+            "n": 0
+          }
+        },
+        "retry": {
+          "n": 3,
+          "candidate": {
+            "n": 3,
+            "mean_ms": 296.280819,
+            "median_ms": 207.298333,
+            "p95_ms": 508.67128270000006,
+            "p99_ms": 535.4599893400001,
+            "max_ms": 542.1571660000001,
+            "over_1ms": 3,
+            "over_2ms": 3,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "nominal_through_candidate": {
+            "n": 3,
+            "mean_ms": 296.683625,
+            "median_ms": 207.724542,
+            "p95_ms": 509.0853786,
+            "p99_ms": 535.8730085200001,
+            "max_ms": 542.569916,
+            "over_1ms": 3,
+            "over_2ms": 3,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          }
+        }
+      },
+      "decisions": 174,
+      "blocks": 39,
+      "component_distributions": {
+        "accounting.settle / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 996,
+            "mean_ms": 0.003211174698795181,
+            "median_ms": 0.0031670000000000005,
+            "p95_ms": 0.0036772500000000004,
+            "p99_ms": 0.0047142499999999945,
+            "max_ms": 0.011042,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 996,
+            "mean_ms": 0.003211174698795181,
+            "median_ms": 0.0031670000000000005,
+            "p95_ms": 0.0036772500000000004,
+            "p99_ms": 0.0047142499999999945,
+            "max_ms": 0.011042,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 996,
+            "mean_ms": 0.0028313253012048198,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.005,
+            "max_ms": 0.01,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.00319833,
+          "exclusive_total_s": 0.00319833
+        },
+        "accounting.settle / candidate_prediction": {
+          "inclusive": {
+            "n": 7032,
+            "mean_ms": 0.00291256598407281,
+            "median_ms": 0.002875,
+            "p95_ms": 0.003333,
+            "p99_ms": 0.0037500000000000003,
+            "max_ms": 0.009292,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 7032,
+            "mean_ms": 0.00291256598407281,
+            "median_ms": 0.002875,
+            "p95_ms": 0.003333,
+            "p99_ms": 0.0037500000000000003,
+            "max_ms": 0.009292,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 7032,
+            "mean_ms": 0.0025500568828213887,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.009000000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.020481164,
+          "exclusive_total_s": 0.020481164
+        },
+        "accounting.settle / executed_native": {
+          "inclusive": {
+            "n": 11684,
+            "mean_ms": 0.003062712684012325,
+            "median_ms": 0.0030410000000000003,
+            "p95_ms": 0.0032910000000000005,
+            "p99_ms": 0.004465970000000003,
+            "max_ms": 0.037625,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 11684,
+            "mean_ms": 0.003062712684012325,
+            "median_ms": 0.0030410000000000003,
+            "p95_ms": 0.0032910000000000005,
+            "p99_ms": 0.004465970000000003,
+            "max_ms": 0.037625,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 11684,
+            "mean_ms": 0.002684611434440261,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.037000000000000005,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.035784735000000005,
+          "exclusive_total_s": 0.035784735000000005
+        },
+        "accounting.settle / hypothetical_continuation": {
+          "inclusive": {
+            "n": 140204,
+            "mean_ms": 0.0027577948631993384,
+            "median_ms": 0.0027080000000000003,
+            "p95_ms": 0.0031670000000000005,
+            "p99_ms": 0.0033750000000000004,
+            "max_ms": 0.053083000000000005,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 140204,
+            "mean_ms": 0.0027577948631993384,
+            "median_ms": 0.0027080000000000003,
+            "p95_ms": 0.0031670000000000005,
+            "p99_ms": 0.0033750000000000004,
+            "max_ms": 0.053083000000000005,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 140204,
+            "mean_ms": 0.0024020712675815246,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.003,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.053,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.38665387100000004,
+          "exclusive_total_s": 0.38665387100000004
+        },
+        "accounting.settle / offline_counterfactual": {
+          "inclusive": {
+            "n": 10000,
+            "mean_ms": 0.0027576227,
+            "median_ms": 0.002709,
+            "p95_ms": 0.003,
+            "p99_ms": 0.003958,
+            "max_ms": 0.037916,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 10000,
+            "mean_ms": 0.0027576227,
+            "median_ms": 0.002709,
+            "p95_ms": 0.003,
+            "p99_ms": 0.003958,
+            "max_ms": 0.037916,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 10000,
+            "mean_ms": 0.0023893000000000005,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.003,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.038,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.027576227000000002,
+          "exclusive_total_s": 0.027576227000000002
+        },
+        "admission.stage10_certificate / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 12,
+            "mean_ms": 2349.9257500833337,
+            "median_ms": 2461.6955205000004,
+            "p95_ms": 2604.47439215,
+            "p99_ms": 2719.69594563,
+            "max_ms": 2748.501334,
+            "over_1ms": 12,
+            "over_2ms": 12,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 12,
+            "mean_ms": 111.43540341666669,
+            "median_ms": 100.59814750000001,
+            "p95_ms": 162.96804959999997,
+            "p99_ms": 194.47877632000004,
+            "max_ms": 202.356458,
+            "over_1ms": 12,
+            "over_2ms": 12,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 12,
+            "mean_ms": 2349.8117500000003,
+            "median_ms": 2461.295,
+            "p95_ms": 2604.4152,
+            "p99_ms": 2719.6318400000005,
+            "max_ms": 2748.436,
+            "over_1ms": 12,
+            "over_2ms": 12,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 28.199109001000004,
+          "exclusive_total_s": 1.337224841
+        },
+        "matrix.finite_difference / candidate_prediction": {
+          "inclusive": {
+            "n": 82,
+            "mean_ms": 10.640616914634144,
+            "median_ms": 10.655729000000001,
+            "p95_ms": 10.9556827,
+            "p99_ms": 11.195475,
+            "max_ms": 11.308875,
+            "over_1ms": 82,
+            "over_2ms": 82,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 82,
+            "mean_ms": 0.6034649634146341,
+            "median_ms": 0.601063,
+            "p95_ms": 0.6299865,
+            "p99_ms": 0.64390337,
+            "max_ms": 0.675998,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 82,
+            "mean_ms": 10.639890243902439,
+            "median_ms": 10.6555,
+            "p95_ms": 10.955500000000002,
+            "p99_ms": 11.194030000000001,
+            "max_ms": 11.305000000000001,
+            "over_1ms": 82,
+            "over_2ms": 82,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.8725305870000001,
+          "exclusive_total_s": 0.049484127
+        },
+        "model.stage10_nominal / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 185,
+            "mean_ms": 0.3842907351351352,
+            "median_ms": 0.354625,
+            "p95_ms": 0.6136417999999998,
+            "p99_ms": 0.7045062799999999,
+            "max_ms": 0.93425,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 185,
+            "mean_ms": 0.3433724324324325,
+            "median_ms": 0.31791600000000003,
+            "p95_ms": 0.5624497999999994,
+            "p99_ms": 0.6467474399999998,
+            "max_ms": 0.8932920000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 185,
+            "mean_ms": 0.3827189189189189,
+            "median_ms": 0.35400000000000004,
+            "p95_ms": 0.5989999999999998,
+            "p99_ms": 0.70412,
+            "max_ms": 0.934,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.071093786,
+          "exclusive_total_s": 0.06352390000000001
+        },
+        "native.commit.block / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 39,
+            "mean_ms": 54.79948400000001,
+            "median_ms": 67.630166,
+            "p95_ms": 69.15231670000001,
+            "p99_ms": 69.355882,
+            "max_ms": 69.463042,
+            "over_1ms": 39,
+            "over_2ms": 39,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 39,
+            "mean_ms": 17.651903897435897,
+            "median_ms": 18.747162000000003,
+            "p95_ms": 19.168053000000004,
+            "p99_ms": 24.18361395999998,
+            "max_ms": 27.243833000000002,
+            "over_1ms": 39,
+            "over_2ms": 39,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 39,
+            "mean_ms": 54.707564102564106,
+            "median_ms": 67.63000000000001,
+            "p95_ms": 69.1522,
+            "p99_ms": 69.35025999999999,
+            "max_ms": 69.45400000000001,
+            "over_1ms": 39,
+            "over_2ms": 39,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 2.1371798760000003,
+          "exclusive_total_s": 0.688424252
+        },
+        "offline.yield_counterfactual / offline_counterfactual": {
+          "inclusive": {
+            "n": 1,
+            "mean_ms": 1098.249708,
+            "median_ms": 1098.249708,
+            "p95_ms": 1098.249708,
+            "p99_ms": 1098.249708,
+            "max_ms": 1098.249708,
+            "over_1ms": 1,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 1,
+            "mean_ms": 110.42513400000001,
+            "median_ms": 110.42513400000001,
+            "p95_ms": 110.42513400000001,
+            "p99_ms": 110.42513400000001,
+            "max_ms": 110.42513400000001,
+            "over_1ms": 1,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 1,
+            "mean_ms": 1098.225,
+            "median_ms": 1098.225,
+            "p95_ms": 1098.225,
+            "p99_ms": 1098.225,
+            "max_ms": 1098.225,
+            "over_1ms": 1,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 1.098249708,
+          "exclusive_total_s": 0.11042513400000001
+        },
+        "solver.candidate / candidate_prediction": {
+          "inclusive": {
+            "n": 83,
+            "mean_ms": 11.67750143373494,
+            "median_ms": 2.014041,
+            "p95_ms": 48.0260952,
+            "p99_ms": 193.93602605999754,
+            "max_ms": 465.6429580000001,
+            "over_1ms": 83,
+            "over_2ms": 45,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 83,
+            "mean_ms": 0.41710926506024093,
+            "median_ms": 0.39070800000000006,
+            "p95_ms": 0.5380588999999999,
+            "p99_ms": 0.6607365,
+            "max_ms": 0.671499,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 83,
+            "mean_ms": 11.995024096385542,
+            "median_ms": 2.013,
+            "p95_ms": 48.02570000000001,
+            "p99_ms": 193.92763999999758,
+            "max_ms": 465.63300000000004,
+            "over_1ms": 83,
+            "over_2ms": 44,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.9692326190000001,
+          "exclusive_total_s": 0.034620069
+        },
+        "solver.highs / candidate_prediction": {
+          "inclusive": {
+            "n": 83,
+            "mean_ms": 0.8711747469879516,
+            "median_ms": 0.821959,
+            "p95_ms": 1.1044083,
+            "p99_ms": 1.2551729999999983,
+            "max_ms": 1.440083,
+            "over_1ms": 13,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 83,
+            "mean_ms": 0.8711747469879516,
+            "median_ms": 0.821959,
+            "p95_ms": 1.1044083,
+            "p99_ms": 1.2551729999999983,
+            "max_ms": 1.440083,
+            "over_1ms": 13,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 83,
+            "mean_ms": 0.8965301204819279,
+            "median_ms": 0.821,
+            "p95_ms": 1.1034,
+            "p99_ms": 1.6485199999999822,
+            "max_ms": 3.628,
+            "over_1ms": 13,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.07230750400000001,
+          "exclusive_total_s": 0.07230750400000001
+        },
+        "solver.osqp_setup / candidate_prediction": {
+          "inclusive": {
+            "n": 82,
+            "mean_ms": 0.11676629268292685,
+            "median_ms": 0.1117495,
+            "p95_ms": 0.1402705,
+            "p99_ms": 0.16126416999999993,
+            "max_ms": 0.190459,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 82,
+            "mean_ms": 0.11676629268292685,
+            "median_ms": 0.1117495,
+            "p95_ms": 0.1402705,
+            "p99_ms": 0.16126416999999993,
+            "max_ms": 0.190459,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 82,
+            "mean_ms": 0.1250731707317073,
+            "median_ms": 0.111,
+            "p95_ms": 0.139,
+            "p99_ms": 0.3008699999999982,
+            "max_ms": 0.927,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.009574836,
+          "exclusive_total_s": 0.009574836
+        },
+        "solver.osqp_solve / candidate_prediction": {
+          "inclusive": {
+            "n": 82,
+            "mean_ms": 10.38974137804878,
+            "median_ms": 0.6751250000000001,
+            "p95_ms": 46.53397055000001,
+            "p99_ms": 195.87047126999929,
+            "max_ms": 464.2277910000001,
+            "over_1ms": 7,
+            "over_2ms": 7,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 82,
+            "mean_ms": 10.38974137804878,
+            "median_ms": 0.6751250000000001,
+            "p95_ms": 46.53397055000001,
+            "p99_ms": 195.87047126999929,
+            "max_ms": 464.2277910000001,
+            "over_1ms": 7,
+            "over_2ms": 7,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 82,
+            "mean_ms": 10.650743902439027,
+            "median_ms": 0.6755000000000001,
+            "p95_ms": 46.5336,
+            "p99_ms": 195.86256999999924,
+            "max_ms": 464.218,
+            "over_1ms": 7,
+            "over_2ms": 7,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.8519587930000001,
+          "exclusive_total_s": 0.8519587930000001
+        },
+        "supervisor.fast_tick / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 39,
+            "mean_ms": 0.04659607692307693,
+            "median_ms": 0.049625,
+            "p95_ms": 0.06580830000000001,
+            "p99_ms": 0.06859446,
+            "max_ms": 0.06929099999999999,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 39,
+            "mean_ms": 0.04555864102564102,
+            "median_ms": 0.0485,
+            "p95_ms": 0.06472860000000001,
+            "p99_ms": 0.06744929999999999,
+            "max_ms": 0.068082,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 39,
+            "mean_ms": 0.04602564102564104,
+            "median_ms": 0.048,
+            "p95_ms": 0.06520000000000001,
+            "p99_ms": 0.06824,
+            "max_ms": 0.069,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.0018172470000000001,
+          "exclusive_total_s": 0.0017767870000000002
+        },
+        "supervisor.fast_tick / forecast_supervisor": {
+          "inclusive": {
+            "n": 2882,
+            "mean_ms": 0.038458635322692586,
+            "median_ms": 0.036292000000000005,
+            "p95_ms": 0.05987084999999999,
+            "p99_ms": 0.06411473000000001,
+            "max_ms": 1.400542,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 2882,
+            "mean_ms": 0.03732458188757807,
+            "median_ms": 0.035104500000000004,
+            "p95_ms": 0.05853779999999999,
+            "p99_ms": 0.062323730000000015,
+            "max_ms": 1.399334,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 2882,
+            "mean_ms": 0.03799236641221375,
+            "median_ms": 0.036000000000000004,
+            "p95_ms": 0.059000000000000004,
+            "p99_ms": 0.06400000000000002,
+            "max_ms": 1.401,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.11083778700000001,
+          "exclusive_total_s": 0.10756944500000001
+        }
+      },
+      "thread_observations": [
+        {
+          "label": "before_run",
+          "process_threads": 1,
+          "wall_counter_ns": 1359611559066541,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_1",
+          "process_threads": 5,
+          "wall_counter_ns": 1359622505211041,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_2",
+          "process_threads": 5,
+          "wall_counter_ns": 1359622553621083,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_3",
+          "process_threads": 5,
+          "wall_counter_ns": 1359622645303416,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_run",
+          "process_threads": 5,
+          "wall_counter_ns": 1359648786017458,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        }
+      ],
+      "full_profiled_wall_s": 37.226710292,
+      "exclusive_total_s": 37.226710292,
+      "block_admission": {
+        "n": 39,
+        "mean_ms": 856.089654897436,
+        "median_ms": 35.87925,
+        "p95_ms": 3140.2863667000006,
+        "p99_ms": 4598.676085959995,
+        "max_ms": 5184.76375,
+        "over_1ms": 39,
+        "over_2ms": 39,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "complete_block": {
+        "n": 39,
+        "mean_ms": 910.8891388974359,
+        "median_ms": 104.24475000000001,
+        "p95_ms": 3160.785775000001,
+        "p99_ms": 4618.757762499996,
+        "max_ms": 5204.3237500000005,
+        "over_1ms": 39,
+        "over_2ms": 39,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "amortized_block_ms_per_fast_step": 12.161820067442658,
+      "initial_solver_call": {
+        "id": 132021,
+        "parent_id": 132020,
+        "label": "solver.candidate",
+        "detail": true,
+        "thread_id": 8606166080,
+        "role": "candidate_prediction",
+        "metadata": {
+          "torque_variables": 7,
+          "hard_rows": 152,
+          "soft_rows": 2,
+          "max_iter": 30000,
+          "formulation": "augmented",
+          "soft_enabled": [
+            true,
+            true
+          ]
+        },
+        "start_ns": 1359622503477083,
+        "cpu_start_ns": 11225883000,
+        "end_ns": 1359622552506875,
+        "inclusive_ns": 49029792,
+        "exclusive_ns": 658374,
+        "cpu_inclusive_ns": 75484000,
+        "cpu_exclusive_ns": 2403000,
+        "result": {
+          "status": "level2_solver_failure",
+          "solved": false,
+          "solver_timings_s": {
+            "level1": 0.0015512499958276749,
+            "level2": 0.047089166939258575,
+            "postcheck": 0.0,
+            "total": 0.04901604214683175
+          }
+        }
+      },
+      "warm_solver_calls": {
+        "n": 82,
+        "mean_ms": 11.221985695121953,
+        "median_ms": 2.0135205000000003,
+        "p95_ms": 45.78106220000013,
+        "p99_ms": 197.24952522999928,
+        "max_ms": 465.6429580000001,
+        "over_1ms": 82,
+        "over_2ms": 44,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "cold_block": {
+        "index": 0,
+        "commit_span_id": 65012,
+        "simulation_start_s": 16.194999999986315,
+        "fast_steps": 10,
+        "cold_initial_block": true,
+        "admission_wall_s": 5.18476375,
+        "native_commit_wall_s": 0.01956,
+        "complete_block_wall_s": 5.20432375,
+        "amortized_wall_ms_per_fast_step": 520.432375,
+        "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+      }
+    },
+    "ab/speed1p5_on": {
+      "audit": {
+        "native_samples": 2400,
+        "fast_samples": 600,
+        "initial_time_s": 18.52299999999743,
+        "final_time_s": 19.123000000000296,
+        "Track_duration_s": 0.6,
+        "Track_after_release_s": 0.38,
+        "actual_speed_peak_m_s": 0.03891940458740985,
+        "actual_speed_peak_time_s": 18.629999999997942,
+        "actual_speed_peak_mode": "Track",
+        "Track_speed_peak_m_s": 0.03891940458740985,
+        "min_bE_J": 2.865967831054348,
+        "min_BH_J": 0.007145405058194963,
+        "min_Track_raw_guard_margins_J": [
+          2.8261062260990815,
+          0.005913466394183811
+        ],
+        "Fn_all_range_N": [
+          9.664170075840026,
+          10.119243260161948
+        ],
+        "Fn_Track_range_N": [
+          9.664170075840026,
+          10.119243260161948
+        ],
+        "Fn_Track_RMS_error_N": 0.06761016981803651,
+        "max_joint_speed_rad_s": 0.16205961238898556,
+        "E_native_jump_closure_max_J": 2.2201749987071917e-16,
+        "H_native_jump_closure_max_J": 8.664617654819459e-19,
+        "total_actuator_work_J": 0.13403216894565328,
+        "total_controller_debit_J": 0.13403216894565328,
+        "total_signed_human_outgoing_work_J": 0.0008545949418050471,
+        "total_spill_E_H_J": [
+          0.0,
+          0.0
+        ],
+        "known_force_peak_N": 0.20000000000000015,
+        "modes": {
+          "Track": 0.6
+        },
+        "distinction": "All metrics here are actually executed native samples. Hypothetical rejected tails are separate.",
+        "recovery_scope": "post-release Track resumption when achieved; integrated paid Recover not implemented in this direct-force component",
+        "outcome": "pass",
+        "final_mode": "Track",
+        "first_failure": null,
+        "first_unexpected_failure": null,
+        "events": [],
+        "solver_status_counts": {
+          "solved_nominal": 519,
+          "solved": 81
+        },
+        "applied_QP_steps_over_01Nm": 81,
+        "max_delta_tau_Nm": 0.38586365807077594,
+        "wrapper_wall_s": 47.90481470897794,
+        "remaining_physical_metrics": {
+          "actual_torque_utilization": 0.10857432088202787,
+          "slew_utilization": 1.0000000000000002,
+          "joint_position_margin_min_rad": 0.0718975558130639,
+          "tool_workspace_margin_min_m": 0.013782708744086603,
+          "track_path_RMS_m": 0.0010532126834560795,
+          "model_prefix_debit_error_max_J": 8.671877957944218e-07
+        },
+        "max_speed_in_returned_certificate_trace_m_s": 0.03891940458740985,
+        "returned_certificate_trace_scope": "failed terminal tail is truncated; full rejected native tails have separate captures"
+      },
+      "profile_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/ab/speed1p5_on/timing/summary.json",
+      "decision_groups": {
+        "nominal": {
+          "n": 595,
+          "candidate": {
+            "n": 595,
+            "mean_ms": 2.294078722689076,
+            "median_ms": 2.2642910000000005,
+            "p95_ms": 2.4377921000000002,
+            "p99_ms": 2.4989199599999976,
+            "max_ms": 3.7657920000000003,
+            "over_1ms": 595,
+            "over_2ms": 595,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "nominal_through_candidate": {
+            "n": 595,
+            "mean_ms": 3.528691242016807,
+            "median_ms": 3.5240830000000005,
+            "p95_ms": 3.8032662,
+            "p99_ms": 4.064833559999999,
+            "max_ms": 4.9945,
+            "over_1ms": 595,
+            "over_2ms": 595,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          }
+        },
+        "active_over_01Nm": {
+          "n": 81,
+          "candidate": {
+            "n": 81,
+            "mean_ms": 15.327939407407408,
+            "median_ms": 15.121834,
+            "p95_ms": 15.818375000000003,
+            "p99_ms": 19.224208400000045,
+            "max_ms": 30.952542000000005,
+            "over_1ms": 81,
+            "over_2ms": 81,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "nominal_through_candidate": {
+            "n": 81,
+            "mean_ms": 15.74321812345679,
+            "median_ms": 15.542542000000001,
+            "p95_ms": 16.291709,
+            "p99_ms": 19.685283000000044,
+            "max_ms": 31.300583,
+            "over_1ms": 81,
+            "over_2ms": 81,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          }
+        },
+        "rejected_or_infeasible": {
+          "n": 0,
+          "candidate": {
+            "n": 0
+          },
+          "nominal_through_candidate": {
+            "n": 0
+          }
+        },
+        "retry": {
+          "n": 0,
+          "candidate": {
+            "n": 0
+          },
+          "nominal_through_candidate": {
+            "n": 0
+          }
+        }
+      },
+      "decisions": 676,
+      "blocks": 17,
+      "component_distributions": {
+        "accounting.settle / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 4976,
+            "mean_ms": 0.0031474423231511255,
+            "median_ms": 0.003125,
+            "p95_ms": 0.0035102500000000003,
+            "p99_ms": 0.0045000000000000005,
+            "max_ms": 0.013417,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 4976,
+            "mean_ms": 0.0031474423231511255,
+            "median_ms": 0.003125,
+            "p95_ms": 0.0035102500000000003,
+            "p99_ms": 0.0045000000000000005,
+            "max_ms": 0.013417,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 4976,
+            "mean_ms": 0.002772307073954984,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.013000000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.015661673,
+          "exclusive_total_s": 0.015661673
+        },
+        "accounting.settle / candidate_prediction": {
+          "inclusive": {
+            "n": 12972,
+            "mean_ms": 0.0028664738667900096,
+            "median_ms": 0.0028330000000000004,
+            "p95_ms": 0.003209,
+            "p99_ms": 0.0035840000000000004,
+            "max_ms": 0.011459,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 12972,
+            "mean_ms": 0.0028664738667900096,
+            "median_ms": 0.0028330000000000004,
+            "p95_ms": 0.003209,
+            "p99_ms": 0.0035840000000000004,
+            "max_ms": 0.011459,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 12972,
+            "mean_ms": 0.0025078630897317302,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.011000000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.037183899,
+          "exclusive_total_s": 0.037183899
+        },
+        "accounting.settle / executed_native": {
+          "inclusive": {
+            "n": 2400,
+            "mean_ms": 0.0032385158333333333,
+            "median_ms": 0.0031670000000000005,
+            "p95_ms": 0.0034590000000000003,
+            "p99_ms": 0.00554282999999998,
+            "max_ms": 0.015708,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 2400,
+            "mean_ms": 0.0032385158333333333,
+            "median_ms": 0.0031670000000000005,
+            "p95_ms": 0.0034590000000000003,
+            "p99_ms": 0.00554282999999998,
+            "max_ms": 0.015708,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 2400,
+            "mean_ms": 0.002815416666666667,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.005,
+            "max_ms": 0.015000000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.0077724380000000004,
+          "exclusive_total_s": 0.0077724380000000004
+        },
+        "accounting.settle / hypothetical_continuation": {
+          "inclusive": {
+            "n": 207512,
+            "mean_ms": 0.0027356427628281734,
+            "median_ms": 0.002667,
+            "p95_ms": 0.0031660000000000004,
+            "p99_ms": 0.0033750000000000004,
+            "max_ms": 0.046208,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 207512,
+            "mean_ms": 0.0027356427628281734,
+            "median_ms": 0.002667,
+            "p95_ms": 0.0031660000000000004,
+            "p99_ms": 0.0033750000000000004,
+            "max_ms": 0.046208,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 207512,
+            "mean_ms": 0.0023817899687728905,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.003,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.046,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.5676787010000001,
+          "exclusive_total_s": 0.5676787010000001
+        },
+        "admission.stage10_certificate / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 18,
+            "mean_ms": 2199.3797361666666,
+            "median_ms": 2229.677562,
+            "p95_ms": 2250.7829001000005,
+            "p99_ms": 2260.73084722,
+            "max_ms": 2263.217834,
+            "over_1ms": 18,
+            "over_2ms": 18,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 18,
+            "mean_ms": 66.98550938888889,
+            "median_ms": 75.091354,
+            "p95_ms": 75.47430975,
+            "p99_ms": 75.48629475,
+            "max_ms": 75.489291,
+            "over_1ms": 18,
+            "over_2ms": 18,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 18,
+            "mean_ms": 2199.0903333333335,
+            "median_ms": 2229.6295,
+            "p95_ms": 2250.7202500000003,
+            "p99_ms": 2260.67205,
+            "max_ms": 2263.16,
+            "over_1ms": 18,
+            "over_2ms": 18,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 39.588835251000006,
+          "exclusive_total_s": 1.205739169
+        },
+        "matrix.finite_difference / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 10.526416185185187,
+            "median_ms": 10.540750000000001,
+            "p95_ms": 10.825709000000002,
+            "p99_ms": 10.931483199999999,
+            "max_ms": 10.931916,
+            "over_1ms": 81,
+            "over_2ms": 81,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.6385175061728395,
+            "median_ms": 0.6366280000000001,
+            "p95_ms": 0.663872,
+            "p99_ms": 0.6724746,
+            "max_ms": 0.6768730000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 10.52583950617284,
+            "median_ms": 10.541,
+            "p95_ms": 10.825000000000001,
+            "p99_ms": 10.9304,
+            "max_ms": 10.932,
+            "over_1ms": 81,
+            "over_2ms": 81,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.852639711,
+          "exclusive_total_s": 0.051719918000000004
+        },
+        "model.stage10_nominal / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 688,
+            "mean_ms": 0.3494049593023256,
+            "median_ms": 0.327604,
+            "p95_ms": 0.48560219999999993,
+            "p99_ms": 0.6400105,
+            "max_ms": 1.672959,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 688,
+            "mean_ms": 0.3132092093023256,
+            "median_ms": 0.2925415,
+            "p95_ms": 0.43270495000000003,
+            "p99_ms": 0.6014125400000001,
+            "max_ms": 1.6404170000000002,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 688,
+            "mean_ms": 0.3486206395348837,
+            "median_ms": 0.327,
+            "p95_ms": 0.4852499999999999,
+            "p99_ms": 0.63952,
+            "max_ms": 1.669,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.240390612,
+          "exclusive_total_s": 0.21548793600000002
+        },
+        "native.commit.block / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 17,
+            "mean_ms": 40.025465705882354,
+            "median_ms": 20.187125,
+            "p95_ms": 91.1661,
+            "p99_ms": 91.97842,
+            "max_ms": 92.1815,
+            "over_1ms": 17,
+            "over_2ms": 17,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 17,
+            "mean_ms": 14.794705764705883,
+            "median_ms": 12.908625,
+            "p95_ms": 19.7981536,
+            "p99_ms": 20.19319232,
+            "max_ms": 20.291952000000002,
+            "over_1ms": 17,
+            "over_2ms": 17,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 17,
+            "mean_ms": 40.022588235294116,
+            "median_ms": 20.186000000000003,
+            "p95_ms": 91.1604,
+            "p99_ms": 91.97768,
+            "max_ms": 92.182,
+            "over_1ms": 17,
+            "over_2ms": 17,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.6804329170000001,
+          "exclusive_total_s": 0.251509998
+        },
+        "solver.candidate / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 2.2248641851851847,
+            "median_ms": 1.9514170000000002,
+            "p95_ms": 2.494959,
+            "p99_ms": 5.613141400000043,
+            "max_ms": 17.585875,
+            "over_1ms": 81,
+            "over_2ms": 34,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.40167091358024704,
+            "median_ms": 0.37891700000000006,
+            "p95_ms": 0.517209,
+            "p99_ms": 0.6670912000000004,
+            "max_ms": 0.784124,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 2.5902716049382715,
+            "median_ms": 1.951,
+            "p95_ms": 2.494,
+            "p99_ms": 11.539200000000127,
+            "max_ms": 47.224000000000004,
+            "over_1ms": 81,
+            "over_2ms": 33,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.180213999,
+          "exclusive_total_s": 0.032535344
+        },
+        "solver.highs / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 0.8477216419753087,
+            "median_ms": 0.7977090000000001,
+            "p95_ms": 1.0874160000000002,
+            "p99_ms": 1.3061000000000027,
+            "max_ms": 2.0640000000000005,
+            "over_1ms": 9,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.8477216419753087,
+            "median_ms": 0.7977090000000001,
+            "p95_ms": 1.0874160000000002,
+            "p99_ms": 1.3061000000000027,
+            "max_ms": 2.0640000000000005,
+            "over_1ms": 9,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 0.8749259259259259,
+            "median_ms": 0.797,
+            "p95_ms": 1.086,
+            "p99_ms": 1.7566000000000093,
+            "max_ms": 4.319,
+            "over_1ms": 9,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.068665453,
+          "exclusive_total_s": 0.068665453
+        },
+        "solver.osqp_setup / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 0.11665735802469138,
+            "median_ms": 0.11245800000000002,
+            "p95_ms": 0.13612500000000002,
+            "p99_ms": 0.15804180000000026,
+            "max_ms": 0.22370900000000002,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.11665735802469138,
+            "median_ms": 0.11245800000000002,
+            "p95_ms": 0.13612500000000002,
+            "p99_ms": 0.15804180000000026,
+            "max_ms": 0.22370900000000002,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 0.127,
+            "median_ms": 0.11200000000000002,
+            "p95_ms": 0.135,
+            "p99_ms": 0.3354000000000028,
+            "max_ms": 1.113,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.009449246000000001,
+          "exclusive_total_s": 0.009449246000000001
+        },
+        "solver.osqp_solve / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 0.8565904938271606,
+            "median_ms": 0.6505000000000001,
+            "p95_ms": 0.915042,
+            "p99_ms": 3.936500000000037,
+            "max_ms": 14.4205,
+            "over_1ms": 4,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.8565904938271606,
+            "median_ms": 0.6505000000000001,
+            "p95_ms": 0.915042,
+            "p99_ms": 3.936500000000037,
+            "max_ms": 14.4205,
+            "over_1ms": 4,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 1.1542469135802471,
+            "median_ms": 0.6500000000000001,
+            "p95_ms": 0.915,
+            "p99_ms": 8.764600000000106,
+            "max_ms": 38.563,
+            "over_1ms": 4,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.06938383000000001,
+          "exclusive_total_s": 0.06938383000000001
+        },
+        "supervisor.fast_tick / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 18,
+            "mean_ms": 0.04960644444444444,
+            "median_ms": 0.0489165,
+            "p95_ms": 0.05521875,
+            "p99_ms": 0.05734375,
+            "max_ms": 0.057875,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 18,
+            "mean_ms": 0.04847911111111112,
+            "median_ms": 0.04775,
+            "p95_ms": 0.054075,
+            "p99_ms": 0.05611499999999999,
+            "max_ms": 0.056625,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 18,
+            "mean_ms": 0.04911111111111112,
+            "median_ms": 0.049,
+            "p95_ms": 0.05430000000000001,
+            "p99_ms": 0.05566,
+            "max_ms": 0.05600000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.0008929160000000001,
+          "exclusive_total_s": 0.000872624
+        },
+        "supervisor.fast_tick / forecast_supervisor": {
+          "inclusive": {
+            "n": 583,
+            "mean_ms": 0.0332860051457976,
+            "median_ms": 0.03145900000000001,
+            "p95_ms": 0.0423459,
+            "p99_ms": 0.05518137999999998,
+            "max_ms": 0.179709,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 583,
+            "mean_ms": 0.03207909777015437,
+            "median_ms": 0.030541000000000006,
+            "p95_ms": 0.0377038,
+            "p99_ms": 0.054129,
+            "max_ms": 0.178792,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 583,
+            "mean_ms": 0.032740994854202406,
+            "median_ms": 0.031,
+            "p95_ms": 0.042,
+            "p99_ms": 0.055,
+            "max_ms": 0.18000000000000002,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.019405741,
+          "exclusive_total_s": 0.018702114000000002
+        }
+      },
+      "thread_observations": [
+        {
+          "label": "before_run",
+          "process_threads": 1,
+          "wall_counter_ns": 1359678878135666,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_1",
+          "process_threads": 5,
+          "wall_counter_ns": 1359688984099125,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_2",
+          "process_threads": 5,
+          "wall_counter_ns": 1359689015031625,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_3",
+          "process_threads": 5,
+          "wall_counter_ns": 1359689031285583,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_run",
+          "process_threads": 5,
+          "wall_counter_ns": 1359725701040500,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        }
+      ],
+      "full_profiled_wall_s": 46.822642792,
+      "exclusive_total_s": 46.822642792,
+      "block_admission": {
+        "n": 17,
+        "mean_ms": 2699.5965784117648,
+        "median_ms": 2557.1600000000003,
+        "p95_ms": 3136.8375749999987,
+        "p99_ms": 4434.7882150000005,
+        "max_ms": 4759.275875,
+        "over_1ms": 17,
+        "over_2ms": 17,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "complete_block": {
+        "n": 17,
+        "mean_ms": 2739.6220441176474,
+        "median_ms": 2577.2990830000003,
+        "p95_ms": 3213.559324999999,
+        "p99_ms": 4466.100365,
+        "max_ms": 4779.235625,
+        "over_1ms": 17,
+        "over_2ms": 17,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "amortized_block_ms_per_fast_step": 77.62262458333335,
+      "initial_solver_call": {
+        "id": 122903,
+        "parent_id": 122902,
+        "label": "solver.candidate",
+        "detail": true,
+        "thread_id": 8606166080,
+        "role": "candidate_prediction",
+        "metadata": {
+          "torque_variables": 7,
+          "hard_rows": 156,
+          "soft_rows": 2,
+          "max_iter": 30000,
+          "formulation": "augmented",
+          "soft_enabled": [
+            true,
+            true
+          ]
+        },
+        "start_ns": 1359688981690500,
+        "cpu_start_ns": 10384826000,
+        "end_ns": 1359688999276375,
+        "inclusive_ns": 17585875,
+        "exclusive_ns": 784124,
+        "cpu_inclusive_ns": 47224000,
+        "cpu_exclusive_ns": 2766000,
+        "result": {
+          "status": "solved",
+          "solved": true,
+          "solver_timings_s": {
+            "level1": 0.0021964588668197393,
+            "level2": 0.014909374993294477,
+            "postcheck": 1.791585236787796e-05,
+            "total": 0.017564000096172094
+          }
+        }
+      },
+      "warm_solver_calls": {
+        "n": 80,
+        "mean_ms": 2.03285155,
+        "median_ms": 1.9514165000000003,
+        "p95_ms": 2.4492393000000003,
+        "p99_ms": 2.6151192500000002,
+        "max_ms": 2.6199580000000005,
+        "over_1ms": 80,
+        "over_2ms": 33,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "cold_block": {
+        "index": 0,
+        "commit_span_id": 60252,
+        "simulation_start_s": 18.52299999999743,
+        "fast_steps": 10,
+        "cold_initial_block": true,
+        "admission_wall_s": 4.759275875,
+        "native_commit_wall_s": 0.019959750000000002,
+        "complete_block_wall_s": 4.779235625,
+        "amortized_wall_ms_per_fast_step": 477.92356249999995,
+        "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+      }
+    },
+    "ab/speed1p5_off": {
+      "audit": {
+        "native_samples": 2400,
+        "fast_samples": 600,
+        "initial_time_s": 18.52299999999743,
+        "final_time_s": 19.123000000000296,
+        "Track_duration_s": 0.6,
+        "Track_after_release_s": 0.38,
+        "actual_speed_peak_m_s": 0.03891940458740985,
+        "actual_speed_peak_time_s": 18.629999999997942,
+        "actual_speed_peak_mode": "Track",
+        "Track_speed_peak_m_s": 0.03891940458740985,
+        "min_bE_J": 2.865967831054348,
+        "min_BH_J": 0.007145405058194963,
+        "min_Track_raw_guard_margins_J": [
+          2.8261062260990815,
+          0.005913466394183811
+        ],
+        "Fn_all_range_N": [
+          9.664170075840026,
+          10.119243260161948
+        ],
+        "Fn_Track_range_N": [
+          9.664170075840026,
+          10.119243260161948
+        ],
+        "Fn_Track_RMS_error_N": 0.06761016981803651,
+        "max_joint_speed_rad_s": 0.16205961238898556,
+        "E_native_jump_closure_max_J": 2.2201749987071917e-16,
+        "H_native_jump_closure_max_J": 8.664617654819459e-19,
+        "total_actuator_work_J": 0.13403216894565328,
+        "total_controller_debit_J": 0.13403216894565328,
+        "total_signed_human_outgoing_work_J": 0.0008545949418050471,
+        "total_spill_E_H_J": [
+          0.0,
+          0.0
+        ],
+        "known_force_peak_N": 0.20000000000000015,
+        "modes": {
+          "Track": 0.6
+        },
+        "distinction": "All metrics here are actually executed native samples. Hypothetical rejected tails are separate.",
+        "recovery_scope": "post-release Track resumption when achieved; integrated paid Recover not implemented in this direct-force component",
+        "outcome": "pass",
+        "final_mode": "Track",
+        "first_failure": null,
+        "first_unexpected_failure": null,
+        "events": [],
+        "solver_status_counts": {
+          "solved_nominal": 519,
+          "solved": 81
+        },
+        "applied_QP_steps_over_01Nm": 81,
+        "max_delta_tau_Nm": 0.38586365807077594,
+        "wrapper_wall_s": 47.20030174986459,
+        "max_speed_in_returned_certificate_trace_m_s": 0.03891940458740985,
+        "returned_certificate_trace_scope": "failed terminal tail is truncated; full rejected native tails have separate captures",
+        "remaining_physical_metrics": {
+          "actual_torque_utilization": 0.10857432088202787,
+          "slew_utilization": 1.0000000000000002,
+          "joint_position_margin_min_rad": 0.0718975558130639,
+          "tool_workspace_margin_min_m": 0.013782708744086603,
+          "track_path_RMS_m": 0.0010532126834560795,
+          "model_prefix_debit_error_max_J": 8.671877957944218e-07
+        }
+      },
+      "profile_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/ab/speed1p5_off/timing/summary.json",
+      "decision_groups": {
+        "nominal": {
+          "n": 595,
+          "candidate": {
+            "n": 595,
+            "mean_ms": 2.298913112605042,
+            "median_ms": 2.281292,
+            "p95_ms": 2.4146289000000003,
+            "p99_ms": 2.51932056,
+            "max_ms": 3.9257500000000003,
+            "over_1ms": 595,
+            "over_2ms": 595,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "nominal_through_candidate": {
+            "n": 595,
+            "mean_ms": 3.5486273176470586,
+            "median_ms": 3.5649170000000003,
+            "p95_ms": 3.8020999,
+            "p99_ms": 4.024530519999998,
+            "max_ms": 5.202542,
+            "over_1ms": 595,
+            "over_2ms": 595,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          }
+        },
+        "active_over_01Nm": {
+          "n": 81,
+          "candidate": {
+            "n": 81,
+            "mean_ms": 15.171939246913581,
+            "median_ms": 14.967458,
+            "p95_ms": 15.578084,
+            "p99_ms": 18.66055020000004,
+            "max_ms": 28.819083000000003,
+            "over_1ms": 81,
+            "over_2ms": 81,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "nominal_through_candidate": {
+            "n": 81,
+            "mean_ms": 15.591780839506175,
+            "median_ms": 15.358875000000001,
+            "p95_ms": 16.061917,
+            "p99_ms": 19.143791600000036,
+            "max_ms": 29.176458000000004,
+            "over_1ms": 81,
+            "over_2ms": 81,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          }
+        },
+        "rejected_or_infeasible": {
+          "n": 0,
+          "candidate": {
+            "n": 0
+          },
+          "nominal_through_candidate": {
+            "n": 0
+          }
+        },
+        "retry": {
+          "n": 0,
+          "candidate": {
+            "n": 0
+          },
+          "nominal_through_candidate": {
+            "n": 0
+          }
+        }
+      },
+      "decisions": 676,
+      "blocks": 17,
+      "component_distributions": {
+        "accounting.settle / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 4976,
+            "mean_ms": 0.0031351467041800646,
+            "median_ms": 0.003125,
+            "p95_ms": 0.0035000000000000005,
+            "p99_ms": 0.004124750000000001,
+            "max_ms": 0.01,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 4976,
+            "mean_ms": 0.0031351467041800646,
+            "median_ms": 0.003125,
+            "p95_ms": 0.0035000000000000005,
+            "p99_ms": 0.004124750000000001,
+            "max_ms": 0.01,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 4976,
+            "mean_ms": 0.0027823553054662385,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.01,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.015600490000000002,
+          "exclusive_total_s": 0.015600490000000002
+        },
+        "accounting.settle / candidate_prediction": {
+          "inclusive": {
+            "n": 12972,
+            "mean_ms": 0.0028637994141227263,
+            "median_ms": 0.0028330000000000004,
+            "p95_ms": 0.003209,
+            "p99_ms": 0.0035830000000000002,
+            "max_ms": 0.012334000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 12972,
+            "mean_ms": 0.0028637994141227263,
+            "median_ms": 0.0028330000000000004,
+            "p95_ms": 0.003209,
+            "p99_ms": 0.0035830000000000002,
+            "max_ms": 0.012334000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 12972,
+            "mean_ms": 0.0025080172679617643,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.011000000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.037149206000000004,
+          "exclusive_total_s": 0.037149206000000004
+        },
+        "accounting.settle / executed_native": {
+          "inclusive": {
+            "n": 2400,
+            "mean_ms": 0.0032300654166666667,
+            "median_ms": 0.003125,
+            "p95_ms": 0.003458,
+            "p99_ms": 0.006501659999999961,
+            "max_ms": 0.028791000000000004,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 2400,
+            "mean_ms": 0.0032300654166666667,
+            "median_ms": 0.003125,
+            "p95_ms": 0.003458,
+            "p99_ms": 0.006501659999999961,
+            "max_ms": 0.028791000000000004,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 2400,
+            "mean_ms": 0.00281875,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.005,
+            "max_ms": 0.01,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.007752157000000001,
+          "exclusive_total_s": 0.007752157000000001
+        },
+        "accounting.settle / hypothetical_continuation": {
+          "inclusive": {
+            "n": 207512,
+            "mean_ms": 0.002731212932264158,
+            "median_ms": 0.002667,
+            "p95_ms": 0.003125,
+            "p99_ms": 0.003334,
+            "max_ms": 0.030250000000000003,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 207512,
+            "mean_ms": 0.002731212932264158,
+            "median_ms": 0.002667,
+            "p95_ms": 0.003125,
+            "p99_ms": 0.003334,
+            "max_ms": 0.030250000000000003,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 207512,
+            "mean_ms": 0.0023835248082038634,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.003,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.030000000000000002,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.566759458,
+          "exclusive_total_s": 0.566759458
+        },
+        "admission.stage10_certificate / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 18,
+            "mean_ms": 2160.8479491111116,
+            "median_ms": 2188.5898545,
+            "p95_ms": 2204.749392,
+            "p99_ms": 2230.087212,
+            "max_ms": 2236.421667,
+            "over_1ms": 18,
+            "over_2ms": 18,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 18,
+            "mean_ms": 67.30265505555556,
+            "median_ms": 75.235332,
+            "p95_ms": 75.9887739,
+            "p99_ms": 76.40878678,
+            "max_ms": 76.51379,
+            "over_1ms": 18,
+            "over_2ms": 18,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 18,
+            "mean_ms": 2160.787888888889,
+            "median_ms": 2188.5285000000003,
+            "p95_ms": 2204.6990499999997,
+            "p99_ms": 2230.0270100000002,
+            "max_ms": 2236.3590000000004,
+            "over_1ms": 18,
+            "over_2ms": 18,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 38.895263084,
+          "exclusive_total_s": 1.211447791
+        },
+        "matrix.finite_difference / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 10.430880209876543,
+            "median_ms": 10.424500000000002,
+            "p95_ms": 10.74825,
+            "p99_ms": 10.8731916,
+            "max_ms": 10.884458000000002,
+            "over_1ms": 81,
+            "over_2ms": 81,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.6020140246913581,
+            "median_ms": 0.6016260000000001,
+            "p95_ms": 0.628457,
+            "p99_ms": 0.6318914,
+            "max_ms": 0.638793,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 10.430197530864197,
+            "median_ms": 10.416,
+            "p95_ms": 10.748000000000001,
+            "p99_ms": 10.872800000000002,
+            "max_ms": 10.884000000000002,
+            "over_1ms": 81,
+            "over_2ms": 81,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.844901297,
+          "exclusive_total_s": 0.048763136000000006
+        },
+        "model.stage10_nominal / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 688,
+            "mean_ms": 0.3552809316860465,
+            "median_ms": 0.333729,
+            "p95_ms": 0.49395864999999994,
+            "p99_ms": 0.646838,
+            "max_ms": 1.6786250000000003,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 688,
+            "mean_ms": 0.31910422093023255,
+            "median_ms": 0.298895,
+            "p95_ms": 0.44680415,
+            "p99_ms": 0.6110930000000001,
+            "max_ms": 1.645375,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 688,
+            "mean_ms": 0.35451017441860466,
+            "median_ms": 0.333,
+            "p95_ms": 0.4940000000000001,
+            "p99_ms": 0.6462600000000001,
+            "max_ms": 1.678,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.244433281,
+          "exclusive_total_s": 0.219543704
+        },
+        "native.commit.block / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 17,
+            "mean_ms": 39.731188764705884,
+            "median_ms": 20.190792000000002,
+            "p95_ms": 90.65958280000001,
+            "p99_ms": 91.56171656000001,
+            "max_ms": 91.78725,
+            "over_1ms": 17,
+            "over_2ms": 17,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 17,
+            "mean_ms": 14.702030823529412,
+            "median_ms": 12.883081,
+            "p95_ms": 19.4849092,
+            "p99_ms": 19.59057384,
+            "max_ms": 19.61699,
+            "over_1ms": 17,
+            "over_2ms": 17,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 17,
+            "mean_ms": 39.730294117647055,
+            "median_ms": 20.191,
+            "p95_ms": 90.6526,
+            "p99_ms": 91.56012000000001,
+            "max_ms": 91.787,
+            "over_1ms": 17,
+            "over_2ms": 17,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.6754302090000001,
+          "exclusive_total_s": 0.24993452400000002
+        },
+        "solver.candidate / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 2.1704557283950616,
+            "median_ms": 1.9629160000000003,
+            "p95_ms": 2.427375,
+            "p99_ms": 5.198333000000037,
+            "max_ms": 15.747333000000003,
+            "over_1ms": 81,
+            "over_2ms": 32,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.40539795061728395,
+            "median_ms": 0.38175000000000003,
+            "p95_ms": 0.514042,
+            "p99_ms": 0.6766570000000001,
+            "max_ms": 0.7069570000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 2.5286790123456795,
+            "median_ms": 1.9620000000000002,
+            "p95_ms": 2.4270000000000005,
+            "p99_ms": 11.010000000000122,
+            "max_ms": 44.806000000000004,
+            "over_1ms": 81,
+            "over_2ms": 32,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.175806914,
+          "exclusive_total_s": 0.032837234
+        },
+        "solver.highs / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 0.853415111111111,
+            "median_ms": 0.807417,
+            "p95_ms": 1.075541,
+            "p99_ms": 1.256275400000002,
+            "max_ms": 1.843709,
+            "over_1ms": 9,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.853415111111111,
+            "median_ms": 0.807417,
+            "p95_ms": 1.075541,
+            "p99_ms": 1.256275400000002,
+            "max_ms": 1.843709,
+            "over_1ms": 9,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 0.8793456790123458,
+            "median_ms": 0.806,
+            "p95_ms": 1.075,
+            "p99_ms": 1.6886000000000083,
+            "max_ms": 4.007000000000001,
+            "over_1ms": 9,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.06912662400000001,
+          "exclusive_total_s": 0.06912662400000001
+        },
+        "solver.osqp_setup / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 0.11423055555555557,
+            "median_ms": 0.11075000000000002,
+            "p95_ms": 0.13612500000000002,
+            "p99_ms": 0.15175060000000018,
+            "max_ms": 0.194917,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.11423055555555557,
+            "median_ms": 0.11075000000000002,
+            "p95_ms": 0.13612500000000002,
+            "p99_ms": 0.15175060000000018,
+            "max_ms": 0.194917,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 0.12318518518518519,
+            "median_ms": 0.11,
+            "p95_ms": 0.135,
+            "p99_ms": 0.30620000000000236,
+            "max_ms": 0.9710000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.009252675,
+          "exclusive_total_s": 0.009252675
+        },
+        "solver.osqp_solve / candidate_prediction": {
+          "inclusive": {
+            "n": 81,
+            "mean_ms": 0.7953560370370372,
+            "median_ms": 0.6236670000000001,
+            "p95_ms": 0.7987080000000001,
+            "p99_ms": 3.401550200000034,
+            "max_ms": 12.920583,
+            "over_1ms": 2,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 81,
+            "mean_ms": 0.7953560370370372,
+            "median_ms": 0.6236670000000001,
+            "p95_ms": 0.7987080000000001,
+            "p99_ms": 3.401550200000034,
+            "max_ms": 12.920583,
+            "over_1ms": 2,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 81,
+            "mean_ms": 1.0912222222222223,
+            "median_ms": 0.624,
+            "p95_ms": 0.799,
+            "p99_ms": 8.203000000000102,
+            "max_ms": 36.927,
+            "over_1ms": 2,
+            "over_2ms": 1,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.06442383900000001,
+          "exclusive_total_s": 0.06442383900000001
+        },
+        "supervisor.fast_tick / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 18,
+            "mean_ms": 0.04965977777777778,
+            "median_ms": 0.049646,
+            "p95_ms": 0.0559017,
+            "p99_ms": 0.05791314,
+            "max_ms": 0.058416,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 18,
+            "mean_ms": 0.048595,
+            "median_ms": 0.04858300000000001,
+            "p95_ms": 0.054782849999999994,
+            "p99_ms": 0.05682217,
+            "max_ms": 0.05733200000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 18,
+            "mean_ms": 0.04916666666666667,
+            "median_ms": 0.05,
+            "p95_ms": 0.05545,
+            "p99_ms": 0.05748999999999999,
+            "max_ms": 0.058,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.000893876,
+          "exclusive_total_s": 0.00087471
+        },
+        "supervisor.fast_tick / forecast_supervisor": {
+          "inclusive": {
+            "n": 583,
+            "mean_ms": 0.033644704974271016,
+            "median_ms": 0.031791,
+            "p95_ms": 0.04187439999999999,
+            "p99_ms": 0.05432123999999999,
+            "max_ms": 0.18375000000000002,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 583,
+            "mean_ms": 0.032442020583190394,
+            "median_ms": 0.030875000000000007,
+            "p95_ms": 0.03724609999999999,
+            "p99_ms": 0.05326893999999999,
+            "max_ms": 0.182875,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 583,
+            "mean_ms": 0.033132075471698115,
+            "median_ms": 0.031,
+            "p95_ms": 0.041,
+            "p99_ms": 0.054000000000000006,
+            "max_ms": 0.183,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.019614863,
+          "exclusive_total_s": 0.018913698
+        }
+      },
+      "thread_observations": [
+        {
+          "label": "before_run",
+          "process_threads": 1,
+          "wall_counter_ns": 1359753254258083,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_1",
+          "process_threads": 5,
+          "wall_counter_ns": 1359763190767500,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_2",
+          "process_threads": 5,
+          "wall_counter_ns": 1359763219809583,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_3",
+          "process_threads": 5,
+          "wall_counter_ns": 1359763235926583,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_run",
+          "process_threads": 5,
+          "wall_counter_ns": 1359799383595958,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        }
+      ],
+      "full_profiled_wall_s": 46.129123917,
+      "exclusive_total_s": 46.129123917,
+      "block_admission": {
+        "n": 17,
+        "mean_ms": 2659.299159294118,
+        "median_ms": 2506.950292,
+        "p95_ms": 3096.1466171999987,
+        "p99_ms": 4369.30072344,
+        "max_ms": 4687.58925,
+        "over_1ms": 17,
+        "over_2ms": 17,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "complete_block": {
+        "n": 17,
+        "mean_ms": 2699.0303480588236,
+        "median_ms": 2527.0547500000002,
+        "p95_ms": 3171.210283999999,
+        "p99_ms": 4400.282924,
+        "max_ms": 4707.551084000001,
+        "over_1ms": 17,
+        "over_2ms": 17,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "amortized_block_ms_per_fast_step": 76.47252652833335,
+      "initial_solver_call": {
+        "id": 122903,
+        "parent_id": 122902,
+        "label": "solver.candidate",
+        "detail": true,
+        "thread_id": 8606166080,
+        "role": "candidate_prediction",
+        "metadata": {
+          "torque_variables": 7,
+          "hard_rows": 152,
+          "soft_rows": 2,
+          "max_iter": 30000,
+          "formulation": "augmented",
+          "soft_enabled": [
+            true,
+            true
+          ]
+        },
+        "start_ns": 1359763188620875,
+        "cpu_start_ns": 10216656000,
+        "end_ns": 1359763204368208,
+        "inclusive_ns": 15747333,
+        "exclusive_ns": 706957,
+        "cpu_inclusive_ns": 44806000,
+        "cpu_exclusive_ns": 2498000,
+        "result": {
+          "status": "solved",
+          "solved": true,
+          "solver_timings_s": {
+            "level1": 0.001953334081918001,
+            "level2": 0.013357166899368167,
+            "postcheck": 1.6292091459035873e-05,
+            "total": 0.015725875040516257
+          }
+        }
+      },
+      "warm_solver_calls": {
+        "n": 80,
+        "mean_ms": 2.0007447625,
+        "median_ms": 1.957354,
+        "p95_ms": 2.365625,
+        "p99_ms": 2.4886336799999995,
+        "max_ms": 2.561083,
+        "over_1ms": 80,
+        "over_2ms": 31,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "cold_block": {
+        "index": 0,
+        "commit_span_id": 60252,
+        "simulation_start_s": 18.52299999999743,
+        "fast_steps": 10,
+        "cold_initial_block": true,
+        "admission_wall_s": 4.68758925,
+        "native_commit_wall_s": 0.019961834,
+        "complete_block_wall_s": 4.707551084,
+        "amortized_wall_ms_per_fast_step": 470.7551084,
+        "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+      }
+    },
+    "profile_stage13_active": {
+      "audit": {
+        "native_samples": 6824,
+        "min_bE_J": 1.699750295952203,
+        "min_BH_J": 0.0011314767581092479,
+        "E_native_jump_closure_max_J": 2.220039473435631e-16,
+        "H_native_jump_closure_max_J": 8.673617379884035e-19,
+        "force_max_N": 9.991847381860442,
+        "max_joint_speed_rad_s": 0.1289522725754249,
+        "source_scope": "actual original-model native execution of new component; signed conservative gravity settlement",
+        "first_failure": null,
+        "prefix_verified": true,
+        "actual_H_guard": [
+          {
+            "event_id": "continuous-002582",
+            "kind": "human_guard_brake",
+            "time": 61.48500000020257,
+            "mode": "Brake",
+            "terminal_latched": false,
+            "theta_sw_J": [
+              0.015921850532777046,
+              0.00212640267102071
+            ]
+          }
+        ],
+        "actual_QP_over_01Nm_ticks": 255,
+        "nominal_ticks": 351,
+        "raw_summary": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/profile_stage13_active/run/summary.json",
+        "component_prefix_passed": true,
+        "full_mission_passed": false,
+        "observation_scope": "finite source-initialized component ends in Brake; no executed full Yield/Recover claim",
+        "returned_certificate_trace_scope": "failed terminal tail is truncated; full rejected native tails have separate captures"
+      },
+      "profile_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/profile_stage13_active/timing/summary.json",
+      "decision_groups": {
+        "nominal": {
+          "n": 398,
+          "candidate": {
+            "n": 398,
+            "mean_ms": 2.5107775226130653,
+            "median_ms": 2.4197914999999997,
+            "p95_ms": 2.8589901500000003,
+            "p99_ms": 2.917810239999998,
+            "max_ms": 3.8475,
+            "over_1ms": 398,
+            "over_2ms": 398,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "nominal_through_candidate": {
+            "n": 398,
+            "mean_ms": 3.7461917814070342,
+            "median_ms": 3.7189790000000005,
+            "p95_ms": 4.2925562500000005,
+            "p99_ms": 4.336722279999999,
+            "max_ms": 4.558042,
+            "over_1ms": 398,
+            "over_2ms": 398,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          }
+        },
+        "active_over_01Nm": {
+          "n": 255,
+          "candidate": {
+            "n": 255,
+            "mean_ms": 17.758474372549024,
+            "median_ms": 17.734958000000002,
+            "p95_ms": 18.4845667,
+            "p99_ms": 18.745812000000004,
+            "max_ms": 18.902667,
+            "over_1ms": 255,
+            "over_2ms": 255,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "nominal_through_candidate": {
+            "n": 255,
+            "mean_ms": 18.15618380784314,
+            "median_ms": 18.118917000000003,
+            "p95_ms": 18.950617,
+            "p99_ms": 19.254918360000005,
+            "max_ms": 19.43625,
+            "over_1ms": 255,
+            "over_2ms": 255,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          }
+        },
+        "rejected_or_infeasible": {
+          "n": 0,
+          "candidate": {
+            "n": 0
+          },
+          "nominal_through_candidate": {
+            "n": 0
+          }
+        },
+        "retry": {
+          "n": 0,
+          "candidate": {
+            "n": 0
+          },
+          "nominal_through_candidate": {
+            "n": 0
+          }
+        }
+      },
+      "decisions": 654,
+      "blocks": 44,
+      "component_distributions": {
+        "accounting.settle / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 7840,
+            "mean_ms": 0.002978751785714286,
+            "median_ms": 0.002958,
+            "p95_ms": 0.0035000000000000005,
+            "p99_ms": 0.003834,
+            "max_ms": 0.010750000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 7840,
+            "mean_ms": 0.002978751785714286,
+            "median_ms": 0.002958,
+            "p95_ms": 0.0035000000000000005,
+            "p99_ms": 0.003834,
+            "max_ms": 0.010750000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 7840,
+            "mean_ms": 0.0026367346938775513,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.019,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.023353414000000003,
+          "exclusive_total_s": 0.023353414000000003
+        },
+        "accounting.settle / candidate_prediction": {
+          "inclusive": {
+            "n": 23208,
+            "mean_ms": 0.0028904970699758703,
+            "median_ms": 0.002875,
+            "p95_ms": 0.0031660000000000004,
+            "p99_ms": 0.003541,
+            "max_ms": 0.0205,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 23208,
+            "mean_ms": 0.0028904970699758703,
+            "median_ms": 0.002875,
+            "p95_ms": 0.0031660000000000004,
+            "p99_ms": 0.003541,
+            "max_ms": 0.0205,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 23208,
+            "mean_ms": 0.0025513185108583247,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.022000000000000002,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.067082656,
+          "exclusive_total_s": 0.067082656
+        },
+        "accounting.settle / executed_native": {
+          "inclusive": {
+            "n": 6824,
+            "mean_ms": 0.003162216881594373,
+            "median_ms": 0.003125,
+            "p95_ms": 0.003417,
+            "p99_ms": 0.00390733999999998,
+            "max_ms": 0.013041,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 6824,
+            "mean_ms": 0.003162216881594373,
+            "median_ms": 0.003125,
+            "p95_ms": 0.003417,
+            "p99_ms": 0.00390733999999998,
+            "max_ms": 0.013041,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 6824,
+            "mean_ms": 0.00279073856975381,
+            "median_ms": 0.003,
+            "p95_ms": 0.004000000000000001,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.013000000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.021578968,
+          "exclusive_total_s": 0.021578968
+        },
+        "accounting.settle / hypothetical_continuation": {
+          "inclusive": {
+            "n": 725636,
+            "mean_ms": 0.002767735797286794,
+            "median_ms": 0.002791,
+            "p95_ms": 0.0030830000000000002,
+            "p99_ms": 0.003125,
+            "max_ms": 0.069041,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 725636,
+            "mean_ms": 0.002767735797286794,
+            "median_ms": 0.002791,
+            "p95_ms": 0.0030830000000000002,
+            "p99_ms": 0.003125,
+            "max_ms": 0.069041,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 725636,
+            "mean_ms": 0.0024304527338775924,
+            "median_ms": 0.0020000000000000005,
+            "p95_ms": 0.003,
+            "p99_ms": 0.004000000000000001,
+            "max_ms": 0.033,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 2.008368733,
+          "exclusive_total_s": 2.008368733
+        },
+        "admission.cache_build / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 35,
+            "mean_ms": 4928.196391657143,
+            "median_ms": 5082.772292000001,
+            "p95_ms": 5201.316837400001,
+            "p99_ms": 5281.91465844,
+            "max_ms": 5310.016792,
+            "over_1ms": 35,
+            "over_2ms": 35,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 35,
+            "mean_ms": 171.5694595428571,
+            "median_ms": 181.279834,
+            "p95_ms": 186.4958975,
+            "p99_ms": 189.46321332000002,
+            "max_ms": 190.030334,
+            "over_1ms": 35,
+            "over_2ms": 35,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 35,
+            "mean_ms": 4926.078285714287,
+            "median_ms": 5082.668,
+            "p95_ms": 5200.7449,
+            "p99_ms": 5260.35394,
+            "max_ms": 5277.408,
+            "over_1ms": 35,
+            "over_2ms": 35,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 172.48687370800002,
+          "exclusive_total_s": 6.004931084000001
+        },
+        "matrix.finite_difference / candidate_prediction": {
+          "inclusive": {
+            "n": 256,
+            "mean_ms": 12.667374148437501,
+            "median_ms": 12.673708000000001,
+            "p95_ms": 12.940500250000001,
+            "p99_ms": 13.045816700000001,
+            "max_ms": 13.196917000000001,
+            "over_1ms": 256,
+            "over_2ms": 256,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 256,
+            "mean_ms": 0.610282296875,
+            "median_ms": 0.6110200000000001,
+            "p95_ms": 0.6341345,
+            "p99_ms": 0.6456920500000001,
+            "max_ms": 0.651414,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 256,
+            "mean_ms": 12.666476562500002,
+            "median_ms": 12.673,
+            "p95_ms": 12.93875,
+            "p99_ms": 13.044950000000002,
+            "max_ms": 13.196000000000002,
+            "over_1ms": 256,
+            "over_2ms": 256,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 3.242847782,
+          "exclusive_total_s": 0.156232268
+        },
+        "model.main_nominal / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 655,
+            "mean_ms": 0.3487953496183206,
+            "median_ms": 0.338333,
+            "p95_ms": 0.42324579999999995,
+            "p99_ms": 0.4633291400000001,
+            "max_ms": 0.603625,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 655,
+            "mean_ms": 0.29929817557251903,
+            "median_ms": 0.292,
+            "p95_ms": 0.3351294,
+            "p99_ms": 0.3649730000000001,
+            "max_ms": 0.51075,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 655,
+            "mean_ms": 0.3503435114503817,
+            "median_ms": 0.337,
+            "p95_ms": 0.4253,
+            "p99_ms": 0.46630000000000016,
+            "max_ms": 1.8880000000000001,
+            "over_1ms": 1,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.22846095400000002,
+          "exclusive_total_s": 0.19604030500000003
+        },
+        "native.commit.block / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 44,
+            "mean_ms": 153.87673013636365,
+            "median_ms": 131.80345799999998,
+            "p95_ms": 211.9731393,
+            "p99_ms": 318.36496675,
+            "max_ms": 396.60620800000004,
+            "over_1ms": 44,
+            "over_2ms": 44,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 44,
+            "mean_ms": 0.021829681818181818,
+            "median_ms": 0.02127,
+            "p95_ms": 0.026393800000000002,
+            "p99_ms": 0.029932320000000002,
+            "max_ms": 0.032459,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 44,
+            "mean_ms": 152.49886363636364,
+            "median_ms": 131.80249999999998,
+            "p95_ms": 205.0326,
+            "p99_ms": 301.6659400000001,
+            "max_ms": 373.064,
+            "over_1ms": 44,
+            "over_2ms": 44,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 6.770576126,
+          "exclusive_total_s": 0.0009605060000000001
+        },
+        "solver.candidate / candidate_prediction": {
+          "inclusive": {
+            "n": 256,
+            "mean_ms": 2.00482927734375,
+            "median_ms": 1.9733750000000003,
+            "p95_ms": 2.3652395,
+            "p99_ms": 2.5324712,
+            "max_ms": 3.0036250000000004,
+            "over_1ms": 256,
+            "over_2ms": 98,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 256,
+            "mean_ms": 0.41715505078125004,
+            "median_ms": 0.4014375,
+            "p95_ms": 0.5236675,
+            "p99_ms": 0.5647108499999999,
+            "max_ms": 0.673249,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 256,
+            "mean_ms": 2.03356640625,
+            "median_ms": 1.9725000000000004,
+            "p95_ms": 2.3649999999999998,
+            "p99_ms": 2.5318,
+            "max_ms": 10.5,
+            "over_1ms": 256,
+            "over_2ms": 98,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.513236295,
+          "exclusive_total_s": 0.10679169300000001
+        },
+        "solver.highs / candidate_prediction": {
+          "inclusive": {
+            "n": 256,
+            "mean_ms": 0.8562438203125,
+            "median_ms": 0.8215415,
+            "p95_ms": 1.07331225,
+            "p99_ms": 1.1450477,
+            "max_ms": 1.4486670000000001,
+            "over_1ms": 28,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 256,
+            "mean_ms": 0.8562438203125,
+            "median_ms": 0.8215415,
+            "p95_ms": 1.07331225,
+            "p99_ms": 1.1450477,
+            "max_ms": 1.4486670000000001,
+            "over_1ms": 28,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 256,
+            "mean_ms": 0.86426171875,
+            "median_ms": 0.821,
+            "p95_ms": 1.0725,
+            "p99_ms": 1.14485,
+            "max_ms": 3.681,
+            "over_1ms": 28,
+            "over_2ms": 1,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.219198418,
+          "exclusive_total_s": 0.219198418
+        },
+        "solver.osqp_setup / candidate_prediction": {
+          "inclusive": {
+            "n": 256,
+            "mean_ms": 0.11753162890625,
+            "median_ms": 0.113979,
+            "p95_ms": 0.13806275,
+            "p99_ms": 0.14680625,
+            "max_ms": 0.18575000000000003,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 256,
+            "mean_ms": 0.11753162890625,
+            "median_ms": 0.113979,
+            "p95_ms": 0.13806275,
+            "p99_ms": 0.14680625,
+            "max_ms": 0.18575000000000003,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 256,
+            "mean_ms": 0.11977343750000001,
+            "median_ms": 0.113,
+            "p95_ms": 0.138,
+            "p99_ms": 0.14645,
+            "max_ms": 0.926,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.030088097,
+          "exclusive_total_s": 0.030088097
+        },
+        "solver.osqp_solve / candidate_prediction": {
+          "inclusive": {
+            "n": 256,
+            "mean_ms": 0.61320297265625,
+            "median_ms": 0.6301875000000001,
+            "p95_ms": 0.72309375,
+            "p99_ms": 0.83422325,
+            "max_ms": 0.8385,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 256,
+            "mean_ms": 0.61320297265625,
+            "median_ms": 0.6301875000000001,
+            "p95_ms": 0.72309375,
+            "p99_ms": 0.83422325,
+            "max_ms": 0.8385,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 256,
+            "mean_ms": 0.6222343750000001,
+            "median_ms": 0.63,
+            "p95_ms": 0.7552500000000001,
+            "p99_ms": 0.83545,
+            "max_ms": 3.0210000000000004,
+            "over_1ms": 1,
+            "over_2ms": 1,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.156979961,
+          "exclusive_total_s": 0.156979961
+        },
+        "supervisor.fast_tick / actual_dispatch_or_setup": {
+          "inclusive": {
+            "n": 44,
+            "mean_ms": 0.05470556818181819,
+            "median_ms": 0.059020500000000004,
+            "p95_ms": 0.06381880000000001,
+            "p99_ms": 0.06959019,
+            "max_ms": 0.07116700000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "exclusive": {
+            "n": 44,
+            "mean_ms": 0.05366665909090909,
+            "median_ms": 0.0578335,
+            "p95_ms": 0.06276435000000001,
+            "p99_ms": 0.06850676000000001,
+            "max_ms": 0.07008400000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "process_cpu": {
+            "n": 44,
+            "mean_ms": 0.05425000000000001,
+            "median_ms": 0.058,
+            "p95_ms": 0.063,
+            "p99_ms": 0.06928,
+            "max_ms": 0.07100000000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "small descriptive sample; p99 unreliable"
+          },
+          "inclusive_total_s": 0.002407045,
+          "exclusive_total_s": 0.002361333
+        },
+        "supervisor.fast_tick / forecast_supervisor": {
+          "inclusive": {
+            "n": 1662,
+            "mean_ms": 0.030738875451263543,
+            "median_ms": 0.0259375,
+            "p95_ms": 0.042953849999999995,
+            "p99_ms": 0.06270611999999998,
+            "max_ms": 0.9265,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "exclusive": {
+            "n": 1662,
+            "mean_ms": 0.02946805354993983,
+            "median_ms": 0.024583,
+            "p95_ms": 0.04036879999999998,
+            "p99_ms": 0.06134999,
+            "max_ms": 0.9257920000000001,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "process_cpu": {
+            "n": 1662,
+            "mean_ms": 0.030258122743682312,
+            "median_ms": 0.025,
+            "p95_ms": 0.042,
+            "p99_ms": 0.062,
+            "max_ms": 0.926,
+            "over_1ms": 0,
+            "over_2ms": 0,
+            "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+          },
+          "inclusive_total_s": 0.051088011,
+          "exclusive_total_s": 0.048975905
+        }
+      },
+      "thread_observations": [
+        {
+          "label": "before_run",
+          "process_threads": 1,
+          "wall_counter_ns": 1359890352022041,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_1",
+          "process_threads": 5,
+          "wall_counter_ns": 1359934477935958,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_2",
+          "process_threads": 5,
+          "wall_counter_ns": 1359934497717541,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_HiGHS_call_3",
+          "process_threads": 5,
+          "wall_counter_ns": 1359934517355583,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        },
+        {
+          "label": "after_run",
+          "process_threads": 5,
+          "wall_counter_ns": 1360081309820583,
+          "scope": "actual process threads, not a BLAS/HiGHS thread assertion"
+        }
+      ],
+      "full_profiled_wall_s": 190.95763125000002,
+      "exclusive_total_s": 190.95763125000002,
+      "block_admission": {
+        "n": 44,
+        "mean_ms": 4176.821279318182,
+        "median_ms": 5372.497,
+        "p95_ms": 5549.1170624999995,
+        "p99_ms": 8477.254522310002,
+        "max_ms": 10102.683583000002,
+        "over_1ms": 44,
+        "over_2ms": 44,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "complete_block": {
+        "n": 44,
+        "mean_ms": 4330.698009454545,
+        "median_ms": 5502.5095,
+        "p95_ms": 5677.10262055,
+        "p99_ms": 8714.898275880001,
+        "max_ms": 10220.408292,
+        "over_1ms": 44,
+        "over_2ms": 44,
+        "quantile_scope": "small descriptive sample; p99 unreliable"
+      },
+      "amortized_block_ms_per_fast_step": 111.69443869636578,
+      "initial_solver_call": {
+        "id": 464104,
+        "parent_id": 464103,
+        "label": "solver.candidate",
+        "detail": true,
+        "thread_id": 8606166080,
+        "role": "candidate_prediction",
+        "metadata": {
+          "torque_variables": 7,
+          "hard_rows": 152,
+          "soft_rows": 2,
+          "max_iter": 30000,
+          "formulation": "augmented",
+          "soft_enabled": [
+            true,
+            true
+          ]
+        },
+        "start_ns": 1359934476170875,
+        "cpu_start_ns": 44458791000,
+        "end_ns": 1359934479174500,
+        "inclusive_ns": 3003625,
+        "exclusive_ns": 673249,
+        "cpu_inclusive_ns": 10500000,
+        "cpu_exclusive_ns": 2420000,
+        "result": {
+          "status": "solved",
+          "solved": true,
+          "solver_timings_s": {
+            "level1": 0.0015663749072700739,
+            "level2": 0.0010248750913888216,
+            "postcheck": 1.670815981924534e-05,
+            "total": 0.0029849170241504908
+          }
+        }
+      },
+      "warm_solver_calls": {
+        "n": 255,
+        "mean_ms": 2.0009124313725493,
+        "median_ms": 1.973042,
+        "p95_ms": 2.3585462,
+        "p99_ms": 2.4988486400000007,
+        "max_ms": 2.57025,
+        "over_1ms": 255,
+        "over_2ms": 97,
+        "quantile_scope": "observed correlated sequence; no worst-case guarantee"
+      },
+      "cold_block": {
+        "index": 0,
+        "commit_span_id": 78780,
+        "simulation_start_s": 60.879000000199675,
+        "fast_steps": 301,
+        "cold_initial_block": true,
+        "admission_wall_s": 6.322616,
+        "native_commit_wall_s": 0.396606208,
+        "complete_block_wall_s": 6.719222208000001,
+        "amortized_wall_ms_per_fast_step": 22.322997368770764,
+        "scope": "actual source-state available after prior commit -> admitted block native completion; includes synchronous planning and certification; not per-tick hardware latency"
+      }
+    }
+  },
+  "remaining": [
+    "Complete end-to-end true-hard-infeasible and native-candidate-rejection/watchdog category timing if required; current expanded profile covers numerical retries, successor rejection and actual H guard.",
+    "Current from-admission whole-run repeats for allthree A cases remain distinct from current exact-state counterfactual evidence; no such persistence claim is made.",
+    "No performance optimization or controller redesign in this checkpoint; future exact-state native-tail/model reuse requires its own validation."
+  ],
+  "total_prospective_decisions": 2354,
+  "instrumentation_errors": [],
+  "exclusive_ranking": [
+    {
+      "label": "replay.fast_step / hypothetical_continuation",
+      "seconds": 202.987233067,
+      "fraction": 0.5655551366691373
+    },
+    {
+      "label": "backup.plan / hypothetical_continuation",
+      "seconds": 42.329172069,
+      "fraction": 0.11793589346908835
+    },
+    {
+      "label": "setup.replay_model / actual_dispatch_or_setup",
+      "seconds": 23.666761875000006,
+      "fraction": 0.06593941177725997
+    },
+    {
+      "label": "model.current_dynamics / hypothetical_continuation",
+      "seconds": 13.191379011,
+      "fraction": 0.03675330732232811
+    },
+    {
+      "label": "successor.certify_route / actual_dispatch_or_setup",
+      "seconds": 11.306455387000002,
+      "fraction": 0.0315016064065846
+    },
+    {
+      "label": "replay.fast_step / candidate_prediction",
+      "seconds": 10.709916771,
+      "fraction": 0.029839553707984873
+    },
+    {
+      "label": "model.endpoint_kinematics / hypothetical_continuation",
+      "seconds": 6.940909524,
+      "fraction": 0.019338492254624987
+    },
+    {
+      "label": "admission.cache_build / actual_dispatch_or_setup",
+      "seconds": 6.004931084000001,
+      "fraction": 0.016730705515747454
+    },
+    {
+      "label": "admission.stage10_certificate / actual_dispatch_or_setup",
+      "seconds": 5.098022137,
+      "fraction": 0.01420391106805057
+    },
+    {
+      "label": "accounting.settle / hypothetical_continuation",
+      "seconds": 3.914257768,
+      "fraction": 0.010905752807659517
+    },
+    {
+      "label": "native.commit.private / executed_native",
+      "seconds": 3.319810131,
+      "fraction": 0.00924952591345276
+    },
+    {
+      "label": "runner.applied / actual_dispatch_or_setup",
+      "seconds": 3.2597601900000006,
+      "fraction": 0.009082217102567994
+    },
+    {
+      "label": "native.prepare_transaction / executed_native",
+      "seconds": 2.2449157470000003,
+      "fraction": 0.006254696972425939
+    },
+    {
+      "label": "observer.post / executed_native",
+      "seconds": 2.2281245960000002,
+      "fraction": 0.006207914120346258
+    },
+    {
+      "label": "simulation.step / executed_native",
+      "seconds": 2.076060355,
+      "fraction": 0.005784238644298671
+    },
+    {
+      "label": "solver.osqp_solve / candidate_prediction",
+      "seconds": 2.037310338,
+      "fraction": 0.005676274853526013
+    },
+    {
+      "label": "native.commit.block / actual_dispatch_or_setup",
+      "seconds": 1.856367372,
+      "fraction": 0.005172138596682353
+    },
+    {
+      "label": "replay.fast_step / actual_dispatch_or_setup",
+      "seconds": 1.75144162,
+      "fraction": 0.004879798545951748
+    },
+    {
+      "label": "runner.main / actual_dispatch_or_setup",
+      "seconds": 1.4669834800000001,
+      "fraction": 0.004087252335958098
+    },
+    {
+      "label": "observer.post / offline_counterfactual",
+      "seconds": 1.003979187,
+      "fraction": 0.0027972477763137877
+    },
+    {
+      "label": "planning.main_prefix / actual_dispatch_or_setup",
+      "seconds": 0.9096801940000001,
+      "fraction": 0.002534515588342764
+    },
+    {
+      "label": "io.json_write / actual_dispatch_or_setup",
+      "seconds": 0.8110362040000001,
+      "fraction": 0.002259677538662936
+    },
+    {
+      "label": "observer.post / actual_dispatch_or_setup",
+      "seconds": 0.768612669,
+      "fraction": 0.0021414787348643066
+    },
+    {
+      "label": "power.soft_rows / actual_dispatch_or_setup",
+      "seconds": 0.7444322480000001,
+      "fraction": 0.002074108186003934
+    },
+    {
+      "label": "simulation.step / offline_counterfactual",
+      "seconds": 0.736593887,
+      "fraction": 0.0020522692493396073
+    },
+    {
+      "label": "power.soft_rows / candidate_prediction",
+      "seconds": 0.618086173,
+      "fraction": 0.001722087664148509
+    },
+    {
+      "label": "io.npz_compress_write / actual_dispatch_or_setup",
+      "seconds": 0.561862168,
+      "fraction": 0.001565438527395333
+    },
+    {
+      "label": "model.stage10_nominal / actual_dispatch_or_setup",
+      "seconds": 0.561567752,
+      "fraction": 0.001564618236982967
+    },
+    {
+      "label": "solver.highs / candidate_prediction",
+      "seconds": 0.504743491,
+      "fraction": 0.0014062966903004219
+    },
+    {
+      "label": "simulation.step / actual_dispatch_or_setup",
+      "seconds": 0.49130593200000006,
+      "fraction": 0.0013688574858641697
+    },
+    {
+      "label": "matrix.finite_difference / candidate_prediction",
+      "seconds": 0.35920403,
+      "fraction": 0.0010008003026067223
+    },
+    {
+      "label": "observer.pre / executed_native",
+      "seconds": 0.33562400400000003,
+      "fraction": 0.0009351025509521143
+    },
+    {
+      "label": "model.endpoint_kinematics / candidate_prediction",
+      "seconds": 0.31858107199999997,
+      "fraction": 0.0008876181964394273
+    },
+    {
+      "label": "supervisor.fast_tick / forecast_supervisor",
+      "seconds": 0.300582967,
+      "fraction": 0.0008374725760510716
+    },
+    {
+      "label": "planning.stage10_prefix / actual_dispatch_or_setup",
+      "seconds": 0.261318681,
+      "fraction": 0.0007280759489852871
+    },
+    {
+      "label": "candidate.raw / candidate_prediction",
+      "seconds": 0.24944785300000005,
+      "fraction": 0.0006950019095470539
+    },
+    {
+      "label": "model.clone / actual_dispatch_or_setup",
+      "seconds": 0.24242709100000004,
+      "fraction": 0.0006754409354284456
+    },
+    {
+      "label": "solver.candidate / candidate_prediction",
+      "seconds": 0.24148214,
+      "fraction": 0.0006728081496917473
+    },
+    {
+      "label": "supervisor.preflight / actual_dispatch_or_setup",
+      "seconds": 0.22887722000000002,
+      "fraction": 0.0006376888116644609
+    },
+    {
+      "label": "offline.yield_counterfactual / offline_counterfactual",
+      "seconds": 0.21699658700000002,
+      "fraction": 0.000604587453916444
+    },
+    {
+      "label": "supervisor.install_continuation / forecast_supervisor",
+      "seconds": 0.21411638900000002,
+      "fraction": 0.0005965627582303535
+    },
+    {
+      "label": "model.current_dynamics / executed_native",
+      "seconds": 0.206144777,
+      "fraction": 0.000574352562810599
+    },
+    {
+      "label": "model.main_nominal / actual_dispatch_or_setup",
+      "seconds": 0.19604030500000003,
+      "fraction": 0.0005461998757840054
+    },
+    {
+      "label": "setup.backup_model / actual_dispatch_or_setup",
+      "seconds": 0.189771284,
+      "fraction": 0.0005287333732120607
+    },
+    {
+      "label": "setup.load_source / actual_dispatch_or_setup",
+      "seconds": 0.186787543,
+      "fraction": 0.0005204201900451009
+    },
+    {
+      "label": "accounting.settle / candidate_prediction",
+      "seconds": 0.182234018,
+      "fraction": 0.0005077333357302224
+    },
+    {
+      "label": "observer.pre / offline_counterfactual",
+      "seconds": 0.178564875,
+      "fraction": 0.0004975105121591524
+    },
+    {
+      "label": "accounting.settle / executed_native",
+      "seconds": 0.10896514700000001,
+      "fraction": 0.0003035944560287533
+    },
+    {
+      "label": "model.current_dynamics / actual_dispatch_or_setup",
+      "seconds": 0.097138204,
+      "fraction": 0.0002706426872712801
+    },
+    {
+      "label": "observer.pre / actual_dispatch_or_setup",
+      "seconds": 0.09612025,
+      "fraction": 0.0002678065034143236
+    },
+    {
+      "label": "runner.applied_case / actual_dispatch_or_setup",
+      "seconds": 0.07812033100000002,
+      "fraction": 0.0002176558289296958
+    },
+    {
+      "label": "solver.osqp_setup / candidate_prediction",
+      "seconds": 0.06817344,
+      "fraction": 0.00018994218795858505
+    },
+    {
+      "label": "accounting.settle / actual_dispatch_or_setup",
+      "seconds": 0.060998658000000004,
+      "fraction": 0.00016995208930424294
+    },
+    {
+      "label": "accounting.settle / offline_counterfactual",
+      "seconds": 0.05543817200000001,
+      "fraction": 0.00015445967940160227
+    },
+    {
+      "label": "model.endpoint_kinematics / actual_dispatch_or_setup",
+      "seconds": 0.052202737,
+      "fraction": 0.00014544523619765384
+    },
+    {
+      "label": "solver.retry / candidate_prediction",
+      "seconds": 0.029208508,
+      "fraction": 8.137960936877816e-05
+    },
+    {
+      "label": "candidate.realized / actual_dispatch_or_setup",
+      "seconds": 0.025690255,
+      "fraction": 7.157718964913577e-05
+    },
+    {
+      "label": "supervisor.deliver_due / forecast_supervisor",
+      "seconds": 0.010128591000000001,
+      "fraction": 2.821988644665185e-05
+    },
+    {
+      "label": "supervisor.fast_tick / actual_dispatch_or_setup",
+      "seconds": 0.00758433,
+      "fraction": 2.113116536879957e-05
+    },
+    {
+      "label": "supervisor.deliver_due / actual_dispatch_or_setup",
+      "seconds": 0.007194002,
+      "fraction": 2.004364867107244e-05
+    },
+    {
+      "label": "supervisor.install_continuation / actual_dispatch_or_setup",
+      "seconds": 0.005407458,
+      "fraction": 1.5066049238738056e-05
+    },
+    {
+      "label": "supervisor.schedule_reserve / forecast_supervisor",
+      "seconds": 0.0016567870000000003,
+      "fraction": 4.61607552386003e-06
+    },
+    {
+      "label": "solver.slsqp_recovery / candidate_prediction",
+      "seconds": 0.001134,
+      "fraction": 3.1595067103117496e-06
+    },
+    {
+      "label": "trace.thread_observation / candidate_prediction",
+      "seconds": 0.000869128,
+      "fraction": 2.4215306420809793e-06
+    },
+    {
+      "label": "supervisor.schedule_reserve / actual_dispatch_or_setup",
+      "seconds": 0.0006000300000000001,
+      "fraction": 1.6717802569562252e-06
+    },
+    {
+      "label": "supervisor.candidate_fault / actual_dispatch_or_setup",
+      "seconds": 0.000106041,
+      "fraction": 2.9544731134759104e-07
+    },
+    {
+      "label": "runner.profiled_call / actual_dispatch_or_setup",
+      "seconds": 9.941800000000002e-05,
+      "fraction": 2.769945662484776e-07
+    },
+    {
+      "label": "solver.optimality_nnls / candidate_prediction",
+      "seconds": 3.9209000000000004e-05,
+      "fraction": 1.0924259136209295e-07
+    }
+  ],
+  "runtime_scope": "inclusive spans overlap; only exclusive totals may be summed. Prospective decision counts include discarded/replanned queues, not independent appliedticks. Real block intervals include synchronous admission and native commit.1/2ms exceedances are reference budget comparisons, not deployed hardware deadline misses.",
+  "rejected_tail_pair": {
+    "schema": "matched-rejected-tail-speed-policy-comparison-v1",
+    "rows": [
+      {
+        "policy": "old_enabled",
+        "root_dispatch_s": 16.294999999986793,
+        "queued_Track_steps": 10,
+        "predicted_successor_s": 16.30499999998684,
+        "first_reject_s": 16.314499999986886,
+        "first_reject_row": "tool_speed_m_s:0",
+        "first_reject_phase": "Brake",
+        "first_reject_residual": 0.0014072213892399599,
+        "TCP_speed_at_first_reject_m_s": 0.20140722138923997,
+        "qdot5_at_first_reject_rad_s": -1.9237686647864236,
+        "saved_rejected_prefix_last_s": 16.314999999986888,
+        "saved_rejected_prefix_peak_TCP_speed_m_s": 0.2053417853629278,
+        "saved_nodes": 40,
+        "b_E_at_first_reject_J": 2.7351709825327517,
+        "B_H_at_first_reject_J": 0.007625294889501443,
+        "native_Fn_at_first_reject_N": 0.0,
+        "all8duration_trials_same_first_failure": true,
+        "all17returnedprefix_arrays_byte_exact": true,
+        "scope": "hypothetical rejected successor only; firstfaststepafterdetectednodewascompletedforfullnodearray; notexecutedphysicalmotion"
+      },
+      {
+        "policy": "new_disabled",
+        "root_dispatch_s": 16.294999999986793,
+        "queued_Track_steps": 10,
+        "predicted_successor_s": 16.30499999998684,
+        "first_reject_s": 16.316749999986897,
+        "first_reject_row": "joint_speed_minus:4",
+        "first_reject_phase": "Brake",
+        "first_reject_residual": 0.004152565000867803,
+        "TCP_speed_at_first_reject_m_s": 0.21494882316757707,
+        "qdot5_at_first_reject_rad_s": -2.004152565000868,
+        "saved_rejected_prefix_last_s": 16.316999999986898,
+        "saved_rejected_prefix_peak_TCP_speed_m_s": 0.2160837754378964,
+        "saved_nodes": 48,
+        "b_E_at_first_reject_J": 2.720525823569762,
+        "B_H_at_first_reject_J": 0.007607763055733881,
+        "native_Fn_at_first_reject_N": 0.0,
+        "all8duration_trials_same_first_failure": true,
+        "all17returnedprefix_arrays_byte_exact": true,
+        "scope": "hypothetical rejected successor only; firstfaststepafterdetectednodewascompletedforfullnodearray; notexecutedphysicalmotion"
+      }
+    ],
+    "cross_policy_first40_native_nodes_byte_exact": true,
+    "cross_policy_fields_compared": {
+      "t": true,
+      "t_end": true,
+      "q": true,
+      "v": true,
+      "tool": true,
+      "tool_v": true,
+      "Fn": true,
+      "Fn_end": true,
+      "unexpected": true,
+      "tau_a": true,
+      "Pa": true,
+      "pH": true,
+      "human_force": true,
+      "human_force_rate": true,
+      "human_point": true,
+      "human_v": true,
+      "human_acceleration": true,
+      "dp_H_dt_native": true,
+      "human_generalized_power": true,
+      "power_identity_error": true,
+      "activity": true,
+      "activity_rate": true,
+      "debit": true,
+      "balances": true,
+      "E_c": true,
+      "spill": true,
+      "ledger_error": true,
+      "phase": true
+    },
+    "additional_time_to_next_hard_constraint_ms": 2.2500000000107434,
+    "scope": "sameoriginalnativeplant/source/10commands/forcefloorNone/torqueandjointlimits; onlyTCPspeedacceptancegatechanged; noactualnewcommandaccepted"
+  },
+  "frozen_speed2x_mechanism": {
+    "schema": "frozen-speed2x-mechanism-v1",
+    "frozen_package_sha_manifest": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/branch_audit/frozen_speed/frozen_sources.json",
+    "all53native_arrays_byte_exact": true,
+    "actual_dispatch_root_s": 16.294999999986793,
+    "uncommitted_Track_prefix_s": [
+      16.294999999986793,
+      16.30499999998684
+    ],
+    "predicted_successor_time_s": 16.30499999998684,
+    "pending_previous_torque_hold_s": 0.001,
+    "first_speed_gate_violation": {
+      "time_s": 16.314499999986886,
+      "speed_m_s": 0.20140722138923997,
+      "world_TCP_velocity_m_s": [
+        0.032266547645316765,
+        -0.19825565893189764,
+        0.01477945980967827
+      ],
+      "normal_force_N": 0.0,
+      "native_node": 37,
+      "phase": "Brake"
+    },
+    "first_contact_loss": {
+      "native_measured_Fn_zero_time_s": 16.30724999998685,
+      "predicate": "logged Fn<=1e-9N"
+    },
+    "predicted_prefix_speed_start_end_m_s": [
+      0.06667515985882493,
+      0.09022351387779756
+    ],
+    "predicted_terminal_speed_start_end_m_s": [
+      0.09099383416830487,
+      0.2053417853629278
+    ],
+    "actual_executed_entire_run_peak_TCP_speed_m_s": 0.08363641019210706,
+    "first_Brake_command": {
+      "time_s": 16.305999999986845,
+      "requested_torque_Nm": [
+        6.040541950545619,
+        -39.88291941686366,
+        2.570023567994782,
+        17.22400329211168,
+        -0.21039098802746126,
+        -0.0910343793385802,
+        0.0013199249272351984
+      ],
+      "realized_torque_Nm": [
+        -10.645134617959373,
+        -36.344507672486344,
+        -5.298805593627601,
+        16.268156634888353,
+        -3.080995791347123,
+        -0.0436086986291513,
+        0.0013199249272351984
+      ],
+      "request_realization_difference_Nm": [
+        16.68567656850499,
+        -3.5384117443773135,
+        7.868829161622383,
+        0.9558466572233257,
+        2.8706048033196616,
+        -0.0474256807094289,
+        0.0
+      ],
+      "joint_velocity_rad_s": [
+        -1.1743318654295138,
+        0.00838836995000641,
+        1.4130843051119661,
+        -0.03790374438425201,
+        -1.2596189697054696,
+        0.040699786926678416,
+        1.0091280497906507
+      ]
+    },
+    "max_request_realized_difference_by_joint_Nm": [
+      16.68567656850499,
+      3.5384117443773135,
+      7.868829161622383,
+      0.9558466572233257,
+      2.8706048033196616,
+      0.0474256807094289,
+      0.0
+    ],
+    "actual_per_step_torque_change_peak_Nm": [
+      0.3000000000000007,
+      0.29999999999999716,
+      0.25,
+      0.25,
+      0.20000000000000018,
+      0.15,
+      0.0001432964169807763
+    ],
+    "explanation_measured": "The rejected future Track prefix already increases TCPspeed from.0667 to.0902m/s and contains high counter-moving jointvelocities. AtBrake piY requests joint1 torque sign reversal from-10.945 to+6.041Nm, while actual amplitude/slew processing permits only+.300Nm/tick, leaving-10.645Nm. Joint3 similarly requests+2.570 but receives-5.299Nm. During this finite reversal delay, actualnative motion continuesaccelerating mainly world-Y; Fn reacheszero. This is a real simulated hypothetical rollout under queued/slew-limited torques, not an executed actual excursion or frame/unit artifact. Fixedpolicyfamily limitations, not physical impossibility.",
+    "limitations": "Native arrays prove trajectory and torque realization; noablation assigning an exclusive share to contact loss/gravity/modelcoupling. No guarantee after speedgate removal; other hardrows remain."
+  },
+  "radial_success": {
+    "case_id": "actual_radial_plus_2N",
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/direction_supplement/applied/actual_radial_plus_2N",
+    "historical_only": true,
+    "source_record": {
+      "phase_index": 0,
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/sources/phase0.npz",
+      "sha256": "6e39fd4e3a3d07d6b2976730fe7f9775bdc118e846fc595914c759a9506fc4c8",
+      "model_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage10_stress_20261119/force_axes/sources/model_e000a2f824c8ded2.mjb",
+      "model_file_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "model_sha256": "e000a2f824c8ded27174cfe5015ecd4ba345367ccdf3c7a7d59d75d1ed987d3f",
+      "timing": {
+        "timestep": 0.00025,
+        "control_period": 0.001,
+        "render_hz": 60.0
+      },
+      "actual_time_s": 23.180000000019668,
+      "circle_phase_rad": 2.925869958046914,
+      "circle": {
+        "radius_m": 0.1,
+        "period_s": 30.0,
+        "entry_ramp_s": 1.0,
+        "orientation_rad": 0.0,
+        "force_amplitude_N": 0.0
+      },
+      "reference_origin_m": [
+        0.6286063531982613,
+        3.522604543461037e-18,
+        0.2994168407527381
+      ],
+      "extras": {
+        "source_nominal_offset_s": 0.0,
+        "requested_phase_rad": 2.925869958046914,
+        "no_human_source": true,
+        "controlled_initial_entry": true
+      },
+      "declared_initial_admission": {
+        "b_E_J": 3.0,
+        "B_H_J": 0.008,
+        "b_E_cap_J": 8.0,
+        "B_H_cap_J": 0.008
+      },
+      "scope": "actual controlled HOME-to-on-circle physical state; each independent case explicitly admits its own ledger budget"
+    },
+    "case": {
+      "case_id": "actual_radial_plus_2N",
+      "site": "forearm",
+      "direction_name": "radial_plus",
+      "direction": [
+        -0.9768219538528397,
+        0.21405342901042423,
+        0.0
+      ],
+      "magnitude_N": 2.0,
+      "phase_index": 0,
+      "frame": "world",
+      "ramp_s": 0.05,
+      "hold_s": 0.1,
+      "onset_delay_s": 0.02,
+      "track_s": 0.24,
+      "predictor_scale": 1.05,
+      "force_calibration": 1.0,
+      "budget_variant": "nominal",
+      "fault": null,
+      "packet_latency_s": null,
+      "slow_period_s": 0.01,
+      "extras": {},
+      "expected": "finite case only; explicit unsupported halt allowed, no uniform envelope"
+    },
+    "force_profile": {
+      "schema": "direct-known-wrench-v1",
+      "body": "link5",
+      "local": [
+        0.0,
+        0.04,
+        0.12
+      ],
+      "direction": [
+        -0.9768219538528397,
+        0.21405342901042423,
+        0.0
+      ],
+      "magnitude_N": 2.0,
+      "start": 23.200000000019667,
+      "ramp": 0.05,
+      "hold": 0.1,
+      "frame": "world"
+    },
+    "regime": "Track_completed",
+    "Track_duration_s": 0.24,
+    "Track_ticks": 240,
+    "meaningful_QP_ticks": 33,
+    "QP_peak_Nm": 0.46622386110502845,
+    "qdot7_range_rad_s": [
+      -0.3149450225686987,
+      -0.08414826555952228
+    ],
+    "actual_tau7_range_Nm": [
+      -0.0001530893475474354,
+      0.000297681142512185
+    ],
+    "force_normal_range_N": [
+      8.689887145954943,
+      10.061207843262482
+    ],
+    "bank_min_J": [
+      2.9562807563315596,
+      0.008
+    ],
+    "interpretation": "Same sourcephysicalphase2.92587,link5point,2Nprofile as failedtangent; radial direction completes240ms and QP intervention33ticks withoutwristvelocityrunaway. Confirmsdirection-specificshaping/controlallocation, notuniversal rawforcecapacity limitation; no standalone causalablation.",
+    "source_sha256": {
+      "physical_log.npz": "a593e5a1ba9fcc2216301590ae1d3e4b0e9686c1d8a6d7cf575544b40a986804",
+      "ticks.json": "baf21fe4c4ff9d830854ca799fc1c577233930d06f2e53f5031c2f2f788c6abc",
+      "config.json": "996a0965a644f709e5122f0951aed065670b5fe08784cd3d11bc179006bef91d",
+      "summary.json": "baaac79706485a67e2541718061cd4ebeeb6047112bb83988e8d97dc8683637a"
+    }
+  },
+  "instrumentation_control": {
+    "traced_wall_s": 46.04939245805144,
+    "untraced_wall_s": 41.90327783301473,
+    "observed_relative_difference": 0.09894487590109424,
+    "native_parity": {
+      "arrays": 53,
+      "all_byte_exact": true
+    },
+    "scope": "one serial matched pair, includes host-load variation; descriptive overhead indicator, not correction subtracted from samples"
+  },
+  "HiGHS_threads": {
+    "default_option_threads": 0,
+    "default_option_parallel": "choose",
+    "observed_process_threads": [
+      1,
+      5
+    ],
+    "scope": "actualOSprocess threads before/afterfirstHiGHS; environmentthreadvars1donotforceHiGHSsinglethread; individualbackendpoolnot exposed by installedPythonAPI"
+  }
+}

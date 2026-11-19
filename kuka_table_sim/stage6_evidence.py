@@ -106,6 +106,9 @@ def audit(accepted,run,*,kinematics=True):
     if summary is None:raise ValueError('run summary is absent: wait for completed/failed physical runner output')
     ticks=read(run/'ticks.json',[]);events=read(run/'events.json',[]);attempts=read(run/'attempts.json',[]);blocks=read(run/'blocks.json',[]);transfers=read(run/'transfers.json',[])
     config=read(run/'config.json');oldconfig=read(accepted/'config.json');cfg=config['config'];timing=TimingConfig();limits=BrakeConfig().limits
+    from dataclasses import replace
+    from .dual_fast_step import tool_speed_margin
+    limits=replace(limits,tool_speed_m_s=cfg.get('tool_speed_m_s',.2))
     with np.load(run/'physical_log.npz',allow_pickle=False) as z:a={key:z[key].copy() for key in z.files}
     t=a['t'];tt=np.asarray([r['t_s'] for r in ticks]);modes=np.asarray([r['mode'] for r in ticks]);mapping=native_tick_indices(t,ticks);native_modes=modes[mapping]
     initial=HybridSnapshot.load(run/'initial.npz');oldinitial=HybridSnapshot.load(accepted/'initial.npz')
@@ -162,7 +165,7 @@ def audit(accepted,run,*,kinematics=True):
     if kinematics:
         x,v,_=derive_tcp(a);physical.update(geometry_source='read-only FK/Jacobian of actual logged q/qvel, no dynamics/integration',
             tool_workspace_min_margin_m=float(np.minimum(x-np.asarray(limits.tool_low_m),np.asarray(limits.tool_high_m)-x).min()),
-            tool_speed_peak_m_s=float(np.linalg.norm(v,axis=1).max()),tool_speed_margin_m_s=float(limits.tool_speed_m_s-np.linalg.norm(v,axis=1).max()))
+            tool_speed_peak_m_s=float(np.linalg.norm(v,axis=1).max()),tool_speed_margin_m_s=tool_speed_margin(np.linalg.norm(v,axis=1),limits.tool_speed_m_s))
     initial_balance=np.asarray(summary['initial_balances_J']);final=np.array([a['b_E'][-1],a['B_H'][-1]]);paid=sum(r['delta_J'] for r in transfers)
     works=np.array([np.sum((a['c_T']+a['c_R']-a['P_a'])*timing.timestep)-paid-a['spill_E_J'].sum(),-np.sum(a['p_H']*timing.timestep)+paid-a['spill_H_J'].sum()])
     ledger=dict(minimum_balances_J=[float(a['b_E'].min()),float(a['B_H'].min())],initial_balances_J=initial_balance.tolist(),final_balances_J=final.tolist(),

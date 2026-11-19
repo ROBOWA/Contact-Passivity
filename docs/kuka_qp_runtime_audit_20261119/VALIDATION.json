@@ -1,0 +1,21 @@
+{
+  "full_regression": {
+    "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m pytest -q",
+    "passed": 913,
+    "seconds": 475.79,
+    "stdout": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/pytest_full.stdout",
+    "stderr": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/kuka_compute_audit_20261119/checkpoint2/pytest_full.stderr"
+  },
+  "focused_policy": {
+    "passed": 6,
+    "seconds": 5.35
+  },
+  "focused_tracer": {
+    "passed": 6,
+    "seconds": 0.03
+  },
+  "diff_check": "clean",
+  "no_push": true,
+  "no_hardware": true,
+  "production_change": "optional TCP-speed acceptance only; legacydefault .2, current audit None; all other limits/solver unchanged"
+}

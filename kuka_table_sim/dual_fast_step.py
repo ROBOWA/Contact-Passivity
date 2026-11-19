@@ -46,13 +46,40 @@ class FastLimits:
     joint_speed_rad_s: float = 2.
     tool_low_m: tuple = (.35, -.35, .145)
     tool_high_m: tuple = (.95, .35, .35)
-    tool_speed_m_s: float = .2
+    # Supplemental WORLD TCP-speed acceptance policy, independent of the
+    # physical joint-speed bounds. None removes this row, not its telemetry.
+    tool_speed_m_s: float | None = .2
     force_low_N: float | None = 5.
     force_high_N: float = 15.
     slew_Nm_s: tuple = (300., 300., 250., 250., 200., 150., 150.)
     energy_tolerance_J: float = 1e-10
     geometry_tolerance: float = 1e-7
     torque_tolerance_Nm: float = 1e-7
+
+    def __post_init__(self):
+        if self.tool_speed_m_s is not None and (
+            not np.isfinite(self.tool_speed_m_s) or self.tool_speed_m_s<=0):
+            raise ValueError('positive finite optional TCP speed limit or None required')
+
+
+def configured_fast_limits(config,*,force_low_N=0.):
+    """Bind the experiment's optional TCP gate into prefix AND backup limits.
+
+    The dataclass limits are part of route identities; None is never encoded
+    as an arbitrarily large cap. Old configurations without the field retain
+    the historical .2 m/s policy.
+    """
+    return FastLimits(force_low_N=force_low_N,
+                      tool_speed_m_s=getattr(config,'tool_speed_m_s',.2))
+
+
+def tool_speed_satisfied(speed,limit,*,tolerance=1e-7):
+    return limit is None or bool(np.all(np.asarray(speed)<=limit+tolerance))
+
+
+def tool_speed_margin(speed,limit):
+    values=np.asarray(speed)
+    return None if limit is None or not values.size else float(limit-values.max())
 
 
 def force_lower_satisfied(force,lower,*,tolerance=1e-7):
@@ -257,7 +284,8 @@ class FastReplay:
         add('joint_speed_minus',-trace['v']-cfg.joint_speed_rad_s,cfg.geometry_tolerance)
         add('tool_upper_m',trace['tool']-np.asarray(cfg.tool_high_m),cfg.geometry_tolerance)
         add('tool_lower_m',np.asarray(cfg.tool_low_m)-trace['tool'],cfg.geometry_tolerance)
-        add('tool_speed_m_s',np.linalg.norm(trace['tool_v'],axis=1)-cfg.tool_speed_m_s,cfg.geometry_tolerance)
+        if cfg.tool_speed_m_s is not None:
+            add('tool_speed_m_s',np.linalg.norm(trace['tool_v'],axis=1)-cfg.tool_speed_m_s,cfg.geometry_tolerance)
         add('force_upper_N',trace['Fn']-cfg.force_high_N,cfg.geometry_tolerance)
         if cfg.force_low_N is not None:
             add('force_lower_N',cfg.force_low_N-trace['Fn'],cfg.geometry_tolerance)

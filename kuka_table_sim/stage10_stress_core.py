@@ -24,7 +24,7 @@ from .continuous_demo import write,shape_schedule,controller_energy_cap
 from .demo_runtime import controller_state_hash
 from .demo_supervision import preflight_block,route_ref,route_verifier
 from .dual_candidate_qp import tracking_hessian
-from .dual_fast_step import FastSnapshot,FastLimits,snapshot_signature,model_signature
+from .dual_fast_step import FastSnapshot,FastLimits,snapshot_signature,model_signature,configured_fast_limits
 from .dual_ledger import DualLedger,DualLedgerObserver,LedgerConfig
 from .dual_supervisor import SupervisorConfig,ReserveMessage,SettledBalances,Mode
 from .energy_state import HybridSnapshot,controller_bytes,controller_from_bytes
@@ -131,7 +131,8 @@ def certificate(sim,hand,commands,config):
     trials=[];commands=np.asarray(commands,float).reshape(-1,7)
     for duration in config.brake_durations_s:
         common=DirectCommonBrakeRollout(sim,hand=hand,config=BrakeConfig(
-            yield_duration_s=config.yield_s,brake_duration_s=duration,strategy=config.brake_strategy))
+            yield_duration_s=config.yield_s,brake_duration_s=duration,strategy=config.brake_strategy,
+            limits=configured_fast_limits(config)))
         replay=DirectFastReplay(sim,hand=hand,sim_truth=True,
             limits=replace(common.config.limits,force_low_N=config.Track_force_low_N))
         digest=hashlib.sha256(commands.tobytes()).hexdigest()
@@ -153,7 +154,8 @@ def plan_prefix(sim,hand,count,thetas,case,config,*,zero_only=False,fault=None,
         raise ValueError('positive integer maximum_plan_steps required')
     if maximum is not None and count>maximum:
         raise ValueError('causal observation fixture forbids a longer future nominal prefix')
-    branch=clone(sim,hand);bc=BrakeConfig(yield_duration_s=config.yield_s,strategy=config.brake_strategy)
+    branch=clone(sim,hand);bc=BrakeConfig(yield_duration_s=config.yield_s,strategy=config.brake_strategy,
+        limits=configured_fast_limits(config))
     common=DirectCommonBrakeRollout(branch,hand=hand,config=bc)
     limits=replace(bc.limits,force_low_N=config.Track_force_low_N)
     truth=DirectFastReplay(branch,hand=hand,sim_truth=True,limits=limits)
@@ -451,7 +453,7 @@ def screen_case(source_record,case,out,config=None,*,open_s=.24,backup_at_s=.1):
     sim=load_source(source_record);t0=float(sim.data.time)
     body,local=SITES[case.site]
     wrench=case.wrench(t0)
-    limits=replace(FastLimits(),force_low_N=config.Track_force_low_N)
+    limits=configured_fast_limits(config,force_low_N=config.Track_force_low_N)
     truth=DirectFastReplay(sim,hand=wrench,sim_truth=True,limits=limits)
     ledger_config=LedgerConfig(1.+config.b_E0_J,1.,config.B_H0_J,controller_energy_cap(config),config.H_cap_J)
     state=FastSnapshot(integration_state(sim.model,sim.data),ledger_config.E_c0,ledger_config.B_H0,
@@ -498,7 +500,7 @@ def screen_case(source_record,case,out,config=None,*,open_s=.24,backup_at_s=.1):
     backup_trials=[]
     for duration in config.brake_durations_s:
         backup=DirectCommonBrakeRollout(sim,hand=wrench,config=BrakeConfig(yield_duration_s=config.yield_s,
-            brake_duration_s=duration,strategy=config.brake_strategy))
+            brake_duration_s=duration,strategy=config.brake_strategy,limits=configured_fast_limits(config)))
         bd,*_=backup._evaluate(backup_source)
         plan=backup.plan(AugmentedBrakeState(backup_source,float(bd.time),task_mode='unfiltered-screen',
                                            task_phase_rad=phase_values[backup_index]))
@@ -567,9 +569,10 @@ def diagnose_screen_failure(record,case,screen_dir,config=None):
             float(z['E_cap']),float(z['H_cap']),z['previous'].copy())
     hand=case.wrench(record['actual_time_s'])
     observer(sim,LedgerConfig(initial.E_c,initial.E_min,initial.B_H,initial.E_cap,initial.H_cap),hand)
-    limits=replace(FastLimits(),force_low_N=config.Track_force_low_N)
+    limits=configured_fast_limits(config,force_low_N=config.Track_force_low_N)
     predictor=make_predictor(sim,hand,case,config,limits)
-    common=DirectCommonBrakeRollout(sim,hand=hand,config=BrakeConfig(strategy=config.brake_strategy))
+    common=DirectCommonBrakeRollout(sim,hand=hand,config=BrakeConfig(strategy=config.brake_strategy,
+        limits=configured_fast_limits(config)))
     request,_=nominal(sim,initial,common)
     command=apply_torque_limits(request,initial.previous,sim.arm.torque_limit,np.asarray(limits.slew_Nm_s),.001)
     linear=predictor.linearize(initial,command)

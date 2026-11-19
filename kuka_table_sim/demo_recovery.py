@@ -14,7 +14,7 @@ from .common_brake import BrakeConfig,CommonBrakeRollout
 from .compliant_yield import apply_torque_limits,requested_yield_torque
 from .demo_runtime import controller_state_hash
 from .demo_supervision import clone_supervisor,preflight_block,route_ref,route_verifier
-from .dual_fast_step import FastReplay,snapshot_signature
+from .dual_fast_step import FastReplay,snapshot_signature,configured_fast_limits
 from .dual_supervisor import Mode
 from .human_activity import human_branch_status
 from .paid_recovery import TransferVerification
@@ -77,7 +77,8 @@ def _prepare_recovery_candidate(sim,base,manager,config,cache,reference_config):
     gap=max(0.,config.B_target_J-sim.power_observer.ledger.state.B_H)
     wait=refill_wait_steps(gap,config.transfer_rate_J_s)+getattr(config,'first_payment_delay_steps',0)
     branch=private_clone(sim,base)
-    common=CommonBrakeRollout(branch,hand=base,config=BrakeConfig(yield_duration_s=config.yield_s))
+    common=CommonBrakeRollout(branch,hand=base,config=BrakeConfig(yield_duration_s=config.yield_s,
+        limits=configured_fast_limits(config)))
     truth=FastReplay(branch,hand=base,sim_truth=True,limits=common.config.limits)
     predictor=Predictor(branch,hand=base,normal_time_scale=1.05,
                         limits=common.config.limits,config=config)

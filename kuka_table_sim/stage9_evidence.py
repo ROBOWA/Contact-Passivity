@@ -124,15 +124,15 @@ def gate_checks(gates,inputs,ticks,actual_start_BH,*,cap_J=.008,dwell_s=.3,toler
     return out
 
 
-def physical_checks(arrays,modes,previous,*,Track_force_low_N=6.):
+def physical_checks(arrays,modes,previous,*,Track_force_low_N=6.,tool_speed_m_s=.2):
     """One FK/Jacobian pass over EVERY native pose; no force/dynamics replay."""
     import mujoco
     from time import perf_counter
-    from .dual_fast_step import FastLimits
+    from .dual_fast_step import FastLimits,tool_speed_margin,tool_speed_satisfied
     from .scene import load_model,ArmIndex,TimingConfig
     from .stage8_circle import tool_footprint_margin
     started=perf_counter();model=load_model();data=mujoco.MjData(model);arm=ArmIndex.from_model(model)
-    limits=FastLimits();timing=TimingConfig();n=len(arrays['t']);tcp=model.site('tcp').id
+    limits=FastLimits(tool_speed_m_s=tool_speed_m_s);timing=TimingConfig();n=len(arrays['t']);tcp=model.site('tcp').id
     J=np.zeros((3,model.nv));workspace=float('inf');speed=0.;edge=float('inf');edge_index=None
     nominal_xy=[];nominal_speed=[]
     for i,(q,qd) in enumerate(zip(arrays['q'],arrays['qvel'])):
@@ -161,7 +161,8 @@ def physical_checks(arrays,modes,previous,*,Track_force_low_N=6.):
         joint_position_min_margin_rad=qmargin,joint_speed_peak_rad_s=float(abs(arrays['qvel']).max()),joint_speed_min_margin_rad_s=qdmargin,
         torque_peak_utilization=float((abs(arrays['tau_a'])/arm.torque_limit).max()),torque_min_margin_Nm=taumargin,
         slew_peak_Nm_s=float(abs(changes).max()),slew_peak_utilization=float((abs(changes)/slew).max()),slew_min_margin_Nm_s=slewmargin,
-        tool_workspace_min_margin_m=workspace,tool_speed_peak_m_s=speed,tool_speed_margin_m_s=limits.tool_speed_m_s-speed,
+        tool_workspace_min_margin_m=workspace,tool_speed_peak_m_s=speed,tool_speed_margin_m_s=tool_speed_margin(speed,limits.tool_speed_m_s),
+        tool_speed_acceptance_limit_m_s=limits.tool_speed_m_s,tool_speed_acceptance_enabled=limits.tool_speed_m_s is not None,
         whole_tool_footprint_min_margin_m=edge,footprint_limiting_native_index=edge_index,
         footprint_limiting_time_s=float(arrays['t'][edge_index]) if edge_index is not None else None,
         actual_Track_XY_spans_m=np.ptp(np.asarray(nominal_xy),axis=0).tolist() if nominal_xy else None,
@@ -172,7 +173,7 @@ def physical_checks(arrays,modes,previous,*,Track_force_low_N=6.):
         actual_actuator_torque=taumargin>=-limits.torque_tolerance_Nm,
         actual_actuator_slew=slewmargin>=-limits.torque_tolerance_Nm/timing.control_period,
         actual_torque_held_over_native_substeps=bool(np.array_equal(arrays['tau_a'],np.repeat(fast_tau,timing.control_interval,axis=0))),
-        native_tool_workspace=workspace>=-limits.geometry_tolerance,native_tool_speed=speed<=limits.tool_speed_m_s+limits.geometry_tolerance,
+        native_tool_workspace=workspace>=-limits.geometry_tolerance,native_tool_speed=tool_speed_satisfied(speed,limits.tool_speed_m_s,tolerance=limits.geometry_tolerance),
         native_whole_tool_footprint=edge>=0.,no_unexpected_contacts=metrics['unexpected_native_contact_samples']==0)
     return dict(metrics=metrics,checks=checks,passed=all(checks.values()))
 
@@ -372,7 +373,8 @@ def audit(run):
     with np.load(run/'initial.npz',allow_pickle=False) as initial:
         initial_previous=initial['previous'].copy()
         actual_admission=dict(actual_E_c_J=float(initial['energy']),actual_B_H_J=float(initial['B_H']))
-    physical=physical_checks(a,native_modes,initial_previous,Track_force_low_N=cfg.get('Track_force_low_N',6.))
+    physical=physical_checks(a,native_modes,initial_previous,Track_force_low_N=cfg.get('Track_force_low_N',6.),
+        tool_speed_m_s=cfg.get('tool_speed_m_s',.2))
     sources=source_provenance(run)
     checks=dict(exact_200mm_config=doc.get('circle',{}).get('radius_m')==.1 and doc.get('circle',{}).get('period_s')==30.,
         constant_force_config=doc.get('circle',{}).get('force_amplitude_N')==0.,

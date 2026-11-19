@@ -20,7 +20,7 @@ from .demo_hand_calibration import LinearAnchor
 from .demo_runtime import RuntimeContactLedger,batch_commit,controller_state_hash
 from .dual_candidate_qp import advance_shaping
 from .dual_candidate_study import write as _strict_write
-from .dual_fast_step import FastReplay,FastSnapshot,FastLimits,snapshot_signature,force_lower_satisfied
+from .dual_fast_step import FastReplay,FastSnapshot,FastLimits,snapshot_signature,force_lower_satisfied,configured_fast_limits
 from .dual_ledger import LedgerConfig
 from .dual_supervisor import SupervisorConfig,ReserveMessage,SettledBalances,ContinuationRef,ContinuationVerification,Mode,YieldEntryVerification
 from .energy_state import HybridSnapshot,controller_bytes,controller_from_bytes
@@ -66,6 +66,7 @@ class DemoConfig:
     strong_offset_m: float = .01
     strong_ramp_s: float = .25
     Track_force_low_N: float | None = 6.
+    tool_speed_m_s: float | None = .2
     circle_scale: float = 1.
     recovery_policy: str = 'legacy'
     brake_durations_s: tuple = (.08,)
@@ -172,7 +173,8 @@ def aligned_short_count(now,t0,count,config):
 
 
 def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,zero_only=False,raw_thresholds=None,candidate_fn=None):
-    branch=private_clone(sim,base);common=CommonBrakeRollout(branch,hand=base,config=BrakeConfig(yield_duration_s=config.yield_s))
+    branch=private_clone(sim,base);common=CommonBrakeRollout(branch,hand=base,config=BrakeConfig(
+        yield_duration_s=config.yield_s,limits=configured_fast_limits(config)))
     limits=replace(common.config.limits,force_low_N=config.Track_force_low_N if mode==Mode.TRACK and not fixed_yield else 0.)
     truth=FastReplay(branch,hand=base,sim_truth=True,limits=limits)
     predictor=Predictor(branch,hand=base,normal_time_scale=1.05,limits=limits,config=config)
@@ -228,7 +230,7 @@ class ContinuationCache:
         # commands may contain QP corrections; no ideal state is imposed.
         track_floor_disabled=reference=='Track' and config.Track_force_low_N is None
         replay=FastReplay(sim,hand=base,sim_truth=True,
-            limits=FastLimits(force_low_N=None if track_floor_disabled else 0.))
+            limits=configured_fast_limits(config,force_low_N=None if track_floor_disabled else 0.))
         source=s
         for tau in queue:
             r=replay.replay(source,tau)
@@ -237,7 +239,8 @@ class ContinuationCache:
         from .verified_brake_candidates import brake_candidate_configs
         t=float(sim.data.time)+len(queue)*.001
         trials=[]
-        configurations=brake_candidate_configs(BrakeConfig(yield_duration_s=config.yield_s,strategy=config.brake_strategy),
+        configurations=brake_candidate_configs(BrakeConfig(yield_duration_s=config.yield_s,strategy=config.brake_strategy,
+            limits=configured_fast_limits(config)),
             getattr(config,'brake_durations_s',(.08,)),fast_period_s=sim.timing.control_period)
         for brake_config in configurations:
             failure=None

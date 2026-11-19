@@ -267,7 +267,8 @@ def audit(source,out,*,model_path):
     try:
         scene.load_model=lambda *args,**kwargs:mujoco.MjModel.from_binary_path(str(model_path))
         with np.load(source/'initial.npz',allow_pickle=False) as z:previous=z['previous'].copy()
-        physical=physical_checks(a,native_modes,previous,Track_force_low_N=cfg.get('Track_force_low_N',6.))
+        physical=physical_checks(a,native_modes,previous,Track_force_low_N=cfg.get('Track_force_low_N',6.),
+            tool_speed_m_s=cfg.get('tool_speed_m_s',.2))
     finally:scene.load_model=original_loader
     fn=a['task_force'][:,2];track=native_modes=='Track'
     checks=dict(native_gravity_mode=bool(np.all(a['controller_accounting']=='gravity_settled')),
