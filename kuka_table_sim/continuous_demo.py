@@ -71,6 +71,8 @@ class DemoConfig:
     brake_durations_s: tuple = (.08,)
     brake_strategy: str = 'joint_quintic'
     b_E_cap_J: float | None = None
+    controller_accounting: str = 'actuator_work'
+    gravity_reference_z: float = -.55
 
 
 def state(sim):return FastSnapshot.capture(sim,sim.power_observer.ledger)
@@ -229,7 +231,7 @@ class ContinuationCache:
         for tau in queue:
             r=replay.replay(source,tau)
             if not r.accepted:return None,dict(stage='queued_prefix',reasons=r.reasons)
-            b=r.trace['balances'][-1];source=FastSnapshot(r.final_state,float(b[0]+source.E_min),float(b[1]),source.E_min,source.E_cap,source.H_cap,r.trace['tau_a'][-1])
+            b=r.trace['balances'][-1];source=FastSnapshot(r.final_state,float(b[0]+source.E_min),float(b[1]),source.E_min,source.E_cap,source.H_cap,r.trace['tau_a'][-1],source.controller_accounting,source.gravity_reference_z)
         from .verified_brake_candidates import brake_candidate_configs
         t=float(sim.data.time)+len(queue)*.001
         trials=[]
@@ -345,7 +347,8 @@ def initialize(config):
     program=CompositeHand(())
     paid=PaidRecovery(PaidConfig(transfer_rate_J_s=config.transfer_rate_J_s,target_B_H_J=config.B_target_J,
         no_contact_dwell_s=config.no_contact_dwell_s,max_contact_gap_s=.0003,eta_E_J=config.eta_E_J,eta_H_J=config.eta_H_J))
-    obs=RuntimeContactLedger(sim,LedgerConfig(1.+config.b_E0_J,1.,config.B_H0_J,controller_energy_cap(config),config.H_cap_J),paid,program)
+    obs=RuntimeContactLedger(sim,LedgerConfig(1.+config.b_E0_J,1.,config.B_H0_J,controller_energy_cap(config),config.H_cap_J,
+        config.controller_accounting,config.gravity_reference_z),paid,program)
     sim.power_observer=obs;sim.disturbance=obs.human.apply
     return sim,program
 

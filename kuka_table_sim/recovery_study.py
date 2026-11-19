@@ -73,7 +73,7 @@ def fork(sim,*,paid=None,hand=None,budget=None):
     snap=HybridSnapshot.capture(sim,old.state.E_c,sim.data.qfrc_actuator,np.zeros(sim.model.nv))
     branch=snap.fork(sim);branch.data.qfrc_actuator[:]=snap.previous
     hand=hand or sim.power_observer.human.force_fn
-    cfg=budget or LedgerConfig(old.state.E_c,old.config.E_min,old.state.B_H,old.config.E_cap,old.config.H_cap)
+    cfg=budget or replace(old.config,E_c0=old.state.E_c,B_H0=old.state.B_H)
     paid=paid or PaidRecovery(PaidConfig(transfer_rate_J_s=.04,no_contact_dwell_s=.3,max_contact_gap_s=.0003))
     obs=ContactLedger(branch,cfg,paid,hand,carry_previous_known=True);branch.power_observer=obs;branch.disturbance=obs.human.apply
     return branch
@@ -153,12 +153,12 @@ def seed_ordinary_yield(out):
         verified,qp,failure=candidate(sim,s,nominal,hand,theta,predictor,truth)
         if failure:raise RuntimeError('seed QP:'+failure)
         final=verified.trace['balances'][-1]
-        following=FastSnapshot(verified.final_state,float(final[0]+s.E_min),float(final[1]),s.E_min,s.E_cap,s.H_cap,verified.trace['tau_a'][-1])
+        following=FastSnapshot(verified.final_state,float(final[0]+s.E_min),float(final[1]),s.E_min,s.E_cap,s.H_cap,verified.trace['tau_a'][-1],s.controller_accounting,s.gravity_reference_z)
         # Admission requires successor continuation, not just the one-step gate.
         old_sim=sim
         branch=fork(sim,hand=hand)
         restore_state(branch.model,branch.data,following.state);branch.data.qfrc_actuator[:]=following.previous
-        branch.power_observer=ContactLedger(branch,LedgerConfig(following.E_c,following.E_min,following.B_H,following.E_cap,following.H_cap),PaidRecovery(paid.config),hand,carry_previous_known=True)
+        branch.power_observer=ContactLedger(branch,LedgerConfig(following.E_c,following.E_min,following.B_H,following.E_cap,following.H_cap,following.controller_accounting,following.gravity_reference_z),PaidRecovery(paid.config),hand,carry_previous_known=True)
         nextcert=common_route(branch,hand,duration=2.5)
         if not nextcert.feasible:raise RuntimeError('seed successor:'+str(nextcert.first_failure))
         sim.controller=ctrl;execute_verified_candidate(sim,s,qp['torque_Nm'],verified,hand=hand)
@@ -269,7 +269,7 @@ def fixed_yield_route(sim,horizon_s=1.):
         r=common.replay.replay(s,torque)
         if not r.accepted:raise RuntimeError('fixed piY prefix failed:'+str(r.reasons))
         b=r.trace['balances'][-1]
-        s=FastSnapshot(r.final_state,float(b[0]+s.E_min),float(b[1]),s.E_min,s.E_cap,s.H_cap,r.trace['tau_a'][-1])
+        s=FastSnapshot(r.final_state,float(b[0]+s.E_min),float(b[1]),s.E_min,s.E_cap,s.H_cap,r.trace['tau_a'][-1],s.controller_accounting,s.gravity_reference_z)
         commands.append(torque)
     result=common.replay_tail(initial,np.asarray(commands),['Yield']*len(commands))
     identity=RouteIdentity.capture(common,hand_trace_id=hand_signature(hand),reference_id='ongoing-identical-fixed-piY',pending_id='current-held-command')

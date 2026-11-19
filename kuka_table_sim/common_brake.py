@@ -188,6 +188,10 @@ class CommonBrakeRollout:
             model_sha256=self.replay.model_sha256,normal_time_scale=self.replay.normal_time_scale,
             terminal_net_debits_J=prefix[-1].tolist() if len(prefix) else [0.,0.],
             lower_floors_clipped=False,scope='finite deterministic original-model rollout; no uniform backup proof')
+        if initial.controller_accounting!='actuator_work':
+            metadata.update(controller_accounting=initial.controller_accounting,
+                gravity_reference_z=initial.gravity_reference_z,
+                controller_debit_scope='actual actuator work minus signed same-native-step conservative ΔUg, plus upper spill')
         if len(prefix):
             yields=trace['phase']=='Yield'
             metadata.update(minimum_balances_J=trace['balances'].min(axis=0).tolist(),
@@ -210,7 +214,7 @@ class CommonBrakeRollout:
             final=result.trace['balances'][-1]
             following=FastSnapshot(result.final_state.copy(),float(final[0]+current.E_min),
                 float(final[1]),current.E_min,current.E_cap,current.H_cap,
-                result.trace['tau_a'][-1].copy())
+                result.trace['tau_a'][-1].copy(),current.controller_accounting,current.gravity_reference_z)
             snapshots.append(following)
         else:following=current
         return following,self._first_failure(result,phase,current)
@@ -350,7 +354,8 @@ class CommonBrakeRollout:
             if result.trace:
                 parts.append(result.trace);b=result.trace['balances'][-1]
                 current=FastSnapshot(result.final_state.copy(),float(b[0]+current.E_min),float(b[1]),
-                    current.E_min,current.E_cap,current.H_cap,result.trace['tau_a'][-1].copy())
+                    current.E_min,current.E_cap,current.H_cap,result.trace['tau_a'][-1].copy(),
+                    current.controller_accounting,current.gravity_reference_z)
                 snapshots.append(current)
             failure=self._first_failure(result,phase,snapshots[-2] if result.trace else current)
             if failure:break

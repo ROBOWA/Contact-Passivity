@@ -110,7 +110,7 @@ def compare_yield_without_secondary(sim_template,certificate,entry_cursor,
     source.n_steps=round(t0/dt);source.n_control_updates=source.n_steps//interval
     if source.n_steps%interval or abs(source.n_steps*dt-t0)>1e-8:
         raise ValueError('saved entry is not on declared fast/native time grid')
-    ledger=LedgerConfig(entry.E_c,entry.E_min,entry.B_H,entry.E_cap,entry.H_cap)
+    ledger=LedgerConfig(entry.E_c,entry.E_min,entry.B_H,entry.E_cap,entry.H_cap,entry.controller_accounting,entry.gravity_reference_z)
     _,counter,summary=replay_fixed_yield(source,ledger,hand=program_without_secondary,
         horizon_s=horizon_s,rates=cert._common.config.limits.slew_Nm_s,
         config=cert._common.yield_config)

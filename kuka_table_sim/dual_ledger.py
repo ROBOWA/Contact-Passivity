@@ -24,6 +24,8 @@ class LedgerConfig:
     B_H0: float = 0.05
     E_cap: float | None = None
     H_cap: float | None = 0.1
+    controller_accounting: str = 'actuator_work'
+    gravity_reference_z: float = -.55
 
     def __post_init__(self):
         for value in (self.E_c0, self.E_min, self.B_H0):
@@ -34,6 +36,10 @@ class LedgerConfig:
         for cap, initial in ((self.E_cap, self.E_c0), (self.H_cap, self.B_H0)):
             if cap is not None and (not math.isfinite(cap) or cap < initial):
                 raise ValueError('upper cap below initial balance')
+        if self.controller_accounting not in ('actuator_work','gravity_settled'):
+            raise ValueError('unknown controller accounting mode')
+        if not math.isfinite(self.gravity_reference_z):
+            raise ValueError('finite gravitational potential reference required')
 
 
 @dataclass
@@ -58,19 +64,30 @@ class DualLedger:
         self.state = LedgerState(config.E_c0, config.B_H0, config.E_min)
         self.work_a = self.work_h = self.credit_T = self.credit_R = 0.0
         self.spill_E = self.spill_H = self.refill = 0.0
+        self.gravity_exchange_J = 0.0
 
-    def settle(self, dt, *, P_a, p_H, c_T=0., c_R=0., D_T_lower=0., D_R=0.):
+    def settle(self, dt, *, P_a, p_H, c_T=0., c_R=0., D_T_lower=0., D_R=0.,
+               delta_U_g_J=None):
         values = (dt, P_a, p_H, c_T, c_R, D_T_lower, D_R)
         if not all(math.isfinite(float(x)) for x in values) or dt <= 0:
             raise ValueError('finite powers and positive timestep required')
         if not (0 <= c_T <= D_T_lower and 0 <= c_R <= D_R):
             raise ValueError('invalid dissipation credit or lower bound')
+        gravity_settled=self.config.controller_accounting=='gravity_settled'
+        if gravity_settled and delta_U_g_J is None:
+            raise ValueError('gravity-settled account requires same-step signed potential change')
+        delta=0. if delta_U_g_J is None else float(delta_U_g_J)
+        if not math.isfinite(delta):raise ValueError('finite signed potential change required')
+        if not gravity_settled and delta!=0.:
+            raise ValueError('potential exchange cannot enter actuator-work accounting')
         ec = self.state.E_c + dt * (c_T + c_R - P_a)
+        if gravity_settled:ec += delta  # signed, same native step, BEFORE upper spill
         bh = self.state.B_H - dt * p_H
         se = max(0., ec-self.config.E_cap) if self.config.E_cap is not None else 0.
         sh = max(0., bh-self.config.H_cap) if self.config.H_cap is not None else 0.
         self.state.E_c, self.state.B_H = ec-se, bh-sh
         self.work_a += dt*P_a
+        if gravity_settled:self.gravity_exchange_J+=delta
         self.work_h += dt*p_H
         self.credit_T += dt*c_T
         self.credit_R += dt*c_R
@@ -95,6 +112,7 @@ class DualLedger:
 
     def closure(self):
         ec = self.config.E_c0+self.credit_T+self.credit_R-self.work_a-self.spill_E-self.refill
+        if self.config.controller_accounting=='gravity_settled':ec+=self.gravity_exchange_J
         bh = self.config.B_H0-self.work_h-self.spill_H+self.refill
         return self.state.E_c-ec, self.state.B_H-bh
 
@@ -126,6 +144,39 @@ class KnownHumanForce:
         self.time = t_k
 
 
+def gravity_potential(model,data,reference_z=-.55):
+    """Conservative model potential on fresh kinematics; arbitrary zero is fixed."""
+    origin=np.array([0.,0.,reference_z])
+    return -float(np.sum(model.body_mass[:,None]*(data.xipos-origin)*model.opt.gravity))
+
+
+def validate_gravity_settlement_model(model):
+    """This opt-in instance budgets actuator torque, with native gravity enabled.
+
+    Automatic body gravcomp is a separate active passive-force channel. It is
+    outside this study rather than silently counted as conservative motor work.
+    """
+    if model.opt.disableflags & int(mujoco.mjtDisableBit.mjDSBL_GRAVITY):
+        raise ValueError('gravity-settled mode requires enabled native gravity')
+    if np.any(model.body_gravcomp!=0.):
+        raise ValueError('automatic body gravcomp is not supported by this accounting instance')
+
+
+def gravity_potential_at_q(model,q,reference_z=-.55,data=None):
+    """Private FK only; never refresh native plant contacts or FT samples."""
+    data=mujoco.MjData(model) if data is None else data
+    data.qpos[:]=q
+    mujoco.mj_kinematics(model,data)
+    return gravity_potential(model,data,reference_z)
+
+
+def gravity_power(model,data,velocity):
+    """grad(Ug)^T v, using the actual model gravity/masses and COM Jacobian."""
+    jac=np.empty((3,model.nv))
+    mujoco.mj_jacSubtreeCom(model,data,jac,0)
+    return float((-float(model.body_subtreemass[0])*(jac.T@model.opt.gravity))@velocity)
+
+
 def robot_storage(model, data, velocity, gravity_reference_z=-.55):
     """Robot kinetic + gravitational storage; no task-contact storage is inferred."""
     mass = full_mass_matrix(model, data)
@@ -142,7 +193,9 @@ class DualLedgerObserver:
                  predictor_normal_time_scale=1.):
         self.config, self.human = config, human
         self.model = sim.model
-        self.gravity_reference_z = gravity_reference_z
+        if config.controller_accounting=='gravity_settled':validate_gravity_settlement_model(sim.model)
+        self.gravity_reference_z = (config.gravity_reference_z if config.controller_accounting=='gravity_settled'
+                                    else gravity_reference_z)
         self.task = TaskMeter(sim.model)
         body = human.port.body_name if human else 'link5'
         local = human.port.local if human else (0., .04, .12)
@@ -161,6 +214,7 @@ class DualLedgerObserver:
         if self.predictor_stride < 1:
             raise ValueError('positive predictor stride required')
         self._final = mujoco.MjData(sim.model)
+        self._gravity_endpoint = mujoco.MjData(sim.model)
         self.on_reset(sim)
 
     def on_reset(self, sim):
@@ -169,6 +223,10 @@ class DualLedgerObserver:
         self._ready = False
 
     def pre(self, sim, t_k):
+        if (self.config.controller_accounting=='gravity_settled' or
+            self.ledger.config.controller_accounting=='gravity_settled'):
+            if self.ledger.config!=self.config or self.gravity_reference_z!=self.config.gravity_reference_z:
+                raise ValueError('gravity observer/config reference mismatch')
         d = sim.data
         self._velocity = d.qvel.copy()
         self._position = d.qpos.copy()
@@ -207,7 +265,16 @@ class DualLedgerObserver:
         p_other_constraint = p_constraint-task['power']
         dynamic_error = float(v @ (self._mass @ d.qacc+self._bias))-(
             p_a-p_h+p_passive+p_constraint)
-        update = self.ledger.settle(m.opt.timestep, P_a=p_a, p_H=p_h)
+        gravity_settled=self.config.controller_accounting=='gravity_settled'
+        ec_before=self.ledger.state.E_c;bh_before=self.ledger.state.B_H
+        if gravity_settled:
+            ug_end=gravity_potential_at_q(m,d.qpos,self.gravity_reference_z,self._gravity_endpoint)
+            delta_ug=ug_end-self._ug
+            # d.xipos remains the pre-integration acceleration-stage pose.
+            pg=gravity_power(m,d,v)
+            update=self.ledger.settle(m.opt.timestep,P_a=p_a,p_H=p_h,delta_U_g_J=delta_ug)
+        else:
+            update = self.ledger.settle(m.opt.timestep, P_a=p_a, p_H=p_h)
         predicted = None
         if self._snapshot is not None:
             predicted = self.predictor.sample(self._snapshot,
@@ -237,6 +304,11 @@ class DualLedgerObserver:
             P_task_predicted=np.nan if predicted is None else float(predicted['power']),
             phase=str(getattr(sim.controller, 'phase', 'holding')),
             strokes=int(getattr(getattr(sim.controller, 'stroke', None), 'strokes', 0)))
+        if gravity_settled:
+            row.update(U_g_end=ug_end,delta_U_g_J=delta_ug,W_E_debit_J=m.opt.timestep*p_a-delta_ug,
+                P_E_residual=p_a-delta_ug/m.opt.timestep,P_g_instantaneous=pg,
+                controller_accounting=self.config.controller_accounting,
+                q_end=d.qpos.copy(),E_c_start=ec_before,B_H_start=bh_before)
         self.rows.append(row)
         self._last_q, self._last_v = d.qpos.copy(), d.qvel.copy()
         self._ready = False

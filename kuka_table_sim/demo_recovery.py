@@ -200,7 +200,16 @@ def _rate_admission(cert,manager,config):
     if not count:return True,dict(method='empty_recover_prefix')
     fast=np.array([s.balances for s in cert.snapshots[:count]])
     Pa=np.asarray(cert.trace['Pa'][::n][:count])
-    if 'spill' in cert.trace:
+    if cert.snapshots[0].controller_accounting=='gravity_settled':
+        if 'P_g_instantaneous' not in cert.trace:
+            return False,dict(method='gravity_rate_trace_missing')
+        Pa=Pa-np.asarray(cert.trace['P_g_instantaneous'][::n][:count])
+        # Match the sampled soft row's frozen instantaneous overflow branch.
+        # Native discrete cap/spill remains independently checked in cert.
+        cap=np.array([s.E_cap is not None and s.E_c>=s.E_cap-1e-12
+                      for s in cert.snapshots[:count]])
+        Pa=np.where(cap&(Pa<0.),0.,Pa)
+    elif 'spill' in cert.trace:
         Pa=Pa+cert.trace['spill'][::n,0][:count]/float(cert.metadata['native_step_s'])
     if np.any(cert.trace['human_force'][:n*count]):
         return False,dict(method='no_human_contract_failed')

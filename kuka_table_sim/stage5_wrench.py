@@ -192,6 +192,8 @@ class DirectFastReplay(FastReplay):
         return DirectWrenchSample(t,point,velocity,np.zeros(3),np.zeros(3),0.,0.,'inactive','world')
 
     def replay(self,snapshot,torque,*,stop_on_first_violation=False):
+        if self.controller_accounting!='actuator_work' or snapshot.controller_accounting!='actuator_work':
+            raise ValueError('direct-wrench replay is legacy actuator-work only; gravity mode requires the supported smooth-hand replay')
         # Native stepping/quadrature mirrors accepted FastReplay. The sole
         # force-input change is explicit native pose context for a direct law.
         started=perf_counter();tau=np.asarray(torque,float)
@@ -261,6 +263,8 @@ class DirectFastReplay(FastReplay):
         return result
 
     def local_power_rows(self,snapshot,nominal,theta_qp,lambda_H=(10.,10.),lambda_E=5.):
+        if self.controller_accounting!='actuator_work' or snapshot.controller_accounting!='actuator_work':
+            raise ValueError('direct-wrench shaping is legacy actuator-work only')
         m=self.model;d=mujoco.MjData(m);restore_state(m,d,snapshot.state)
         d.ctrl[self.arm.actuator_ids]=nominal;mujoco.mj_step1(m,d)
         point,vh,*_=self.port.sample(d,np.zeros(3));sample=self._sample(d,float(d.time),point,vh)

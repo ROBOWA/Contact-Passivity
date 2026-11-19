@@ -371,6 +371,7 @@ def _private_branch(p):
     observer=copy.copy(source);observer.model=branch.model;observer.rows=list(source.rows)
     observer.ledger=copy.deepcopy(source.ledger);observer.task=TaskMeter(branch.model)
     observer.predictor=copy.deepcopy(source.predictor);observer._final=mujoco.MjData(branch.model)
+    observer._gravity_endpoint=mujoco.MjData(branch.model)
     old_force=branch.data.qfrc_applied.copy();branch.data.qfrc_applied[:]=0
     observer.human=KnownHumanForce(branch,hand,body=source.human.port.body_name,local=source.human.port.local)
     branch.data.qfrc_applied[:]=old_force
@@ -399,6 +400,10 @@ def _execute_owned_block(p):
             row['P_a']!=trace['Pa'][index] or row['p_H']!=trace['pH'][index] or
             row['task_force'][2]!=trace['Fn'][index]):
             raise BatchRejected('private actual native prefix differs from certified physical/account trace')
+        if branch.power_observer.ledger.config.controller_accounting=='gravity_settled':
+            for key in ('delta_U_g_J','U_g_end'):
+                if key not in trace or row[key]!=trace[key][index]:
+                    raise BatchRejected('gravity settlement differs from certified native prefix')
         if (j+1)%n==0:
             expected=cert.snapshots[p.cursor+(j+1)//n]
             actual=FastSnapshot.capture(branch,branch.power_observer.ledger)

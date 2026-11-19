@@ -77,7 +77,8 @@ def initialize(config):
         no_contact_dwell_s=config.no_contact_dwell_s,max_contact_gap_s=.0003,
         eta_E_J=config.eta_E_J,eta_H_J=config.eta_H_J))
     observer=RuntimeContactLedger(sim,LedgerConfig(1.+config.b_E0_J,1.,config.B_H0_J,
-        controller_energy_cap(config),config.H_cap_J),paid,program)
+        controller_energy_cap(config),config.H_cap_J,
+        getattr(config,'controller_accounting','actuator_work'),getattr(config,'gravity_reference_z',-.55)),paid,program)
     sim.power_observer=observer;sim.disturbance=observer.human.apply
     return sim,program
 

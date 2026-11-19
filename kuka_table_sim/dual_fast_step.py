@@ -13,7 +13,7 @@ from time import perf_counter
 import mujoco
 import numpy as np
 
-from .dual_ledger import DualLedger, LedgerConfig
+from .dual_ledger import DualLedger, LedgerConfig, gravity_potential, gravity_power
 from .oracle_physics import HumanPort, TaskMeter, integration_state, restore_state, validate_oracle_model
 from .scene import ArmIndex
 from .spring_hand import point_acceleration_affine, power_rate_and_torque_gradient
@@ -30,8 +30,14 @@ def snapshot_signature(snapshot):
     values=[snapshot.E_c,snapshot.B_H,snapshot.E_min,
             np.nan if snapshot.E_cap is None else snapshot.E_cap,
             np.nan if snapshot.H_cap is None else snapshot.H_cap]
-    return hashlib.sha256(snapshot.state.tobytes()+np.asarray(values,dtype=float).tobytes()
-                          +snapshot.previous.tobytes()).hexdigest()
+    payload=(snapshot.state.tobytes()+np.asarray(values,dtype=float).tobytes()
+             +snapshot.previous.tobytes())
+    # Preserve all archived default-mode signatures. New accounting is a
+    # different state coordinate and must never reuse an old certificate.
+    if snapshot.controller_accounting!='actuator_work':
+        payload+=snapshot.controller_accounting.encode()+np.asarray(
+            [snapshot.gravity_reference_z],dtype=float).tobytes()
+    return hashlib.sha256(payload).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -58,12 +64,15 @@ class FastSnapshot:
     E_cap: float | None
     H_cap: float | None
     previous: np.ndarray
+    controller_accounting: str = 'actuator_work'
+    gravity_reference_z: float = -.55
 
     @classmethod
     def capture(cls, sim, ledger):
         return cls(integration_state(sim.model, sim.data).copy(), ledger.state.E_c,
                    ledger.state.B_H, ledger.config.E_min, ledger.config.E_cap,
-                   ledger.config.H_cap, sim.data.qfrc_actuator.copy())
+                   ledger.config.H_cap, sim.data.qfrc_actuator.copy(),
+                   ledger.config.controller_accounting,ledger.config.gravity_reference_z)
 
     @property
     def balances(self):
@@ -81,15 +90,28 @@ class FastResult:
     model_sha256: str
     snapshot_sha256: str = ''
     hand_identity: int | None = None
+    human_material_point: tuple | None = None
 
 
 class FastReplay:
     def __init__(self, sim, *, hand=None, normal_time_scale=1., sim_truth=False,
-                 limits=FastLimits()):
+                 limits=FastLimits(),controller_accounting=None,gravity_reference_z=None):
         self.model = copy.deepcopy(sim.model)
         self.arm = ArmIndex.from_model(self.model)
         validate_oracle_model(self.model, self.arm)
         self.timing, self.limits, self.hand = sim.timing, limits, hand
+        observer=getattr(sim,'power_observer',None)
+        ledger=getattr(observer,'ledger',None)
+        config=getattr(ledger,'config',None)
+        self.controller_accounting=(getattr(config,'controller_accounting','actuator_work')
+            if controller_accounting is None else controller_accounting)
+        self.gravity_reference_z=float(getattr(config,'gravity_reference_z',-.55)
+            if gravity_reference_z is None else gravity_reference_z)
+        if self.controller_accounting not in ('actuator_work','gravity_settled') or not np.isfinite(self.gravity_reference_z):
+            raise ValueError('known controller accounting and finite gravity reference required')
+        if self.controller_accounting=='gravity_settled':
+            from .dual_ledger import validate_gravity_settlement_model
+            validate_gravity_settlement_model(self.model)
         pair = self.model.pair('tip_tabletop').id
         if not np.isfinite(normal_time_scale) or normal_time_scale <= 0:
             raise ValueError('positive finite independent model scale required')
@@ -106,6 +128,15 @@ class FastReplay:
         self.task = TaskMeter(self.model)
         self.tcp = self.model.site('tcp').id
 
+    @property
+    def accounting_identity(self):
+        return (self.controller_accounting,self.gravity_reference_z)
+
+    def accounting_matches(self,snapshot):
+        return (snapshot.controller_accounting==self.controller_accounting and
+                (self.controller_accounting=='actuator_work' or
+                 snapshot.gravity_reference_z==self.gravity_reference_z))
+
     def _kinematics(self, q, v):
         d = self.endpoint
         d.qpos[:], d.qvel[:] = q, v
@@ -117,6 +148,9 @@ class FastReplay:
 
     def replay(self, snapshot, torque):
         started = perf_counter()
+        if not self.accounting_matches(snapshot):
+            return FastResult(False,['controller_accounting_mismatch'],{},None,
+                perf_counter()-started,self.sim_truth,self.model_sha256)
         tau = np.asarray(torque, float)
         if tau.shape != (7,) or not np.all(np.isfinite(tau)):
             return FastResult(False,['invalid_torque'],{},None,perf_counter()-started,
@@ -132,13 +166,16 @@ class FastReplay:
             return FastResult(False,['unmetered_external_wrench'],{},None,perf_counter()-started,
                               self.sim_truth,self.model_sha256)
         ledger = DualLedger(LedgerConfig(snapshot.E_c,snapshot.E_min,snapshot.B_H,
-                                         snapshot.E_cap,snapshot.H_cap))
+            snapshot.E_cap,snapshot.H_cap,snapshot.controller_accounting,snapshot.gravity_reference_z))
         d.ctrl[self.arm.actuator_ids] = tau
         rows=[]
         for _ in range(self.timing.control_interval):
             t=float(d.time)
             mujoco.mj_step1(m,d)
             v=d.qvel.copy()
+            if self.controller_accounting=='gravity_settled':
+                ug_start=gravity_potential(m,d,self.gravity_reference_z)
+                pg=gravity_power(m,d,v)
             point,vh,*_=self.port.sample(d,np.zeros(3))
             force=np.zeros(3) if self.hand is None else self.hand(t,point,vh)
             self.port.apply(d,force,np.zeros(m.nv))
@@ -146,8 +183,16 @@ class FastReplay:
             measured=self.task.sample(d)
             pa=float(d.qfrc_actuator@v)
             ph=-float(force@vh)
-            update=ledger.settle(m.opt.timestep,P_a=pa,p_H=ph)
-            x,vt,_,_=self._kinematics(d.qpos,d.qvel)
+            if self.controller_accounting=='gravity_settled':
+                # mj_step2 has updated q but not its cached COM kinematics.
+                # Refresh ONLY private endpoint data before signed settlement.
+                x,vt,_,_=self._kinematics(d.qpos,d.qvel)
+                ug_end=gravity_potential(m,self.endpoint,self.gravity_reference_z)
+                delta_ug=ug_end-ug_start
+                update=ledger.settle(m.opt.timestep,P_a=pa,p_H=ph,delta_U_g_J=delta_ug)
+            else:
+                update=ledger.settle(m.opt.timestep,P_a=pa,p_H=ph)
+                x,vt,_,_=self._kinematics(d.qpos,d.qvel)
             # Endpoint force is independently evaluated under the last held
             # torque and the scripted continuous hand, without refreshing d.
             restore_state(m,self.endpoint,integration_state(m,d))
@@ -157,14 +202,20 @@ class FastReplay:
             self.port.apply(self.endpoint,fe,np.zeros(m.nv))
             mujoco.mj_forward(m,self.endpoint)
             fn_end=float(self.task.sample(self.endpoint)['F'][2])
-            rows.append(dict(t=t,t_end=float(d.time),q=d.qpos.copy(),v=d.qvel.copy(),
+            row=dict(t=t,t_end=float(d.time),q=d.qpos.copy(),v=d.qvel.copy(),
                 tool=x,tool_v=vt,Fn=float(measured['F'][2]),Fn_end=fn_end,unexpected=measured['nu'],
                 tau_a=d.qfrc_actuator.copy(),Pa=pa,pH=ph,human_force=np.asarray(force).copy(),
                 human_point=point.copy(),human_v=vh.copy(),
                 debit=snapshot.balances-np.array([ledger.state.b_E,ledger.state.B_H]),
                 balances=np.array([ledger.state.b_E,ledger.state.B_H]),
                 spill=np.array([update['spill_E_J'],update['spill_H_J']]),
-                ledger_error=np.asarray(ledger.closure())))
+                ledger_error=np.asarray(ledger.closure()))
+            if self.controller_accounting=='gravity_settled':
+                row.update(U_g_start=ug_start,U_g_end=ug_end,delta_U_g_J=delta_ug,
+                    W_E_debit_J=pa*m.opt.timestep-delta_ug,
+                    P_E_residual=pa-delta_ug/m.opt.timestep,
+                    P_g_instantaneous=pg,controller_accounting=self.controller_accounting)
+            rows.append(row)
         trace={k:np.asarray([r[k] for r in rows]) for k in rows[0]}
         reasons=[]
         if slew>cfg.torque_tolerance_Nm:reasons.append('torque_slew')
@@ -175,10 +226,13 @@ class FastReplay:
         if np.any(trace['unexpected']):reasons.append('unexpected_contact')
         return FastResult(not reasons,reasons,trace,integration_state(m,d).copy(),
                           perf_counter()-started,self.sim_truth,self.model_sha256,
-                          snapshot_signature(snapshot),id(self.hand))
+                          snapshot_signature(snapshot),id(self.hand),
+                          ((self.port.body_name,tuple(self.port.local))
+                           if self.controller_accounting=='gravity_settled' else None))
 
     def hard_values(self,snapshot,trace):
         """Residual <= 0 rows, in J/rad/rad s^-1/m/N; floors have no slack."""
+        if not self.accounting_matches(snapshot):raise ValueError('controller accounting mismatch')
         cfg=self.limits
         lo=self.model.jnt_range[:,0]+cfg.joint_margin_rad
         hi=self.model.jnt_range[:,1]-cfg.joint_margin_rad
@@ -203,6 +257,7 @@ class FastReplay:
 
     def local_power_rows(self,snapshot,nominal,theta_qp,lambda_H=(10.,10.),lambda_E=5.):
         """Soft local rows only; active native-contact acceleration is approximate."""
+        if not self.accounting_matches(snapshot):raise ValueError('controller accounting mismatch')
         m=self.model;d=mujoco.MjData(m);restore_state(m,d,snapshot.state)
         d.ctrl[self.arm.actuator_ids]=nominal
         mujoco.mj_step1(m,d)
@@ -220,6 +275,12 @@ class FastReplay:
             A[0]=rate['gradient_tau']
         value[1]=float(nominal@d.qvel)
         A[1]=d.qvel
+        pg=0.
+        if self.controller_accounting=='gravity_settled':
+            # At a frozen state G(q)·v is an affine-row offset. The torque
+            # sensitivity remains v; native prefix FD uses exact signed ΔUg.
+            pg=gravity_power(m,d,d.qvel)
+            value[1]-=pg
         if snapshot.E_cap is not None and snapshot.E_c >= snapshot.E_cap-1e-12 and value[1]<0:
             # Upper spill cancels incoming work at the cap; freeze that active
             # branch for the soft rate row. Full cap switches remain in replay.
@@ -231,9 +292,15 @@ class FastReplay:
             # An inactive Eq. (10) has no shaping row/slack.  Keep the public
             # two-row array layout; callers omit its variable via soft_enabled.
             upper[0]=0.
-        return A,upper,dict(value=value.tolist(),
+        info=dict(value=value.tolist(),
             soft_enabled=[not branch['definitely_inactive'],True],human_branch=branch,
             scope='frozen current calibrated contact for soft HOCBF; native sensitivity gap disclosed; zero state-fixed credits')
+        if self.controller_accounting=='gravity_settled':
+            info.update(controller_accounting=self.controller_accounting,
+                gravity_power_W=float(pg),actuator_power_W=float(nominal@d.qvel),
+                controller_residual_power_W=float(nominal@d.qvel-pg),
+                gravity_scope='model-specific conservative current-state offset; exact native ΔUg in prefix settlement')
+        return A,upper,info
 
     def linearize(self,snapshot,nominal,epsilon_Nm=.005):
         start=perf_counter();center=self.replay(snapshot,nominal)
@@ -270,7 +337,9 @@ def execute_verified_candidate(sim,snapshot,torque,verification,hand=None):
         raise ValueError('actual dual-ledger observer required for candidate commit')
     state,cfg=observer.ledger.state,observer.ledger.config
     if (state.E_c != snapshot.E_c or state.B_H != snapshot.B_H or
-        cfg.E_min != snapshot.E_min or cfg.E_cap != snapshot.E_cap or cfg.H_cap != snapshot.H_cap):
+        cfg.E_min != snapshot.E_min or cfg.E_cap != snapshot.E_cap or cfg.H_cap != snapshot.H_cap or
+        cfg.controller_accounting!=snapshot.controller_accounting or
+        (cfg.controller_accounting=='gravity_settled' and cfg.gravity_reference_z!=snapshot.gravity_reference_z)):
         raise ValueError('stale candidate ledger snapshot')
     tau=np.asarray(torque,float)
     if not np.allclose(verification.trace['tau_a'],tau,atol=1e-10,rtol=0):
@@ -284,6 +353,11 @@ def execute_verified_candidate(sim,snapshot,torque,verification,hand=None):
         def compute(self,data):return tau.copy()
         def __getattr__(self,name):return getattr(original,name)
     channel=observer.human
+    if cfg.controller_accounting=='gravity_settled':
+        expected=((channel.port.body_name,tuple(channel.port.local)) if channel is not None else
+                  (hand.body,tuple(hand.local)) if hand is not None else ('link5',(0.,.04,.12)))
+        if verification.human_material_point!=expected:
+            raise ValueError('candidate verifier and actual human material point differ')
     if channel is None:
         channel=KnownHumanForce(sim,hand,body=hand.body if hand else 'link5',
                                local=hand.local if hand else (0.,.04,.12))

@@ -27,13 +27,21 @@ def _digest(value):
 
 
 def _configuration_signature(common,replay):
-    return _digest(dict(brake=asdict(common.config),
+    value=dict(brake=asdict(common.config),
         fixed_yield=asdict(common.yield_config),prefix_limits=asdict(replay.limits),
         native_step_s=float(common.model.opt.timestep),fast_step_s=float(common.Tf),
         control_interval=replay.timing.control_interval,
         prefix_truth=replay.sim_truth,terminal_truth=common.replay.sim_truth,
         prefix_model_scale=replay.normal_time_scale,
-        terminal_model_scale=common.replay.normal_time_scale))
+        terminal_model_scale=common.replay.normal_time_scale)
+    # Legacy identity hashes are archival evidence. Only the opt-in account
+    # adds the new semantic/point binding; model signature already binds masses.
+    if replay.controller_accounting!='actuator_work':
+        value.update(controller_accounting=replay.controller_accounting,
+            gravity_reference_z=replay.gravity_reference_z,
+            prefix_human_point=dict(body=replay.port.body_name,local=replay.port.local.tolist()),
+            terminal_human_point=dict(body=common.replay.port.body_name,local=common.replay.port.local.tolist()))
+    return _digest(value)
 
 
 @dataclass(frozen=True)
@@ -63,6 +71,12 @@ class RouteIdentity:
             raise ValueError('nonempty hand/reference/pending revision IDs required')
         if replay.hand is not common.hand:
             raise ValueError('prefix and termination must share the SAME scripted hand')
+        if replay.accounting_identity!=common.replay.accounting_identity:
+            raise ValueError('prefix and termination must share controller accounting and gravity reference')
+        if (replay.controller_accounting!='actuator_work' and
+            (replay.port.body_name!=common.replay.port.body_name or
+             not np.array_equal(replay.port.local,common.replay.port.local))):
+            raise ValueError('prefix and termination must share the same human material point')
         actual = model_signature(common.model)
         same_model = replay.model is common.model
         if actual != common.replay.model_sha256 or (not same_model and model_signature(replay.model) != actual):
@@ -88,7 +102,8 @@ def _frozen_snapshot(snapshot):
     state, previous = snapshot.state.copy(), snapshot.previous.copy()
     state.flags.writeable = previous.flags.writeable = False
     return FastSnapshot(state, snapshot.E_c, snapshot.B_H, snapshot.E_min,
-                        snapshot.E_cap, snapshot.H_cap, previous)
+                        snapshot.E_cap, snapshot.H_cap, previous,
+                        snapshot.controller_accounting,snapshot.gravity_reference_z)
 
 
 @dataclass
@@ -225,7 +240,9 @@ class ExactRecoveryCertificate:
         trace['debit'] = snapshot.balances-trace['balances']
         return FastResult(True, [], trace, self.snapshots[cursor+1].state.copy(),
             0., True, self.identity.model_sha256, snapshot_signature(snapshot),
-            self.identity.hand_object_id)
+            self.identity.hand_object_id,
+            ((self._prefix_replay.port.body_name,tuple(self._prefix_replay.port.local))
+             if snapshot.controller_accounting=='gravity_settled' else None))
 
     def immediate_brake(self, cursor, snapshot, identity, *, boundary_state_id=None):
         check = self.check_boundary(cursor, snapshot, identity, boundary_state_id=boundary_state_id)
@@ -285,6 +302,8 @@ def certify_route(common, initial, requests, *, identity, prefix_steps=None,
         prefix_replay=replay)
     if live != identity:
         raise ValueError('identity does not describe current replay/hand/configuration')
+    if not replay.accounting_matches(initial):
+        raise ValueError('initial snapshot controller accounting differs from route')
     if not replay.sim_truth or not common.replay.sim_truth:
         raise ValueError('physical exact-route certification requires original-model sim truth')
     if prefix_phase not in ('Recover', 'Track'):
@@ -325,7 +344,7 @@ def certify_route(common, initial, requests, *, identity, prefix_steps=None,
         final = result.trace['balances'][-1]
         current = FastSnapshot(result.final_state.copy(), float(final[0]+current.E_min),
             float(final[1]), current.E_min, current.E_cap, current.H_cap,
-            result.trace['tau_a'][-1].copy())
+            result.trace['tau_a'][-1].copy(),current.controller_accounting,current.gravity_reference_z)
         snapshots.append(current);commands.append(torque);wanted.append(request.copy())
         part = dict(result.trace, phase=np.full(len(result.trace['t']), prefix_phase))
         parts.append(part);phases.append(prefix_phase)
@@ -375,6 +394,10 @@ def certify_route(common, initial, requests, *, identity, prefix_steps=None,
         ledger_independent_policy_declared=bool(ledger_independent_policy),
         credits_zero=True,
         trace_revision_is_caller_contract=True)
+    if initial.controller_accounting!='actuator_work':
+        metadata.update(controller_accounting=initial.controller_accounting,
+            gravity_reference_z=initial.gravity_reference_z,
+            controller_debit_scope='signed actual work minus same-native-step model-specific ΔUg; caps and jumps included')
     return ExactRecoveryCertificate(failure is None, failure, identity,
         tuple(_frozen_snapshot(s) for s in snapshots), commands, wanted,
         tuple(phases), trace, prefix_steps, terminal, immediate,
@@ -384,12 +407,19 @@ def certify_route(common, initial, requests, *, identity, prefix_steps=None,
 def _settle_cached_accounts(trace, physical_snapshots, initial, dt, interval):
     """Sequential exact arithmetic used by native FastReplay; never clamp floors."""
     ledger=DualLedger(LedgerConfig(initial.E_c,initial.E_min,initial.B_H,
-                                   initial.E_cap,initial.H_cap))
+        initial.E_cap,initial.H_cap,initial.controller_accounting,initial.gravity_reference_z))
     count=len(trace['Pa'])
     balances=np.empty((count,2));spill=np.empty((count,2));errors=np.empty((count,2))
     snapshots=[_frozen_snapshot(initial)];failure=None
+    if initial.controller_accounting=='gravity_settled':
+        if 'delta_U_g_J' not in trace or len(trace['delta_U_g_J'])!=count:
+            raise ValueError('gravity-settled cached route requires every native signed ΔUg')
     for j in range(count):
-        update=ledger.settle(dt,P_a=float(trace['Pa'][j]),p_H=float(trace['pH'][j]))
+        if initial.controller_accounting=='gravity_settled':
+            update=ledger.settle(dt,P_a=float(trace['Pa'][j]),p_H=float(trace['pH'][j]),
+                                delta_U_g_J=float(trace['delta_U_g_J'][j]))
+        else:
+            update=ledger.settle(dt,P_a=float(trace['Pa'][j]),p_H=float(trace['pH'][j]))
         balances[j]=ledger.state.b_E,ledger.state.B_H
         spill[j]=update['spill_E_J'],update['spill_H_J']
         errors[j]=ledger.closure()
@@ -402,7 +432,8 @@ def _settle_cached_accounts(trace, physical_snapshots, initial, dt, interval):
             old=physical_snapshots[(j+1)//interval]
             # Reuse immutable physical state/actual torque, not old balances.
             snapshots.append(FastSnapshot(old.state,ledger.state.E_c,ledger.state.B_H,
-                initial.E_min,initial.E_cap,initial.H_cap,old.previous))
+                initial.E_min,initial.E_cap,initial.H_cap,old.previous,
+                initial.controller_accounting,initial.gravity_reference_z))
     if count%interval or len(snapshots)!=len(physical_snapshots):
         raise ValueError('cached route is not aligned to complete fast steps')
     rebased=dict(trace,balances=balances,spill=spill,ledger_error=errors,
@@ -471,6 +502,10 @@ def rebase_certificate(cert,cursor,post_snapshot):
         (post_snapshot.E_min,post_snapshot.E_cap,post_snapshot.H_cap)!=
         (old.E_min,old.E_cap,old.H_cap)):
         raise ValueError('paid transfer must preserve EXACT physics/time/torque/floors/caps')
+    if (post_snapshot.controller_accounting!=old.controller_accounting or
+        (old.controller_accounting=='gravity_settled' and
+         post_snapshot.gravity_reference_z!=old.gravity_reference_z)):
+        raise ValueError('paid transfer must preserve controller accounting and gravity reference')
     if not np.isfinite(post_snapshot.E_c) or not np.isfinite(post_snapshot.B_H):
         raise ValueError('finite proposed post-transfer balances required')
     de=old.E_c-post_snapshot.E_c;dh=post_snapshot.B_H-old.B_H
