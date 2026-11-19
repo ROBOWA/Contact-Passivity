@@ -601,5 +601,3 @@ def native_footprint_audit(record,log_path,q_key='q'):
     return dict(native_pose_samples=len(q),minimum_whole_tool_table_edge_margin_m=None if not len(q) else minimum,
         all_sampled_footprints_inside=not len(q) or minimum>=0,
         scope='posthoc geometry at stored native poses; no added controller row or continuous intersample guarantee')
-
-
