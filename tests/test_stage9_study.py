@@ -54,3 +54,15 @@ def test_primary_revision_is_installed_before_onset_not_retroactive(monkeypatch)
     assert record['end_s']==pytest.approx(12.601)
     np.testing.assert_array_equal(revised.K0,hand.K0)
     np.testing.assert_array_equal(revised.D0,hand.D0)
+
+
+def test_extended_stop_family_changes_no_law_gains_limits_banks_or_inputs():
+    from dataclasses import asdict
+    from kuka_table_sim.stage9_study import configured_rounds
+    old=configured_rounds(brake_duration_profile='legacy')
+    new=configured_rounds(brake_duration_profile='extended')
+    a,b=asdict(old),asdict(new)
+    assert a.pop('brake_durations_s')==(.08,.12,.16,.24,.32)
+    assert b.pop('brake_durations_s')==(.08,.12,.16,.24,.32,.40,.48,.64)
+    assert a==b and old.brake_strategy==new.brake_strategy=='yield_damping'
+    with pytest.raises(ValueError):configured_rounds(brake_duration_profile='other')

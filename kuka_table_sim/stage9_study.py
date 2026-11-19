@@ -613,6 +613,14 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False):
 
 
 
+def configured_rounds(*,brake_duration_profile='extended',**kwargs):
+    c=RoundsConfig(**kwargs)
+    if brake_duration_profile=='extended':
+        return replace(c,brake_durations_s=(.08,.12,.16,.24,.32,.40,.48,.64))
+    if brake_duration_profile=='legacy':return c
+    raise ValueError('declared legacy or extended fixed-law duration family required')
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',required=True,type=Path)
@@ -620,8 +628,9 @@ def main(argv=None):
     p.add_argument('--medium-strength-scale',type=float,default=2.)
     p.add_argument('--strong-strength-scale',type=float,default=1.)
     p.add_argument('--maximum-s',type=float,default=150.)
+    p.add_argument('--brake-duration-profile',choices=('legacy','extended'),default='extended')
     a=p.parse_args(argv)
-    c=RoundsConfig(medium_strength_scale=a.medium_strength_scale,strong_strength_scale=a.strong_strength_scale,maximum_s=a.maximum_s)
+    c=configured_rounds(brake_duration_profile=a.brake_duration_profile,medium_strength_scale=a.medium_strength_scale,strong_strength_scale=a.strong_strength_scale,maximum_s=a.maximum_s)
     if a.probe_medium:
         c=replace(c,episode_names=('medium',),medium_start_s=.301,entry_phase_rad=3.7,
             finish_after_rounds=True,maximum_s=min(a.maximum_s,6.))
