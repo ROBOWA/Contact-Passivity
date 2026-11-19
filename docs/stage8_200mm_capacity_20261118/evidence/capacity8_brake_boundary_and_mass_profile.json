@@ -1,0 +1,378 @@
+{
+  "original": {
+    "actual_source_time_s": 61.31000000020173,
+    "native_history_steps": 152520,
+    "native_q_v_bitwise_match": true,
+    "requested_torque_max_error_Nm": 0.0,
+    "initial_actual_banks_J": [
+      3.7184159315429888,
+      0.0017987006374241559
+    ],
+    "raw_switching_threshold_J": [
+      0.056135756856998106,
+      0.001286854515553268
+    ],
+    "raw_guard_margins_J": [
+      3.6622801746859905,
+      0.0005118461218708878
+    ],
+    "candidate_solver_statuses": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+    ],
+    "candidate_peak_QP_correction_Nm": 0.28584713945831197,
+    "reproduced_joint_failure": {
+      "stage": "joint_brake_candidate_search_exhausted",
+      "trials": [
+        {
+          "brake_duration_s": 0.08,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.338000000201866,
+              "substep": 3,
+              "residual": 7.0149573800804e-05,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.12,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.335500000201854,
+              "substep": 1,
+              "residual": 0.0004971279872363343,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.16,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.33500000020185,
+              "substep": 3,
+              "residual": 0.00029996612259874933,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.24,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.33475000020185,
+              "substep": 2,
+              "residual": 0.0008353875139257005,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.32,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.33475000020185,
+              "substep": 2,
+              "residual": 0.002078761633515086,
+              "tolerance": 1e-07
+            }
+          }
+        }
+      ],
+      "first_failure": {
+        "stage": "pre_continued_push_brake",
+        "first_failure": {
+          "kind": "physical_prefix",
+          "row": "tool_speed_m_s:0",
+          "phase": "Brake",
+          "time_s": 61.338000000201866,
+          "substep": 3,
+          "residual": 7.0149573800804e-05,
+          "tolerance": 1e-07
+        }
+      }
+    },
+    "exact_failure_matches": true,
+    "actual_stored_suffix_yield_entry_s": 61.39100000020212,
+    "actual_stored_suffix_entry_joint_speed_rad_s": 0.011419942632095267,
+    "actual_source_unchanged": true,
+    "seconds": 17.929044416872784
+  },
+  "shorter": {
+    "feasible": false,
+    "duration_family_s": [
+      0.08,
+      0.12,
+      0.16,
+      0.24,
+      0.32,
+      0.06,
+      0.04,
+      0.02
+    ],
+    "first_failure": {
+      "stage": "joint_brake_candidate_search_exhausted",
+      "trials": [
+        {
+          "brake_duration_s": 0.08,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.338000000201866,
+              "substep": 3,
+              "residual": 7.0149573800804e-05,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.12,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.335500000201854,
+              "substep": 1,
+              "residual": 0.0004971279872363343,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.16,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.33500000020185,
+              "substep": 3,
+              "residual": 0.00029996612259874933,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.24,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.33475000020185,
+              "substep": 2,
+              "residual": 0.0008353875139257005,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.32,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "physical_prefix",
+              "row": "tool_speed_m_s:0",
+              "phase": "Brake",
+              "time_s": 61.33475000020185,
+              "substep": 2,
+              "residual": 0.002078761633515086,
+              "tolerance": 1e-07
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.06,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "brake_handoff_not_stopped",
+              "phase": "Brake",
+              "time_s": 61.38100000020207,
+              "joint_speed_max_rad_s": 0.3089823460752097
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.04,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "brake_handoff_not_stopped",
+              "phase": "Brake",
+              "time_s": 61.361000000201976,
+              "joint_speed_max_rad_s": 0.290927916977887
+            }
+          }
+        },
+        {
+          "brake_duration_s": 0.02,
+          "accepted": false,
+          "first_failure": {
+            "stage": "pre_continued_push_brake",
+            "first_failure": {
+              "kind": "brake_handoff_not_stopped",
+              "phase": "Brake",
+              "time_s": 61.34100000020188,
+              "joint_speed_max_rad_s": 0.7142826925014716
+            }
+          }
+        }
+      ],
+      "first_failure": {
+        "stage": "pre_continued_push_brake",
+        "first_failure": {
+          "kind": "physical_prefix",
+          "row": "tool_speed_m_s:0",
+          "phase": "Brake",
+          "time_s": 61.338000000201866,
+          "substep": 3,
+          "residual": 7.0149573800804e-05,
+          "tolerance": 1e-07
+        }
+      }
+    },
+    "actual_source_unchanged": true,
+    "seconds": 0.45030379109084606
+  },
+  "mass": {
+    "policy": "diagnostic-fixed-shared-piY-mass-damping-Brake-v1",
+    "feasible": true,
+    "selected_duration_s": 0.32,
+    "minimum_banks_J": [
+      3.6960609076309625,
+      0.0008925666148683354
+    ],
+    "paired_reserves_J": [
+      0.02235502391202626,
+      0.0009061340225558204
+    ],
+    "maximum_tool_speed_m_s": 0.1292176313454571,
+    "maximum_force_N": 11.595293795785114,
+    "max_positive_Yield_pH_W": 1.506237818154305e-10,
+    "positive_Yield_work_J": 8.225945067463026e-13,
+    "strict_Yield_entry_s": 61.64100000020331,
+    "handoff_joint_speed_max_rad_s": 0.028436600408656816,
+    "ledger_closure_max_J": 1.7763568394002505e-15,
+    "actual_source_unchanged": true,
+    "seconds": 3.678077709162608
+  },
+  "mass_trials": [
+    {
+      "T_s": 0.08,
+      "yield_duration_s": 1.28,
+      "feasible": false,
+      "first_failure": {
+        "kind": "brake_handoff_not_stopped",
+        "phase": "Brake",
+        "time_s": 61.40100000020217,
+        "joint_speed_max_rad_s": 0.1714702644923296
+      },
+      "stopped_joint_speed": 0.1714702644923296,
+      "entry_p_H_W": 0.004966148170424617
+    },
+    {
+      "T_s": 0.12,
+      "yield_duration_s": 1.24,
+      "feasible": false,
+      "first_failure": {
+        "kind": "brake_handoff_not_stopped",
+        "phase": "Brake",
+        "time_s": 61.44100000020236,
+        "joint_speed_max_rad_s": 0.09333531183183527
+      },
+      "stopped_joint_speed": 0.09333531183183527,
+      "entry_p_H_W": 0.0008293667775936403
+    },
+    {
+      "T_s": 0.16,
+      "yield_duration_s": 1.2,
+      "feasible": false,
+      "first_failure": {
+        "kind": "brake_handoff_not_stopped",
+        "phase": "Brake",
+        "time_s": 61.48100000020255,
+        "joint_speed_max_rad_s": 0.057832527871984
+      },
+      "stopped_joint_speed": 0.057832527871984,
+      "entry_p_H_W": -0.0005864825075241734
+    },
+    {
+      "T_s": 0.24,
+      "yield_duration_s": 1.12,
+      "feasible": false,
+      "first_failure": {
+        "kind": "brake_handoff_not_stopped",
+        "phase": "Brake",
+        "time_s": 61.56100000020293,
+        "joint_speed_max_rad_s": 0.03397850019355683
+      },
+      "stopped_joint_speed": 0.03397850019355683,
+      "entry_p_H_W": -0.00129213620103695
+    },
+    {
+      "T_s": 0.32,
+      "yield_duration_s": 1.04,
+      "feasible": true,
+      "first_failure": null,
+      "stopped_joint_speed": 0.028436600408656816,
+      "entry_p_H_W": -0.0013572647534349847
+    },
+    {
+      "T_s": 0.32,
+      "yield_duration_s": 2.5,
+      "feasible": true,
+      "first_failure": null,
+      "stopped_joint_speed": 0.028436600408656816,
+      "entry_p_H_W": -0.0013572647534349847
+    }
+  ]
+}

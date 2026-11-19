@@ -1,0 +1,45 @@
+{
+  "schema": "trusted-local-simulation-fixture-v1",
+  "source": "results/stage8_200mm_capacity_20261118/capacity8_attempt1_failure",
+  "source_time_s": 61.31000000020173,
+  "successor_time_s": 61.32000000020178,
+  "Ec_cap_J": 9.0,
+  "native_past_bitwise_samples": 152520,
+  "requested_torque_error_Nm": 0.0,
+  "legacy_first_failure": {
+    "kind": "physical_prefix",
+    "row": "tool_speed_m_s:0",
+    "time_s": 61.338000000201866,
+    "residual": 7.0149573800804e-05
+  },
+  "legacy_commands_sha256": {
+    "commands": "d530db8d309ba23194a5384310585d203b03e4d62c83db692b5d286c4dc7f302",
+    "requested": "e0ec603a389be08222fa2f5f5bacda62cea2a12d6690c261566a7c48c399db0c"
+  },
+  "legacy_native_sha256": {
+    "q": "203ef365a93a40475bee5c1ec7652c4cb8367dc8a00c48f1ec19c1fb29d5e616",
+    "v": "6f2309b0d2d227500ef93ac839316f6e6fa28d59dd7257dc3a04e5fc1bd4818d",
+    "tau_a": "b7efbe20c8785fb5653aeed38e84d4b7b38e05308f41030a7741ee113b9bd1d3",
+    "Fn": "345947da7a1c8f0705e999438c4a298aec69502c60cdace656e2251e08d795da",
+    "balances": "649220f940652c535f9ffd834eee77cfd88a7ce61f30968b96cf5576c012b672"
+  },
+  "files": {
+    "actual_source_anchor.npz": {
+      "bytes": 6184,
+      "sha256": "7cfb3a25b393bd2764eb221aa6b898790113fc365ffd78cdb710892dfd7610cb"
+    },
+    "candidate_commands.npz": {
+      "bytes": 797,
+      "sha256": "bd61d95d1bcdeb209ae23efbecdbaf3dba973a2a00d8a67f74ff3ca70c145770"
+    },
+    "config.json": {
+      "bytes": 1536,
+      "sha256": "232c55157da1817e1c534c9cea4e1615bc5fbcbae4274cdb2884560a12504290"
+    },
+    "known_main_program.json": {
+      "bytes": 3030,
+      "sha256": "18c8cc2915004c4f36c1eb040513a067e2f59d4008efa1c45a8dd30a5732e78a"
+    }
+  },
+  "scope": "trusted local native/controller snapshot; exact first C8 boundary; component replay only, no physical state reset in a continuous run"
+}

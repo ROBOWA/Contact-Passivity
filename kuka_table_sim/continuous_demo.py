@@ -69,9 +69,19 @@ class DemoConfig:
     circle_scale: float = 1.
     recovery_policy: str = 'legacy'
     brake_durations_s: tuple = (.08,)
+    brake_strategy: str = 'joint_quintic'
+    b_E_cap_J: float | None = None
 
 
 def state(sim):return FastSnapshot.capture(sim,sim.power_observer.ledger)
+
+
+def controller_energy_cap(config):
+    """Absolute cap; capacity never changes the separately admitted initial bank."""
+    capacity=config.b_E0_J if config.b_E_cap_J is None else config.b_E_cap_J
+    if not np.isfinite(capacity) or not np.isfinite(config.b_E0_J) or capacity<config.b_E0_J or config.b_E0_J<0:
+        raise ValueError('finite controller capacity at least the initial available balance required')
+    return 1.+capacity
 
 
 def write(path,value):
@@ -222,7 +232,7 @@ class ContinuationCache:
         from .verified_brake_candidates import brake_candidate_configs
         t=float(sim.data.time)+len(queue)*.001
         trials=[]
-        configurations=brake_candidate_configs(BrakeConfig(yield_duration_s=config.yield_s),
+        configurations=brake_candidate_configs(BrakeConfig(yield_duration_s=config.yield_s,strategy=config.brake_strategy),
             getattr(config,'brake_durations_s',(.08,)),fast_period_s=sim.timing.control_period)
         for brake_config in configurations:
             # The same selected duration is used for the preview, conditional
@@ -245,10 +255,12 @@ class ContinuationCache:
                 identity=RouteIdentity.capture(common,hand_trace_id=program.fingerprint(),reference_id=reference+'-'+key[1],pending_id=key[3])
                 cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',ledger_independent_policy=True)
                 if not cert.feasible:failure=dict(stage='joint_prefix_termination',first_failure=cert.first_failure)
-            trials.append(dict(brake_duration_s=brake_config.brake_duration_s,accepted=failure is None,first_failure=failure))
+            trials.append(dict(brake_duration_s=brake_config.brake_duration_s,brake_strategy=brake_config.strategy,
+                accepted=failure is None,first_failure=failure))
             if failure is not None:continue
             self.history.append(dict(time_s=float(sim.data.time),snapshot_sha256=key[0],queued_steps=len(queue),
-                reference=reference,selected_duration_s=brake_config.brake_duration_s,trials=trials))
+                reference=reference,selected_duration_s=brake_config.brake_duration_s,brake_strategy=brake_config.strategy,
+                configuration_sha256=cert.identity.configuration_sha256,trials=trials))
             result=(dict(cert=cert,program=program,up_episode=up,seconds=perf_counter()-started,
                 selected_brake_duration_s=brake_config.brake_duration_s,brake_candidate_trials=trials),None)
             self.values[key]=result
@@ -256,7 +268,7 @@ class ContinuationCache:
             if len(self.values)>3:self.values.pop(next(iter(self.values)))
             return result
         self.history.append(dict(time_s=float(sim.data.time),snapshot_sha256=key[0],queued_steps=len(queue),
-            reference=reference,selected_duration_s=None,trials=trials))
+            reference=reference,selected_duration_s=None,brake_strategy=config.brake_strategy,trials=trials))
         if len(trials)==1:return None,trials[0]['first_failure']
         return None,dict(stage='joint_brake_candidate_search_exhausted',trials=trials,
             first_failure=trials[0]['first_failure'])
@@ -324,7 +336,7 @@ def initialize(config):
     program=CompositeHand(())
     paid=PaidRecovery(PaidConfig(transfer_rate_J_s=config.transfer_rate_J_s,target_B_H_J=config.B_target_J,
         no_contact_dwell_s=config.no_contact_dwell_s,max_contact_gap_s=.0003,eta_E_J=config.eta_E_J,eta_H_J=config.eta_H_J))
-    obs=RuntimeContactLedger(sim,LedgerConfig(1.+config.b_E0_J,1.,config.B_H0_J,1.+config.b_E0_J,config.H_cap_J),paid,program)
+    obs=RuntimeContactLedger(sim,LedgerConfig(1.+config.b_E0_J,1.,config.B_H0_J,controller_energy_cap(config),config.H_cap_J),paid,program)
     sim.power_observer=obs;sim.disturbance=obs.human.apply
     return sim,program
 
@@ -336,6 +348,13 @@ def run(out,config=DemoConfig(),*,stop_after_recovery=False):
     (out/'runner_source.py').write_bytes(Path(__file__).read_bytes())
     write(out/'source_hashes.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob('demo_*.py') }|{Path(__file__).name:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()})
     HybridSnapshot.capture(sim,initial.E_c,initial.previous,np.zeros(sim.model.nv)).save(out/'initial.npz',B_H=initial.B_H)
+    if config.b_E_cap_J is not None:
+        write(out/'admission_energy.json',dict(initial_b_E_J=float(initial.balances[0]),
+            initial_B_H_J=initial.B_H,E_min_J=initial.E_min,E_c_J=initial.E_c,
+            available_controller_capacity_J=initial.E_cap-initial.E_min,E_cap_J=initial.E_cap,
+            H_cap_J=initial.H_cap,initial_snapshot_sha256=snapshot_signature(initial),
+            initial_energy_not_capacity=initial.E_c==1.+config.b_E0_J,
+            scope='actual mission admission after controlled entry; capacity is an upper bound, never an initial deposit'))
     write(out/'config.json',dict(config=asdict(config),source_base_commit='a36032b53ac404fe3662c56741aa28010867140f',
         initial_time_s=t0,circle=asdict(sim.controller.circle),reference_origin_m=sim.controller.x_ref,
         normal_predictor_solref_s=.021,plant_solref_s=.020,initialization='explicit budget at actual audited on-cycle snapshot; no in-run assignments'))

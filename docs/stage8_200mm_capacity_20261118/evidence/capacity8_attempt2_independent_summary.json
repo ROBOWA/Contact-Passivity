@@ -1,0 +1,125 @@
+{
+  "schema": "stage8-C8-approved-damping-independent-final-summary-v1",
+  "full_evidence": "results/stage8_200mm_capacity_20261118/capacity8_attempt2_evidence_independent_final.json",
+  "full_evidence_sha256": "7720cadedc3b5f8edc8cf61b371052e810d2d30a40d5c8675a2513840cc3d244",
+  "statuses": {
+    "nominal_geometry_pass": {
+      "passed": true,
+      "failed_checks": []
+    },
+    "finite_continuous_physical_ledger_terminal_pass": {
+      "passed": true,
+      "failed_checks": []
+    },
+    "desired_full_sequence_pass": {
+      "passed": true,
+      "failed_checks": []
+    }
+  },
+  "actual_initial_bE_J": 3.0,
+  "actual_initial_Ec_J": 4.0,
+  "upper_available_capacity_J": 8.0,
+  "absolute_Ec_cap_J": 9.0,
+  "H_initial_J": 0.0042,
+  "H_cap_J": 0.006,
+  "reference_radius_mm": 100.0,
+  "reference_diameter_mm": 200.0,
+  "period_s": 30.0,
+  "one_measured_nominal_turns": 0.9999922103949827,
+  "H_guard_time_s": 61.32200000020179,
+  "Recover_start_s": 64.9630000001918,
+  "actual_Track_handoff_s": 68.46300000010903,
+  "E_guard_time_s": 88.75099999962929,
+  "E_guard_directly_from_Track": true,
+  "candidate_failure_events": 0,
+  "ledger": {
+    "minimum_balances_J": [
+      0.030321729196920222,
+      0.0007505836552366656
+    ],
+    "initial_balances_J": [
+      3.0,
+      0.0042
+    ],
+    "final_balances_J": [
+      0.030321729196920222,
+      0.005819719905414
+    ],
+    "ledger_closure_max_J": 5.455635943008019e-13,
+    "independent_fixed_substep_work_jump_closure_J": [
+      3.410605131648481e-13,
+      1.734723475976807e-18
+    ],
+    "signed_human_work_J": 0.0018115017796891206,
+    "actual_actuator_work_J": 2.197175403346213,
+    "paid_transfer_J": 0.003431221685103119,
+    "paid_jump_max_sum_error_J": 4.440892098500626e-16,
+    "transfer_count": 115,
+    "transfer_in_contact_count": 0,
+    "transfer_nonordinary_Yield_count": 0
+  },
+  "Yield": {
+    "Yield": {
+      "max_positive_pH_W": 8.652685536091256e-11,
+      "positive_part_human_work_J": 4.345260257796384e-13,
+      "same_entry_extra_trajectory_displacement_m": 0.0012398226528530431,
+      "definition": "max_t norm(actual material-point trajectory minus same-entry trajectory without the secondary input)",
+      "tested_horizon_s": 2.5
+    },
+    "TerminalYield": {
+      "max_positive_pH_W": 0.0,
+      "positive_part_human_work_J": 0.0,
+      "same_entry_extra_trajectory_displacement_m": 0.0011334865511389341,
+      "definition": "max_t norm(actual material-point trajectory minus same-entry trajectory without the secondary input)",
+      "tested_horizon_s": 2.5
+    }
+  },
+  "strategy": {
+    "passed": true,
+    "selected_strategy": "yield_damping",
+    "explicit_optional_strategy_exception": true,
+    "declared_duration_family_s": [
+      0.08,
+      0.12,
+      0.16,
+      0.24,
+      0.32
+    ],
+    "unchanged_five_duration_family": true,
+    "accepted_records": 144,
+    "violations": [],
+    "law": "exact existing requested_yield_torque = bias -20 M v during Brake, then same fixed piY",
+    "scope": "Damping requires explicit per-candidate strategy and independently recomputed RouteIdentity configuration hash. Historical joint-quintic records remain identified as legacy, not rewritten."
+  },
+  "configuration_comparison": {
+    "source": "results/stage8_200mm_20261118/continuous_r100_original_budget",
+    "config_changes": {
+      "maximum_s": [
+        90.0,
+        180.0
+      ],
+      "brake_strategy": [
+        null,
+        "yield_damping"
+      ],
+      "b_E_cap_J": [
+        null,
+        8.0
+      ]
+    },
+    "allowed_changes": [
+      "b_E_cap_J",
+      "maximum_s (observation horizon only)",
+      "brake_strategy=yield_damping (explicit fixed-strategy exception; no gains/limits changed)"
+    ],
+    "unexpected_changes": {},
+    "same_initial_native_state": true,
+    "same_initial_actual_torque": true,
+    "same_initial_controller_memory": true,
+    "same_circle_and_reference": true,
+    "scope": "Read-only old source comparison; no prior C3 dynamics or diagnostic rerun."
+  },
+  "postreport_integrity": "results/stage8_200mm_capacity_20261118/attempt2_postreport_integrity.json",
+  "legacy_raw_summary": "results/stage8_200mm_capacity_20261118/capacity8_yield_brake_attempt2/legacy_runner_summary.json",
+  "scope": "All requested one-lap finite-simulation sequence gates pass. Physical/data artifacts are unchanged by the explicit report-only one-vs-two-lap correction; old C3 and first C8 failures remain preserved. No uniform/arbitrary-input/intersample/realtime/hardware guarantee."
+}

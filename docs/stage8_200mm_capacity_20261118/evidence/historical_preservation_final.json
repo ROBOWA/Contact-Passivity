@@ -1,0 +1,23 @@
+{
+  "stage5_boundaries_20261118": {
+    "passed": true,
+    "records": 770,
+    "git_source_records": 0,
+    "immutable_filesystem_records": 770,
+    "mismatches": []
+  },
+  "stage6_solver_20261118": {
+    "passed": true,
+    "records": 112,
+    "git_source_records": 6,
+    "immutable_filesystem_records": 106,
+    "mismatches": []
+  },
+  "stage7_conformance_20261118": {
+    "passed": true,
+    "records": 287,
+    "git_source_records": 27,
+    "immutable_filesystem_records": 260,
+    "mismatches": []
+  }
+}

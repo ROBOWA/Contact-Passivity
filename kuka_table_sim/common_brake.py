@@ -29,8 +29,11 @@ class BrakeConfig:
     joint_stop_speed_rad_s: float = .03
     yield_pH_tolerance_W: float = 1e-7
     limits: FastLimits = field(default_factory=lambda: FastLimits(force_low_N=0.))
+    strategy: str = 'joint_quintic'
 
     def __post_init__(self):
+        if self.strategy not in ('joint_quintic','yield_damping'):
+            raise ValueError('known fixed braking strategy required')
         values=(self.brake_duration_s,self.yield_duration_s,self.kp_joint_s2,
                 self.kd_joint_s,self.active_entry_speed_m_s,
                 self.joint_stop_speed_rad_s,self.yield_pH_tolerance_W)
@@ -220,7 +223,9 @@ class CommonBrakeRollout:
         snapshots=[initial];commands=[];requests=[];phases=[];parts=[];failure=None
         pending=augmented.pending_commands
         if pending is None:pending=np.tile(initial.previous,(self.config.initial_delay_steps,1))
-        metadata=dict(policy='joint C2 quintic inverse-dynamics Brake -> same fixed compliant Yield',
+        metadata=dict(policy=('joint C2 quintic inverse-dynamics Brake -> same fixed compliant Yield'
+            if self.config.strategy=='joint_quintic' else 'fixed shared-piY mass-damping Brake -> same fixed compliant Yield'),
+            brake_strategy=self.config.strategy,
             captured_time_s=augmented.captured_time_s,task_mode=augmented.task_mode,
             contact_mode=augmented.contact_mode,task_phase_rad=augmented.task_phase_rad,
             frozen_task_phase=True,human_anchor_phase=augmented.human_anchor_phase,
@@ -239,27 +244,35 @@ class CommonBrakeRollout:
             if failure:return self._finish(initial,snapshots,commands,requests,phases,parts,failure,start,metadata)
         d,point,velocity,force=self._evaluate(current)
         q0,v0,a0=d.qpos.copy(),d.qvel.copy(),d.qacc.copy()
-        vf=np.zeros(7)
-        if np.linalg.norm(force)>1e-9:
-            target=self.config.active_entry_speed_m_s*force/np.linalg.norm(force)
-            self.replay.port.sample(d,force)
-            vf=np.linalg.pinv(self.replay.port.jac,rcond=1e-8)@target
         T=self.config.brake_duration_s
-        qf=q0+.5*T*(v0+vf)+(T*T/12)*a0
-        lo=self.model.jnt_range[:,0]+self.config.limits.joint_margin_rad
-        hi=self.model.jnt_range[:,1]-self.config.limits.joint_margin_rad
-        if np.any(qf<lo) or np.any(qf>hi):
-            failure=dict(kind='brake_reference_joint_endpoint',phase='Brake',time_s=float(d.time))
-            return self._finish(initial,snapshots,commands,requests,phases,parts,failure,start,metadata)
-        coeff=quintic_coefficients(q0,v0,a0,qf,vf,T)
-        metadata.update(brake_initial_qdd_rad_s2=a0.tolist(),brake_final_reference_q=qf.tolist(),
-                        brake_final_reference_velocity=vf.tolist())
+        if self.config.strategy=='joint_quintic':
+            vf=np.zeros(7)
+            if np.linalg.norm(force)>1e-9:
+                target=self.config.active_entry_speed_m_s*force/np.linalg.norm(force)
+                self.replay.port.sample(d,force)
+                vf=np.linalg.pinv(self.replay.port.jac,rcond=1e-8)@target
+            qf=q0+.5*T*(v0+vf)+(T*T/12)*a0
+            lo=self.model.jnt_range[:,0]+self.config.limits.joint_margin_rad
+            hi=self.model.jnt_range[:,1]-self.config.limits.joint_margin_rad
+            if np.any(qf<lo) or np.any(qf>hi):
+                failure=dict(kind='brake_reference_joint_endpoint',phase='Brake',time_s=float(d.time))
+                return self._finish(initial,snapshots,commands,requests,phases,parts,failure,start,metadata)
+            coeff=quintic_coefficients(q0,v0,a0,qf,vf,T)
+            metadata.update(brake_initial_qdd_rad_s2=a0.tolist(),brake_final_reference_q=qf.tolist(),
+                            brake_final_reference_velocity=vf.tolist())
+        else:
+            metadata.update(policy='fixed shared-piY mass-damping Brake -> same fixed compliant Yield',
+                brake_strategy='yield_damping',brake_initial_qdd_rad_s2=a0.tolist(),
+                brake_torque_law='exact requested_yield_torque; no new gains or imposed kinematics')
         for k in range(round(T/self.Tf)):
             d,_,_,_=self._evaluate(current)
-            qr,vr,ar=evaluate_quintic(coeff,k*self.Tf)
-            commanded_accel=ar+self.config.kp_joint_s2*(qr-d.qpos)+self.config.kd_joint_s*(vr-d.qvel)
-            request=(full_mass_matrix(self.model,d)@commanded_accel+d.qfrc_bias
-                     -d.qfrc_constraint-d.qfrc_applied-d.qfrc_passive)
+            if self.config.strategy=='yield_damping':
+                request=requested_yield_torque(self.model,d,self.replay.arm,self.yield_config)
+            else:
+                qr,vr,ar=evaluate_quintic(coeff,k*self.Tf)
+                commanded_accel=ar+self.config.kp_joint_s2*(qr-d.qpos)+self.config.kd_joint_s*(vr-d.qvel)
+                request=(full_mass_matrix(self.model,d)@commanded_accel+d.qfrc_bias
+                         -d.qfrc_constraint-d.qfrc_applied-d.qfrc_passive)
             current,failure=self._advance(current,request,'Brake',snapshots,commands,requests,phases,parts)
             if failure:return self._finish(initial,snapshots,commands,requests,phases,parts,failure,start,metadata)
         d,_,vh,_=self._evaluate(current)
@@ -269,6 +282,14 @@ class CommonBrakeRollout:
             failure=dict(kind='brake_handoff_not_stopped',phase='Brake',time_s=float(d.time),
                          joint_speed_max_rad_s=float(abs(d.qvel).max()))
             return self._finish(initial,snapshots,commands,requests,phases,parts,failure,start,metadata)
+        if self.config.strategy=='yield_damping':
+            _,_,vh,force=self._evaluate(current)
+            pH=-float(force@vh)
+            metadata['handoff_p_H_W']=pH
+            if pH>self.config.yield_pH_tolerance_W:
+                failure=dict(kind='brake_handoff_positive_human_power',phase='Brake',
+                    time_s=float(d.time),p_H_W=pH,tolerance_W=self.config.yield_pH_tolerance_W)
+                return self._finish(initial,snapshots,commands,requests,phases,parts,failure,start,metadata)
         metadata['yield_entry_time_s']=float(d.time)
         for _ in range(round(self.config.yield_duration_s/self.Tf)):
             d,_,_,_=self._evaluate(current)

@@ -1,0 +1,116 @@
+{
+  "schema": "production-strategy-active-boundary-regression-v1",
+  "passed": true,
+  "actual_production_cache": true,
+  "brake_strategy": "yield_damping",
+  "selected_duration_s": 0.32,
+  "trial_outcomes": [
+    {
+      "brake_duration_s": 0.08,
+      "brake_strategy": "yield_damping",
+      "accepted": false,
+      "first_failure": {
+        "stage": "pre_continued_push_brake",
+        "first_failure": {
+          "kind": "brake_handoff_not_stopped",
+          "phase": "Brake",
+          "time_s": 61.40100000020217,
+          "joint_speed_max_rad_s": 0.1714702644923296
+        }
+      }
+    },
+    {
+      "brake_duration_s": 0.12,
+      "brake_strategy": "yield_damping",
+      "accepted": false,
+      "first_failure": {
+        "stage": "pre_continued_push_brake",
+        "first_failure": {
+          "kind": "brake_handoff_not_stopped",
+          "phase": "Brake",
+          "time_s": 61.44100000020236,
+          "joint_speed_max_rad_s": 0.09333531183183527
+        }
+      }
+    },
+    {
+      "brake_duration_s": 0.16,
+      "brake_strategy": "yield_damping",
+      "accepted": false,
+      "first_failure": {
+        "stage": "pre_continued_push_brake",
+        "first_failure": {
+          "kind": "brake_handoff_not_stopped",
+          "phase": "Brake",
+          "time_s": 61.48100000020255,
+          "joint_speed_max_rad_s": 0.057832527871984
+        }
+      }
+    },
+    {
+      "brake_duration_s": 0.24,
+      "brake_strategy": "yield_damping",
+      "accepted": false,
+      "first_failure": {
+        "stage": "pre_continued_push_brake",
+        "first_failure": {
+          "kind": "brake_handoff_not_stopped",
+          "phase": "Brake",
+          "time_s": 61.56100000020293,
+          "joint_speed_max_rad_s": 0.03397850019355683
+        }
+      }
+    },
+    {
+      "brake_duration_s": 0.32,
+      "brake_strategy": "yield_damping",
+      "accepted": true,
+      "first_failure": null
+    }
+  ],
+  "source_unchanged": true,
+  "numeric_trace_bitwise_parity_with_diagnostic": {
+    "t": true,
+    "t_end": true,
+    "q": true,
+    "v": true,
+    "tool": true,
+    "tool_v": true,
+    "Fn": true,
+    "Fn_end": true,
+    "unexpected": true,
+    "tau_a": true,
+    "Pa": true,
+    "pH": true,
+    "human_force": true,
+    "human_point": true,
+    "human_v": true,
+    "debit": true,
+    "balances": true,
+    "spill": true,
+    "ledger_error": true
+  },
+  "minimum_banks_J": [
+    3.6960609076309625,
+    0.0008925666148683354
+  ],
+  "paired_reserves_J": [
+    0.02235502391202626,
+    0.0009061340225558204
+  ],
+  "maximum_tool_speed_m_s": 0.1292176313454571,
+  "maximum_force_N": 11.595293795785114,
+  "max_positive_Yield_pH_W": 1.506237818154305e-10,
+  "positive_Yield_work_J": 8.225945067463026e-13,
+  "stopped_entry_joint_speed_rad_s": 0.028436600408656816,
+  "strict_Yield_entry_s": 61.64100000020331,
+  "ledger_closure_max_J": 1.7763568394002505e-15,
+  "commands_sha256": "63eade6f78a818273f03d54bc88cdb49c2720a90f40d37d4558b0bd10eb20e1f",
+  "seconds": 3.449389416957274,
+  "focused_test": {
+    "command": "/Users/carl/code/contactPassivity/.venv/bin/python -m pytest tests/test_stage8_capacity_brake_strategy.py -q",
+    "passed": 5,
+    "seconds": 4.03
+  },
+  "scope": "actual production optional strategy; exact active boundary fixture and full reactive certificate, not an uninterrupted replacement"
+}

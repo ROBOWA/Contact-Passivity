@@ -1,0 +1,12 @@
+{
+  "initial_b_E_J": 3.0,
+  "initial_B_H_J": 0.0042,
+  "E_min_J": 1.0,
+  "E_c_J": 4.0,
+  "available_controller_capacity_J": 8.0,
+  "E_cap_J": 9.0,
+  "H_cap_J": 0.006,
+  "initial_snapshot_sha256": "743c4dfe4ce6b0b5c057ad782bc6f2a9eb6dd4fa844d148049368460e9387036",
+  "initial_energy_not_capacity": true,
+  "scope": "actual mission admission after controlled entry; capacity is an upper bound, never an initial deposit"
+}

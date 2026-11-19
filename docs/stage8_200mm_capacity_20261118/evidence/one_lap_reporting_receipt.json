@@ -1,0 +1,45 @@
+{
+  "schema": "stage8-one-lap-report-only-receipt-v1",
+  "legacy_summary_sha256": "780654a57bff093b84bc70c5b326fac57e72831eb12a5f0b6aa16d539dd3cccd",
+  "finalized_summary_sha256": "946e20637da8b43444cc6e628f72e9da9018601b3cf86d91eabf11c3e327975f",
+  "protected_actual_data_unchanged": true,
+  "protected_actual_data_sha256": {
+    "physical_log.npz": "725005ab98504e6469911b6cb6b7c08b766d77f0b94d8aa26460bd8f6646a344",
+    "initial.npz": "c65592f1676fff907c2573fe42cad63c9344995688c5da774ce347c0b588a416",
+    "ticks.json": "c4a2d975be422cba392cd0fb7886a461d5278ffdb92a287afc7ce1b0b736f884",
+    "events.json": "fda7c8cdb9fc84690ecaabd6149d18860aa1d21ba2dd7f659c55d4f9965ce1bc",
+    "inputs.json": "85d2663b757af5d093a1cb48340df0c0f77741e06a9616f8933651df147e7c46",
+    "transfers.json": "fee57468750f3abffb89ebb019d18af4a1d045b2634684d3b37f895871633b9d",
+    "brake_search.json": "e6529672786803f4a3c8dc7e70a407f0a66fa2c9d84da7e89fc7888523929818",
+    "runner_source.py": "64972268b4106a337e39016d4fbe2b29a87b4beb0dddc135ccb3998f82cfad77",
+    "config.json": "3fc10a77b4b7ba12c2baff493978145bfaeebe5f3e3b592665a8d14bb3e46bfc"
+  },
+  "reporting_predicate": {
+    "passed": true,
+    "checks": {
+      "explicit_200mm_one_lap_scope": true,
+      "one_measured_nominal_turn": true,
+      "all_original_physical_checks": true,
+      "every_other_original_demo_check": true,
+      "original_two_turn_criterion_present": true,
+      "no_runner_failure": true,
+      "prefix_verified": true,
+      "actual_zero_floors": true,
+      "actual_signed_work_closure": true,
+      "actual_terminal_latch": true,
+      "genuine_strong_H_guard_from_Track": true,
+      "first_E_guard_directly_from_Track": true,
+      "no_candidate_failure_fallback": true,
+      "no_in_run_account_assignments": true
+    },
+    "failed_checks": [],
+    "measured_nominal_turns": 0.9999922103949827,
+    "H_guard_time_s": 61.32200000020179,
+    "E_guard_time_s": 88.75099999962929
+  },
+  "independent_reader": {
+    "path": "results/stage8_200mm_capacity_20261118/capacity8_attempt2_evidence_independent_raw_summary.json",
+    "sha256": "5c5a178437b7404eb193559c418364c6c5297864cc47b17540431c64288f8cce",
+    "desired_full_sequence_pass": true
+  }
+}

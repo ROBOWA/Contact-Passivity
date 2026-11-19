@@ -1,0 +1,110 @@
+{
+  "schema": "stage8-C8-independent-summary-v1",
+  "full_evidence": "results/stage8_200mm_capacity_20261118/capacity8_attempt1_evidence_independent.json",
+  "full_evidence_sha256": "5112e3e651d0ec8949704ef0c346d553cb870f11f5371f41d20b02b1cd21ed61",
+  "statuses": {
+    "nominal_geometry_pass": {
+      "passed": true,
+      "failed_checks": []
+    },
+    "finite_continuous_physical_ledger_terminal_pass": {
+      "passed": true,
+      "failed_checks": []
+    },
+    "desired_full_sequence_pass": {
+      "passed": false,
+      "failed_checks": [
+        "strong_corrected_then_H_guard",
+        "no_actual_candidate_fallback_before_E_guard",
+        "strong_episode_QP_then_raw_H_guard"
+      ]
+    }
+  },
+  "initial_admission": {
+    "initial_config_bE3_BH4p2mJ": true,
+    "only_upper_capacity8": true,
+    "unchanged_human_cap": true,
+    "actual_initial_snapshot_Ec4_BH4p2mJ": true,
+    "recorded_actual_initial_energy": true,
+    "recorded_actual_cap_and_floor": true,
+    "admission_explicitly_not_capacity_deposit": true,
+    "admission_signature_matches_actual_snapshot": true
+  },
+  "configuration_comparison": {
+    "source": "results/stage8_200mm_20261118/continuous_r100_original_budget",
+    "config_changes": {
+      "b_E_cap_J": [
+        null,
+        8.0
+      ],
+      "maximum_s": [
+        90.0,
+        180.0
+      ]
+    },
+    "allowed_changes": [
+      "b_E_cap_J",
+      "maximum_s (observation horizon only)"
+    ],
+    "unexpected_changes": {},
+    "same_initial_native_state": true,
+    "same_initial_actual_torque": true,
+    "same_initial_controller_memory": true,
+    "same_circle_and_reference": true,
+    "scope": "Read-only old source comparison; no prior C3 dynamics or diagnostic rerun."
+  },
+  "E_guard_time_s": 88.28999999964019,
+  "E_guard_directly_from_Track": true,
+  "first_actual_candidate_failure": {
+    "event_id": "continuous-160267",
+    "kind": "candidate_failure",
+    "time": 61.31000000020173,
+    "mode": "Brake",
+    "terminal_latched": false,
+    "reason": "qp_solved_rejected"
+  },
+  "ledger": {
+    "minimum_balances_J": [
+      0.02800408221294859,
+      0.0015862677427616817
+    ],
+    "initial_balances_J": [
+      3.0,
+      0.0042
+    ],
+    "final_balances_J": [
+      0.02800408221294859,
+      0.0058197036423818
+    ],
+    "ledger_closure_max_J": 5.000444502911705e-13,
+    "independent_fixed_substep_work_jump_closure_J": [
+      3.517186542012496e-13,
+      7.806255641895632e-18
+    ],
+    "signed_human_work_J": 0.0009575068304914991,
+    "actual_actuator_work_J": 2.2003470615424274,
+    "paid_transfer_J": 0.0025772104728732925,
+    "paid_jump_max_sum_error_J": 4.440892098500626e-16,
+    "transfer_count": 86,
+    "transfer_in_contact_count": 0,
+    "transfer_nonordinary_Yield_count": 0
+  },
+  "chronological_native_E_error_J": 1.9184653865522705e-13,
+  "chronological_native_H_error_J": 2.862293735361732e-17,
+  "Yield": {
+    "Yield": {
+      "max_positive_pH_W": 2.331689333064907e-10,
+      "positive_human_work_J": 1.3646946918140438e-12,
+      "coast_subtracted_extra_m": 0.001230704000076063,
+      "tested_horizon_s": 2.5
+    },
+    "TerminalYield": {
+      "max_positive_pH_W": 0.0,
+      "positive_human_work_J": 0.0,
+      "coast_subtracted_extra_m": 0.0011336835776693123,
+      "tested_horizon_s": 2.5
+    }
+  },
+  "source_archive_controls_match": true,
+  "scope": "Capacity-only separate experiment; native finite physical/ledger/recovery/terminal evidence passes, desired H-guard strong sequence remains unfulfilled. No raw-H guard is fabricated from the fallback."
+}

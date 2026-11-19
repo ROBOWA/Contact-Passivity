@@ -1,0 +1,15 @@
+{
+  "executed_source_files_matched": 100,
+  "differences": [
+    "stage8_capacity_evidence.py",
+    "stage8_200mm_study.py",
+    "stage8_capacity_visuals.py"
+  ],
+  "expected_read_only_or_report_changes": {
+    "stage8_capacity_evidence.py": "read-only independent audit",
+    "stage8_capacity_visuals.py": "read-only visual labels/QA",
+    "stage8_200mm_study.py": "verified one postrun reporting hook only"
+  },
+  "unexpected": [],
+  "all_executed_control_sources_unchanged": true
+}

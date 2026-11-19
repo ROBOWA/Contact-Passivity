@@ -1,0 +1,308 @@
+{
+  "schema": "saved-final-recovery-reference-qa-v1",
+  "run": "results/stage8_200mm_capacity_20261118/capacity8_yield_brake_attempt2",
+  "passed": true,
+  "checks": {
+    "entry_cartesian_jet_matched": true,
+    "endpoint_cartesian_jet_matches_nonzero_circle_curvature": true,
+    "phase_value_rate_acceleration_matches": true,
+    "complete_logged_reference_matches": true,
+    "force_target_all_samples_match": true,
+    "force_join_value_rate_acceleration_matches": true,
+    "continuous_capture_100ms": true,
+    "actual_capture_errors_inside_tolerance": true,
+    "planned_native_path_equals_applied": true,
+    "actual_slew_within_existing_limits": true,
+    "handoff_does_not_reset_qp_activation": true,
+    "handoff_limiter_retained": true
+  },
+  "reference": {
+    "circle": {
+      "radius_m": 0.1,
+      "period_s": 30.0,
+      "entry_ramp_s": 1.0,
+      "orientation_rad": 0.0,
+      "force_amplitude_N": 0.3
+    },
+    "reference_config": {
+      "connector_duration_s": 1.2,
+      "force_ramp_s": 1.2,
+      "approach_stop_s": 0.4,
+      "approach_timeout_s": 6.0,
+      "normal_blend_s": 0.1,
+      "pose_capture_s": 0.6,
+      "approach_speed_scale": 0.4
+    },
+    "normal_approach_started_s": 64.9630000001918,
+    "connector_entry_s": 66.68100000015117,
+    "analytic_circle_and_force_join_s": 67.88100000015118,
+    "first_logged_steady_reference_mode_s": 67.88200000012277,
+    "actual_supervisor_Track_handoff_s": 68.46300000010903,
+    "boundaries": {
+      "entry": {
+        "time_s": 66.68100000015117,
+        "position_m": [
+          0.5277082005279119,
+          -0.09113371806640048,
+          0.1589777506655283
+        ],
+        "velocity_m_s": [
+          -9.099117009064915e-06,
+          7.982297060747532e-05,
+          -1.1294793478098192e-05
+        ],
+        "acceleration_m_s2": [
+          -0.00048158488356058425,
+          0.0015309738219162648,
+          -0.0015714751253289377
+        ],
+        "phase_rad": 10.914311757633184,
+        "phase_rate_rad_s": 0.0,
+        "phase_acceleration_rad_s2": 0.0,
+        "force_reference_N": 1.0139674708334032,
+        "force_reference_slope_N_s": 0.0,
+        "force_reference_curvature_N_s2": 0.0
+      },
+      "circle_and_force_join": {
+        "time_s": 67.88100000015118,
+        "position_m": [
+          0.5455309827755264,
+          -0.09855737878856338,
+          0.1589777506655283
+        ],
+        "velocity_m_s": [
+          0.020641809143947816,
+          0.003544686129644309,
+          0.0
+        ],
+        "acceleration_m_s2": [
+          -0.0007423973269448131,
+          0.004323210397561938,
+          0.0
+        ],
+        "phase_rad": 11.165639169920368,
+        "phase_rate_rad_s": 0.20943951023931953,
+        "phase_acceleration_rad_s2": 0.0,
+        "force_reference_N": 9.70432786363431,
+        "force_reference_slope_N_s": 0.010634058388932926,
+        "force_reference_curvature_N_s2": 0.012969631192685812
+      },
+      "actual_supervisor_handoff": {
+        "time_s": 68.46300000010903,
+        "position_m": [
+          0.5573892097904682,
+          -0.09576819496258895,
+          0.1589777506655283
+        ],
+        "velocity_m_s": [
+          0.0200576438494683,
+          0.006028267387960397,
+          0.0
+        ],
+        "acceleration_m_s2": [
+          -0.0012625573693260874,
+          0.004200863104387341,
+          0.0
+        ],
+        "phase_rad": 11.287532964870826,
+        "phase_rate_rad_s": 0.20943951023931953,
+        "phase_acceleration_rad_s2": 0.0,
+        "force_reference_N": 9.712695415112233,
+        "force_reference_slope_N_s": 0.018084802163881187,
+        "force_reference_curvature_N_s2": 0.01260258931316202
+      }
+    },
+    "entry_cartesian_jet_error_max": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "endpoint_cartesian_jet_error_max": [
+      1.3877787807814457e-17,
+      1.3877787807814457e-16,
+      4.22296746183104e-16
+    ],
+    "logged_reference_error_max_m_m_s_m_s2": [
+      7.771561172376096e-16,
+      1.1848161340921592e-15,
+      9.110767695830191e-15
+    ],
+    "logged_force_target_error_max_N": 3.8813396940895473e-13,
+    "force_start_target_inferred_N": 1.0139674708334032,
+    "force_start_inference": "from first logged post-step force target and accepted zero-start-rate/acceleration quintic; independently compared to prior native force",
+    "prior_native_contact_force_N": 1.0139674708333983,
+    "force_join_error_value_rate_acceleration": [
+      2.1316282072803006e-14,
+      5.3958573720258585e-14,
+      2.279530730842083e-13
+    ],
+    "phase_join_error_value_rate_acceleration": [
+      0.0,
+      8.326672684688674e-16,
+      3.1974423109204505e-15
+    ],
+    "chain_rule": {
+      "step_s": 0.0001,
+      "velocity_error_max_m_s": 1.984253039655215e-12,
+      "acceleration_error_max_m_s2": 1.3394838463453088e-08,
+      "nominal_tangential_speed_m_s": 0.020943951023931956,
+      "centripetal_acceleration_m_s2": 0.0043864908449286035
+    },
+    "prescribed_polynomial_bounds": {
+      "connector_velocity_norm_m_s": {
+        "maximum": 0.024209951030923337,
+        "at_elapsed_s": 0.736562686297757
+      },
+      "connector_acceleration_norm_m_s2": {
+        "maximum": 0.05305606455703987,
+        "at_elapsed_s": 0.2884479962780293
+      },
+      "active_force_target_N": {
+        "minimum": 1.0139674708334032,
+        "maximum": 9.704327863634331,
+        "maximum_absolute": 9.704327863634331
+      },
+      "active_force_rate_N_s": {
+        "minimum": 0.0,
+        "maximum": 13.57452240932089,
+        "maximum_absolute": 13.57452240932089
+      },
+      "active_force_acceleration_N_s2": {
+        "minimum": -34.81098267707452,
+        "maximum": 34.828706278088156,
+        "maximum_absolute": 34.828706278088156
+      },
+      "method": "closed polynomial interval endpoints and numerically evaluated real stationary roots; prescribed reference only, not physical trajectory bounds"
+    }
+  },
+  "capture": {
+    "first_continuously_good_poststate_s": 68.32900000011223,
+    "first_100ms_ready_poststate_s": 68.42900000010987,
+    "ready_interval_s": 0.09999999999763531,
+    "actual_handoff_s": 68.46300000010903,
+    "observed_good_interval_to_handoff_s": 0.1339999999968029,
+    "samples_to_handoff": 135,
+    "tolerances": {
+      "position_m": 0.005,
+      "velocity_m_s": 0.003,
+      "acceleration_m_s2": 0.01,
+      "force_N": 0.25,
+      "dwell_s": 0.1
+    },
+    "error_max_m_m_s_m_s2_N": [
+      0.0012219394484197237,
+      0.002998986775125504,
+      0.006813436891689118,
+      0.014602094430841817
+    ],
+    "actual_handoff_errors": [
+      0.0010531651690269613,
+      0.0023845347665455204,
+      0.006517793884948244,
+      0.014602094430841817
+    ],
+    "actual_handoff_force_N": 9.69809332068139,
+    "force_reference_at_handoff_N": 9.712695415112233,
+    "force_reference_slope_at_handoff_N_s": 0.018084802163881187,
+    "actual_logged_force_backward_difference_N_s": 0.010804948259035704,
+    "actual_force_difference_scope": "raw 1 ms backward difference of logged original-model force evaluations; not a smooth-force or continuous-time claim"
+  },
+  "actual_native_parity": {
+    "samples": 19228,
+    "byte_identity": {
+      "t": true,
+      "q": true,
+      "qvel": true,
+      "tau_a": true
+    }
+  },
+  "applied_torque": {
+    "maximum_slew_Nm_s": [
+      117.37293440316733,
+      299.99999999999716,
+      6.027549923553366,
+      250.0,
+      2.580706271881561,
+      2.4516186041189507,
+      0.00016192877855400538
+    ],
+    "original_limits_Nm_s": [
+      300.0,
+      300.0,
+      250.0,
+      250.0,
+      200.0,
+      150.0,
+      150.0
+    ],
+    "boundary_jumps": [
+      {
+        "boundary": "Recover activation",
+        "reference_time_s": 64.9630000001918,
+        "actual_fast_sample_s": 64.9630000001918,
+        "torque_change_Nm": [
+          -6.23408653966453e-15,
+          -7.105427357601002e-15,
+          -5.329070518200751e-15,
+          -3.552713678800501e-15,
+          0.0,
+          1.0408340855860843e-16,
+          2.5548069564193047e-19
+        ],
+        "maximum_change_Nm": 7.105427357601002e-15,
+        "within_original_slew": true
+      },
+      {
+        "boundary": "Connector activation",
+        "reference_time_s": 66.68100000015117,
+        "actual_fast_sample_s": 66.68100000015117,
+        "torque_change_Nm": [
+          0.11737293440316733,
+          -0.29999999999999716,
+          -0.006027549923553366,
+          0.25,
+          -0.002580706271881561,
+          0.0024516186041189506,
+          1.269728164094717e-09
+        ],
+        "maximum_change_Nm": 0.29999999999999716,
+        "within_original_slew": true
+      },
+      {
+        "boundary": "Analytic circle/force join",
+        "reference_time_s": 67.88100000015118,
+        "actual_fast_sample_s": 67.8810000001228,
+        "torque_change_Nm": [
+          -0.0004996048834479128,
+          -0.002054063671337758,
+          -0.00020957636983798267,
+          2.2819685128183664e-05,
+          -2.9293237430227936e-05,
+          0.0003006905631501855,
+          9.019053154727991e-08
+        ],
+        "maximum_change_Nm": 0.002054063671337758,
+        "within_original_slew": true
+      },
+      {
+        "boundary": "Supervisor Track handoff",
+        "reference_time_s": 68.46300000010903,
+        "actual_fast_sample_s": 68.46300000010903,
+        "torque_change_Nm": [
+          -0.0001789220254502233,
+          -0.0018797956861433818,
+          1.8920078415529673e-05,
+          0.0002761043815304731,
+          -8.760194227180884e-05,
+          3.0228002694976386e-05,
+          -4.6619767060222274e-08
+        ],
+        "maximum_change_Nm": 0.0018797956861433818,
+        "within_original_slew": true
+      }
+    ]
+  },
+  "clock_alignment": "detail-row actual/reference/force measurements are at t_s+1 ms; phase and mode stamps refer to the pre-step fast tick",
+  "physical_limitations": "C2 applies to the measured-jet connector and active force ramp into their circular endpoints. Contact activation initializes from actual state/measured force; no global reference smoothness across an inactive-to-contact branch is asserted. Native transitions and measured qacc/force need not be smooth; physical evidence is sampled original-model checks, not continuous invariance.",
+  "execution_scope": "read saved JSON/NPZ plus pure quintic/circle/force algebra; no model/data, simulation, dynamics replay, controller change or rebuild"
+}

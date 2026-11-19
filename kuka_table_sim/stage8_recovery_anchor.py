@@ -101,6 +101,21 @@ the exact archived raw thresholds themselves are retained for all guards.
     return m
 
 
+def anchor_ledger_configuration(config,anchor_path):
+    """Preserve actual recorded cap, independently of initial bank balance."""
+    from .continuous_demo import controller_energy_cap
+    from .dual_ledger import LedgerConfig
+    cap=controller_energy_cap(config)
+    with np.load(anchor_path) as saved:
+        if 'E_cap' in saved and float(saved['E_cap'])!=cap:
+            raise ValueError('anchor recorded E_cap differs from declared controller capacity')
+        if 'E_min' in saved and float(saved['E_min'])!=1.:
+            raise ValueError('anchor physical controller floor differs from unchanged E_min')
+        if 'H_cap' in saved and float(saved['H_cap'])!=config.H_cap_J:
+            raise ValueError('anchor human cap differs from unchanged declared H_cap')
+    return LedgerConfig(1.+config.b_E0_J,1.,config.B_H0_J,cap,config.H_cap_J)
+
+
 def reconstruct_anchor(source, anchor_path, *, output=None, reverify_tail=True):
     """Return a private exact physical/controller endpoint and journal manager.
 
@@ -136,8 +151,7 @@ bank assignments here reconstruct a component test, never a full-run reset.
         actual_previous = z['tau_a'][-1].copy()
     for t in np.r_[times, float(sim.data.time)]:
         paid.observe_contact(float(t), program.contact_active(float(t)))
-    observer = RuntimeContactLedger(sim, LedgerConfig(1.+config.b_E0_J, 1.,
-        config.B_H0_J,1.+config.b_E0_J,config.H_cap_J), paid,program,
+    observer = RuntimeContactLedger(sim, anchor_ledger_configuration(config,anchor_path), paid,program,
         carry_previous_known=True)
     ledger = observer.ledger
     ledger.state.E_c = float(anchor.energy)

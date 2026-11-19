@@ -24,7 +24,7 @@ def probe_late_failure(source,out,*,baseline_solver_dir=None,capture_time_s=None
     from .compliant_yield import apply_torque_limits
     from .common_brake import CommonBrakeRollout,BrakeConfig
     from .recover_reference import RecoverCircularForceController,RecoveryConfig
-    from .continuous_demo import DemoConfig,physical_nominal,private_clone,advance_private,Predictor,state
+    from .continuous_demo import DemoConfig,physical_nominal,private_clone,advance_private,Predictor,state,controller_energy_cap
     from .demo_runtime import RuntimeContactLedger
     from .paid_recovery import PaidRecovery,RecoveryConfig as PaidConfig
     from .dual_ledger import LedgerConfig
@@ -34,6 +34,7 @@ def probe_late_failure(source,out,*,baseline_solver_dir=None,capture_time_s=None
     source=Path(source);out=Path(out);out.mkdir(parents=True,exist_ok=False)
     read=lambda name:json.loads((source/name).read_text())
     config=DemoConfig(**read('config.json')['config']);rows=read('ticks.json');events=read('events.json')
+    energy_cap=controller_energy_cap(config)
     (out/'executed_driver.py').write_bytes(Path(__file__).read_bytes())
     baseline_dir=None if baseline_solver_dir is None else Path(baseline_solver_dir)
     solver_demo=Path('kuka_table_sim/demo_qp.py') if baseline_dir is None else baseline_dir/'baseline_demo_qp.py'
@@ -52,7 +53,10 @@ def probe_late_failure(source,out,*,baseline_solver_dir=None,capture_time_s=None
         frozen_demo.solve_candidate=frozen_dual.solve_candidate
         solver=frozen_demo.solve_with_retry
     attempt=next(a for a in read('attempts.json') if a.get('reason')=='proposal_rejected_stored_fallback')
-    target=attempt['time_s'] if capture_time_s is None else float(capture_time_s);expected=attempt['detail']['qp'];future=attempt['detail']['time_s']
+    detail=attempt.get('detail',{})
+    if detail.get('stage')!='candidate' or 'qp' not in detail or 'time_s' not in detail:
+        raise ValueError('this narrow late solver probe requires an archived candidate-QP rejection; other physical/recovery cases need their own causal driver')
+    target=attempt['time_s'] if capture_time_s is None else float(capture_time_s);expected=detail['qp'];future=detail['time_s']
     program=CompositeHand.from_dict(read('entry_TerminalYield.json')['without_secondary'])
     with np.load(source/'physical_log.npz') as z:
         log={k:z[k].copy() for k in ('t','q','qvel','tau_a','ctrl','human_force','E_c_start','B_H_start')}
@@ -71,7 +75,7 @@ def probe_late_failure(source,out,*,baseline_solver_dir=None,capture_time_s=None
             k=cursor;row=rows[k//4];now=float(data.time)
             previous=entry.previous if k==0 else log['tau_a'][k-1]
             snapshot=FastSnapshot(integration_state(sim.model,data),float(log['E_c_start'][k]),
-                float(log['B_H_start'][k]),1.,1.+config.b_E0_J,config.H_cap_J,previous.copy())
+                float(log['B_H_start'][k]),1.,energy_cap,config.H_cap_J,previous.copy())
             if recover_at is not None and not recovered and abs(now-recover_at)<1e-8:
                 d,*_=common._evaluate(snapshot)
                 self.original=RecoverCircularForceController.from_controller(self.original,d,
@@ -114,7 +118,7 @@ def probe_late_failure(source,out,*,baseline_solver_dir=None,capture_time_s=None
     if failure:
         (out/'reconstruction.json').write_text(json.dumps(record,indent=2)+'\n');return record
     snapshot=FastSnapshot(integration_state(sim.model,sim.data),float(log['E_c_start'][target_index]),
-        float(log['B_H_start'][target_index]),1.,1.+config.b_E0_J,config.H_cap_J,log['tau_a'][target_index-1].copy())
+        float(log['B_H_start'][target_index]),1.,energy_cap,config.H_cap_J,log['tau_a'][target_index-1].copy())
     HybridSnapshot.capture(sim,snapshot.E_c,snapshot.previous,np.zeros(sim.model.nv)).save(
         out/'late_anchor.npz',B_H=snapshot.B_H,E_min=snapshot.E_min,E_cap=snapshot.E_cap,H_cap=snapshot.H_cap)
     (out/'forensic_known_program.json').write_text(json.dumps(program.to_dict(),indent=2)+'\n')
