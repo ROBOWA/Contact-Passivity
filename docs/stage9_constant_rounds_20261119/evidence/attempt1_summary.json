@@ -1,0 +1,278 @@
+{
+  "passed": false,
+  "checks": {
+    "exact_200mm_config": true,
+    "constant_force_config": true,
+    "initial_banks_and_cap": true,
+    "actual_initial_banks": true,
+    "executed_source_copies_match": true,
+    "exact_constant_Track_reference": true,
+    "actual_tick_native_alignment": true,
+    "both_hard_zero_floors": true,
+    "physical_upper_caps": true,
+    "independent_E_reconstruction": true,
+    "independent_H_reconstruction": true,
+    "ledger_closure": true,
+    "all_actual_rounds_full_dwelled_captured_certified": true,
+    "at_least_two_rounds": true,
+    "no_recorded_runner_failure": false,
+    "each_round_restored_before_next": true,
+    "visible_QP_with_meaningful_budget": true,
+    "all_payments_admissible": true,
+    "paid_jump_conservation": true,
+    "slow_rate_payments": true,
+    "physical_force_cap": true,
+    "Track_force_floor": true,
+    "no_unverified_dissipation_credit": true,
+    "human_power_identity": true,
+    "observed_Yield_power": true,
+    "recovery_reference_reconstruction": true,
+    "no_post_latch_transfer": true,
+    "no_post_latch_restart": true,
+    "native_joint_positions": true,
+    "native_joint_velocities": true,
+    "actual_actuator_torque": true,
+    "actual_actuator_slew": true,
+    "actual_torque_held_over_native_substeps": true,
+    "native_tool_workspace": true,
+    "native_tool_speed": true,
+    "native_whole_tool_footprint": true,
+    "no_unexpected_contacts": true
+  },
+  "actual_interval_s": [
+    23.180000000019668,
+    87.69999999965414
+  ],
+  "duration_s": 64.51999999963448,
+  "wall_seconds": 1669.459719417151,
+  "nominal_Track_force": {
+    "samples": 30001,
+    "first_s": 23.180000000019668,
+    "last_s": 53.18000000016291,
+    "bias_N": 3.4553813506841385e-05,
+    "MAE_N": 0.008959021533766588,
+    "RMS_N": 0.009956591194263292,
+    "peak_abs_N": 0.014326771644412872,
+    "peak_s": 48.998000000142945,
+    "peak_Fn_N": 10.014326771644413,
+    "peak_Fd_N": 10.0,
+    "Fn_range_N": [
+      9.985898220484676,
+      10.014326771644413
+    ],
+    "Fd_range_N": [
+      10.0,
+      10.0
+    ]
+  },
+  "episodes": [
+    {
+      "name": "weak",
+      "onset_s": 53.18100000016291,
+      "end_s": 53.78100000016291,
+      "Track_error": {
+        "samples": 600,
+        "first_s": 53.18100000016292,
+        "last_s": 53.78000000016578,
+        "bias_N": 0.005195853800046898,
+        "MAE_N": 0.005234269202380845,
+        "RMS_N": 0.0054631301421351535,
+        "peak_abs_N": 0.0076158439371933895,
+        "peak_s": 53.29200000016345,
+        "peak_Fn_N": 10.007615843937193,
+        "peak_Fd_N": 10.0,
+        "Fn_range_N": [
+          9.998843603695168,
+          10.007615843937193
+        ],
+        "Fd_range_N": [
+          10.0,
+          10.0
+        ]
+      },
+      "actual_meaningful_correction_steps": 0,
+      "actual_meaningful_correction_s": 0.0,
+      "ample_budget_correction_steps": 0,
+      "ample_budget_correction_s": 0.0,
+      "ample_budget_display_criterion": {
+        "B_H_at_least_fraction_of_cap": 0.25,
+        "H_raw_margin_at_least_J": 0.0001
+      },
+      "correction_epsilon_Nm": 0.01,
+      "correction_intervals_s": [],
+      "correction_peak_Nm": 0.0,
+      "B_H_during_correction_min_J": null,
+      "H_raw_margin_during_correction_min_J": null,
+      "E_raw_margin_during_correction_min_J": null,
+      "full_after_end_s": 54.211000000167836,
+      "full_after_end_source": "actual_native_start",
+      "modes": [
+        "Track"
+      ]
+    },
+    {
+      "name": "medium",
+      "onset_s": 57.18100000018201,
+      "end_s": 57.78100000018201,
+      "Track_error": {
+        "samples": 600,
+        "first_s": 57.18100000018202,
+        "last_s": 57.78000000018488,
+        "bias_N": -0.07912115068410228,
+        "MAE_N": 0.08230222621581373,
+        "RMS_N": 0.10086491995613261,
+        "peak_abs_N": 0.2259544136599203,
+        "peak_s": 57.68700000018443,
+        "peak_Fn_N": 9.77404558634008,
+        "peak_Fd_N": 10.0,
+        "Fn_range_N": [
+          9.77404558634008,
+          10.052969960155025
+        ],
+        "Fd_range_N": [
+          10.0,
+          10.0
+        ]
+      },
+      "actual_meaningful_correction_steps": 218,
+      "actual_meaningful_correction_s": 0.218,
+      "ample_budget_correction_steps": 218,
+      "ample_budget_correction_s": 0.218,
+      "ample_budget_display_criterion": {
+        "B_H_at_least_fraction_of_cap": 0.25,
+        "H_raw_margin_at_least_J": 0.0001
+      },
+      "correction_epsilon_Nm": 0.01,
+      "correction_intervals_s": [
+        [
+          57.22100000018221,
+          57.25700000018237
+        ],
+        [
+          57.51700000018362,
+          57.69900000018448
+        ]
+      ],
+      "correction_peak_Nm": 0.19371658278565135,
+      "B_H_during_correction_min_J": 0.004261434705602326,
+      "H_raw_margin_during_correction_min_J": 0.002771267642378333,
+      "E_raw_margin_during_correction_min_J": 1.4810197297059775,
+      "full_after_end_s": 59.44100000019281,
+      "full_after_end_source": "actual_native_start",
+      "modes": [
+        "Track"
+      ]
+    },
+    {
+      "name": "strong",
+      "onset_s": 61.18100000020111,
+      "end_s": 62.48100000020111,
+      "Track_error": {
+        "samples": 369,
+        "first_s": 61.18100000020112,
+        "last_s": 61.549000000202874,
+        "bias_N": -0.16374553217950605,
+        "MAE_N": 0.16374553217950605,
+        "RMS_N": 0.1941410218989468,
+        "peak_abs_N": 0.28213344378754535,
+        "peak_s": 61.549000000202874,
+        "peak_Fn_N": 9.717866556212455,
+        "peak_Fd_N": 10.0,
+        "Fn_range_N": [
+          9.717866556212455,
+          9.986418952836786
+        ],
+        "Fd_range_N": [
+          10.0,
+          10.0
+        ]
+      },
+      "actual_meaningful_correction_steps": 266,
+      "actual_meaningful_correction_s": 0.266,
+      "ample_budget_correction_steps": 266,
+      "ample_budget_correction_s": 0.266,
+      "ample_budget_display_criterion": {
+        "B_H_at_least_fraction_of_cap": 0.25,
+        "H_raw_margin_at_least_J": 0.0001
+      },
+      "correction_epsilon_Nm": 0.01,
+      "correction_intervals_s": [
+        [
+          61.28400000020161,
+          61.55000000020287
+        ]
+      ],
+      "correction_peak_Nm": 0.12882931549229681,
+      "B_H_during_correction_min_J": 0.004882334067511233,
+      "H_raw_margin_during_correction_min_J": 0.0029967803615370894,
+      "E_raw_margin_during_correction_min_J": 3.567523499297788,
+      "full_after_end_s": 64.36100000020603,
+      "full_after_end_source": "actual_native_start",
+      "modes": [
+        "Brake",
+        "Track",
+        "Yield"
+      ]
+    }
+  ],
+  "minimum_banks_J": [
+    0.12206278617361566,
+    0.003903721045241797
+  ],
+  "final_banks_J": [
+    0.12206278617361566,
+    0.008
+  ],
+  "paid_transfer_count": 213,
+  "paid_transfer_J": 0.006344149333931225,
+  "signed_actuator_work_J": 2.10339214951729,
+  "signed_human_work_J": 0.006344149333931135,
+  "physical": {
+    "metrics": {
+      "native_samples": 258080,
+      "Fn_range_N": [
+        0.0,
+        10.057985577841603
+      ],
+      "force_upper_margin_N": 4.9420144221583975,
+      "Track_force_lower_margin_N": 3.7178665562124547,
+      "joint_position_min_margin_rad": 0.07168010002228087,
+      "joint_speed_peak_rad_s": 0.09248951397383164,
+      "joint_speed_min_margin_rad_s": 1.9075104860261685,
+      "torque_peak_utilization": 0.1716878969002617,
+      "torque_min_margin_Nm": 39.26562773972059,
+      "slew_peak_Nm_s": 300.0,
+      "slew_peak_utilization": 1.0000000000000002,
+      "slew_min_margin_Nm_s": -2.842170943040401e-14,
+      "tool_workspace_min_margin_m": 0.013781946887369334,
+      "tool_speed_peak_m_s": 0.030067529548038287,
+      "tool_speed_margin_m_s": 0.16993247045196172,
+      "whole_tool_footprint_min_margin_m": 0.040842672184146056,
+      "footprint_limiting_native_index": 4099,
+      "footprint_limiting_time_s": 24.20475000002456,
+      "actual_Track_XY_spans_m": [
+        0.20008874124879555,
+        0.20005381130664915
+      ],
+      "actual_Track_tangent_speed_mean_m_s": 0.02094387684847891,
+      "unexpected_native_contact_samples": 0,
+      "wall_seconds": 21.324940042104572,
+      "scope": "All saved native pre-integration q/qd, FK/Jacobian only; exact collision and visual-mesh support against oriented finite table edges; no dynamics/contact recalculation or intersample guarantee"
+    },
+    "checks": {
+      "native_joint_positions": true,
+      "native_joint_velocities": true,
+      "actual_actuator_torque": true,
+      "actual_actuator_slew": true,
+      "actual_torque_held_over_native_substeps": true,
+      "native_tool_workspace": true,
+      "native_tool_speed": true,
+      "native_whole_tool_footprint": true,
+      "no_unexpected_contacts": true
+    },
+    "passed": true
+  },
+  "full_acceptance": false,
+  "source_path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage9_constant_rounds_20261119/attempt1_evidence.json",
+  "source_sha256": "856541a1b85cea298635631f342be6a689ec464f49ef9d16dfdcf4a78d842a84"
+}

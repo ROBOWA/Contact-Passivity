@@ -1,9 +1,8 @@
 # Constant-force, independently refilled 200 mm rounds
 
 New opt-in scenario; historical Stage8 remains unchanged and selectable at
-`302770c7e50da06715c8100db4f89c4b2f1a4649`. Full validation/results are recorded
-in RESULTS.md when the uninterrupted mission completes. This document alone
-is not a completed-run certificate.
+`302770c7e50da06715c8100db4f89c4b2f1a4649`. The completed uninterrupted mission and qualified validation are recorded
+in RESULTS.md; final strict reader40/40 and731 full regressions pass.
 
 ## Declared configuration
 
@@ -51,3 +50,13 @@ Packet delivery precedes actual raw guards; E priority and shaping semantics
 are preserved. These are finite deterministic offline simulation checks,
 not continuous, robust, realtime or hardware guarantees. Source archives,
 invocations, rejected probes and original Stage8 evidence are retained.
+
+The requested default now contains **only the three gated human windows**.
+No automatic ordinary/terminal Yield follow-up is synthesized. `--yield-followup`
+selects the preserved old diagnostic input and does not satisfy the new onset
+scope. All candidate-duration trials still replay the entire original physical
+and two-ledger continuation. `--brake-duration-profile extended` appends only
+.40/.48/.64s of the SAME fixed law; `legacy` preserves the old duration family.
+The Stage9 actuator wrapper realizes the solved torque before prediction and
+rechecks the original affine/soft/lex/objective tolerances and native plant;
+legacy callers retain their original candidate path by default.

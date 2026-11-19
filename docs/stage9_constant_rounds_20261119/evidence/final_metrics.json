@@ -1,0 +1,465 @@
+{
+  "schema": "stage9-final-doc-ready-v1",
+  "run": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage9_constant_rounds_20261119/continuous_three_rounds",
+  "audit_passed": true,
+  "checks_passed": 40,
+  "checks_total": 40,
+  "code_source_head": "a8e1bd9decf5f78d1d24b9f0f4faccd5643fee0f",
+  "duration_s": 93.7319999989437,
+  "wall_seconds": 1985.9568825419992,
+  "native_samples": 374928,
+  "fast_ticks": 93732,
+  "rounds": [
+    {
+      "name": "weak",
+      "onset_s": 53.18100000016291,
+      "end_s": 53.78100000016291,
+      "duration_s": 0.6000000000000014,
+      "ramp_s": 0.1,
+      "hold_s": 0.4,
+      "strength_scale": 1.0,
+      "K_diagonal_N_m": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "D_diagonal_N_s_m": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "onset_B_H_mJ": 8.0,
+      "onset_b_E_J": 1.2136356038929708,
+      "gate_dwell_since_s": 23.180000000019668,
+      "gate_dwell_s": 30.000000000143245,
+      "full_after_end_s": 54.211000000167836,
+      "human_force_peak_N": 0.06207369809245223,
+      "human_force_peak_time_s": 53.687250000165335,
+      "human_force_norm_impulse_N_s": 0.02434901096763285,
+      "signed_human_work_mJ": 0.4054784655935034,
+      "BH_min_mJ": 7.594521534406477,
+      "Track_force_error": {
+        "samples": 600,
+        "first_s": 53.18100000016292,
+        "last_s": 53.78000000016578,
+        "bias_N": 0.005195853800046898,
+        "MAE_N": 0.005234269202380845,
+        "RMS_N": 0.0054631301421351535,
+        "peak_abs_N": 0.0076158439371933895,
+        "peak_s": 53.29200000016345,
+        "peak_Fn_N": 10.007615843937193,
+        "peak_Fd_N": 10.0,
+        "Fn_range_N": [
+          9.998843603695168,
+          10.007615843937193
+        ],
+        "Fd_range_N": [
+          10.0,
+          10.0
+        ]
+      },
+      "QP": {
+        "actual_meaningful_correction_steps": 0,
+        "actual_meaningful_correction_s": 0.0,
+        "ample_budget_correction_steps": 0,
+        "ample_budget_correction_s": 0.0,
+        "correction_epsilon_Nm": 0.01,
+        "correction_intervals_s": [],
+        "correction_peak_Nm": 0.0,
+        "B_H_during_correction_min_J": null,
+        "H_raw_margin_during_correction_min_J": null,
+        "E_raw_margin_during_correction_min_J": null
+      }
+    },
+    {
+      "name": "medium",
+      "onset_s": 57.18100000018201,
+      "end_s": 57.78100000018201,
+      "duration_s": 0.6000000000000014,
+      "ramp_s": 0.1,
+      "hold_s": 0.4,
+      "strength_scale": 2.0,
+      "K_diagonal_N_m": [
+        48.0,
+        48.0,
+        48.0
+      ],
+      "D_diagonal_N_s_m": [
+        6.0,
+        6.0,
+        6.0
+      ],
+      "onset_B_H_mJ": 8.0,
+      "onset_b_E_J": 1.5643680816906724,
+      "gate_dwell_since_s": 53.78100000016578,
+      "gate_dwell_s": 3.3990000000162297,
+      "full_after_end_s": 59.44100000019281,
+      "human_force_peak_N": 0.687588479320792,
+      "human_force_peak_time_s": 57.68675000018443,
+      "human_force_norm_impulse_N_s": 0.2734312935775884,
+      "signed_human_work_mJ": 4.096278954758201,
+      "BH_min_mJ": 3.903721045241806,
+      "Track_force_error": {
+        "samples": 600,
+        "first_s": 57.18100000018202,
+        "last_s": 57.78000000018488,
+        "bias_N": -0.07912115068410228,
+        "MAE_N": 0.08230222621581373,
+        "RMS_N": 0.10086491995613261,
+        "peak_abs_N": 0.2259544136599203,
+        "peak_s": 57.68700000018443,
+        "peak_Fn_N": 9.77404558634008,
+        "peak_Fd_N": 10.0,
+        "Fn_range_N": [
+          9.77404558634008,
+          10.052969960155025
+        ],
+        "Fd_range_N": [
+          10.0,
+          10.0
+        ]
+      },
+      "QP": {
+        "actual_meaningful_correction_steps": 218,
+        "actual_meaningful_correction_s": 0.218,
+        "ample_budget_correction_steps": 218,
+        "ample_budget_correction_s": 0.218,
+        "correction_epsilon_Nm": 0.01,
+        "correction_intervals_s": [
+          [
+            57.22100000018221,
+            57.25700000018237
+          ],
+          [
+            57.51700000018362,
+            57.69900000018448
+          ]
+        ],
+        "correction_peak_Nm": 0.19371658278565135,
+        "B_H_during_correction_min_J": 0.004261434705602326,
+        "H_raw_margin_during_correction_min_J": 0.002771267642378333,
+        "E_raw_margin_during_correction_min_J": 1.5620708049515966
+      }
+    },
+    {
+      "name": "strong",
+      "onset_s": 61.18100000020111,
+      "end_s": 62.48100000020111,
+      "duration_s": 1.2999999999999972,
+      "ramp_s": 0.25,
+      "hold_s": 0.8,
+      "strength_scale": 1.0,
+      "K_diagonal_N_m": [
+        40.0,
+        40.0,
+        40.0
+      ],
+      "D_diagonal_N_s_m": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "onset_B_H_mJ": 8.0,
+      "onset_b_E_J": 3.6257201557206207,
+      "gate_dwell_since_s": 57.78100000018488,
+      "gate_dwell_s": 3.3990000000162297,
+      "full_after_end_s": 64.50000000020275,
+      "human_force_peak_N": 0.9328328140232129,
+      "human_force_peak_time_s": 61.7430000002038,
+      "human_force_norm_impulse_N_s": 0.8192316230182138,
+      "signed_human_work_mJ": 5.017281703363967,
+      "BH_min_mJ": 1.1307584285968109,
+      "Track_force_error": {
+        "samples": 548,
+        "first_s": 61.18100000020112,
+        "last_s": 61.72800000020373,
+        "bias_N": -0.22838230452354552,
+        "MAE_N": 0.22838230452354552,
+        "RMS_N": 0.2621469450123659,
+        "peak_abs_N": 0.42443456328870255,
+        "peak_s": 61.72800000020373,
+        "peak_Fn_N": 9.575565436711297,
+        "peak_Fd_N": 10.0,
+        "Fn_range_N": [
+          9.575565436711297,
+          9.986418952836786
+        ],
+        "Fd_range_N": [
+          10.0,
+          10.0
+        ]
+      },
+      "QP": {
+        "actual_meaningful_correction_steps": 445,
+        "actual_meaningful_correction_s": 0.445,
+        "ample_budget_correction_steps": 439,
+        "ample_budget_correction_s": 0.439,
+        "correction_epsilon_Nm": 0.01,
+        "correction_intervals_s": [
+          [
+            61.28400000020161,
+            61.729000000203726
+          ]
+        ],
+        "correction_peak_Nm": 0.21312024552577213,
+        "B_H_during_correction_min_J": 0.001984739366367824,
+        "H_raw_margin_during_correction_min_J": 2.5022633652221384e-06,
+        "E_raw_margin_during_correction_min_J": 3.655011600043514
+      }
+    }
+  ],
+  "payment_groups": [
+    {
+      "first_s": 54.081000000167215,
+      "last_s": 54.211000000167836,
+      "count": 14,
+      "delta_mJ": 0.40547846559352313,
+      "mode": "Track",
+      "BH_before_mJ": 7.594521534406477,
+      "BH_after_mJ": 8.0,
+      "clear_since_s": 53.78100000016578,
+      "first_payment_dwell_s": 0.30000000000143245
+    },
+    {
+      "first_s": 58.081000000186314,
+      "last_s": 59.44100000019281,
+      "count": 137,
+      "delta_mJ": 4.096278954758238,
+      "mode": "Track",
+      "BH_before_mJ": 3.903721045241806,
+      "BH_after_mJ": 8.0,
+      "clear_since_s": 57.78100000018488,
+      "first_payment_dwell_s": 0.30000000000143245
+    },
+    {
+      "first_s": 62.83000000020899,
+      "last_s": 64.50000000020275,
+      "count": 168,
+      "delta_mJ": 5.017281703364026,
+      "mode": "Yield",
+      "BH_before_mJ": 2.9827182966360146,
+      "BH_after_mJ": 8.0,
+      "clear_since_s": 62.481000000207324,
+      "first_payment_dwell_s": 0.3490000000016664
+    }
+  ],
+  "nominal_geometry": {
+    "interval_s": [
+      23.180000000019668,
+      53.18000000001967
+    ],
+    "native_samples": 120000,
+    "actual_XY_spans_mm": [
+      200.07532402608024,
+      200.05381130664915
+    ],
+    "actual_tangent_speed_mean_mm_s": 20.95156799879429,
+    "actual_tangent_speed_RMS_difference_from_nominal_mm_s": 0.008807809880049549,
+    "actual_XY_path_RMS_mm": 0.10628799523919938,
+    "reference_speed_mm_s": 20.94395102393195,
+    "scope": "FK/Jacobian of recorded120000 native states,30s exactly; reference XY held at recorded1ms controls; no dynamics"
+  },
+  "nominal_force": {
+    "samples": 30001,
+    "first_s": 23.180000000019668,
+    "last_s": 53.18000000016291,
+    "bias_N": 3.4553813506841385e-05,
+    "MAE_N": 0.008959021533766588,
+    "RMS_N": 0.009956591194263292,
+    "peak_abs_N": 0.014326771644412872,
+    "peak_s": 48.998000000142945,
+    "peak_Fn_N": 10.014326771644413,
+    "peak_Fd_N": 10.0,
+    "Fn_range_N": [
+      9.985898220484676,
+      10.014326771644413
+    ],
+    "Fd_range_N": [
+      10.0,
+      10.0
+    ]
+  },
+  "force_by_phase": {
+    "Recover_capture": {
+      "samples": 407,
+      "first_s": 66.59300000015325,
+      "last_s": 66.99900000014365,
+      "bias_N": -0.002647778638901668,
+      "MAE_N": 0.00686034146365087,
+      "RMS_N": 0.007731944537659262,
+      "peak_abs_N": 0.012608229504515123,
+      "peak_s": 66.99900000014365,
+      "peak_Fn_N": 9.987391770495485,
+      "peak_Fd_N": 10.0,
+      "Fn_range_N": [
+        9.987391770495485,
+        10.009871389646403
+      ],
+      "Fd_range_N": [
+        10.0,
+        10.0
+      ]
+    },
+    "Recover_force_ramp": {
+      "samples": 1200,
+      "first_s": 65.39300000018163,
+      "last_s": 66.59200000015328,
+      "bias_N": -0.1205511691562134,
+      "MAE_N": 0.1431749379995016,
+      "RMS_N": 0.23951820680476235,
+      "peak_abs_N": 1.00341562333223,
+      "peak_s": 65.40800000018127,
+      "peak_Fn_N": 0.01671639331092031,
+      "peak_Fd_N": 1.0201320166431502,
+      "Fn_range_N": [
+        0.01671639331092031,
+        10.018685487426353
+      ],
+      "Fd_range_N": [
+        1.0199598973808683,
+        9.999999948097111
+      ]
+    },
+    "Track": {
+      "samples": 85800,
+      "first_s": 23.180000000019668,
+      "last_s": 114.24999999902631,
+      "bias_N": -0.001952218135937126,
+      "MAE_N": 0.011144721242813472,
+      "RMS_N": 0.03788528173512293,
+      "peak_abs_N": 3.6904159233176115,
+      "peak_s": 114.23199999902674,
+      "peak_Fn_N": 6.3095840766823885,
+      "peak_Fd_N": 10.0,
+      "Fn_range_N": [
+        6.3095840766823885,
+        11.774297378215351
+      ],
+      "Fd_range_N": [
+        10.0,
+        10.0
+      ]
+    },
+    "post_Recover_Track_0": {
+      "samples": 47251,
+      "first_s": 67.00000000014363,
+      "last_s": 114.24999999902631,
+      "bias_N": 0.0011342101040429805,
+      "MAE_N": 0.009473825074173508,
+      "RMS_N": 0.039988585943802064,
+      "peak_abs_N": 3.6904159233176115,
+      "peak_s": 114.23199999902674,
+      "peak_Fn_N": 6.3095840766823885,
+      "peak_Fd_N": 10.0,
+      "Fn_range_N": [
+        6.3095840766823885,
+        11.774297378215351
+      ],
+      "Fd_range_N": [
+        10.0,
+        10.0
+      ]
+    }
+  },
+  "accounting": {
+    "minimum_banks_J": [
+      0.018413906165354987,
+      0.0011307584285968376
+    ],
+    "final_banks_J": [
+      0.018413906165354987,
+      0.008
+    ],
+    "paid_transfer_count": 319,
+    "paid_transfer_J": 0.009519039123715788,
+    "signed_actuator_work_J": 2.2038661397358075,
+    "signed_human_work_J": 0.009519039123715671,
+    "controller_spill_J": 0.7682009149751003,
+    "human_spill_J": 0.0,
+    "max_ledger_closure_J": 1.7053025658242404e-13,
+    "independent_E_reconstruction_max_error_J": 2.0605739337042905e-13,
+    "independent_H_reconstruction_max_error_J": 7.112366251504909e-17
+  },
+  "physical": {
+    "native_samples": 374928,
+    "Fn_range_N": [
+      0.0,
+      11.81669080514779
+    ],
+    "force_upper_margin_N": 3.1833091948522103,
+    "Track_force_lower_margin_N": 0.24414701686331153,
+    "joint_position_min_margin_rad": 0.07168010002228087,
+    "joint_speed_peak_rad_s": 0.4511885598742567,
+    "joint_speed_min_margin_rad_s": 1.5488114401257433,
+    "torque_peak_utilization": 0.17168793367995647,
+    "torque_min_margin_Nm": 38.80820568462242,
+    "slew_peak_Nm_s": 300.00000000000006,
+    "slew_peak_utilization": 1.000000000000007,
+    "slew_min_margin_Nm_s": -1.7621459846850485e-12,
+    "tool_workspace_min_margin_m": 0.013781946887369334,
+    "tool_speed_peak_m_s": 0.027884584367584328,
+    "tool_speed_margin_m_s": 0.17211541563241567,
+    "whole_tool_footprint_min_margin_m": 0.040842672184146056,
+    "footprint_limiting_native_index": 4099,
+    "footprint_limiting_time_s": 24.20475000002456,
+    "actual_Track_XY_spans_m": [
+      0.20009137360461,
+      0.2000538123226537
+    ],
+    "actual_Track_tangent_speed_mean_m_s": 0.020952635792098953,
+    "unexpected_native_contact_samples": 0,
+    "wall_seconds": 31.522445040987805,
+    "scope": "All saved native pre-integration q/qd, FK/Jacobian only; exact collision and visual-mesh support against oriented finite table edges; no dynamics/contact recalculation or intersample guarantee"
+  },
+  "Yield_actual_only": {
+    "Yield": {
+      "verified": true,
+      "actual_strict_yield_coverage_verified": true,
+      "horizon_s": 2.29,
+      "native_samples": 9160,
+      "entry_time_s": 62.21000000020603,
+      "actual_deflection_peak_m": 0.0009439860925674609,
+      "actual_max_positive_p_H_W": 0.0,
+      "actual_positive_human_work_J": 0.0,
+      "actual_signed_human_work_J": -0.0004574157298869244,
+      "actual_minimum_E_c_J": 4.985356310455983,
+      "actual_minimum_B_H_J": 0.0025261946902527385,
+      "scope": "actual finite fixed-piY observation only; displacement includes coast; no new input or counterfactual",
+      "active_terminal_backdrive_trial": null
+    },
+    "TerminalYield": {
+      "verified": true,
+      "actual_strict_yield_coverage_verified": true,
+      "horizon_s": 2.5,
+      "native_samples": 10000,
+      "entry_time_s": 114.41199999902248,
+      "actual_deflection_peak_m": 3.0481621796030306e-05,
+      "actual_max_positive_p_H_W": 0.0,
+      "actual_positive_human_work_J": 0.0,
+      "actual_signed_human_work_J": 0.0,
+      "actual_minimum_E_c_J": 1.0184139061655204,
+      "actual_minimum_B_H_J": 0.008,
+      "scope": "actual finite fixed-piY observation only; displacement includes coast; no new input or counterfactual",
+      "active_terminal_backdrive_trial": false
+    }
+  },
+  "candidate_failure_events": 0,
+  "post_latch_payments": 0,
+  "post_latch_restarts": 0,
+  "post_latch_new_inputs": 0,
+  "scope": "One continuous native run; sampled physical/account evidence only; ordinary displacement includes coast; terminal observationquiet andnotactivebackdrive/noadditionalhumanpulse",
+  "late_controller_guard_force_tracking": {
+    "first_post_Recover_correction_s": 114.22699999902686,
+    "corrected_post_Recover_Track_ticks": 11,
+    "global_native_force_peak": {
+      "time_s": 114.24774999902637,
+      "Fn_N": 11.81669080514779,
+      "mode": "Track",
+      "Fd_N": 10.0
+    },
+    "all_native_Track_force_min_N": 6.2441470168633115,
+    "all_native_Track_peak_abs_error_N": 3.7558529831366885,
+    "note": "Constant10Nisthereference;nearEguardQPactualtrackingdeviationlargerwhileunchanged6..15Nhardbandpasses.Nocausalcontributioninferredwithoutablation."
+  },
+  "fresh_E_guard_direct_Track_to_Brake": true
+}

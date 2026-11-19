@@ -1,0 +1,245 @@
+{
+  "scope": "independent component studies; no complete mission inferred",
+  "rows": [
+    {
+      "name": "medium_probe1",
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage9_constant_rounds_20261119/medium_probe1",
+      "configuration": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.008,
+        "H_cap_J": 0.008,
+        "B_target_J": 0.008,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 30.0,
+        "medium_start_s": 0.301,
+        "strong_start_s": 38.0,
+        "maximum_s": 6.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0,
+        "circle_scale": 5.0,
+        "recovery_policy": "verified_capture",
+        "brake_durations_s": [
+          0.08,
+          0.12,
+          0.16,
+          0.24,
+          0.32
+        ],
+        "brake_strategy": "yield_damping",
+        "b_E_cap_J": 8.0,
+        "force_amplitude_N": 0.0,
+        "episode_names": [
+          "medium"
+        ],
+        "entry_phase_rad": 3.7,
+        "medium_strength_scale": 1.0,
+        "strong_strength_scale": 1.0,
+        "finish_after_rounds": true
+      },
+      "prefix_verified": true,
+      "full_mission": false,
+      "first_failure": null,
+      "episode": {
+        "start_s": 27.178000000038754,
+        "end_s": 27.77800000003875,
+        "correction_steps": 0,
+        "peak_correction_Nm": 0.0,
+        "modes": [
+          "Track"
+        ],
+        "corrected_duration_s": 0.0
+      },
+      "min_banks_J": [
+        3.0000801205124112,
+        0.005834494713335128
+      ],
+      "final_banks_J": [
+        3.8083867941314304,
+        0.008
+      ],
+      "paid_J": 0.0021655052866648952,
+      "ledger_closure_max_J": 3.907985046680551e-14,
+      "wall_seconds": 310.12105279113166,
+      "summary_sha256": "d7321d9e72c94897e4427cf74651d1d797d6af17f6820343fb147882aa7eadb4"
+    },
+    {
+      "name": "medium_probe2",
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage9_constant_rounds_20261119/medium_probe2",
+      "configuration": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.008,
+        "H_cap_J": 0.008,
+        "B_target_J": 0.008,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 30.0,
+        "medium_start_s": 0.301,
+        "strong_start_s": 38.0,
+        "maximum_s": 6.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0,
+        "circle_scale": 5.0,
+        "recovery_policy": "verified_capture",
+        "brake_durations_s": [
+          0.08,
+          0.12,
+          0.16,
+          0.24,
+          0.32
+        ],
+        "brake_strategy": "yield_damping",
+        "b_E_cap_J": 8.0,
+        "force_amplitude_N": 0.0,
+        "episode_names": [
+          "medium"
+        ],
+        "entry_phase_rad": 3.7,
+        "medium_strength_scale": 1.5,
+        "strong_strength_scale": 1.0,
+        "finish_after_rounds": true
+      },
+      "prefix_verified": true,
+      "full_mission": false,
+      "first_failure": null,
+      "episode": {
+        "start_s": 27.178000000038754,
+        "end_s": 27.77800000003875,
+        "correction_steps": 28,
+        "peak_correction_Nm": 0.02832487858406607,
+        "modes": [
+          "Track"
+        ],
+        "corrected_duration_s": 0.028
+      },
+      "min_banks_J": [
+        3.0000801205124112,
+        0.0047789369242576644
+      ],
+      "final_banks_J": [
+        3.983771680650541,
+        0.008
+      ],
+      "paid_J": 0.0032210630757423747,
+      "ledger_closure_max_J": 4.884981308350689e-14,
+      "wall_seconds": 351.7201824998483,
+      "summary_sha256": "f4b84fd83af6592138b70bccf2469a4f2d55b95fa6351d68ab359f6fef5d1672"
+    },
+    {
+      "name": "medium_probe3",
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/kuka-dual-ledger-stage1-20261118/results/stage9_constant_rounds_20261119/medium_probe3",
+      "configuration": {
+        "b_E0_J": 3.0,
+        "B_H0_J": 0.008,
+        "H_cap_J": 0.008,
+        "B_target_J": 0.008,
+        "eta_E_J": 0.015,
+        "eta_H_J": 0.00115,
+        "lambda_H": [
+          4.0,
+          4.0
+        ],
+        "lambda_E": 200.0,
+        "gamma_E_J_s": 5.0,
+        "gamma_H_J_s": 1e-05,
+        "no_contact_dwell_s": 0.3,
+        "transfer_rate_J_s": 0.003,
+        "nominal_block_steps": 1000,
+        "active_block_steps": 10,
+        "yield_s": 2.5,
+        "first_payment_delay_steps": 1,
+        "continued_push_final_m": 0.01,
+        "weak_start_s": 30.0,
+        "medium_start_s": 0.301,
+        "strong_start_s": 38.0,
+        "maximum_s": 6.0,
+        "raw_checkpoint_period_s": 5.0,
+        "intervention_epsilon_Nm": 0.01,
+        "weak_medium_offset_m": 0.005,
+        "strong_offset_m": 0.01,
+        "strong_ramp_s": 0.25,
+        "Track_force_low_N": 6.0,
+        "circle_scale": 5.0,
+        "recovery_policy": "verified_capture",
+        "brake_durations_s": [
+          0.08,
+          0.12,
+          0.16,
+          0.24,
+          0.32
+        ],
+        "brake_strategy": "yield_damping",
+        "b_E_cap_J": 8.0,
+        "force_amplitude_N": 0.0,
+        "episode_names": [
+          "medium"
+        ],
+        "entry_phase_rad": 3.7,
+        "medium_strength_scale": 2.0,
+        "strong_strength_scale": 1.0,
+        "finish_after_rounds": true
+      },
+      "prefix_verified": true,
+      "full_mission": false,
+      "first_failure": null,
+      "episode": {
+        "start_s": 27.178000000038754,
+        "end_s": 27.77800000003875,
+        "correction_steps": 218,
+        "peak_correction_Nm": 0.19364253010577698,
+        "modes": [
+          "Track"
+        ],
+        "corrected_duration_s": 0.218
+      },
+      "min_banks_J": [
+        3.0000801205124112,
+        0.0039053245192393494
+      ],
+      "final_banks_J": [
+        4.144027681188461,
+        0.008
+      ],
+      "paid_J": 0.004094675480760699,
+      "ledger_closure_max_J": 5.3290705182007514e-14,
+      "wall_seconds": 364.1931976249907,
+      "summary_sha256": "55df2e4f31e32a26000ff1b2f1bdca5a55c5406e5ea5d336e598cab2fe5a2132"
+    }
+  ]
+}
