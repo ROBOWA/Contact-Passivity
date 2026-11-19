@@ -18,8 +18,15 @@ import numpy as np
 
 from .continuous_demo import *
 from .continuous_demo import make_episode as legacy_episode
+from .continuous_demo import plan_prefix as legacy_plan_prefix
 from .stage8_circle import prepare_enlarged_entry
 from .stage9_rounds import TrackRefill, onset_gate
+from .stage9_candidate import realized_candidate
+
+
+def plan_prefix(*args, **kwargs):
+    """Stage9 uses one realized actuator path; legacy planning stays selectable."""
+    return legacy_plan_prefix(*args, **kwargs, candidate_fn=realized_candidate)
 
 
 @dataclass(frozen=True)

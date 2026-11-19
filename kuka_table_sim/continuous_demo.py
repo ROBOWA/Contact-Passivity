@@ -169,12 +169,13 @@ def aligned_short_count(now,t0,count,config):
     return count
 
 
-def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,zero_only=False,raw_thresholds=None):
+def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,zero_only=False,raw_thresholds=None,candidate_fn=None):
     branch=private_clone(sim,base);common=CommonBrakeRollout(branch,hand=base,config=BrakeConfig(yield_duration_s=config.yield_s))
     limits=replace(common.config.limits,force_low_N=config.Track_force_low_N if mode==Mode.TRACK and not fixed_yield else 0.)
     truth=FastReplay(branch,hand=base,sim_truth=True,limits=limits)
     predictor=Predictor(branch,hand=base,normal_time_scale=1.05,limits=limits,config=config)
     commands=[];rows=[];hashes=[controller_state_hash(branch.controller)];start=perf_counter();stop=None
+    solve_candidate_step=candidate if candidate_fn is None else candidate_fn
     if raw_thresholds is not None and len(raw_thresholds)!=count:raise ValueError('raw guard schedule must cover proposal')
     for k in range(count):
         s=state(branch);now=float(branch.data.time)
@@ -199,7 +200,7 @@ def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,
                 if not center.accepted or np.any(upper<-1e-8):
                     return None,dict(stage='long_queue_needs_short',time_s=now,
                         reason='zero optimum not established; replan at unchanged actual source')
-            verified,qp,reason=candidate(branch,s,nominal,base,theta[k],predictor,truth)
+            verified,qp,reason=solve_candidate_step(branch,s,nominal,base,theta[k],predictor,truth)
             if reason:return None,dict(stage='candidate',time_s=now,reason=reason,qp=qp)
             actual=np.asarray(qp['torque_Nm'])
         if not verified.accepted:return None,dict(stage='prefix_truth',time_s=now,reasons=verified.reasons)
