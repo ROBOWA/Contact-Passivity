@@ -14,7 +14,7 @@ import numpy as np
 
 from .dual_candidate_qp import solve_candidate,tracking_hessian
 from .stage3_supervised_study import candidate as original_candidate
-from .force_field import tracking_objective, objective_record, quadratic_value
+from .force_field import tracking_objective, objective_record, quadratic_value, commanded_objective
 from .dual_fast_step import snapshot_signature
 
 
@@ -87,11 +87,13 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry
             row['elapsed_s']=perf_counter()-started
             return None,row,'qp_hard_infeasible' if sol.status=='hard_affine_infeasible' else 'qp_solver_failure'
         torque=sol.torque;residual=linear['hard_A']@sol.delta-linear['hard_upper']
+        row['solver_delta_Nm']=sol.delta.copy()
         if field and field['active']:
             # Even a zero correction under an active field is a solved candidate,
             # never a reusable nominal-feasibility shortcut.
             row['status']='solved'
-            row['objective']['executed_objective']=quadratic_value(H,g,sol.delta,constant)
+            row['objective']['raw_solver_objective']=quadratic_value(H,g,sol.delta,constant)
+            row['objective']['executed_objective']=commanded_objective(H,g,torque,nominal,constant)
         row['active_rows']=[name for name,r in zip(linear['hard_names'],residual) if r>=-1e-7]
     row.update(delta_peak_Nm=float(abs(torque-nominal).max()),torque_Nm=torque,
         slew_peak_Nm_s=float((abs(torque-snapshot.previous)/sim.timing.control_period).max()))

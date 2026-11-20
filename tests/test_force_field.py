@@ -288,3 +288,47 @@ def test_single_step_dispatch_rejects_stale_field_config_before_advance(source):
     with pytest.raises(ValueError,match='configuration mismatch'):
         execute_verified_candidate(sim,s,s.previous,result,hand=h)
     assert sim.n_steps==before
+
+
+def test_native_free_command_objective_matches_represented_torque(source):
+    # Deterministic native counterexample to evaluating at raw solver delta.
+    # w=1 is a numeric regression fixture; behavioral runs retain default1000.
+    sim,h,cfg,p,t=native_case(source)
+    field=replace(cfg.force_field,weight=1.)
+    p.limits=replace(p.limits,force_field=field);t.limits=replace(t.limits,force_field=field)
+    s=state(sim)
+    offset=np.array([-.004627224899420219,-.017194992891863704,.010923408276067073,
+        -.014223343036811236,-.011988893623830448,-.00017379541050233094,.0026611712505431886])
+    nominal=s.previous+offset
+    verified,row,reason=realized_candidate(sim,s,nominal,h,[.1,.001],p,t)
+    assert reason is None and verified.accepted
+    assert row['diagnostics']['level1_optimum']==0.
+    assert 'actuator_realization' not in row
+    margin=np.array(p.limits.slew_Nm_s)*.001-abs(row['torque_Nm']-s.previous)
+    assert margin.min()>.14
+    record=row['objective'];assert np.linalg.norm(record['g'])>0
+    validate_record(record,field,p.force_observation(s,p.replay(s,nominal)),snapshot_signature(s),row['torque_Nm'])
+    assert record['executed_objective']==quadratic_value(record['H'],record['g'],row['torque_Nm']-nominal,record['constant'])
+    assert not np.array_equal(row['solver_delta_Nm'],row['torque_Nm']-nominal)
+    assert record['raw_solver_objective']!=record['executed_objective']
+
+
+def test_field_configuration_survives_actual_brake_yield_and_recover_dispatch(source):
+    from kuka_table_sim.recover_reference import RecoverCircularForceController
+    from kuka_table_sim.dual_supervisor import Mode
+    sim,h,cfg,p,t=native_case(source,force=False)
+    built,error=ContinuationCache().build(sim,h,np.empty((0,7)),cfg);assert error is None,error
+    cert=built['cert'];assert 'Brake' in cert.phases and 'Yield' in cert.phases
+    result=commit_batch(prepare_batch(sim,cert,0,len(cert.commands)))
+    assert result.metadata['all_native_prefixes_bit_identical']
+    assert sim.controller.force_field_config==cfg.force_field
+    d,*_=cert._common._evaluate(state(sim))
+    sim.controller=RecoverCircularForceController.from_controller(sim.controller,d)
+    assert sim.controller.force_field_config==cfg.force_field
+    planned,error=plan_prefix(sim,h,1,[np.array([.1,.001])],cfg,mode=Mode.RECOVER,candidate_fn=realized_candidate)
+    assert error is None,error
+    built,error=ContinuationCache().build(sim,h,planned['commands'],cfg,reference='Recover',candidate_rows=planned['rows'])
+    assert error is None,error
+    result=commit_batch(prepare_batch(sim,built['cert'],0,1,policy_modes=['nominal'],pending_commands=built['cert'].commands[:1]))
+    assert result.metadata['all_native_prefixes_bit_identical']
+    assert sim.controller.force_field_config==cfg.force_field

@@ -14,7 +14,7 @@ import numpy as np
 from .compliant_yield import apply_torque_limits
 from .demo_qp import candidate as _legacy_candidate
 from .dual_candidate_qp import tracking_hessian
-from .force_field import tracking_objective, quadratic_value, validate_record
+from .force_field import tracking_objective, quadratic_value, validate_record, commanded_objective
 from .dual_fast_step import snapshot_signature
 
 
@@ -73,7 +73,7 @@ def realized_candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=N
         lo=np.maximum(-sim.arm.torque_limit,snapshot.previous-np.asarray(predictor.limits.slew_Nm_s)*sim.timing.control_period)
         hi=np.minimum(sim.arm.torque_limit,snapshot.previous+np.asarray(predictor.limits.slew_Nm_s)*sim.timing.control_period)
         box_residual=np.maximum(lo-actual,actual-hi)
-        raw_J=quadratic_value(H,g,raw_delta);J=quadratic_value(H,g,delta)
+        raw_J=commanded_objective(H,g,raw,nominal);J=commanded_objective(H,g,actual,nominal)
         J_bound=solver_tol*max(1.,abs(raw_J))
         cost=float(weights[enabled]@(sigma[enabled]/norms[enabled]))
         lex_error=cost-float(diagnostic['slack_cost_budget'])
@@ -135,6 +135,6 @@ def realized_candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=N
         numerical_solver_certificate_scope='solver attempts apply to raw point; realized point checked with unchanged rows/slacks/objective tolerance')
     evidence.update(accepted=True,first_failure=None,seconds=perf_counter()-began)
     if record is not None and field['active']:
-        record['executed_objective']=quadratic_value(H,g,delta,constant)
+        record['executed_objective']=commanded_objective(H,g,actual,nominal,constant)
     row['elapsed_s']=float(row.get('elapsed_s',0.))+evidence['seconds']
     return realized_truth,row,None

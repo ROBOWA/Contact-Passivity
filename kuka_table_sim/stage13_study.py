@@ -84,7 +84,7 @@ def initialize(config,out):
         geometry_audit=str(Path(config.site_catalog_path).resolve()),geometry_audit_sha256=sha(config.site_catalog_path),
         mesh_name=site['mesh_name'],geom_id=site['geom_id'],face_index=site['face_index'],
         visual_surface_ray_check=site['visual_surface_ray_check'],
-        scope='actual fixed body-local exposed visual-mesh material point; native collision envelope separately audited; virtual bilateral planar hand'))
+        scope='actual fixed body-local exposed visual-mesh material point; native collision envelope separately audited; virtual bilateral '+('full-3D' if config.c_full_3d else 'planar')+' hand'))
     sim.initialization_scope=('Stage13 independent actual-source component: same physical/controller/previous-torque and source banks; '
         'new actual body/local actor+observer, fresh supervisor/dwell+paired certificate, no in-run reset')
     sim.stage9_entry_metadata=dict(case_id=config.case_id,site_id=config.site_id,direction_id=config.direction_id,

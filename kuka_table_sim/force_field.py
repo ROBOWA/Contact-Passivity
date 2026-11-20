@@ -86,6 +86,16 @@ def quadratic_value(H, g, delta, constant=0.):
     return float(.5*d@np.asarray(H)@d + np.asarray(g)@d + constant)
 
 
+def commanded_objective(H, g, torque, nominal, constant=0.):
+    """Evaluate the exact represented command relative to represented nominal.
+
+    A solver's raw delta is diagnostic data: (nominal+delta)-nominal need not
+    equal delta in floating point. Producer, realization and validation use
+    this same convention without relaxing exact proof or physical checks.
+    """
+    return quadratic_value(H,g,np.asarray(torque,float)-np.asarray(nominal,float),constant)
+
+
 def assemble_objective(H0, GH, v0, field):
     H0, GH, v0 = np.asarray(H0, float), np.asarray(GH, float), np.asarray(v0, float)
     if GH.shape != (3, len(H0)) or v0.shape != (3,) or not np.isfinite(np.r_[H0.ravel(), GH.ravel(), v0]).all():
@@ -128,7 +138,7 @@ def validate_record(record, config, observation, snapshot_sha256, torque=None):
         if (not np.array_equal(H, record['H']) or not np.array_equal(g, record['g']) or c != record['constant']):
             raise ValueError('saved force-field objective differs from assembly')
         if torque is not None:
-            value = quadratic_value(H, g, np.asarray(torque)-record['nominal_Nm'], c)
+            value = commanded_objective(H, g, torque, record['nominal_Nm'], c)
             if value != record['executed_objective']:
                 raise ValueError('saved force-field executed objective differs')
     return expected
