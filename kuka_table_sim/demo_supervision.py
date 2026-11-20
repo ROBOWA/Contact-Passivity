@@ -32,7 +32,7 @@ def clone_supervisor(manager):
 
 def _certificate(cert):
     if not cert.feasible:raise ValueError('preflight requires a feasible exact route')
-    fields=(cert.snapshots,cert.commands,cert.requested_commands,cert.phases,cert.trace)
+    fields=(cert.snapshots,cert.commands,cert.requested_commands,cert.phases,cert.trace,cert.objective_records)
     if len(cert._proof_binding)!=len(fields) or any(a is not b for a,b in zip(cert._proof_binding,fields)):
         raise ValueError('certificate proof data were rebound')
     if cert.commands.flags.writeable or any(a.flags.writeable for a in cert.trace.values()):

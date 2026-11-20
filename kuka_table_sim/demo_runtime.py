@@ -40,6 +40,7 @@ from .spring_hand import SmoothHandAnchor,QuinticAnchor
 from .demo_hands import CompositeHand
 from .stage8_circle import CenteredCircularForceController
 from .contact_governor import ContactGovernedCircle
+from .force_field import ForceFieldConfig,ForceObservation,velocity_field,validate_record
 
 
 class BatchRejected(ValueError):
@@ -79,7 +80,7 @@ _CONTROLLERS=(CircularForceController,RecoverCircularForceController,CenteredCir
 _SAFE_MODULES={'kuka_table_sim.force_control','kuka_table_sim.circular_reference',
     'kuka_table_sim.recover_reference','kuka_table_sim.trajectories',
     'kuka_table_sim.ft_sensor','kuka_table_sim.scene','kuka_table_sim.holding',
-    'kuka_table_sim.compliant_yield','kuka_table_sim.contact_governor','kuka_table_sim.energy_state'}
+    'kuka_table_sim.compliant_yield','kuka_table_sim.contact_governor','kuka_table_sim.energy_state','kuka_table_sim.force_field'}
 _SAFE_GRAPH_TYPES=frozenset(value for name in _SAFE_MODULES
     for value in vars(importlib.import_module(name)).values()
     if isinstance(value,type) and value.__module__==name) | {CenteredCircularForceController}
@@ -282,6 +283,8 @@ def prepare_batch(sim,cert,cursor,count,*,identity=None,reference_id=None,queue_
     if queue.ndim!=2 or queue.shape[1]!=7 or not np.all(np.isfinite(queue)):
         raise BatchRejected('finite pending request queue required')
     guard=_capture_guard(sim,cert,queue,reference_id,queue_id)
+    if (getattr(sim.controller,'force_field_config',ForceFieldConfig()) != cert._prefix_replay.limits.force_field):
+        raise BatchRejected('force-field behavior configuration differs from certificate')
     if sim.power_observer.ledger.config.native_force_upper_advisory!=cert._prefix_replay.limits.native_force_upper_advisory:
         raise BatchRejected('native verification/actual ledger policy mismatch')
     if guard['model_sha256']!=identity.model_sha256:
@@ -338,11 +341,26 @@ class _OwnedCommandQueue:
         wanted=p.cert.commands[p.cursor+k];mode=p.policy_modes[k]
         if mode in ('nominal','candidate','fixed_yield'):
             d=self._evaluate(data)
+            config=p.cert._prefix_replay.limits.force_field
+            if config.enabled and mode in ('nominal','candidate'):
+                point,velocity,*_=self.port.sample(d,np.zeros(3))
+                force=np.zeros(3) if self.hand is None else self.hand(float(d.time),point,velocity)
+                sample=ForceObservation(float(d.time),self.port.body_name,tuple(self.port.local),tuple(force),'simulated_current_force')
+                index=p.cursor+k
+                record=json.loads(p.cert.objective_records[index]) if index<len(p.cert.objective_records) else None
+                if record is None:
+                    if velocity_field(config,sample)['active']:raise BatchRejected('active field lacks saved objective')
+                else:
+                    try:field=validate_record(record,config,sample,snapshot_signature(p.cert.snapshots[index]),wanted)
+                    except ValueError as exc:raise BatchRejected(str(exc)) from exc
+                    if field['active'] and mode!='candidate':raise BatchRejected('active field cannot use nominal optimum shortcut')
             request=(self.original.compute(d) if mode in ('nominal','candidate') else
                 requested_yield_torque(self.branch.model,d,self.branch.arm))
             previous=p.cert.snapshots[p.cursor+k].previous
             actual=apply_torque_limits(request,previous,self.branch.arm.torque_limit,
                 np.asarray(p.cert._prefix_replay.limits.slew_Nm_s),self.branch.timing.control_period)
+            if mode=='candidate' and config.enabled and record is not None and not np.array_equal(actual,record['nominal_Nm']):
+                raise BatchRejected('saved field nominal differs from causal controller')
             if mode!='candidate' and not np.allclose(actual,wanted,atol=1e-10,rtol=0):
                 raise BatchRejected('causal controller/reference left exact certified torque route')
             if mode in ('nominal','candidate') and hasattr(self.original,'filter_intervened'):

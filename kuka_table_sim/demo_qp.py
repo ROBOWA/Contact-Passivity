@@ -14,6 +14,8 @@ import numpy as np
 
 from .dual_candidate_qp import solve_candidate,tracking_hessian
 from .stage3_supervised_study import candidate as original_candidate
+from .force_field import tracking_objective, objective_record, quadratic_value
+from .dual_fast_step import snapshot_signature
 
 
 def solve_with_retry(*args,retry_max_iter=300000,numerical_recovery=False,**kwargs):
@@ -55,24 +57,27 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry
         # their accepted semantics and never exercise this optional retry.
         return original_candidate(sim,snapshot,nominal,hand,theta,predictor,truth,fault=fault)
     started=perf_counter();center=predictor.replay(snapshot,nominal)
+    configured=getattr(getattr(predictor.limits,'force_field',None),'enabled',False)
+    field=predictor.field_at(snapshot,center) if configured else None
     soft_A,soft_upper,info=predictor.local_power_rows(snapshot,nominal,theta)
     within_slew=np.all(abs(nominal-snapshot.previous)<=
         np.asarray(predictor.limits.slew_Nm_s)*sim.timing.control_period+1e-7)
-    cheap=center.accepted and within_slew and np.all(soft_upper>=-1e-8)
+    cheap=center.accepted and within_slew and np.all(soft_upper>=-1e-8) and not (field and field['active'])
     row=dict(cheap_nominal=bool(cheap),theta_qp_J=theta,soft_intercepts=soft_upper,
         soft_model=info,active_rows=[],slack=[0.,0.],linearization_s=0.,solve_s=0.,
         solver_attempts=[],bounded_retry=False,
         retry_scope='existing iteration retry, then exact torque-only numerical recovery on nonconvergence; unchanged rows/objective/lex budget; offline timing')
+    if field is not None:row['objective']=objective_record(field,snapshot_signature(snapshot),nominal)
     if cheap:torque=np.asarray(nominal).copy();row['status']='solved_nominal'
     else:
-        linear=predictor.linearize(snapshot,nominal)
-        H=tracking_hessian(np.diag(1./sim.arm.torque_limit**2),linear['Jlin'],
-                           linear['Jang'],linear['L'],10.*np.eye(3),.1)
+        linear=predictor.linearize(snapshot,nominal,center=center) if configured else predictor.linearize(snapshot,nominal)
+        H,g,constant,H0=tracking_objective(sim.arm.torque_limit,linear,field)
+        if field is not None:row['objective']=objective_record(field,snapshot_signature(snapshot),nominal,linear,H0)
         sol,attempts=solve_with_retry(nominal,snapshot.previous,sim.arm.torque_limit,
             np.asarray(predictor.limits.slew_Nm_s),sim.timing.control_period,
             linear['hard_A'],linear['hard_upper'],soft_A,soft_upper,
             np.ones(2),np.ones(2),H,hard_tolerances=linear['hard_tolerances'],
-            soft_tolerances=np.array([1e-8,1e-8]),soft_enabled=info.get('soft_enabled'),retry_max_iter=retry_max_iter,numerical_recovery=True)
+            soft_tolerances=np.array([1e-8,1e-8]),soft_enabled=info.get('soft_enabled'),retry_max_iter=retry_max_iter,numerical_recovery=True,g=g)
         total={key:sum(a['timings'].get(key,0.) for a in attempts)
                for key in ('level1','level2','postcheck','total')}
         row.update(status=sol.status,slack=sol.sigma,linearization_s=linear['seconds'],
@@ -82,6 +87,11 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry
             row['elapsed_s']=perf_counter()-started
             return None,row,'qp_hard_infeasible' if sol.status=='hard_affine_infeasible' else 'qp_solver_failure'
         torque=sol.torque;residual=linear['hard_A']@sol.delta-linear['hard_upper']
+        if field and field['active']:
+            # Even a zero correction under an active field is a solved candidate,
+            # never a reusable nominal-feasibility shortcut.
+            row['status']='solved'
+            row['objective']['executed_objective']=quadratic_value(H,g,sol.delta,constant)
         row['active_rows']=[name for name,r in zip(linear['hard_names'],residual) if r>=-1e-7]
     row.update(delta_peak_Nm=float(abs(torque-nominal).max()),torque_Nm=torque,
         slew_peak_Nm_s=float((abs(torque-snapshot.previous)/sim.timing.control_period).max()))
@@ -93,7 +103,7 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry
     row.update(truth_accepted=verified.accepted,truth_reasons=verified.reasons,
         verification_s=verified.seconds,
         model_prefix_debit_error_J=float(abs(predicted.trace['debit']-verified.trace['debit']).max()))
-    if truth.limits.native_force_upper_advisory:
+    if getattr(getattr(truth,'limits',None),'native_force_upper_advisory',False):
         a=verified.trace
         row['native_force_advisory']=dict(policy='Stage13-A-native-upper-advisory-v1',
             Fn_max_N=float(a['Fn'].max()),Fn_end_max_N=float(a['Fn_end'].max()),

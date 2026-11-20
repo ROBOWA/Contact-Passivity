@@ -436,7 +436,7 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False,initialize_fn=None
                         if not actual_count:
                             failure=dict(stage='source_raw_guard_not_dispatched',detail=stop);break
                         N=actual_count;theta=theta[:N]
-                    built,error=cache.build(sim,base,planned['commands'],config,reference=manager.mode.value)
+                    built,error=cache.build(sim,base,planned['commands'],config,reference=manager.mode.value,candidate_rows=planned['rows'])
                     if error and N>config.active_block_steps:
                         attempts.append(dict(time_s=now,N=N,reason='shorten_uncommitted_joint_prefix',detail=error))
                         N=100 if N>100 else config.active_block_steps;continue

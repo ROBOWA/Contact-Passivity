@@ -57,7 +57,7 @@ runtime dispatch still verifies the current fixed policy and input graph.
         fixed_yield_wait_scope='verified continuing piY, not a new Yield entry')
     return ExactRecoveryCertificate(cert.feasible,cert.first_failure,cert.identity,cert.snapshots,
         cert.commands,cert.requested_commands,phases,trace,cert.prefix_steps,cert.terminal,
-        cert.immediate_brakes,cert.seconds,metadata,cert.boundary_state_ids,cert._common,cert._prefix_replay)
+        cert.immediate_brakes,cert.seconds,metadata,cert.boundary_state_ids,cert._common,cert._prefix_replay,cert.objective_records)
 
 
 def _prepare_recovery_candidate(sim,base,manager,config,cache,reference_config):

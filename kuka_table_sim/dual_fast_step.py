@@ -18,6 +18,7 @@ from .oracle_physics import HumanPort, TaskMeter, integration_state, restore_sta
 from .scene import ArmIndex
 from .spring_hand import point_acceleration_affine, power_rate_and_torque_gradient
 from .human_activity import human_branch_status
+from .force_field import ForceFieldConfig, ForceObservation, velocity_field
 
 
 def model_signature(model):
@@ -56,8 +57,10 @@ class FastLimits:
     geometry_tolerance: float = 1e-7
     torque_tolerance_Nm: float = 1e-7
     native_force_upper_advisory: bool = False
+    force_field: ForceFieldConfig = ForceFieldConfig()
 
     def __post_init__(self):
+        if type(self.force_field) is not ForceFieldConfig:raise ValueError('explicit force-field config required')
         if type(self.native_force_upper_advisory) is not bool:raise ValueError('explicit native force policy required')
         if self.tool_speed_m_s is not None and (
             not np.isfinite(self.tool_speed_m_s) or self.tool_speed_m_s<=0):
@@ -73,7 +76,8 @@ def configured_fast_limits(config,*,force_low_N=0.):
     """
     return FastLimits(force_low_N=force_low_N,
                       tool_speed_m_s=getattr(config,'tool_speed_m_s',.2),
-                      native_force_upper_advisory=getattr(config,'native_force_upper_advisory',False))
+                      native_force_upper_advisory=getattr(config,'native_force_upper_advisory',False),
+                      force_field=getattr(config,'force_field',ForceFieldConfig()))
 
 
 def tool_speed_satisfied(speed,limit,*,tolerance=1e-7):
@@ -132,6 +136,7 @@ class FastResult:
     hand_identity: int | None = None
     human_material_point: tuple | None = None
     native_force_upper_advisory: bool = False
+    force_field_config: ForceFieldConfig = ForceFieldConfig()
 
 
 class FastReplay:
@@ -251,6 +256,8 @@ class FastReplay:
                 balances=np.array([ledger.state.b_E,ledger.state.B_H]),
                 spill=np.array([update['spill_E_J'],update['spill_H_J']]),
                 ledger_error=np.asarray(ledger.closure()))
+            if cfg.force_field.enabled:
+                row['human_v_end']=ve.copy()
             if self.controller_accounting=='gravity_settled':
                 row.update(U_g_start=ug_start,U_g_end=ug_end,delta_U_g_J=delta_ug,
                     W_E_debit_J=pa*m.opt.timestep-delta_ug,
@@ -272,8 +279,8 @@ class FastReplay:
                           perf_counter()-started,self.sim_truth,self.model_sha256,
                           snapshot_signature(snapshot),id(self.hand),
                           ((self.port.body_name,tuple(self.port.local))
-                           if self.controller_accounting=='gravity_settled' else None),
-                          cfg.native_force_upper_advisory and self.sim_truth)
+                           if self.controller_accounting=='gravity_settled' or cfg.force_field.enabled else None),
+                          cfg.native_force_upper_advisory and self.sim_truth,cfg.force_field)
 
     def hard_values(self,snapshot,trace,*,affine=False):
         """Residual <= 0 rows, in J/rad/rad s^-1/m/N; floors have no slack."""
@@ -355,11 +362,21 @@ class FastReplay:
                 gravity_scope='model-specific conservative current-state offset; exact native ΔUg in prefix settlement')
         return A,upper,info
 
-    def linearize(self,snapshot,nominal,epsilon_Nm=.005):
-        start=perf_counter();center=self.replay(snapshot,nominal)
+    def force_observation(self,snapshot,center):
+        if float(center.trace['t'][0])!=float(snapshot.state[0]):
+            raise ValueError('force observation must belong to the current snapshot time')
+        return ForceObservation(float(center.trace['t'][0]), self.port.body_name,
+            tuple(self.port.local), tuple(center.trace['human_force'][0]), 'simulated_current_force')
+
+    def field_at(self,snapshot,center):
+        return velocity_field(self.limits.force_field,self.force_observation(snapshot,center))
+
+    def linearize(self,snapshot,nominal,epsilon_Nm=.005,*,center=None):
+        start=perf_counter();center=self.replay(snapshot,nominal) if center is None else center
         if not center.trace:raise ValueError('invalid linearization center')
         residual,names,tol,raw=self.hard_values(snapshot,center.trace,affine=True)
         J=np.zeros((len(raw),7));L=np.zeros((7,7))
+        GH=np.zeros((3,7))
         nominal=np.asarray(nominal,float)
         for j in range(7):
             delta=np.zeros(7);delta[j]=epsilon_Nm
@@ -367,10 +384,14 @@ class FastReplay:
             if not plus.trace or not minus.trace:raise ValueError('FD stencil exceeds actuator amplitude')
             J[:,j]=(self.hard_values(snapshot,plus.trace,affine=True)[3]-self.hard_values(snapshot,minus.trace,affine=True)[3])/(2*epsilon_Nm)
             L[:,j]=(plus.trace['v'][-1]-minus.trace['v'][-1])/(2*epsilon_Nm)
+            if self.limits.force_field.enabled:
+                GH[:,j]=(plus.trace['human_v_end'][-1]-minus.trace['human_v_end'][-1])/(2*epsilon_Nm)
         _,_,jp,jr=self._kinematics(center.trace['q'][-1],center.trace['v'][-1])
-        return dict(center=center,hard_A=J,hard_upper=-raw,hard_names=names,
+        result=dict(center=center,hard_A=J,hard_upper=-raw,hard_names=names,
                     hard_tolerances=tol,L=L,Jlin=jp,Jang=jr,epsilon_Nm=epsilon_Nm,
                     seconds=perf_counter()-start,scope='central finite differences of independent contact predictor; nonlinear verifier required')
+        if self.limits.force_field.enabled:result.update(GH=GH,vH0_plus=center.trace['human_v_end'][-1].copy())
+        return result
 
 
 def execute_verified_candidate(sim,snapshot,torque,verification,hand=None):
@@ -389,6 +410,8 @@ def execute_verified_candidate(sim,snapshot,torque,verification,hand=None):
     if observer is None:
         raise ValueError('actual dual-ledger observer required for candidate commit')
     state,cfg=observer.ledger.state,observer.ledger.config
+    if verification.force_field_config!=getattr(sim.controller,'force_field_config',ForceFieldConfig()):
+        raise ValueError('force-field verification/actual behavior configuration mismatch')
     if verification.native_force_upper_advisory!=cfg.native_force_upper_advisory:
         raise ValueError('native verification/actual ledger policy mismatch')
     if (state.E_c != snapshot.E_c or state.B_H != snapshot.B_H or
@@ -408,7 +431,7 @@ def execute_verified_candidate(sim,snapshot,torque,verification,hand=None):
         def compute(self,data):return tau.copy()
         def __getattr__(self,name):return getattr(original,name)
     channel=observer.human
-    if cfg.controller_accounting=='gravity_settled':
+    if cfg.controller_accounting=='gravity_settled' or verification.force_field_config.enabled:
         expected=((channel.port.body_name,tuple(channel.port.local)) if channel is not None else
                   (hand.body,tuple(hand.local)) if hand is not None else ('link5',(0.,.04,.12)))
         if verification.human_material_point!=expected:

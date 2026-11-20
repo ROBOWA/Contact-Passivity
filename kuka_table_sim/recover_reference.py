@@ -194,6 +194,8 @@ class RecoverCircularForceController(CircularForceController):
         if not isinstance(previous, CircularForceController):
             raise TypeError("existing CircularForceController required")
         obj = cls(previous.model, previous.arm, previous.dt, previous.cfg, circle=previous.circle)
+        if hasattr(previous,'force_field_config'):
+            obj.force_field_config=previous.force_field_config
         for name in ("q_home", "x_ref", "quat_d", "z_surface", "z_floor", "z_good",
                      "ft_latest", "torque_limit", "_sat_prev", "filter_intervened"):
             setattr(obj, name, copy.deepcopy(getattr(previous, name)))

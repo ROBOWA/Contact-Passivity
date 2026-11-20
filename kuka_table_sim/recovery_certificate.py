@@ -124,6 +124,7 @@ class ExactRecoveryCertificate:
     boundary_state_ids: tuple | None
     _common: object = field(repr=False)
     _prefix_replay: object = field(repr=False)
+    objective_records: tuple = ()
     _coverage_nonce: object = field(default_factory=object,init=False,repr=False)
     _proof_binding: tuple = field(default=(),init=False,repr=False)
 
@@ -134,13 +135,14 @@ class ExactRecoveryCertificate:
         for array in [self.commands,self.requested_commands,*self.trace.values()]:
             array.flags.writeable=False
         self._proof_binding=(self.snapshots,self.commands,self.requested_commands,
-                             self.phases,self.trace)
+                             self.phases,self.trace,self.objective_records)
 
     def _payload_signature(self,cursor):
         n=self._prefix_replay.timing.control_interval
         digest=hashlib.sha256(self.commands[cursor].tobytes()+
             self.requested_commands[cursor].tobytes()+self.phases[cursor].encode()+
             snapshot_signature(self.snapshots[cursor+1]).encode())
+        if cursor<len(self.objective_records):digest.update(self.objective_records[cursor].encode())
         for name,values in sorted(self.trace.items()):
             piece=values[cursor*n:(cursor+1)*n]
             digest.update(name.encode()+piece.dtype.str.encode()+
@@ -150,7 +152,7 @@ class ExactRecoveryCertificate:
     def check_boundary(self, cursor, snapshot, identity, *, boundary_state_id=None):
         if not self.feasible:
             return Coverage(False, 'route_not_certified')
-        current=(self.snapshots,self.commands,self.requested_commands,self.phases,self.trace)
+        current=(self.snapshots,self.commands,self.requested_commands,self.phases,self.trace,self.objective_records)
         if any(actual is not old for actual,old in zip(current,self._proof_binding)):
             return Coverage(False,'certificate_proof_storage_rebound')
         if identity != self.identity:
@@ -194,7 +196,7 @@ class ExactRecoveryCertificate:
             return Coverage(False,'coverage_token_snapshot_changed')
         if boundary_state_id!=coverage._boundary_state_id:
             return Coverage(False,'coverage_token_auxiliary_state_changed')
-        current=(self.snapshots,self.commands,self.requested_commands,self.phases,self.trace)
+        current=(self.snapshots,self.commands,self.requested_commands,self.phases,self.trace,self.objective_records)
         if any(actual is not old for actual,old in zip(current,self._proof_binding)):
             return Coverage(False,'certificate_proof_storage_rebound')
         common,replay=self._common,self._prefix_replay
@@ -242,8 +244,8 @@ class ExactRecoveryCertificate:
             0., True, self.identity.model_sha256, snapshot_signature(snapshot),
             self.identity.hand_object_id,
             ((self._prefix_replay.port.body_name,tuple(self._prefix_replay.port.local))
-             if snapshot.controller_accounting=='gravity_settled' else None),
-            self._prefix_replay.limits.native_force_upper_advisory)
+             if snapshot.controller_accounting=='gravity_settled' or self._prefix_replay.limits.force_field.enabled else None),
+            self._prefix_replay.limits.native_force_upper_advisory,self._prefix_replay.limits.force_field)
 
     def immediate_brake(self, cursor, snapshot, identity, *, boundary_state_id=None):
         check = self.check_boundary(cursor, snapshot, identity, boundary_state_id=boundary_state_id)
@@ -281,7 +283,7 @@ def _prefix_failure(replay, snapshot, result, index, phase):
 def certify_route(common, initial, requests, *, identity, prefix_steps=None,
                   prefix_phase='Recover', prefix_replay=None,
                   immediate_brake_indices=(), boundary_state_ids=None,
-                  ledger_independent_policy=False):
+                  ledger_independent_policy=False,objective_records=()):
     """Verify prefix ONCE and attach one common finite termination trajectory.
 
     requests is N x 7 requested torque, or callback(index, actual_snapshot)
@@ -329,6 +331,9 @@ def certify_route(common, initial, requests, *, identity, prefix_steps=None,
                 isinstance(value, str) and value for value in boundary_state_ids):
             raise ValueError('N+1 nonempty augmented boundary-state IDs required')
     snapshots = [initial];commands = [];wanted = [];parts = [];phases = []
+    objective_records=tuple(objective_records)
+    if replay.limits.force_field.enabled and prefix_phase=='Track' and len(objective_records)!=prefix_steps:
+        raise ValueError('force-field Track prefix requires one saved objective per command')
     current = initial;failure = None;terminal = None;immediate = {}
     if np.any(initial.balances < 0):
         failure = dict(kind='initial_floor_crossing', balances_J=initial.balances.tolist())
@@ -342,6 +347,11 @@ def certify_route(common, initial, requests, *, identity, prefix_steps=None,
         if not result.accepted:
             failure = _prefix_failure(replay, current, result, k, prefix_phase)
             break
+        if k<len(objective_records):
+            from .force_field import validate_record
+            record=json.loads(objective_records[k])
+            validate_record(record,replay.limits.force_field,replay.force_observation(current,result),
+                            snapshot_signature(current),torque)
         final = result.trace['balances'][-1]
         current = FastSnapshot(result.final_state.copy(), float(final[0]+current.E_min),
             float(final[1]), current.E_min, current.E_cap, current.H_cap,
@@ -402,7 +412,7 @@ def certify_route(common, initial, requests, *, identity, prefix_steps=None,
     return ExactRecoveryCertificate(failure is None, failure, identity,
         tuple(_frozen_snapshot(s) for s in snapshots), commands, wanted,
         tuple(phases), trace, prefix_steps, terminal, immediate,
-        perf_counter()-started, metadata, boundary_state_ids, common, replay)
+        perf_counter()-started, metadata, boundary_state_ids, common, replay,objective_records)
 
 
 def _settle_cached_accounts(trace, physical_snapshots, initial, dt, interval):
@@ -551,6 +561,14 @@ def rebase_certificate(cert,cursor,post_snapshot):
         ledger_closure_max_J=float(abs(trace['ledger_error']).max()),
         immediate_brake_boundaries=list(immediate),terminal_horizon_renewed=False)
     ids=None if cert.boundary_state_ids is None else cert.boundary_state_ids[cursor:]
+    from .force_field import canonical
+    objectives=[]
+    for k,encoded in enumerate(cert.objective_records[cursor:cursor+prefix]):
+        record=json.loads(encoded)
+        if record['field']['active']:
+            raise ValueError('active force-field prefix requires fresh post-payment optimization')
+        record['snapshot_sha256']=snapshot_signature(snapshots[k])
+        objectives.append(canonical(record))
     return ExactRecoveryCertificate(failure is None,failure,cert.identity,snapshots,
         commands,requests,phases,trace,prefix,terminal,immediate,
-        perf_counter()-started,metadata,ids,cert._common,cert._prefix_replay)
+        perf_counter()-started,metadata,ids,cert._common,cert._prefix_replay,tuple(objectives))

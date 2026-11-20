@@ -14,6 +14,8 @@ import numpy as np
 from .compliant_yield import apply_torque_limits
 from .demo_qp import candidate as _legacy_candidate
 from .dual_candidate_qp import tracking_hessian
+from .force_field import tracking_objective, quadratic_value, validate_record
+from .dual_fast_step import snapshot_signature
 
 
 def _expanded(values,enabled,default):
@@ -54,8 +56,12 @@ def realized_candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=N
         return reject('actuator_projection_exceeds_original_torque_tolerance')
     try:
         linear=predictor.linearize(snapshot,nominal)
-        H=tracking_hessian(np.diag(1./sim.arm.torque_limit**2),linear['Jlin'],
-            linear['Jang'],linear['L'],10.*np.eye(3),.1)
+        record=row.get('objective')
+        field=record['field'] if record is not None else None
+        if record is not None:
+            validate_record(record,predictor.limits.force_field,
+                predictor.force_observation(snapshot,linear['center']),snapshot_signature(snapshot))
+        H,g,constant,_=tracking_objective(sim.arm.torque_limit,linear,field)
         A=np.asarray(row['affine_soft_A'],float);upper=np.asarray(row['soft_intercepts'],float)
         sigma=np.asarray(row['slack'],float)
         enabled=np.asarray(row['soft_model'].get('soft_enabled',np.ones(len(sigma),bool)),bool)
@@ -67,7 +73,7 @@ def realized_candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=N
         lo=np.maximum(-sim.arm.torque_limit,snapshot.previous-np.asarray(predictor.limits.slew_Nm_s)*sim.timing.control_period)
         hi=np.minimum(sim.arm.torque_limit,snapshot.previous+np.asarray(predictor.limits.slew_Nm_s)*sim.timing.control_period)
         box_residual=np.maximum(lo-actual,actual-hi)
-        raw_J=float(.5*raw_delta@H@raw_delta);J=float(.5*delta@H@delta)
+        raw_J=quadratic_value(H,g,raw_delta);J=quadratic_value(H,g,delta)
         J_bound=solver_tol*max(1.,abs(raw_J))
         cost=float(weights[enabled]@(sigma[enabled]/norms[enabled]))
         lex_error=cost-float(diagnostic['slack_cost_budget'])
@@ -128,5 +134,7 @@ def realized_candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=N
         raw_solver_tracking_cost=raw_J,actuator_realization_rechecked=True,
         numerical_solver_certificate_scope='solver attempts apply to raw point; realized point checked with unchanged rows/slacks/objective tolerance')
     evidence.update(accepted=True,first_failure=None,seconds=perf_counter()-began)
+    if record is not None and field['active']:
+        record['executed_objective']=quadratic_value(H,g,delta,constant)
     row['elapsed_s']=float(row.get('elapsed_s',0.))+evidence['seconds']
     return realized_truth,row,None

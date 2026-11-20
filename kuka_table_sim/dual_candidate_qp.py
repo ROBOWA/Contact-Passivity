@@ -11,6 +11,7 @@ import numpy as np
 import osqp
 from scipy import sparse
 from scipy.optimize import linprog
+from .force_field import quadratic_value
 
 
 @dataclass
@@ -84,14 +85,14 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
                     slack_weights, H, *, hard_tolerances=None,
                     soft_tolerances=None, lex_tolerance=1e-8,
                     solver_tolerance=1e-9, torque_tolerance=1e-7,
-                    max_iter=30000, level2_formulation="augmented", soft_enabled=None):
+                    max_iter=30000, level2_formulation="augmented", soft_enabled=None, g=None):
     """Return an affine torque candidate; ordinary failures are result statuses.
 
     Rows are in original physical units and are functions of delta_tau:
       hard_A @ delta <= hard_upper
       soft_A @ delta <= soft_upper + sigma, sigma >= 0.
     First minimize sum_i weights_i*sigma_i/normalizer_i. Then minimize
-    .5*delta.T@H@delta at that slack cost (plus lex_tolerance). Neither hard
+    .5*delta.T@H@delta + g.T@delta at that slack cost (plus lex_tolerance). Neither hard
     rows nor actual actuator/slew limits receive slack. Numerical tolerances
     are postchecked separately in original row units.
     """
@@ -102,6 +103,9 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
     nominal, previous, limits, rates = [np.asarray(x,dtype=float) for x in
                                         (nominal,previous,magnitude_limits,slew_limits_Nm_s)]
     n = nominal.size
+    g = np.zeros(n) if g is None else np.asarray(g, float)
+    if g.shape != (n,) or not np.isfinite(g).all():
+        raise ValueError('finite tracking linear term required')
     if nominal.shape != (n,) or n == 0 or any(x.shape != (n,) for x in (previous,limits,rates)):
         raise ValueError('matching nonempty actuator vectors required')
     if not all(np.all(np.isfinite(x)) for x in (nominal,previous,limits,rates)):
@@ -136,7 +140,7 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
             soft_A[enabled],soft_upper[enabled],norms[enabled],weights[enabled],H,
             hard_tolerances=ht,soft_tolerances=st[enabled],lex_tolerance=lex_tolerance,
             solver_tolerance=solver_tolerance,torque_tolerance=torque_tolerance,
-            max_iter=max_iter,level2_formulation=level2_formulation)
+            max_iter=max_iter,level2_formulation=level2_formulation,g=g)
         if result.sigma is not None:
             expanded=np.zeros(m);expanded[enabled]=result.sigma;result.sigma=expanded
         result.diagnostics.update(soft_enabled=enabled.tolist(),
@@ -153,6 +157,7 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
         # large. B whitens H/objective_scale, not the original cost units.
         objective_scale = float(np.max(np.diag(H)))
         B = np.sqrt(objective_scale)*np.linalg.solve(np.linalg.cholesky(H).T,np.eye(n))
+        qz = B.T@g/objective_scale
     except np.linalg.LinAlgError as exc:
         raise ValueError('tracking Hessian must be positive definite') from exc
     lo = np.maximum(-limits,previous-rates*dt)-nominal
@@ -179,7 +184,7 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
     if not np.all(soft_finite):
         raise ValueError('soft upper bounds must be finite; omit unused soft rows')
     if (np.all(lo <= 0) and np.all(hi >= 0) and
-            np.all(hard_upper >= 0) and np.all(soft_upper >= 0)):
+            np.all(hard_upper >= 0) and np.all(soft_upper >= 0) and not np.any(g)):
         timing['total'] = perf_counter()-started
         diagnostic.update(level1_status='analytic zero slack lower bound',
                           level2_status='analytic zero tracking lower bound',
@@ -227,13 +232,13 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
         from .lexicographic_recovery import solve_torque_only
         level2,recovery_diagnostic=solve_torque_only(B,H,lo,hi,hard_A,hard_upper,
             soft_A,soft_upper,norms,weights,slack_budget,level1.x,ht,
-            torque_tolerance,solver_tolerance,max_iter)
+            torque_tolerance,solver_tolerance,max_iter,qz=qz,g=g)
         diagnostic.update(recovery_diagnostic)
     else:
         solver = osqp.OSQP()
         t0 = perf_counter()
         solver.setup(P=sparse.block_diag((sparse.eye(n,format='csc'),sparse.csc_matrix((m,m))),format='csc'),
-            q=np.zeros(n+m),A=sparse.csc_matrix(raw/row_scale[:,None]),
+            q=np.r_[qz,np.zeros(m)],A=sparse.csc_matrix(raw/row_scale[:,None]),
             l=low2/row_scale,u=up2/row_scale,verbose=False,
             eps_abs=solver_tolerance,eps_rel=solver_tolerance,
             max_iter=max_iter,polishing=True,warm_starting=False)
@@ -265,7 +270,7 @@ def solve_candidate(nominal, previous, magnitude_limits, slew_limits_Nm_s, dt,
         max_torque_violation=float(max(0.,box_violation.max(initial=-np.inf))),
         normalized_slack_cost=cost,lex_cost_error=float(lex_error),
         normalized_slack_roundoff_projection=float(max(0.,-raw_s.min(initial=0.))),
-        tracking_cost=float(.5*delta@H@delta))
+        tracking_cost=quadratic_value(H,g,delta),objective_linear_term=g.tolist())
     timing['postcheck'] = perf_counter()-t0
     if (np.any(hard_violation>ht) or np.any(soft_violation>st) or
         np.any(box_violation>torque_tolerance) or

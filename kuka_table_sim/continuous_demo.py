@@ -35,6 +35,7 @@ from .scene import ArmIndex
 from .spring_hand import SmoothHandAnchor,QuinticAnchor
 from .stage3_supervised_study import prepare_entry
 from .demo_qp import candidate
+from .force_field import ForceFieldConfig, canonical, digest
 
 
 @dataclass(frozen=True)
@@ -74,6 +75,7 @@ class DemoConfig:
     b_E_cap_J: float | None = None
     controller_accounting: str = 'actuator_work'
     gravity_reference_z: float = -.55
+    force_field: ForceFieldConfig = ForceFieldConfig()
 
 
 def state(sim):return FastSnapshot.capture(sim,sim.power_observer.ledger)
@@ -201,7 +203,8 @@ def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,
             if zero_only:
                 center=predictor.replay(s,nominal)
                 _,upper,_=predictor.local_power_rows(s,nominal,theta[k])
-                if not center.accepted or np.any(upper<-1e-8):
+                active_field=config.force_field.enabled and predictor.field_at(s,center)['active']
+                if not center.accepted or np.any(upper<-1e-8) or active_field:
                     return None,dict(stage='long_queue_needs_short',time_s=now,
                         reason='zero optimum not established; replan at unchanged actual source')
             verified,qp,reason=solve_candidate_step(branch,s,nominal,base,theta[k],predictor,truth)
@@ -220,10 +223,11 @@ def plan_prefix(sim,base,count,theta,config,*,fixed_yield=False,mode=Mode.TRACK,
 
 class ContinuationCache:
     def __init__(self):self.values={};self.hits=0;self.misses=0;self.history=[]
-    def build(self,sim,base,commands,config,*,reference='Track'):
+    def build(self,sim,base,commands,config,*,reference='Track',candidate_rows=None):
         s=state(sim);queue=np.asarray(commands,float).reshape(-1,7)
+        records=tuple(canonical(row['qp']['objective']) for row in candidate_rows) if config.force_field.enabled and candidate_rows is not None else ()
         key=(snapshot_signature(s),controller_state_hash(sim.controller),base.fingerprint(),
-             hashlib.sha256(queue.tobytes()).hexdigest(),repr(config),reference)
+             hashlib.sha256(queue.tobytes()).hexdigest(),repr(config),reference,digest(records))
         if key in self.values:self.hits+=1;return self.values[key]
         self.misses+=1;started=perf_counter()
         # Replay prefix only once to locate its terminal source. Its actual
@@ -275,7 +279,7 @@ class ContinuationCache:
                     limits=replace(common.config.limits,force_low_N=None))
                     if track_floor_disabled else None)
                 identity=RouteIdentity.capture(common,hand_trace_id=program.fingerprint(),reference_id=reference+'-'+key[1],pending_id=key[3],prefix_replay=prefix_replay)
-                cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',prefix_replay=prefix_replay,ledger_independent_policy=True)
+                cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',prefix_replay=prefix_replay,ledger_independent_policy=True,objective_records=records)
                 if not cert.feasible:failure=dict(stage='joint_prefix_termination',first_failure=cert.first_failure)
             trials.append(dict(brake_duration_s=brake_config.brake_duration_s,brake_strategy=brake_config.strategy,
                 accepted=failure is None,first_failure=failure))
@@ -544,7 +548,7 @@ def run(out,config=DemoConfig(),*,stop_after_recovery=False):
                         if not actual_count:
                             failure=dict(stage='source_raw_guard_not_dispatched',detail=stop);break
                         N=actual_count;theta=theta[:N]
-                    built,error=cache.build(sim,base,planned['commands'],config,reference=manager.mode.value)
+                    built,error=cache.build(sim,base,planned['commands'],config,reference=manager.mode.value,candidate_rows=planned['rows'])
                     if error and N>config.active_block_steps:
                         attempts.append(dict(time_s=now,N=N,reason='shorten_uncommitted_joint_prefix',detail=error))
                         N=100 if N>100 else config.active_block_steps;continue

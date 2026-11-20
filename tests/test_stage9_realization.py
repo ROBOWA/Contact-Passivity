@@ -115,7 +115,7 @@ def test_realization_rejects_without_changing_any_original_tolerance_or_actual_s
         linear=case[5].linearize(case[1],case[2]);linear['hard_upper'][0]=-1.
         monkeypatch.setattr(case[5],'linearize',lambda *a:linear)
     elif kind=='objective':
-        monkeypatch.setattr(module,'tracking_hessian',lambda *a:1e12*np.eye(7))
+        monkeypatch.setattr(module,'tracking_objective',lambda *a:(1e12*np.eye(7),np.zeros(7),0.,1e12*np.eye(7)))
     elif kind=='inactive_slack':old[1]['slack'][0]=1e-12
     elif kind=='native_truth':
         original=case[6].replay
