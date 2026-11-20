@@ -19,7 +19,7 @@ EXEC=OUT/'execution'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def adapted_source():
+def adapted_source(*,stream_harness=False):
     source=(OUT/'frozen_A_recipe/run_scenario.py').read_text()
     substitutions=[
       ("from kuka_table_sim.stage13_study import GridConfig", "from kuka_table_sim.stage13_study import GridConfig\nfrom kuka_table_sim.force_field import ForceFieldConfig"),
@@ -61,6 +61,41 @@ def _recorded_commit(sim,cert,cursor,count,**kwargs):
  return result
 _engine.batch_commit=_recorded_commit
 '''
+    if stream_harness:
+        hook+='''
+# Host-only harness repair: original control/solver/ledger modules are identical.
+# Collect once at completed native transactions, not amid every allocation in
+# growing recorded-history walks. Stream TOP-LEVEL result lists one item at a
+# time with the original finite conversion/strict JSON semantics.
+import gc as _gc
+_gc.disable()
+_baseline_write=_engine.write
+def _finite_record(x):
+ if isinstance(x,np.ndarray):return _finite_record(x.tolist())
+ if isinstance(x,np.generic):return _finite_record(x.item())
+ if isinstance(x,float) and not np.isfinite(x):return None
+ if isinstance(x,dict):return {k:_finite_record(v) for k,v in x.items()}
+ if isinstance(x,(list,tuple)):return [_finite_record(v) for v in x]
+ return x
+def _stream_write(path,value):
+ if not isinstance(value,(list,tuple)):
+  return _baseline_write(path,value)
+ with Path(path).open('w') as stream:
+  if not value:stream.write('[]'+chr(10));return
+  stream.write('['+chr(10))
+  for i,item in enumerate(value):
+   if i:stream.write(','+chr(10))
+   encoded=json.dumps(_finite_record(item),indent=2,allow_nan=False)
+   stream.write(chr(10).join('  '+line for line in encoded.splitlines()))
+  stream.write(chr(10)+']'+chr(10))
+_engine.write=_stream_write
+_commit_with_record=_engine.batch_commit
+def _collected_commit(*args,**kwargs):
+ result=_commit_with_record(*args,**kwargs)
+ _gc.collect()
+ return result
+_engine.batch_commit=_collected_commit
+'''
     source=source.replace("raw=run(root/'run',cfg,initialize_fn=initialize,episode_factory=episode)",hook+"\nraw=run(root/'run',cfg,initialize_fn=initialize,episode_factory=episode)")
     return source
 
@@ -68,18 +103,22 @@ _engine.batch_commit=_recorded_commit
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--arm',choices=['ON','OFF'],default='ON')
+    p.add_argument('--label');p.add_argument('--stream-harness',action='store_true')
     p.add_argument('--prepare-only',action='store_true');args=p.parse_args()
-    source=adapted_source();target=EXEC/'run_c_recipe.py'
+    execution=OUT/('execution_v2' if args.stream_harness else 'execution')
+    source=adapted_source(stream_harness=args.stream_harness);target=execution/'run_c_recipe.py'
     if target.exists():assert target.read_text()==source
     else:target.write_text(source)
     if args.prepare_only:print('Prepared',target,sha(target));return
-    frozen=json.loads((OUT/'EXECUTION_SOURCE.json').read_text())
-    for name,expected in frozen['source_sha256'].items():assert sha(EXEC/name)==expected,name
+    manifest_name='EXECUTION_SOURCE_v2.json' if args.stream_harness else 'EXECUTION_SOURCE.json'
+    frozen=json.loads((OUT/manifest_name).read_text())
+    for name,expected in frozen['source_sha256'].items():assert sha(execution/name)==expected,name
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     branch=subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip();assert branch=='track/compliance'
-    run=OUT/'runs'/args.arm
+    label=args.label or args.arm
+    run=OUT/'runs'/label
     if run.exists():raise FileExistsError(run)
-    env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONPATH=str(EXEC),C_EXECUTION_WRAPPER_COMMIT=head,
+    env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONPATH=str(execution),C_EXECUTION_WRAPPER_COMMIT=head,
              MPLCONFIGDIR=str(OUT/'mplconfig'))
     command=[os.sys.executable,'-B',str(target),'--out',str(run),'--archive',str(OUT/'inputs/archive'),
              '--contact-policy-fixes','--task-credit-in-run']
@@ -87,12 +126,12 @@ def main():
     (OUT/'runs').mkdir(exist_ok=True)
     invocation=dict(arm=args.arm,wrapper_commit=head,command=command,execution_source=frozen,
         deterministic=True,seed=None,scope='full continuous A current scenario; C field flag only per arm')
-    (OUT/f'{args.arm}_INVOCATION.json').write_text(json.dumps(invocation,indent=2)+'\n')
+    (OUT/f'{label}_INVOCATION.json').write_text(json.dumps(invocation,indent=2)+'\n')
     process=subprocess.Popen(command,cwd=ROOT,env=env)
-    (OUT/f'{args.arm}_PROCESS.json').write_text(json.dumps(dict(pid=process.pid,state='running',invocation=f'{args.arm}_INVOCATION.json'),indent=2)+'\n')
+    (OUT/f'{label}_PROCESS.json').write_text(json.dumps(dict(pid=process.pid,state='running',invocation=f'{label}_INVOCATION.json'),indent=2)+'\n')
     code=process.wait()
-    for name,expected in frozen['source_sha256'].items():assert sha(EXEC/name)==expected,name
-    (OUT/f'{args.arm}_PROCESS.json').write_text(json.dumps(dict(pid=process.pid,state='exited',exit_code=code),indent=2)+'\n')
+    for name,expected in frozen['source_sha256'].items():assert sha(execution/name)==expected,name
+    (OUT/f'{label}_PROCESS.json').write_text(json.dumps(dict(pid=process.pid,state='exited',exit_code=code),indent=2)+'\n')
     raise SystemExit(code)
 
 
