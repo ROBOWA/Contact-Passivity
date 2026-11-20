@@ -21,6 +21,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
+RENDERER_SOURCE_BYTES = Path(__file__).read_bytes()
+RENDERER_SOURCE_SHA256 = hashlib.sha256(RENDERER_SOURCE_BYTES).hexdigest()
 STUDY = ROOT / "results/track-compliance/outputs/force_field_v1/advisor_three_pushes"
 VIDEOS = STUDY / "videos"
 HELPERS = ROOT / "results/track-compliance/outputs/force_field_v1/videos/work"
@@ -67,6 +69,20 @@ def font(size=22, bold=False):
 
 def text(draw, xy, value, size=22, fill=INK, bold=False):
     draw.text(xy, str(value), font=font(size, bold), fill=fill)
+
+
+def brake_execution_state(tick):
+    """Classify saved execution, independently of the Brake supervisor label."""
+    if tick["mode"] != "Brake":
+        return None
+    phase = tick.get("scheduled_phase")
+    if phase == "Brake":
+        return "physical_Brake"
+    if phase == "Delay":
+        return "scheduled_Delay"
+    if phase == "Track" or tick.get("policy_mode") == "pending":
+        return "queued_commands"
+    return "saved_commands"
 
 
 class Run:
@@ -126,6 +142,10 @@ class Run:
         self.guard_ticks = [r for r in self.ticks if r.get("guard")]
         self.human_guard = next((float(r["t_s"]) for r in self.guard_ticks
                                  if r["guard"] == "human" and r["mode"] == "Brake"), None)
+        self.first_scheduled_brake = next(
+            (float(r["t_s"]) for r in self.ticks
+             if self.human_guard is not None and r["t_s"] >= self.human_guard
+             and brake_execution_state(r) == "physical_Brake"), None)
         self.transitions = [r for j, r in enumerate(self.ticks)
                             if j == 0 or r["mode"] != self.ticks[j - 1]["mode"]]
         for key in ["q", "qvel", "human_point", "human_velocity", "human_force", "B_H_start"]:
@@ -161,6 +181,8 @@ class Run:
                     reserves_J=tick["reserves_J"], reserve_order=tick.get("reserve_order"),
                     reserve_age_s=tick.get("reserve_age_s"),
                     scheduled_phase=tick.get("scheduled_phase"), policy_mode=tick.get("policy_mode"),
+                    brake_execution_state=brake_execution_state(tick),
+                    first_scheduled_Brake_time_s=self.first_scheduled_brake,
                     guard=tick.get("guard"), H_start_mJ=float(self.H[index]),
                     raw_H_mJ=float(self.raw_H[index]), reserve_H_mJ=float(self.reserve[index]),
                     eta_H_mJ=self.eta, H_gap_mJ=float(self.H[index] - self.raw_H[index]),
@@ -420,10 +442,45 @@ class Plot:
 
     def frame(self, clock):
         im = self.base.copy()
-        d = ImageDraw.Draw(im)
-        x = np.clip(self.xy(clock, self.low)[0], self.box[0], self.box[2])
-        d.line((x, self.box[1], x, self.box[3]), fill=INK, width=2)
+        if clock is not None:
+            d = ImageDraw.Draw(im)
+            x = np.clip(self.xy(clock, self.low)[0], self.box[0], self.box[2])
+            d.line((x, self.box[1], x, self.box[3]), fill=INK, width=2)
         return im
+
+
+def native_key_events(run):
+    """Bind every required input/media event to an exact saved native row."""
+    events = []
+
+    def add(label, clock, native_index=None):
+        if clock < run.t[0]-1e-9 or clock > run.t[-1]+1e-9:
+            return
+        index = (int(np.clip(np.searchsorted(run.t, clock-1e-9, side="left"), 0, len(run.t)-1))
+                 if native_index is None else int(native_index))
+        events.append(dict(label=label, scheduled_native_time_s=float(clock), native_index=index,
+                           native_time_s=float(run.t[index])))
+
+    for ep in run.inputs:
+        name, start, end = ep["name"], float(ep["time_s"]), float(ep["end_s"])
+        add(name+"_onset", start)
+        mask = np.flatnonzero((run.t >= start-1e-9) & (run.t < end-1e-9))
+        if len(mask):
+            peak = int(mask[np.argmax(run.magnitude[mask])])
+            add(name+"_actual_force_peak", float(run.t[peak]), peak)
+        release = float(ep.get("release_s", ep.get("ramp_s", 0.)))
+        add(name+"_release_start", end-release)
+        add(name+"_release_end", end)
+    if run.human_guard is not None:
+        add("first_actual_HUMAN_guard", run.human_guard)
+        delay = next((float(r["t_s"]) for r in run.ticks
+                      if r["t_s"] >= run.human_guard
+                      and brake_execution_state(r) == "scheduled_Delay"), None)
+        if delay is not None:
+            add("first_scheduled_Delay", delay)
+        if run.first_scheduled_brake is not None:
+            add("first_physical_Brake", run.first_scheduled_brake)
+    return events
 
 
 def schedule(run, idle_speed=1.):
@@ -437,7 +494,13 @@ def schedule(run, idle_speed=1.):
                  r.get("scheduled_phase") != run.ticks[j-1].get("scheduled_phase"))
     if run.human_guard is not None:
         knots.update([run.human_guard-.05, run.human_guard, run.human_guard+.05])
-    knots = sorted(x for x in knots if lo <= x <= hi)
+    key_events = native_key_events(run)
+    knots.update(e["native_time_s"] for e in key_events)
+    # Canonical native clocks eliminate near-duplicate knots caused by tiny
+    # decimal/record timestamp differences at input and scheduled-phase edges.
+    knots = sorted({float(run.t[int(np.clip(np.searchsorted(run.t, x-1e-9, side="left"),
+                                          0, len(run.t)-1))])
+                    for x in knots if lo <= x <= hi})
     rows = []
     recovered = next((float(r["t_s"]) for r in run.transitions
                       if r["mode"] == "Track" and r["t_s"] > (run.human_guard or hi)), None)
@@ -447,7 +510,11 @@ def schedule(run, idle_speed=1.):
         if run.human_guard is not None and abs(mid-run.human_guard) <= .05 + 1e-10:
             requested, label = .05, "near actual HUMAN guard"
         elif tick["mode"] == "Brake":
-            requested, label = .4, "saved certified Brake"
+            requested = .4
+            label = {"physical_Brake": "physical certified Brake",
+                     "scheduled_Delay": "scheduled Delay; physical Brake pending",
+                     "queued_commands": "queued commands; physical Brake pending"}.get(
+                         brake_execution_state(tick), "saved commands; physical Brake pending")
         elif tick["mode"] == "Recover":
             requested, label = 2., "actual Recover"
         elif ep is not None:
@@ -468,6 +535,14 @@ def schedule(run, idle_speed=1.):
                              interval_start_s=start, interval_end_s=end))
     rows.append(dict(requested_native_time_s=hi, playback_rate=1., requested_rate=1.,
                      segment="last actual native sample", interval_start_s=hi, interval_end_s=run.end))
+    events_by_index = {}
+    for event in key_events:
+        events_by_index.setdefault(event["native_index"], []).append(event)
+    seen_events = set()
+    for row in rows:
+        row["key_events"] = events_by_index.get(run.index(row["requested_native_time_s"]), [])
+        seen_events.update(e["label"] for e in row["key_events"])
+    require(seen_events == {e["label"] for e in key_events}, "Frame map misses a required native event")
     return rows
 
 
@@ -504,7 +579,7 @@ class Layout:
                 self.displacement[label] = displacement
                 mask = (arm.t >= ep["medium_start_s"]-1e-9) & (arm.t <= ep["medium_end_s"]+1e-9)
                 curves.append((arm.t[mask], displacement[mask], color, label))
-            self.travel = Plot((815, 184), "Medium actual point travel [mm] · fixed input axis",
+            self.travel = Plot((815, 184), "MEDIUM ONLY · actual point travel [mm]",
                                ep["medium_start_s"], ep["medium_end_s"], curves)
 
     def frame(self, clock, rate, final=False):
@@ -526,10 +601,13 @@ class Layout:
             onset = next((e["time_s"] for e in r.inputs if e["name"] == name), None)
             status = "not yet admitted" if onset is None or r.t[i] < onset else "admitted actual input"
             if name == "strong" and r.human_guard is not None and r.t[i] >= r.human_guard:
-                status = ("HUMAN reserve reached → physical Brake"
-                          if record["mode"] == "Brake" and record["scheduled_phase"] == "Brake" else
-                          "HUMAN guard → queued Delay; Brake pending"
-                          if record["mode"] == "Brake" else "after actual HUMAN guard")
+                states = {
+                    "physical_Brake": "HUMAN reserve reached → physical Brake",
+                    "scheduled_Delay": "HUMAN guard → scheduled Delay (1 ms); Brake pending",
+                    "queued_commands": "HUMAN guard → queued commands; Brake pending",
+                    "saved_commands": "HUMAN guard → saved commands; Brake pending",
+                }
+                status = states.get(record["brake_execution_state"], "after actual HUMAN guard")
             elif name == "strong" and active and record["p_H_outgoing_W"] > 0:
                 status = "spending human budget"
             text(d, (x+16, 49), status, 16, MUTED)
@@ -544,21 +622,30 @@ class Layout:
                  f'{record["mode"]}/{record["scheduled_phase"]}: saved · no fresh field solve')
         text(d, (850, 90), badge, 23, GREEN if record["fresh_Track_field_solve"] else MUTED, True)
         text(d, (28, 124), f"Contact/reference state: {contact} · actual geometry, no displacement exaggeration", 19, MUTED)
+        if r.human_guard is not None and r.t[i] >= r.human_guard:
+            brake_time = record["first_scheduled_Brake_time_s"]
+            label = (f"Recorded physical Brake onset: t={brake_time:.6f} s"
+                     if brake_time is not None else "Physical Brake not yet in saved prefix")
+            text(d, (1120, 126), label, 18, MUTED)
         im.paste(self.scene.render(i), SCENE_BOX[:2])
         for plot, y in zip(self.plots, [154, 411, 708]):
             im.paste(plot.frame(float(r.t[i])), (1302, y))
         text(d, (1306, 966), f'Fn={record["table_Fn_N"]:.3f} N  |F|={record["human_force_magnitude_N"]:.3f} N', 23, bold=True)
         text(d, (1306, 1000), f'H={record["H_start_mJ"]:.4f}  raw={record["raw_H_mJ"]:.4f} mJ', 22, BLUE)
-        text(d, (1306, 1032), f'raw = eta 1.15 + R {record["reserve_H_mJ"]:.4f} mJ', 19, MUTED)
+        text(d, (1306, 1032),
+             f'raw = physical floor 0 + R {record["reserve_H_mJ"]:.4f} + eta 1.15 mJ', 19, MUTED)
         text(d, (1306, 1058),
-             f'H − raw = {record["H_gap_mJ"]:+.4f} mJ · physical floor 0 mJ',
+             f'Spendable gap H − raw = {record["H_gap_mJ"]:+.4f} mJ',
              17, RED if record["H_gap_mJ"] <= 0 else MUTED)
         if self.travel:
-            im.paste(self.travel.frame(float(r.t[i])), (24, 872))
-            text(d, (864, 890), "Same native clock ON / OFF", 21, bold=True)
-            text(d, (864, 923), "Actual geometry, unexaggerated", 19, MUTED)
-            text(d, (864, 956), "Travel axis and scale shown in mm", 19, MUTED)
-            if self.match["medium_start_s"] <= r.t[i] <= self.match["medium_end_s"]:
+            medium_live = self.match["medium_start_s"] <= r.t[i] <= self.match["medium_end_s"]
+            im.paste(self.travel.frame(float(r.t[i]) if medium_live else None), (24, 872))
+            text(d, (864, 890), "MEDIUM ONLY · ON / OFF", 21, bold=True)
+            text(d, (864, 923), "Same native clock in medium" if medium_live
+                 else "Recorded medium window; no cursor", 18, MUTED)
+            text(d, (864, 956), "No OFF third/recovery comparison", 18, MUTED)
+            record["medium_inset_scope"] = "live_medium_clock" if medium_live else "recorded_medium_window"
+            if medium_live:
                 oi = self.off.index(float(r.t[i]))
                 record["matched_OFF"] = dict(native_index=oi, native_time_s=float(self.off.t[oi]),
                                              source_snapshot_sha256=self.off.identity,
@@ -610,6 +697,8 @@ def inspect_video(path, records, qa_dir):
         if label not in seen:
             seen.add(label)
             selected.add(j)
+        if row.get("key_events"):
+            selected.add(j)
         if j and row["mode"] != records[j-1]["mode"]:
             selected.add(max(0, j-1))
             selected.add(j)
@@ -625,6 +714,7 @@ def inspect_video(path, records, qa_dir):
     for j, row in enumerate(decoded):
         row["sha256"] = file_sha(row["path"])
         row["frame_record"] = records[row["encoded_frame"]]
+        row["native_key_events"] = row["frame_record"].get("key_events", [])
         with Image.open(row["path"]) as source:
             thumb = source.convert("RGB").resize((320, 180), Image.Resampling.LANCZOS)
         x, y = (j % 3)*320, (j // 3)*220
@@ -647,6 +737,9 @@ def encode(run, layout, name, gate, idle_speed):
     work = VIDEOS / (name+".work")
     require(not path.exists() and not work.exists(), "Output already exists; use a new name")
     work.mkdir()
+    require(file_sha(__file__) == RENDERER_SOURCE_SHA256, "Renderer changed after it was loaded")
+    renderer_archive = work / "render_c_advisor.py"
+    renderer_archive.write_bytes(RENDERER_SOURCE_BYTES)
     partial = work / "encoding.partial.mp4"
     mapping = schedule(run, idle_speed)
     records = []
@@ -672,11 +765,13 @@ def encode(run, layout, name, gate, idle_speed):
         run.unchanged()
         if layout.off:
             layout.off.unchanged()
+        require(file_sha(__file__) == RENDERER_SOURCE_SHA256, "Renderer changed during encoding")
         require(all(b["native_time_s"] >= a["native_time_s"] for a, b in zip(records, records[1:])),
                 "Frame map has a native clock reversal")
         write_json(work/"frames.json", records)
         columns = ["frame", "video_time_s", "native_index", "native_time_s", "requested_native_time_s",
                    "playback_rate", "segment", "mode", "scheduled_phase", "policy_mode", "guard",
+                   "brake_execution_state", "first_scheduled_Brake_time_s",
                    "H_start_mJ", "raw_H_mJ", "reserve_H_mJ", "eta_H_mJ", "table_Fn_N",
                    "human_force_magnitude_N", "qp_delta_peak_Nm", "fresh_Track_field_solve",
                    "source_snapshot_sha256"]
@@ -690,6 +785,9 @@ def encode(run, layout, name, gate, idle_speed):
                         frames=len(records), duration_s=len(records)/FPS,
                         frame_map_json=str(work/"frames.json"), frame_map_sha256=file_sha(work/"frames.json"),
                         frame_csv_sha256=file_sha(work/"frames.csv"), media_validation=qa,
+                        renderer_source_archive=str(renderer_archive),
+                        renderer_source_archive_sha256=file_sha(renderer_archive),
+                        native_key_events=native_key_events(run),
                         encoder_sha256=file_sha(encoder), decoder_sha256=file_sha(decoder),
                         idle_speed=idle_speed, status="ENCODED_AWAITING_INDEPENDENT_REVIEW")
         partial.rename(path)
@@ -705,11 +803,12 @@ def encode(run, layout, name, gate, idle_speed):
 
 def base_manifest(run, layout):
     return dict(run_root=str(run.root), source_hashes=run.hashes, source_snapshot_sha256=run.identity,
-                renderer_sha256=file_sha(__file__), dimensions=list(SIZE), fps=FPS,
+                renderer_sha256=RENDERER_SOURCE_SHA256, dimensions=list(SIZE), fps=FPS,
                 camera=CAMERA, scene_box=list(SCENE_BOX), scene_displacement_scale=1.,
                 native_fk_max_error_m=layout.scene.fk_max_error_m,
                 force_arrow=dict(m_per_N=.12, maximum_m=.18, convention="actual human on robot"),
                 H_clock="B_H_start at displayed pre-native-step time; raw/reserve from contemporaneous actual tick",
+                actual_first_scheduled_Brake_time_s=run.first_scheduled_brake,
                 motion_scope="saved native q/qvel, mj_kinematics + mj_comPos only",
                 matched_OFF=dict(run_root=str(layout.off.root), hashes=layout.off.hashes,
                                  checks=layout.match) if layout.off else None,

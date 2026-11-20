@@ -29,6 +29,8 @@ ENERGY_TOL = 1e-8
 POSITION_TOL = 1e-9
 TORQUE_TOL = 1e-7
 POWER_TOL = 1e-10
+HAND_FORCE_TOL = 1e-10
+MIN_POST_TRACK_S = 1.
 REQUIRED_HASHES = ("run/physical_log.npz", "run/ticks.json", "run/inputs.json",
                    "run/config.json", "native_model.mjb")
 
@@ -94,7 +96,9 @@ class Audit:
         self.source = confined(source)
         self.expected_weight = expected_weight
         self.expected_gain_m_s_N = expected_gain_m_s_N
-        self.post_track_s = post_track_s
+        self.post_track_s = float(post_track_s)
+        if not math.isfinite(self.post_track_s) or self.post_track_s < MIN_POST_TRACK_S:
+            raise ValueError("At least 1s of actual post-recovery Track is required")
         self.matched_off_maximum_s = None
         self.hashes, self.files, self.checks, self.details = {}, {}, {}, {}
         self.metrics, self.tables, self.limitations = {}, {}, []
@@ -240,14 +244,17 @@ class Audit:
                    resumed_source="RESUMED_SOURCE.json" in self.files)
         archived_host = self.read("advisor_c_host.py", False, "bytes")
         archived_runner = None
-        for candidate in ["run_c_advisor_v2.py", "run_c_advisor.py"]:
+        archived_runner_name = None
+        for candidate in ["run_c_advisor_v3.py", "run_c_advisor_v2.py", "run_c_advisor.py"]:
             if (self.root/candidate).exists():
                 archived_runner = self.read(candidate, kind="bytes")
+                archived_runner_name = candidate
                 break
         provenance_ok = (archived_host is not None and archived_runner is not None
                          and sha(archived_host) == self.invocation.get("host_sha256")
                          and sha(archived_runner) == self.invocation.get("runner_sha256"))
         self.check("archived_host_runner_hashes", provenance_ok,
+                   archived_runner=archived_runner_name,
                    note="Archive hashes must match invocation; runtime loops are checked independently below")
         ast_ok = False
         if self.generated:
@@ -339,6 +346,91 @@ class Audit:
         self.check("closed_run_records_available", True if self.closed else None,
                    checkpoint=self.checkpoint.get("status"),
                    note="Legacy summary.passed/terminal-E demonstration predicates are not adopted as acceptance")
+
+    def declared_hand_program(self):
+        """Rebuild immutable exogenous episodes; never call a runner/factory."""
+        hands = importlib.import_module("kuka_table_sim.demo_hands")
+        if Path(hands.__file__).resolve() != self.source/"kuka_table_sim/demo_hands.py":
+            raise ValueError("Wrong frozen hand module imported")
+        episodes, errors, declarations = [], [], []
+        specs = {p["name"]: p for p in self.recipe.get("pushes", [])}
+        for ep in self.inputs:
+            name, start = ep["name"], float(ep["time_s"])
+            ramp, hold = float(ep["ramp_s"]), float(ep["hold_s"])
+            transition = float(ep.get("anchor_transition_start_s", start))
+            duration = float(ep["anchor_duration_s"])
+            initial, final = np.asarray(ep["anchor"], float), np.asarray(ep["anchor_final"], float)
+            K, D = np.asarray(ep["K"], float), np.asarray(ep["D"], float)
+            kind = ep["anchor_kind"]
+            if ep["body"] != self.cfg["human_body"] or not np.array_equal(ep["local"], self.cfg["human_local"]):
+                errors.append(f"{name}: body/local point differs from run contract")
+            if K.shape != (3,3) or D.shape != (3,3):
+                raise ValueError(f"{name}: exact declared 3x3 K/D matrices required")
+            if ep["end_s"] != start+2*ramp+hold or ep.get("release_s", ramp) != ramp:
+                errors.append(f"{name}: end/release differs from original symmetric hand window")
+            spec = ep.get("input_spec")
+            if spec is not None:
+                if name in specs and spec != specs[name]:
+                    errors.append(f"{name}: actual input specification differs from declared recipe")
+                expected_kind = "linear" if spec.get("anchor_kind") == "linear" else "quintic"
+                expected_start = start+(float(spec.get("anchor_start_offset_s", 0.)) if kind == "quintic" else 0.)
+                expected_duration = float(spec.get("anchor_duration_s", 2*ramp+hold)) if kind == "quintic" else 2*ramp+hold
+                if kind != expected_kind or transition != expected_start or duration != expected_duration:
+                    errors.append(f"{name}: anchor kind/start/duration differs from input specification")
+                if ramp != spec.get("ramp_s", .3) or hold != spec.get("hold_s", .5):
+                    errors.append(f"{name}: activity window differs from input specification")
+                rank = spec.get("rank", "plane")
+                direction = np.asarray(ep["anchor_offset_direction_world"], float)
+                projection = (np.asarray(ep["planar_projection_world"], float) if rank == "plane"
+                              else np.outer(direction, direction) if rank == "direction" else np.eye(3))
+                if not np.array_equal(K, float(spec.get("K", 0.))*projection) or not np.array_equal(D, float(spec.get("D", 0.))*projection):
+                    errors.append(f"{name}: K/D coefficients differ from input specification")
+                if not np.array_equal(initial, np.asarray(ep["point"])+float(spec.get("offset_m", 0.))*direction):
+                    errors.append(f"{name}: anchor initial point differs from installed geometry/offset")
+                if kind == "quintic" and not np.array_equal(final, initial+np.asarray(spec.get("anchor_displacement_world", [0.,0.,0.]), float)):
+                    errors.append(f"{name}: anchor displacement differs from input specification")
+            if kind == "linear":
+                if spec is not None:
+                    velocity = (np.asarray(ep["planar_projection_world"])@np.asarray(ep["velocity"])
+                                if spec.get("anchor_follow_nominal") else np.asarray(spec.get("anchor_velocity_world", [0.,0.,0.]), float))
+                    if not np.array_equal(final, initial+duration*velocity):
+                        errors.append(f"{name}: linear endpoint differs from prescribed velocity")
+                else:
+                    velocity = (final-initial)/duration
+                endpoint = velocity
+            elif kind == "quintic":
+                endpoint = final
+            else:
+                raise ValueError(f"{name}: unsupported anchor kind {kind}")
+            anchor = hands.FrozenAnchor(kind, initial, endpoint, transition, duration)
+            episodes.append(hands.FrozenEpisode(anchor, K, D, start, ramp, hold, ep["body"], ep["local"]))
+            declarations.append(dict(name=name, anchor_kind=kind, anchor_transition_start_s=transition,
+                anchor_duration_s=duration, hand_start_s=start, hand_end_s=ep["end_s"], ramp_s=ramp, hold_s=hold))
+        return hands.CompositeHand(tuple(episodes), self.cfg["human_body"], self.cfg["human_local"]), errors, declarations
+
+    def declared_hand_force(self):
+        """Evaluate the frozen central force program on every actual saved source row."""
+        self.tables["HAND_FORCE_ERRORS.csv"] = []
+        try:
+            program, errors, declarations = self.declared_hand_program()
+            predicted = np.array([program(float(t), point, velocity) for t,point,velocity in
+                zip(self.t, self.a["human_point"], self.a["human_velocity"])])
+            residual = np.abs(predicted-self.a["human_force"])
+            bad = np.flatnonzero(np.any(residual > HAND_FORCE_TOL, axis=1) | ~np.isfinite(predicted).all(axis=1))
+            detail = dict(native_rows_evaluated=self.n, tolerance_N=HAND_FORCE_TOL,
+                max_component_error_N=maximum(residual), failing_native_rows=len(bad),
+                bit_equal_native_rows=int(np.all(predicted == self.a["human_force"], axis=1).sum()),
+                declaration_errors=errors, declarations=declarations,
+                central_program="kuka_table_sim.demo_hands.CompositeHand", program_sha256=program.fingerprint(),
+                program=program.to_dict(), point_source="Every actual logged human_point/human_velocity at exact raw t; full FK binding checked separately")
+            self.check("declared_hand_force_reconstruction", not errors and not len(bad), **detail)
+            self.metrics["declared_hand_force"] = plain(detail)
+            self.tables["HAND_FORCE_ERRORS.csv"] = [dict(native_index=int(i),time_s=self.t[i],
+                declared_force_N=predicted[i],actual_force_N=self.a["human_force"][i],
+                max_component_error_N=maximum(residual[i])) for i in bad[:1000]]
+        except (ValueError, TypeError, KeyError) as exc:
+            self.check("declared_hand_force_reconstruction", False, error=str(exc),
+                       note="Unsupported or inconsistent declared hand program; never silently bypassed")
 
     def ledger(self):
         a, cfg, n, dt = self.a, self.cfg, self.n, self.dt
@@ -1114,12 +1206,13 @@ class Audit:
         self.tables["COMMON_TRACK.csv"]=rows
 
     def core(self):
-        self.provenance();self.timing();self.ledger();self.kinematics();self.physical();self.objectives()
+        self.provenance();self.timing();self.ledger();self.kinematics();self.physical();self.declared_hand_force();self.objectives()
         self.windows_and_admission();self.guard_and_recovery()
         physical_names=["native_tick_alignment","physical_channels_finite","full_native_material_point_FK",
             "native_joint_workspace_speed_limits","actual_torque_amplitude_slew_hold","native_power_sign_and_identity",
             "no_unexpected_native_contacts","native_force_quality_upper","Track_contact_quality",
             "native_committed_execution_marks",
+            "declared_hand_force_reconstruction",
             "native_force_advisory_metadata_consistent",
             "ledger_step_jump_and_global_closure","paid_receipts_and_contact_admission","actual_task_credit_receipts",
             "native_account_floors_and_caps"]
@@ -1166,7 +1259,8 @@ def main(argv=None):
                         help="Exact declared gain for ON/OFF configs and all centrally validated active records (default: .01)")
     parser.add_argument("--matched-off-maximum-s",type=float,
                         help="Explicit OFF maximum_s observation bound; no other config/episode change is permitted")
-    parser.add_argument("--post-track-min-s",type=float,default=1.)
+    parser.add_argument("--post-track-min-s",type=float,default=MIN_POST_TRACK_S,
+                        help="Actual recovered-Track observation, at least 1s; may only increase this requirement")
     args=parser.parse_args(argv)
     if Path.cwd().resolve()!=ROOT or subprocess.check_output(["git","branch","--show-current"],text=True).strip()!="track/compliance":
         parser.error("Run from the authorized C worktree on track/compliance")
@@ -1179,8 +1273,8 @@ def main(argv=None):
         parser.error("The old C reference directory must remain unchanged")
     if (not math.isfinite(args.expected_weight) or args.expected_weight<=0
         or not math.isfinite(args.expected_gain_m_s_N) or args.expected_gain_m_s_N<=0
-        or not math.isfinite(args.post_track_min_s) or args.post_track_min_s<.1):
-        parser.error("Positive declared weight/gain and >=0.1s post-Track observation required")
+        or not math.isfinite(args.post_track_min_s) or args.post_track_min_s<MIN_POST_TRACK_S):
+        parser.error("Positive declared weight/gain and >=1s post-Track observation required")
     if args.matched_off_maximum_s is not None and (not args.matched_off_root
         or not math.isfinite(args.matched_off_maximum_s) or args.matched_off_maximum_s<=0):
         parser.error("--matched-off-maximum-s requires --matched-off-root and a positive finite bound")
