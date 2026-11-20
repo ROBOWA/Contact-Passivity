@@ -26,6 +26,11 @@ class MovieRun:
 
 
 class ForceScene(Scene):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        # Fixed in BOTH arms/all rounds; this view exposes the actual planar
+        # force direction instead of looking almost directly along it.
+        self.camera.azimuth=45.
     def project(self,point):
         c0,c1=self.renderer.scene.camera[0],self.renderer.scene.camera[1]
         rel=point-.5*(c0.pos+c1.pos);forward=np.asarray(c0.forward);up=np.asarray(c0.up);right=np.cross(forward,up)
@@ -47,6 +52,7 @@ class ForceScene(Scene):
 def chart_pair(chart,clocks):
     image=chart.base.copy();d=ImageDraw.Draw(image);left,right,top,bottom=chart.box
     for t,color in zip(clocks,[BLUE,ORANGE]):
+        if t is None:continue
         x=int(np.clip(chart.xy(t,chart.limits[0])[0],left,right));d.line((x,top,x,bottom),fill=color,width=2)
     return image
 
@@ -84,11 +90,11 @@ def frames(runs):
         fnmax=max(20.,max(float(r.Fn[c[2]].max()) for r,c in zip(runs,curves))*1.1)
         all_disp=np.concatenate([c[1][c[2]] for c in curves]);dmin,dmax=float(all_disp.min()),float(all_disp.max());pad=max(.2,(dmax-dmin)*.1)
         specs=[('Actual human force [N]',(0,fmax),[r.norm for r in runs],None),
-               ('Actual link4 travel [mm]',(dmin-pad,dmax+pad),[c[1] for c in curves],None),
+               ('link4 / input-axis [mm]',(dmin-pad,dmax+pad),[c[1] for c in curves],None),
                ('Actual table Fn [N]',(0,fnmax),[r.Fn for r in runs],15),
                ('Actual human tank H [mJ]',(0,8.4),[r.a['B_H']*1000 for r in runs],None)]
         charts=[Chart(320,184,title,-pre,plot_end,limits,
-                      [(c[0],values,c0) for c,values,c0 in zip(curves,ys,[BLUE,ORANGE])],reference=ref)
+                      [(c[0][c[2]],values[c[2]],c0) for c,values,c0,p in zip(curves,ys,[BLUE,ORANGE],pushes) if p['reached']],reference=ref)
                 for title,limits,ys,ref in specs]
         scenes=[ForceScene(r,640,314) for r in runs]
         try:
@@ -98,7 +104,7 @@ def frames(runs):
                     elif segment=='recovery_compressed':rel=None
                     else:rel=None
                     canvas=Image.new('RGB',(1280,720),'#f3f6f9');draw=ImageDraw.Draw(canvas)
-                    title=f'C soft material-point field | PUSH {ordinal}/3 {name.upper()} | A current recipe 09ce00a'
+                    title=f'C soft material-point field | PUSH {ordinal}/3 {name.upper()} | A frozen recipe 09ce00a'
                     text(draw,(14,7),title,21,bold=True)
                     label=('0.25x | independent actual push onsets aligned' if segment=='interaction' else
                            'INDEPENDENT RECOVERY COMPRESSION | each panel native clock/rate shown' if segment=='recovery_compressed' else
@@ -117,16 +123,20 @@ def frames(runs):
                             paused=rate==0
                         else:requested=tm['stop'];rate=0.;paused=True;status='PAUSED actual round endpoint'
                         i=r.index(requested);sample=r.record(i);sample.update(requested_native_time_s=float(requested),playback_rate=float(rate),paused=paused,push_reached=p['reached'])
-                        samples.append(sample);relative_clocks.append(float(r.t[i]-tm['start']) if p['reached'] else -pre)
+                        displacement=float((r.a['human_point'][i]-r.a['human_point'][r.index(p['start_s'])])@np.asarray(p['fixed_axis_world'])*1000) if p['reached'] else None
+                        sample['fixed_axis_displacement_from_push_onset_mm']=displacement
+                        samples.append(sample);relative_clocks.append(float(r.t[i]-tm['start']) if p['reached'] else None)
                         canvas.paste(scene.render(i),(x,134))
                         text(draw,(x+12,67),f'{r.key} | {r.modes[i]} | t={r.t[i]:.6f}s | {rate:g}x'+(' PAUSED' if paused else ''),16,color,True)
-                        text(draw,(x+12,92),f'|fH|={r.norm[i]:.4f}N  Fn={r.Fn[i]:.3f}N  E={r.a["b_E"][i]:.4f}J  H={r.a["B_H"][i]*1000:.3f}mJ',14)
+                        text(draw,(x+12,92),f'|fH|={r.norm[i]:.3f}N  Fn={r.Fn[i]:.2f}N  H={r.a["B_H"][i]*1000:.2f}mJ  E={r.a["b_E"][i]:.3f}J  dx={displacement:+.2f}mm' if displacement is not None else f'|fH|={r.norm[i]:.3f}N  Fn={r.Fn[i]:.2f}N  H={r.a["B_H"][i]*1000:.2f}mJ',13)
                         tick=r.source['ticks'][i//4];active=bool(tick.get('qp',{}).get('objective',{}).get('field',{}).get('active'))
                         if not p['reached']:line='NOT REACHED: '+str(p['reason'])[:75]
-                        else:line=f'{status}; push-relative {r.t[i]-tm["start"]:+.3f}s | '+('field cost ACTIVE' if active else 'field OFF/inactive/not dispatched')
+                        else:
+                            cost_label=('field cost ACTIVE in Track' if active else 'field OFF/inactive') if r.modes[i]=='Track' else ('stored Track-planned command; no new field solve' if active else f'{r.modes[i]}: no new field solve')
+                            line=f'{status}; push-relative {r.t[i]-tm["start"]:+.3f}s | '+cost_label
                         text(draw,(x+12,115),line,12,'#9f3430' if not p['reached'] else INK)
                     for k,chart in enumerate(charts):canvas.paste(chart_pair(chart,relative_clocks),(k*320,455))
-                    text(draw,(14,645),'Blue OFF (original A actual run) / orange C ON | Native traces; two colored actual-time cursors | No trajectory scaling',13)
+                    text(draw,(14,645),'Blue OFF (A actual) / orange C ON | Same hand law; realized forces may differ | 15N native advisory; affine hard target',13)
                     gap=[]
                     for r,p,tm in zip(runs,pushes,time):
                         if p['reached']:gap.append(f'{r.key}: recovery/idle to next admission or end {max(0.,tm["stop"]-p["protocol_end_s"]):.3f}s')
@@ -149,6 +159,7 @@ def main():
     result.update(scope='actual continuous A field OFF vs isolated A+C field ON; per-push onset/recovery alignment explicitly labeled',
         source_metrics_sha256=sha(OUT/'METRICS.json'),renderer_sha256=sha(__file__),
         force_arrow=dict(world_m_per_N=.05,maximum_m=.12,minimum_m=0.,scope='actual force ON robot, projected at exact physical material point; can show through geometry'),
+        camera=dict(lookat=[.27,0.,.34],distance=1.45,azimuth=45.,elevation=-24.),
         scene_displacement_scale=1.,source_commits=dict(A='09ce00a528a7f326b489e076f538d1dd352319ed',C_field='ee50a5c0c86e44f20886e9a541b4cbd2cf964bf3'))
     write(target/'VIDEO.json',result)
 

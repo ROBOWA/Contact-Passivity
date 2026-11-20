@@ -23,7 +23,12 @@ Three conflicted modules preserve both sets of independent bindings:
 FastResult credit flags plus field config, account-rebase A identity plus
 inactive objective bindings, and CLI switches. The exact resulting patch is
 `A09ce00a_Cfield.patch`; no original C/A runtime module is overwritten.
-Both arms use the SAME execution source, differing by `force_field.enabled`.
+The paired C runner supports the same execution source with only
+`force_field.enabled` differing. The selected OFF reuses A's exact completed
+original result instead of rerunning C-OFF. Its156 A modules are source-verified;
+the ON port adds C's field and required objective bindings. Inactive equivalence
+is checked numerically on the common actual prefix and by staged regressions;
+the two selected runs do not have byte-identical source trees.
 
 The scenario is the revised **continuous_gravity_link4** weak/medium/strong
 sequence, not the historical vertical-force Stage11 movie. Link4 material
@@ -60,7 +65,10 @@ Output root:
 `EXECUTION_SOURCE.json` binds all159 executed modules/runner and patch hashes.
 60 focused C field/A credit/contact-policy cases pass on that staging tree;
 the nonfunctional pytest cache warning is retained in the log.
-At most one full C simulation is launched while A supplies OFF. Longer-running
+The selected final comparison uses one continuous C ON history while A supplies
+OFF. A host-only v2 recording repair was checked against the v1 prefix before
+interrupting v1; that partial attempt is preserved (see HARNESS.md), never
+spliced into the selected history. Longer-running
 work is polled with measured progress; failure/partial execution stays evidence.
 
 Final deliverable: actual arm/point/force-direction ON/OFF H264 comparison,

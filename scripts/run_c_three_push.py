@@ -32,6 +32,7 @@ def adapted_source(*,stream_harness=False):
       ("cfg=GridConfig(**values)", "values['force_field']=ForceFieldConfig(enabled=a.c_field)\ncfg=GridConfig(**values)"),
       ("policy=dict(source_commit=head,", "policy=dict(source_A_commit='09ce00a528a7f326b489e076f538d1dd352319ed',source_C_field_commit='ee50a5c0c86e44f20886e9a541b4cbd2cf964bf3',source_commit=head,"),
       ("hand=CompositeHand((),body=config.human_body,local=config.human_local)", "sim.controller.force_field_config=config.force_field\n hand=CompositeHand((),body=config.human_body,local=config.human_local)"),
+      ("'final_balances_J']}),flush=True)", "'final_balances_J']},default=lambda value:value.tolist()),flush=True)"),
     ]
     for old,new in substitutions:
         assert source.count(old)==1,(old,source.count(old));source=source.replace(old,new)
