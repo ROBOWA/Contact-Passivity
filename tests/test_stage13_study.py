@@ -21,6 +21,7 @@ def test_opt_in_grid_preserves_limits_accounts_and_input():
 
 def test_declared_grid_is_matched_not_per_site_direction_flipping():
     p=Path('results/stage13_site_direction_20261119/plan.json')
+    if not p.exists():p=Path('docs/stage13_site_direction_20261119/PLAN.json')
     plan=json.loads(p.read_text());cases=plan['cases'];main=[c for c in cases if c['phase_id']=='main']
     assert len(cases)==10 and len(main)==9 and len({c['case_id'] for c in cases})==10
     assert {(c['site_id'],c['direction_id']) for c in main}=={(s,d) for s in ('S3','S4','S5') for d in ('D1','D2','D3')}

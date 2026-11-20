@@ -242,7 +242,8 @@ class ExactRecoveryCertificate:
             0., True, self.identity.model_sha256, snapshot_signature(snapshot),
             self.identity.hand_object_id,
             ((self._prefix_replay.port.body_name,tuple(self._prefix_replay.port.local))
-             if snapshot.controller_accounting=='gravity_settled' else None))
+             if snapshot.controller_accounting=='gravity_settled' else None),
+            self._prefix_replay.limits.native_force_upper_advisory)
 
     def immediate_brake(self, cursor, snapshot, identity, *, boundary_state_id=None):
         check = self.check_boundary(cursor, snapshot, identity, boundary_state_id=boundary_state_id)

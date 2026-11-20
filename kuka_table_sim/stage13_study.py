@@ -32,6 +32,8 @@ from .current_experiment_policy import add_policy_arguments,policy_config_values
 
 @dataclass(frozen=True)
 class GridConfig(PlanarConfig):
+    native_force_upper_advisory: bool=False
+    contact_governor: bool=False
     case_id: str='S4_D1'
     site_id: str='S4'
     direction_id: str='D1'
@@ -53,12 +55,16 @@ def initialize(config,out):
     if float(entry.energy)-emin!=config.b_E0_J or bh!=config.B_H0_J or bh!=.008:
         raise ValueError('retain actual source banks and full8mJ human admission')
     sim=entry.fork(make_circle_sim(record=False));sim.data.qfrc_actuator[:]=entry.previous
+    if config.contact_governor:
+        from .contact_governor import ContactGovernedCircle
+        sim.controller=ContactGovernedCircle.from_controller(sim.controller,float(sim.data.time))
     program=CompositeHand((),body=config.human_body,local=config.human_local)
     paid=PaidRecovery(RecoveryConfig(transfer_rate_J_s=config.transfer_rate_J_s,target_B_H_J=config.B_target_J,
         no_contact_dwell_s=config.no_contact_dwell_s,max_contact_gap_s=.0003,
         eta_E_J=config.eta_E_J,eta_H_J=config.eta_H_J))
     obs=RuntimeContactLedger(sim,LedgerConfig(float(entry.energy),emin,bh,ecap,hcap,
-        config.controller_accounting,config.gravity_reference_z),paid,program)
+        config.controller_accounting,config.gravity_reference_z,
+        native_force_upper_advisory=config.native_force_upper_advisory),paid,program)
     sim.power_observer=obs;sim.disturbance=obs.human.apply
     out=Path(out);shared=Path(config.shared_native_model)
     native=mujoco.MjModel.from_binary_path(str(shared))
@@ -126,6 +132,8 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path,default=Path('results/stage13_site_direction_20261119/plan.json'))
     p.add_argument('--prepare',action='store_true');p.add_argument('--case')
     p.add_argument('--out',type=Path,help='new case output path override; original plan/artifacts remain unchanged')
+    p.add_argument('--contact-policy-fixes',action='store_true',help='A-only opt-in SEARCH reference and native-upper advisory; affine15 N retained; zero credits')
+    p.add_argument('--maximum-s',type=float,help='explicit bounded observation duration override')
     add_policy_arguments(p);a=p.parse_args(argv)
     if a.prepare:
         if a.out:p.error('--out is a case-run override, not a plan destination; use --plan for --prepare')
@@ -136,9 +144,10 @@ def main(argv=None):
     if a.out is not None:case=dict(case,run_path=str(out.resolve()))
     with np.load(case['anchor'],allow_pickle=False) as z:be=float(z['energy'])-float(z['E_min']);bh=float(z['B_H'])
     config=GridConfig(case_id=case['case_id'],site_id=case['site_id'],direction_id=case['direction_id'],phase_id=case['phase_id'],
+        native_force_upper_advisory=a.contact_policy_fixes,contact_governor=a.contact_policy_fixes,
         **policy_config_values(a),
         site_catalog_path=plan['site_catalog'],shared_native_model=plan['shared_native_model'],
-        component_anchor_path=case['anchor'],b_E0_J=be,B_H0_J=bh,maximum_s=case['maximum_s'],
+        component_anchor_path=case['anchor'],b_E0_J=be,B_H0_J=bh,maximum_s=case['maximum_s'] if a.maximum_s is None else a.maximum_s,
         human_body=site['body'],human_local=tuple(site['local_m']),human_surface_normal_local=tuple(site['normal_local']),
         planar_direction_policy='world',planar_direction_world=tuple(case['direction_world']))
     frozen=out.with_name(out.name+'_sources');frozen.mkdir(parents=True,exist_ok=False);hashes={}

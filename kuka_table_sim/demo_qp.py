@@ -93,6 +93,13 @@ def candidate(sim,snapshot,nominal,hand,theta,predictor,truth,*,fault=None,retry
     row.update(truth_accepted=verified.accepted,truth_reasons=verified.reasons,
         verification_s=verified.seconds,
         model_prefix_debit_error_J=float(abs(predicted.trace['debit']-verified.trace['debit']).max()))
+    if truth.limits.native_force_upper_advisory:
+        a=verified.trace
+        row['native_force_advisory']=dict(policy='Stage13-A-native-upper-advisory-v1',
+            Fn_max_N=float(a['Fn'].max()),Fn_end_max_N=float(a['Fn_end'].max()),
+            margin_N=float(15.-max(a['Fn'].max(),a['Fn_end'].max())),
+            interval_over_15=bool(np.any(a['Fn']>15.) or np.any(a['Fn_end']>15.)),
+            eligible_credit_W=0.,booked_credit_J=0.)
     residual,names,tolerance,raw=truth.hard_values(snapshot,verified.trace);limiting=int(np.argmax(residual))
     row['verifier_limiting_row']=dict(name=names[limiting],raw_residual=float(raw[limiting]),
         tolerance=float(tolerance[limiting]),margin=float(-residual[limiting]))

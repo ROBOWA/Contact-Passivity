@@ -39,6 +39,7 @@ from .selective_ports import TaskModel
 from .spring_hand import SmoothHandAnchor,QuinticAnchor
 from .demo_hands import CompositeHand
 from .stage8_circle import CenteredCircularForceController
+from .contact_governor import ContactGovernedCircle
 
 
 class BatchRejected(ValueError):
@@ -73,12 +74,12 @@ class RuntimeContactLedger(DualLedgerObserver):
         super().pre(sim,t)
 
 
-_CONTROLLERS=(CircularForceController,RecoverCircularForceController,CenteredCircularForceController,
+_CONTROLLERS=(CircularForceController,RecoverCircularForceController,CenteredCircularForceController,ContactGovernedCircle,
               ForceApproachController,HoldingController,FixedYieldController)
 _SAFE_MODULES={'kuka_table_sim.force_control','kuka_table_sim.circular_reference',
     'kuka_table_sim.recover_reference','kuka_table_sim.trajectories',
     'kuka_table_sim.ft_sensor','kuka_table_sim.scene','kuka_table_sim.holding',
-    'kuka_table_sim.compliant_yield'}
+    'kuka_table_sim.compliant_yield','kuka_table_sim.contact_governor','kuka_table_sim.energy_state'}
 _SAFE_GRAPH_TYPES=frozenset(value for name in _SAFE_MODULES
     for value in vars(importlib.import_module(name)).values()
     if isinstance(value,type) and value.__module__==name) | {CenteredCircularForceController}
@@ -281,6 +282,8 @@ def prepare_batch(sim,cert,cursor,count,*,identity=None,reference_id=None,queue_
     if queue.ndim!=2 or queue.shape[1]!=7 or not np.all(np.isfinite(queue)):
         raise BatchRejected('finite pending request queue required')
     guard=_capture_guard(sim,cert,queue,reference_id,queue_id)
+    if sim.power_observer.ledger.config.native_force_upper_advisory!=cert._prefix_replay.limits.native_force_upper_advisory:
+        raise BatchRejected('native verification/actual ledger policy mismatch')
     if guard['model_sha256']!=identity.model_sha256:
         raise BatchRejected('actual native model differs from certified model')
     source=FastSnapshot.capture(sim,sim.power_observer.ledger)
@@ -405,6 +408,10 @@ def _execute_owned_block(p):
                 if key not in trace or row[key]!=trace[key][index]:
                     raise BatchRejected('gravity settlement differs from certified native prefix')
         if (j+1)%n==0:
+            if branch.power_observer.ledger.config.native_force_upper_advisory:
+                from .contact_policy import attach_native_diagnostics
+                attach_native_diagnostics(branch.power_observer.rows[-n:],
+                    {key:values[index-n+1:index+1] for key,values in trace.items() if key in ('Fn','Fn_end')})
             expected=cert.snapshots[p.cursor+(j+1)//n]
             actual=FastSnapshot.capture(branch,branch.power_observer.ledger)
             if snapshot_signature(actual)!=snapshot_signature(expected):

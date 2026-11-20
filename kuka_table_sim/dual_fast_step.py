@@ -55,8 +55,10 @@ class FastLimits:
     energy_tolerance_J: float = 1e-10
     geometry_tolerance: float = 1e-7
     torque_tolerance_Nm: float = 1e-7
+    native_force_upper_advisory: bool = False
 
     def __post_init__(self):
+        if type(self.native_force_upper_advisory) is not bool:raise ValueError('explicit native force policy required')
         if self.tool_speed_m_s is not None and (
             not np.isfinite(self.tool_speed_m_s) or self.tool_speed_m_s<=0):
             raise ValueError('positive finite optional TCP speed limit or None required')
@@ -70,7 +72,8 @@ def configured_fast_limits(config,*,force_low_N=0.):
     the historical .2 m/s policy.
     """
     return FastLimits(force_low_N=force_low_N,
-                      tool_speed_m_s=getattr(config,'tool_speed_m_s',.2))
+                      tool_speed_m_s=getattr(config,'tool_speed_m_s',.2),
+                      native_force_upper_advisory=getattr(config,'native_force_upper_advisory',False))
 
 
 def tool_speed_satisfied(speed,limit,*,tolerance=1e-7):
@@ -128,6 +131,7 @@ class FastResult:
     snapshot_sha256: str = ''
     hand_identity: int | None = None
     human_material_point: tuple | None = None
+    native_force_upper_advisory: bool = False
 
 
 class FastReplay:
@@ -254,6 +258,9 @@ class FastReplay:
                     P_g_instantaneous=pg,controller_accounting=self.controller_accounting)
             rows.append(row)
         trace={k:np.asarray([r[k] for r in rows]) for k in rows[0]}
+        if cfg.native_force_upper_advisory and self.sim_truth:
+            from .contact_policy import native_force_diagnostics
+            trace.update(native_force_diagnostics(trace['Fn'],trace['Fn_end']))
         reasons=[]
         if slew>cfg.torque_tolerance_Nm:reasons.append('torque_slew')
         if np.max(abs(trace['tau_a']-tau))>cfg.torque_tolerance_Nm:reasons.append('applied_torque')
@@ -265,12 +272,17 @@ class FastReplay:
                           perf_counter()-started,self.sim_truth,self.model_sha256,
                           snapshot_signature(snapshot),id(self.hand),
                           ((self.port.body_name,tuple(self.port.local))
-                           if self.controller_accounting=='gravity_settled' else None))
+                           if self.controller_accounting=='gravity_settled' else None),
+                          cfg.native_force_upper_advisory and self.sim_truth)
 
-    def hard_values(self,snapshot,trace):
+    def hard_values(self,snapshot,trace,*,affine=False):
         """Residual <= 0 rows, in J/rad/rad s^-1/m/N; floors have no slack."""
         if not self.accounting_matches(snapshot):raise ValueError('controller accounting mismatch')
         cfg=self.limits
+        if cfg.native_force_upper_advisory:
+            fn,end=np.asarray(trace['Fn']),np.asarray(trace['Fn_end'])
+            if fn.shape!=end.shape or not fn.size or not np.all(np.isfinite(np.r_[fn.ravel(),end.ravel()])):
+                raise ValueError('complete finite native force evidence required even when advisory')
         lo=self.model.jnt_range[:,0]+cfg.joint_margin_rad
         hi=self.model.jnt_range[:,1]-cfg.joint_margin_rad
         values=[];names=[];tols=[]
@@ -286,10 +298,11 @@ class FastReplay:
         add('tool_lower_m',np.asarray(cfg.tool_low_m)-trace['tool'],cfg.geometry_tolerance)
         if cfg.tool_speed_m_s is not None:
             add('tool_speed_m_s',np.linalg.norm(trace['tool_v'],axis=1)-cfg.tool_speed_m_s,cfg.geometry_tolerance)
-        add('force_upper_N',trace['Fn']-cfg.force_high_N,cfg.geometry_tolerance)
+        advisory=cfg.native_force_upper_advisory and self.sim_truth and not affine
+        if not advisory:add('force_upper_N',trace['Fn']-cfg.force_high_N,cfg.geometry_tolerance)
         if cfg.force_low_N is not None:
             add('force_lower_N',cfg.force_low_N-trace['Fn'],cfg.geometry_tolerance)
-        add('force_endpoint_upper_N',trace['Fn_end']-cfg.force_high_N,cfg.geometry_tolerance)
+        if not advisory:add('force_endpoint_upper_N',trace['Fn_end']-cfg.force_high_N,cfg.geometry_tolerance)
         if cfg.force_low_N is not None:
             add('force_endpoint_lower_N',cfg.force_low_N-trace['Fn_end'],cfg.geometry_tolerance)
         vals=np.asarray(values);tolerances=np.asarray(tols)
@@ -345,14 +358,14 @@ class FastReplay:
     def linearize(self,snapshot,nominal,epsilon_Nm=.005):
         start=perf_counter();center=self.replay(snapshot,nominal)
         if not center.trace:raise ValueError('invalid linearization center')
-        residual,names,tol,raw=self.hard_values(snapshot,center.trace)
+        residual,names,tol,raw=self.hard_values(snapshot,center.trace,affine=True)
         J=np.zeros((len(raw),7));L=np.zeros((7,7))
         nominal=np.asarray(nominal,float)
         for j in range(7):
             delta=np.zeros(7);delta[j]=epsilon_Nm
             plus=self.replay(snapshot,nominal+delta);minus=self.replay(snapshot,nominal-delta)
             if not plus.trace or not minus.trace:raise ValueError('FD stencil exceeds actuator amplitude')
-            J[:,j]=(self.hard_values(snapshot,plus.trace)[3]-self.hard_values(snapshot,minus.trace)[3])/(2*epsilon_Nm)
+            J[:,j]=(self.hard_values(snapshot,plus.trace,affine=True)[3]-self.hard_values(snapshot,minus.trace,affine=True)[3])/(2*epsilon_Nm)
             L[:,j]=(plus.trace['v'][-1]-minus.trace['v'][-1])/(2*epsilon_Nm)
         _,_,jp,jr=self._kinematics(center.trace['q'][-1],center.trace['v'][-1])
         return dict(center=center,hard_A=J,hard_upper=-raw,hard_names=names,
@@ -376,6 +389,8 @@ def execute_verified_candidate(sim,snapshot,torque,verification,hand=None):
     if observer is None:
         raise ValueError('actual dual-ledger observer required for candidate commit')
     state,cfg=observer.ledger.state,observer.ledger.config
+    if verification.native_force_upper_advisory!=cfg.native_force_upper_advisory:
+        raise ValueError('native verification/actual ledger policy mismatch')
     if (state.E_c != snapshot.E_c or state.B_H != snapshot.B_H or
         cfg.E_min != snapshot.E_min or cfg.E_cap != snapshot.E_cap or cfg.H_cap != snapshot.H_cap or
         cfg.controller_accounting!=snapshot.controller_accounting or
@@ -408,8 +423,12 @@ def execute_verified_candidate(sim,snapshot,torque,verification,hand=None):
     observer.human=channel
     sim.controller=Held()
     sim.disturbance=channel.apply
+    first_row=len(observer.rows)
     try:
         sim.advance(sim.timing.control_interval)
     finally:
         sim.controller,sim.disturbance=original,disturbance
+    if cfg.native_force_upper_advisory:
+        from .contact_policy import attach_native_diagnostics
+        attach_native_diagnostics(observer.rows[first_row:],verification.trace)
     return integration_state(sim.model,sim.data)

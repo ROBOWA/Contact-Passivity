@@ -26,8 +26,10 @@ class LedgerConfig:
     H_cap: float | None = 0.1
     controller_accounting: str = 'actuator_work'
     gravity_reference_z: float = -.55
+    native_force_upper_advisory: bool = False
 
     def __post_init__(self):
+        if type(self.native_force_upper_advisory) is not bool:raise ValueError('explicit native force policy required')
         for value in (self.E_c0, self.E_min, self.B_H0):
             if not math.isfinite(value):
                 raise ValueError('finite initial balances/floor required')
@@ -309,6 +311,17 @@ class DualLedgerObserver:
                 P_E_residual=p_a-delta_ug/m.opt.timestep,P_g_instantaneous=pg,
                 controller_accounting=self.config.controller_accounting,
                 q_end=d.qpos.copy(),E_c_start=ec_before,B_H_start=bh_before)
+        if self.config.native_force_upper_advisory:
+            ctl=sim.controller
+            row.update(native_Fn_margin_N=15.-float(task['F'][2]),
+                native_Fn_end_N=np.nan,native_Fn_end_margin_N=np.nan,
+                native_interval_over_15=False,contact_eligible_credit_W=0.,contact_booked_credit_W=0.,
+                reference_phase_rad=float(getattr(ctl,'circle_phase',0.)),
+                reference_rate_rad_s=float(getattr(ctl,'circle_phase_rate',0.)),
+                normal_reference_m=float(getattr(ctl,'z_d',0.)),
+                detector_Fn_N=float(getattr(ctl,'f_n',0.)),
+                contact_model_stable=bool(getattr(ctl,'contact_model_stable',False)),
+                normal_position_blend=float(getattr(ctl,'w_pos',0.)))
         self.rows.append(row)
         self._last_q, self._last_v = d.qpos.copy(), d.qvel.copy()
         self._ready = False

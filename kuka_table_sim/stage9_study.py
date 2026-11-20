@@ -569,7 +569,8 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False,initialize_fn=None
         actual_native_rows=len(arrays['t']),actual_fast_steps=len(rows))
     checks=dict(actual_tick_native_alignment=aligned,physical_channels_finite=all(np.isfinite(arrays[k]).all() for k in ('q','qvel','tau_a','P_a','p_H','b_E','B_H','task_force','ledger_error')),no_actual_floor_crossing=bool(arrays['b_E'].min()>=0 and arrays['B_H'].min()>=0),
         ledger_work_and_jump_closure=summary['ledger_closure_max_J']<=1e-10,
-        Track_force_hard_band=bool(not track.any() or (force_lower_satisfied(arrays['task_force'][track,2],config.Track_force_low_N) and np.all(arrays['task_force'][track,2]<=15.+1e-7))),
+        Track_force_hard_band=bool(not track.any() or (force_lower_satisfied(arrays['task_force'][track,2],config.Track_force_low_N) and
+            (getattr(config,'native_force_upper_advisory',False) or np.all(arrays['task_force'][track,2]<=15.+1e-7)))),
         no_unverified_dissipation_credits=not np.any(arrays['c_T']) and not np.any(arrays['c_R']),
         no_paid_transfer_in_contact=all(not p['contact_active'] and p['mode'] in ('Track','Yield') and p.get('no_contact_duration_s',0.)>=config.no_contact_dwell_s-1e-9 for p in paid_jumps),
         paid_jump_conservation=all(abs(p['sum_error_J'])<=1e-12 for p in paid_jumps),
@@ -589,6 +590,15 @@ def run(out,config=RoundsConfig(),*,stop_after_recovery=False,initialize_fn=None
         measured_turns=float((angle[-1]-angle[0])/(2*np.pi))
     else:measured_turns=0.
     summary['pre_contact_measured_turns']=measured_turns;summary['episodes']=episodes
+    if getattr(config,'native_force_upper_advisory',False):
+        checks['native_advisory_diagnostics_complete']=all(np.isfinite(arrays[k]).all() for k in
+            ('native_Fn_margin_N','native_Fn_end_N','native_Fn_end_margin_N','contact_booked_credit_W'))
+        summary['native_force_policy']=dict(upper_target_N=15.,native_upper_advisory=True,
+            affine_upper_retained=True,actual_Fn_max_N=float(arrays['task_force'][:,2].max()),
+            actual_endpoint_max_N=float(arrays['native_Fn_end_N'].max()),
+            actual_over_15_native_steps=int(np.sum(arrays['task_force'][:,2]>15.)),
+            task_credit_J=float(np.sum(arrays['c_T'])*.00025),
+            contact_reference_events=getattr(sim.controller,'contact_policy_events',[]))
     guards=[e for e in manager.events if e['kind']=='human_guard_brake']
     strong=episodes.get('strong');human_guard=next((e for e in guards if strong and strong['start_s']<=e['time']<=strong['end_s']+.2),None)
     summary['strong_human_guard_time_s']=None if human_guard is None else human_guard['time']
