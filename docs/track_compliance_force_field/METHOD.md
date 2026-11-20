@@ -57,6 +57,11 @@ z+qz, stationarity z+qz+A'lambda=0, and dual bound
 -.5*||qz+A'lambda||^2-b'lambda. Original-unit primal and optimality checks remain.
 The optional constant is used for physical objective diagnostics, not solving.
 
+Post-review convention: every executed objective is evaluated at represented
+commanded torque minus represented nominal through `commanded_objective`.
+Raw solver delta/objective remain separate diagnostics. See REVIEW_FIX.md for
+the native one-ULP counterexample and unchanged exact validation checks.
+
 An active field disables nominal-feasibility shortcuts, including long queues
 at a future activation sample. Active solved points use candidate dispatch even
 when the resulting correction happens to be zero. Actuator realization

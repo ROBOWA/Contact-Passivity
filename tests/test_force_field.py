@@ -295,6 +295,7 @@ def test_native_free_command_objective_matches_represented_torque(source):
     # w=1 is a numeric regression fixture; behavioral runs retain default1000.
     sim,h,cfg,p,t=native_case(source)
     field=replace(cfg.force_field,weight=1.)
+    sim.controller.force_field_config=field
     p.limits=replace(p.limits,force_field=field);t.limits=replace(t.limits,force_field=field)
     s=state(sim)
     offset=np.array([-.004627224899420219,-.017194992891863704,.010923408276067073,
