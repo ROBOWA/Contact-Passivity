@@ -1,0 +1,925 @@
+--- a/kuka_table_sim/continuous_demo.py
++++ b/kuka_table_sim/continuous_demo.py
+@@ -35,6 +35,7 @@
+ from .spring_hand import SmoothHandAnchor,QuinticAnchor
+ from .stage3_supervised_study import prepare_entry
+ from .demo_qp import candidate
++from .force_field import ForceFieldConfig, canonical, digest
+ 
+ 
+ @dataclass(frozen=True)
+@@ -74,6 +75,7 @@
+     b_E_cap_J: float | None = None
+     controller_accounting: str = 'actuator_work'
+     gravity_reference_z: float = -.55
++    force_field: ForceFieldConfig = ForceFieldConfig()
+ 
+ 
+ def state(sim):return FastSnapshot.capture(sim,sim.power_observer.ledger)
+@@ -201,7 +203,8 @@
+             if zero_only:
+                 center=predictor.replay(s,nominal)
+                 _,upper,_=predictor.local_power_rows(s,nominal,theta[k])
+-                if not center.accepted or np.any(upper<-1e-8):
++                active_field=config.force_field.enabled and predictor.field_at(s,center)['active']
++                if not center.accepted or np.any(upper<-1e-8) or active_field:
+                     return None,dict(stage='long_queue_needs_short',time_s=now,
+                         reason='zero optimum not established; replan at unchanged actual source')
+             verified,qp,reason=solve_candidate_step(branch,s,nominal,base,theta[k],predictor,truth)
+@@ -220,10 +223,11 @@
+ 
+ class ContinuationCache:
+     def __init__(self):self.values={};self.hits=0;self.misses=0;self.history=[]
+-    def build(self,sim,base,commands,config,*,reference='Track'):
++    def build(self,sim,base,commands,config,*,reference='Track',candidate_rows=None):
+         s=state(sim);queue=np.asarray(commands,float).reshape(-1,7)
++        records=tuple(canonical(row['qp']['objective']) for row in candidate_rows) if config.force_field.enabled and candidate_rows is not None else ()
+         key=(snapshot_signature(s),controller_state_hash(sim.controller),base.fingerprint(),
+-             hashlib.sha256(queue.tobytes()).hexdigest(),repr(config),reference)
++             hashlib.sha256(queue.tobytes()).hexdigest(),repr(config),reference,digest(records))
+         if key in self.values:self.hits+=1;return self.values[key]
+         self.misses+=1;started=perf_counter()
+         # Replay prefix only once to locate its terminal source. Its actual
+@@ -275,7 +279,7 @@
+                     limits=replace(common.config.limits,force_low_N=None))
+                     if track_floor_disabled else None)
+                 identity=RouteIdentity.capture(common,hand_trace_id=program.fingerprint(),reference_id=reference+'-'+key[1],pending_id=key[3],prefix_replay=prefix_replay)
+-                cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',prefix_replay=prefix_replay,ledger_independent_policy=True)
++                cert=certify_route(common,s,queue,identity=identity,prefix_phase='Recover' if reference=='Recover' else 'Track',prefix_replay=prefix_replay,ledger_independent_policy=True,objective_records=records)
+                 if not cert.feasible:failure=dict(stage='joint_prefix_termination',first_failure=cert.first_failure)
+             trials.append(dict(brake_duration_s=brake_config.brake_duration_s,brake_strategy=brake_config.strategy,
+                 accepted=failure is None,first_failure=failure))
+@@ -544,7 +548,7 @@
+                         if not actual_count:
+                             failure=dict(stage='source_raw_guard_not_dispatched',detail=stop);break
+                         N=actual_count;theta=theta[:N]
+-                    built,error=cache.build(sim,base,planned['commands'],config,reference=manager.mode.value)
++                    built,error=cache.build(sim,base,planned['commands'],config,reference=manager.mode.value,candidate_rows=planned['rows'])
+                     if error and N>config.active_block_steps:
+                         attempts.append(dict(time_s=now,N=N,reason='shorten_uncommitted_joint_prefix',detail=error))
+                         N=100 if N>100 else config.active_block_steps;continue
+--- a/kuka_table_sim/demo_qp.py
++++ b/kuka_table_sim/demo_qp.py
+@@ -14,6 +14,8 @@
+ 
+ from .dual_candidate_qp import solve_candidate,tracking_hessian
+ from .stage3_supervised_study import candidate as original_candidate
++from .force_field import tracking_objective, objective_record, quadratic_value, commanded_objective
++from .dual_fast_step import snapshot_signature
+ 
+ 
+ def solve_with_retry(*args,retry_max_iter=300000,numerical_recovery=False,**kwargs):
+@@ -55,24 +57,27 @@
+         # their accepted semantics and never exercise this optional retry.
+         return original_candidate(sim,snapshot,nominal,hand,theta,predictor,truth,fault=fault)
+     started=perf_counter();center=predictor.replay(snapshot,nominal)
++    configured=getattr(getattr(predictor.limits,'force_field',None),'enabled',False)
++    field=predictor.field_at(snapshot,center) if configured else None
+     soft_A,soft_upper,info=predictor.local_power_rows(snapshot,nominal,theta)
+     within_slew=np.all(abs(nominal-snapshot.previous)<=
+         np.asarray(predictor.limits.slew_Nm_s)*sim.timing.control_period+1e-7)
+-    cheap=center.accepted and within_slew and np.all(soft_upper>=-1e-8)
++    cheap=center.accepted and within_slew and np.all(soft_upper>=-1e-8) and not (field and field['active'])
+     row=dict(cheap_nominal=bool(cheap),theta_qp_J=theta,soft_intercepts=soft_upper,
+         soft_model=info,active_rows=[],slack=[0.,0.],linearization_s=0.,solve_s=0.,
+         solver_attempts=[],bounded_retry=False,
+         retry_scope='existing iteration retry, then exact torque-only numerical recovery on nonconvergence; unchanged rows/objective/lex budget; offline timing')
++    if field is not None:row['objective']=objective_record(field,snapshot_signature(snapshot),nominal)
+     if cheap:torque=np.asarray(nominal).copy();row['status']='solved_nominal'
+     else:
+-        linear=predictor.linearize(snapshot,nominal)
+-        H=tracking_hessian(np.diag(1./sim.arm.torque_limit**2),linear['Jlin'],
+-                           linear['Jang'],linear['L'],10.*np.eye(3),.1)
++        linear=predictor.linearize(snapshot,nominal,center=center) if configured else predictor.linearize(snapshot,nominal)
++        H,g,constant,H0=tracking_objective(sim.arm.torque_limit,linear,field)
++        if field is not None:row['objective']=objective_record(field,snapshot_signature(snapshot),nominal,linear,H0)
+         sol,attempts=solve_with_retry(nominal,snapshot.previous,sim.arm.torque_limit,
+             np.asarray(predictor.limits.slew_Nm_s),sim.timing.control_period,
+             linear['hard_A'],linear['hard_upper'],soft_A,soft_upper,
+             np.ones(2),np.ones(2),H,hard_tolerances=linear['hard_tolerances'],
+-            soft_tolerances=np.array([1e-8,1e-8]),soft_enabled=info.get('soft_enabled'),retry_max_iter=retry_max_iter,numerical_recovery=True)
++            soft_tolerances=np.array([1e-8,1e-8]),soft_enabled=info.get('soft_enabled'),retry_max_iter=retry_max_iter,numerical_recovery=True,g=g)
+         total={key:sum(a['timings'].get(key,0.) for a in attempts)
+                for key in ('level1','level2','postcheck','total')}
+         row.update(status=sol.status,slack=sol.sigma,linearization_s=linear['seconds'],
+@@ -82,6 +87,13 @@
+             row['elapsed_s']=perf_counter()-started
+             return None,row,'qp_hard_infeasible' if sol.status=='hard_affine_infeasible' else 'qp_solver_failure'
+         torque=sol.torque;residual=linear['hard_A']@sol.delta-linear['hard_upper']
++        row['solver_delta_Nm']=sol.delta.copy()
++        if field and field['active']:
++            # Even a zero correction under an active field is a solved candidate,
++            # never a reusable nominal-feasibility shortcut.
++            row['status']='solved'
++            row['objective']['raw_solver_objective']=quadratic_value(H,g,sol.delta,constant)
++            row['objective']['executed_objective']=commanded_objective(H,g,torque,nominal,constant)
+         row['active_rows']=[name for name,r in zip(linear['hard_names'],residual) if r>=-1e-7]
+     row.update(delta_peak_Nm=float(abs(torque-nominal).max()),torque_Nm=torque,
+         slew_peak_Nm_s=float((abs(torque-snapshot.previous)/sim.timing.control_period).max()))
+@@ -93,7 +105,7 @@
+     row.update(truth_accepted=verified.accepted,truth_reasons=verified.reasons,
+         verification_s=verified.seconds,
+         model_prefix_debit_error_J=float(abs(predicted.trace['debit']-verified.trace['debit']).max()))
+-    if truth.limits.native_force_upper_advisory:
++    if getattr(getattr(truth,'limits',None),'native_force_upper_advisory',False):
+         a=verified.trace
+         row['native_force_advisory']=dict(policy='Stage13-A-native-upper-advisory-v1',
+             Fn_max_N=float(a['Fn'].max()),Fn_end_max_N=float(a['Fn_end'].max()),
+--- a/kuka_table_sim/demo_recovery.py
++++ b/kuka_table_sim/demo_recovery.py
+@@ -57,7 +57,7 @@
+         fixed_yield_wait_scope='verified continuing piY, not a new Yield entry')
+     return ExactRecoveryCertificate(cert.feasible,cert.first_failure,cert.identity,cert.snapshots,
+         cert.commands,cert.requested_commands,phases,trace,cert.prefix_steps,cert.terminal,
+-        cert.immediate_brakes,cert.seconds,metadata,cert.boundary_state_ids,cert._common,cert._prefix_replay)
++        cert.immediate_brakes,cert.seconds,metadata,cert.boundary_state_ids,cert._common,cert._prefix_replay,cert.objective_records)
+ 
+ 
+ def _prepare_recovery_candidate(sim,base,manager,config,cache,reference_config):
+--- a/kuka_table_sim/demo_runtime.py
++++ b/kuka_table_sim/demo_runtime.py
+@@ -40,6 +40,7 @@
+ from .demo_hands import CompositeHand
+ from .stage8_circle import CenteredCircularForceController
+ from .contact_governor import ContactGovernedCircle
++from .force_field import ForceFieldConfig,ForceObservation,velocity_field,validate_record
+ 
+ 
+ class BatchRejected(ValueError):
+@@ -79,7 +80,7 @@
+ _SAFE_MODULES={'kuka_table_sim.force_control','kuka_table_sim.circular_reference',
+     'kuka_table_sim.recover_reference','kuka_table_sim.trajectories',
+     'kuka_table_sim.ft_sensor','kuka_table_sim.scene','kuka_table_sim.holding',
+-    'kuka_table_sim.compliant_yield','kuka_table_sim.contact_governor','kuka_table_sim.energy_state'}
++    'kuka_table_sim.compliant_yield','kuka_table_sim.contact_governor','kuka_table_sim.energy_state','kuka_table_sim.force_field'}
+ _SAFE_GRAPH_TYPES=frozenset(value for name in _SAFE_MODULES
+     for value in vars(importlib.import_module(name)).values()
+     if isinstance(value,type) and value.__module__==name) | {CenteredCircularForceController}
+@@ -282,6 +283,8 @@
+     if queue.ndim!=2 or queue.shape[1]!=7 or not np.all(np.isfinite(queue)):
+         raise BatchRejected('finite pending request queue required')
+     guard=_capture_guard(sim,cert,queue,reference_id,queue_id)
++    if (getattr(sim.controller,'force_field_config',ForceFieldConfig()) != cert._prefix_replay.limits.force_field):
++        raise BatchRejected('force-field behavior configuration differs from certificate')
+     if sim.power_observer.ledger.config.native_force_upper_advisory!=cert._prefix_replay.limits.native_force_upper_advisory:
+         raise BatchRejected('native verification/actual ledger policy mismatch')
+     if sim.power_observer.ledger.config.task_dissipation_credit!=cert._prefix_replay.task_dissipation_credit:
+@@ -342,11 +345,26 @@
+         wanted=p.cert.commands[p.cursor+k];mode=p.policy_modes[k]
+         if mode in ('nominal','candidate','fixed_yield'):
+             d=self._evaluate(data)
++            config=p.cert._prefix_replay.limits.force_field
++            if config.enabled and mode in ('nominal','candidate'):
++                point,velocity,*_=self.port.sample(d,np.zeros(3))
++                force=np.zeros(3) if self.hand is None else self.hand(float(d.time),point,velocity)
++                sample=ForceObservation(float(d.time),self.port.body_name,tuple(self.port.local),tuple(force),'simulated_current_force')
++                index=p.cursor+k
++                record=json.loads(p.cert.objective_records[index]) if index<len(p.cert.objective_records) else None
++                if record is None:
++                    if velocity_field(config,sample)['active']:raise BatchRejected('active field lacks saved objective')
++                else:
++                    try:field=validate_record(record,config,sample,snapshot_signature(p.cert.snapshots[index]),wanted)
++                    except ValueError as exc:raise BatchRejected(str(exc)) from exc
++                    if field['active'] and mode!='candidate':raise BatchRejected('active field cannot use nominal optimum shortcut')
+             request=(self.original.compute(d) if mode in ('nominal','candidate') else
+                 requested_yield_torque(self.branch.model,d,self.branch.arm))
+             previous=p.cert.snapshots[p.cursor+k].previous
+             actual=apply_torque_limits(request,previous,self.branch.arm.torque_limit,
+                 np.asarray(p.cert._prefix_replay.limits.slew_Nm_s),self.branch.timing.control_period)
++            if mode=='candidate' and config.enabled and record is not None and not np.array_equal(actual,record['nominal_Nm']):
++                raise BatchRejected('saved field nominal differs from causal controller')
+             if mode!='candidate' and not np.allclose(actual,wanted,atol=1e-10,rtol=0):
+                 raise BatchRejected('causal controller/reference left exact certified torque route')
+             if mode in ('nominal','candidate') and hasattr(self.original,'filter_intervened'):
+--- a/kuka_table_sim/demo_supervision.py
++++ b/kuka_table_sim/demo_supervision.py
+@@ -32,7 +32,7 @@
+ 
+ def _certificate(cert):
+     if not cert.feasible:raise ValueError('preflight requires a feasible exact route')
+-    fields=(cert.snapshots,cert.commands,cert.requested_commands,cert.phases,cert.trace)
++    fields=(cert.snapshots,cert.commands,cert.requested_commands,cert.phases,cert.trace,cert.objective_records)
+     if len(cert._proof_binding)!=len(fields) or any(a is not b for a,b in zip(cert._proof_binding,fields)):
+         raise ValueError('certificate proof data were rebound')
+     if cert.commands.flags.writeable or any(a.flags.writeable for a in cert.trace.values()):
+--- a/kuka_table_sim/dual_candidate_qp.py
++++ b/kuka_table_sim/dual_candidate_qp.py
+@@ -11,6 +11,7 @@
+ import osqp
+ from scipy import sparse
+ from scipy.optimize import linprog
++from .force_field import quadratic_value
+ 
+ 
+ @dataclass
+@@ -84,14 +85,14 @@
+                     slack_weights, H, *, hard_tolerances=None,
+                     soft_tolerances=None, lex_tolerance=1e-8,
+                     solver_tolerance=1e-9, torque_tolerance=1e-7,
+-                    max_iter=30000, level2_formulation="augmented", soft_enabled=None):
++                    max_iter=30000, level2_formulation="augmented", soft_enabled=None, g=None):
+     """Return an affine torque candidate; ordinary failures are result statuses.
+ 
+     Rows are in original physical units and are functions of delta_tau:
+       hard_A @ delta <= hard_upper
+       soft_A @ delta <= soft_upper + sigma, sigma >= 0.
+     First minimize sum_i weights_i*sigma_i/normalizer_i. Then minimize
+-    .5*delta.T@H@delta at that slack cost (plus lex_tolerance). Neither hard
++    .5*delta.T@H@delta + g.T@delta at that slack cost (plus lex_tolerance). Neither hard
+     rows nor actual actuator/slew limits receive slack. Numerical tolerances
+     are postchecked separately in original row units.
+     """
+@@ -102,6 +103,9 @@
+     nominal, previous, limits, rates = [np.asarray(x,dtype=float) for x in
+                                         (nominal,previous,magnitude_limits,slew_limits_Nm_s)]
+     n = nominal.size
++    g = np.zeros(n) if g is None else np.asarray(g, float)
++    if g.shape != (n,) or not np.isfinite(g).all():
++        raise ValueError('finite tracking linear term required')
+     if nominal.shape != (n,) or n == 0 or any(x.shape != (n,) for x in (previous,limits,rates)):
+         raise ValueError('matching nonempty actuator vectors required')
+     if not all(np.all(np.isfinite(x)) for x in (nominal,previous,limits,rates)):
+@@ -136,7 +140,7 @@
+             soft_A[enabled],soft_upper[enabled],norms[enabled],weights[enabled],H,
+             hard_tolerances=ht,soft_tolerances=st[enabled],lex_tolerance=lex_tolerance,
+             solver_tolerance=solver_tolerance,torque_tolerance=torque_tolerance,
+-            max_iter=max_iter,level2_formulation=level2_formulation)
++            max_iter=max_iter,level2_formulation=level2_formulation,g=g)
+         if result.sigma is not None:
+             expanded=np.zeros(m);expanded[enabled]=result.sigma;result.sigma=expanded
+         result.diagnostics.update(soft_enabled=enabled.tolist(),
+@@ -153,6 +157,7 @@
+         # large. B whitens H/objective_scale, not the original cost units.
+         objective_scale = float(np.max(np.diag(H)))
+         B = np.sqrt(objective_scale)*np.linalg.solve(np.linalg.cholesky(H).T,np.eye(n))
++        qz = B.T@g/objective_scale
+     except np.linalg.LinAlgError as exc:
+         raise ValueError('tracking Hessian must be positive definite') from exc
+     lo = np.maximum(-limits,previous-rates*dt)-nominal
+@@ -179,7 +184,7 @@
+     if not np.all(soft_finite):
+         raise ValueError('soft upper bounds must be finite; omit unused soft rows')
+     if (np.all(lo <= 0) and np.all(hi >= 0) and
+-            np.all(hard_upper >= 0) and np.all(soft_upper >= 0)):
++            np.all(hard_upper >= 0) and np.all(soft_upper >= 0) and not np.any(g)):
+         timing['total'] = perf_counter()-started
+         diagnostic.update(level1_status='analytic zero slack lower bound',
+                           level2_status='analytic zero tracking lower bound',
+@@ -227,13 +232,13 @@
+         from .lexicographic_recovery import solve_torque_only
+         level2,recovery_diagnostic=solve_torque_only(B,H,lo,hi,hard_A,hard_upper,
+             soft_A,soft_upper,norms,weights,slack_budget,level1.x,ht,
+-            torque_tolerance,solver_tolerance,max_iter)
++            torque_tolerance,solver_tolerance,max_iter,qz=qz,g=g)
+         diagnostic.update(recovery_diagnostic)
+     else:
+         solver = osqp.OSQP()
+         t0 = perf_counter()
+         solver.setup(P=sparse.block_diag((sparse.eye(n,format='csc'),sparse.csc_matrix((m,m))),format='csc'),
+-            q=np.zeros(n+m),A=sparse.csc_matrix(raw/row_scale[:,None]),
++            q=np.r_[qz,np.zeros(m)],A=sparse.csc_matrix(raw/row_scale[:,None]),
+             l=low2/row_scale,u=up2/row_scale,verbose=False,
+             eps_abs=solver_tolerance,eps_rel=solver_tolerance,
+             max_iter=max_iter,polishing=True,warm_starting=False)
+@@ -265,7 +270,7 @@
+         max_torque_violation=float(max(0.,box_violation.max(initial=-np.inf))),
+         normalized_slack_cost=cost,lex_cost_error=float(lex_error),
+         normalized_slack_roundoff_projection=float(max(0.,-raw_s.min(initial=0.))),
+-        tracking_cost=float(.5*delta@H@delta))
++        tracking_cost=quadratic_value(H,g,delta),objective_linear_term=g.tolist())
+     timing['postcheck'] = perf_counter()-t0
+     if (np.any(hard_violation>ht) or np.any(soft_violation>st) or
+         np.any(box_violation>torque_tolerance) or
+--- a/kuka_table_sim/dual_fast_step.py
++++ b/kuka_table_sim/dual_fast_step.py
+@@ -18,6 +18,7 @@
+ from .scene import ArmIndex
+ from .spring_hand import point_acceleration_affine, power_rate_and_torque_gradient
+ from .human_activity import human_branch_status
++from .force_field import ForceFieldConfig, ForceObservation, velocity_field
+ 
+ 
+ def model_signature(model):
+@@ -56,8 +57,10 @@
+     geometry_tolerance: float = 1e-7
+     torque_tolerance_Nm: float = 1e-7
+     native_force_upper_advisory: bool = False
++    force_field: ForceFieldConfig = ForceFieldConfig()
+ 
+     def __post_init__(self):
++        if type(self.force_field) is not ForceFieldConfig:raise ValueError('explicit force-field config required')
+         if type(self.native_force_upper_advisory) is not bool:raise ValueError('explicit native force policy required')
+         if self.tool_speed_m_s is not None and (
+             not np.isfinite(self.tool_speed_m_s) or self.tool_speed_m_s<=0):
+@@ -73,7 +76,8 @@
+     """
+     return FastLimits(force_low_N=force_low_N,
+                       tool_speed_m_s=getattr(config,'tool_speed_m_s',.2),
+-                      native_force_upper_advisory=getattr(config,'native_force_upper_advisory',False))
++                      native_force_upper_advisory=getattr(config,'native_force_upper_advisory',False),
++                      force_field=getattr(config,'force_field',ForceFieldConfig()))
+ 
+ 
+ def tool_speed_satisfied(speed,limit,*,tolerance=1e-7):
+@@ -134,6 +138,7 @@
+     native_force_upper_advisory: bool = False
+     task_dissipation_credit: bool = False
+     task_credit_in_run: bool = False
++    force_field_config: ForceFieldConfig = ForceFieldConfig()
+ 
+ 
+ class FastReplay:
+@@ -259,6 +264,8 @@
+                 balances=np.array([ledger.state.b_E,ledger.state.B_H]),
+                 spill=np.array([update['spill_E_J'],update['spill_H_J']]),
+                 ledger_error=np.asarray(ledger.closure()))
++            if cfg.force_field.enabled:
++                row['human_v_end']=ve.copy()
+             if self.controller_accounting=='gravity_settled':
+                 row.update(U_g_start=ug_start,U_g_end=ug_end,delta_U_g_J=delta_ug,
+                     W_E_debit_J=pa*m.opt.timestep-delta_ug,
+@@ -281,9 +288,9 @@
+                           perf_counter()-started,self.sim_truth,self.model_sha256,
+                           snapshot_signature(snapshot),id(self.hand),
+                           ((self.port.body_name,tuple(self.port.local))
+-                           if self.controller_accounting=='gravity_settled' else None),
++                           if self.controller_accounting=='gravity_settled' or cfg.force_field.enabled else None),
+                           cfg.native_force_upper_advisory and self.sim_truth,
+-                          self.task_dissipation_credit,self.task_credit_in_run)
++                          self.task_dissipation_credit,self.task_credit_in_run,cfg.force_field)
+ 
+     def hard_values(self,snapshot,trace,*,affine=False):
+         """Residual <= 0 rows, in J/rad/rad s^-1/m/N; floors have no slack."""
+@@ -365,11 +372,21 @@
+                 gravity_scope='model-specific conservative current-state offset; exact native ΔUg in prefix settlement')
+         return A,upper,info
+ 
+-    def linearize(self,snapshot,nominal,epsilon_Nm=.005):
+-        start=perf_counter();center=self.replay(snapshot,nominal)
++    def force_observation(self,snapshot,center):
++        if float(center.trace['t'][0])!=float(snapshot.state[0]):
++            raise ValueError('force observation must belong to the current snapshot time')
++        return ForceObservation(float(center.trace['t'][0]), self.port.body_name,
++            tuple(self.port.local), tuple(center.trace['human_force'][0]), 'simulated_current_force')
++
++    def field_at(self,snapshot,center):
++        return velocity_field(self.limits.force_field,self.force_observation(snapshot,center))
++
++    def linearize(self,snapshot,nominal,epsilon_Nm=.005,*,center=None):
++        start=perf_counter();center=self.replay(snapshot,nominal) if center is None else center
+         if not center.trace:raise ValueError('invalid linearization center')
+         residual,names,tol,raw=self.hard_values(snapshot,center.trace,affine=True)
+         J=np.zeros((len(raw),7));L=np.zeros((7,7))
++        GH=np.zeros((3,7))
+         nominal=np.asarray(nominal,float)
+         for j in range(7):
+             delta=np.zeros(7);delta[j]=epsilon_Nm
+@@ -377,10 +394,14 @@
+             if not plus.trace or not minus.trace:raise ValueError('FD stencil exceeds actuator amplitude')
+             J[:,j]=(self.hard_values(snapshot,plus.trace,affine=True)[3]-self.hard_values(snapshot,minus.trace,affine=True)[3])/(2*epsilon_Nm)
+             L[:,j]=(plus.trace['v'][-1]-minus.trace['v'][-1])/(2*epsilon_Nm)
++            if self.limits.force_field.enabled:
++                GH[:,j]=(plus.trace['human_v_end'][-1]-minus.trace['human_v_end'][-1])/(2*epsilon_Nm)
+         _,_,jp,jr=self._kinematics(center.trace['q'][-1],center.trace['v'][-1])
+-        return dict(center=center,hard_A=J,hard_upper=-raw,hard_names=names,
++        result=dict(center=center,hard_A=J,hard_upper=-raw,hard_names=names,
+                     hard_tolerances=tol,L=L,Jlin=jp,Jang=jr,epsilon_Nm=epsilon_Nm,
+                     seconds=perf_counter()-start,scope='central finite differences of independent contact predictor; nonlinear verifier required')
++        if self.limits.force_field.enabled:result.update(GH=GH,vH0_plus=center.trace['human_v_end'][-1].copy())
++        return result
+ 
+ 
+ def execute_verified_candidate(sim,snapshot,torque,verification,hand=None):
+@@ -399,6 +420,8 @@
+     if observer is None:
+         raise ValueError('actual dual-ledger observer required for candidate commit')
+     state,cfg=observer.ledger.state,observer.ledger.config
++    if verification.force_field_config!=getattr(sim.controller,'force_field_config',ForceFieldConfig()):
++        raise ValueError('force-field verification/actual behavior configuration mismatch')
+     if verification.native_force_upper_advisory!=cfg.native_force_upper_advisory:
+         raise ValueError('native verification/actual ledger policy mismatch')
+     if verification.task_dissipation_credit!=cfg.task_dissipation_credit:
+@@ -422,7 +445,7 @@
+         def compute(self,data):return tau.copy()
+         def __getattr__(self,name):return getattr(original,name)
+     channel=observer.human
+-    if cfg.controller_accounting=='gravity_settled':
++    if cfg.controller_accounting=='gravity_settled' or verification.force_field_config.enabled:
+         expected=((channel.port.body_name,tuple(channel.port.local)) if channel is not None else
+                   (hand.body,tuple(hand.local)) if hand is not None else ('link5',(0.,.04,.12)))
+         if verification.human_material_point!=expected:
+--- /dev/null
++++ b/kuka_table_sim/force_field.py
+@@ -0,0 +1,144 @@
++"""C's stateless world-force velocity reference at a body-local material point.
++
++This behavior has no hand model or future-input interface. The surrounding
++simulator/predictor still uses its known spring hand and contact model.
++"""
++from dataclasses import dataclass, asdict
++import hashlib
++import json
++import numpy as np
++
++
++@dataclass(frozen=True)
++class ForceFieldConfig:
++    enabled: bool = False
++    weight: float = 1000.
++    gain_m_s_N: float = .01
++    deadband_N: float = .1
++    full_activation_N: float = 1.
++    target_speed_m_s: float = .04
++
++    def __post_init__(self):
++        values = (self.weight, self.gain_m_s_N, self.deadband_N,
++                  self.full_activation_N, self.target_speed_m_s)
++        if (type(self.enabled) is not bool or not np.isfinite(values).all() or
++            min(self.weight, self.gain_m_s_N, self.deadband_N) < 0 or
++            self.full_activation_N <= self.deadband_N or self.target_speed_m_s <= 0):
++            raise ValueError('finite nonnegative field gains and ordered activation required')
++
++
++@dataclass(frozen=True)
++class ForceObservation:
++    time_s: float
++    body: str
++    local_m: tuple
++    force_world_N: tuple
++    provenance: str
++    frame: str = 'world'
++    convention: str = 'human_on_robot'
++
++    def __post_init__(self):
++        if (not np.isfinite(self.time_s) or not self.body or not self.provenance or
++            self.frame != 'world' or self.convention != 'human_on_robot'):
++            raise ValueError('timed world human-on-robot observation required')
++        for name in ('local_m', 'force_world_N'):
++            value = np.asarray(getattr(self, name), float)
++            if value.shape != (3,) or not np.isfinite(value).all():
++                raise ValueError('finite material point and force three-vectors required')
++            object.__setattr__(self, name, tuple(float(x) for x in value))
++
++
++def canonical(value):
++    def convert(x):
++        if isinstance(x, np.ndarray): return x.tolist()
++        if isinstance(x, np.generic): return x.item()
++        raise TypeError(type(x).__name__)
++    return json.dumps(value, default=convert, sort_keys=True, separators=(',', ':'), allow_nan=False)
++
++
++def digest(value):
++    return hashlib.sha256(canonical(value).encode()).hexdigest()
++
++
++def velocity_field(config, observation):
++    """Only current force + point contract enter this reference shaper.
++
++    w_eff = w*smootherstep((|f|-deadband)/(full-deadband));
++    gamma(r) = activation*vmax*tanh(gain*r/vmax)/r. Both target and
++    effective cost enter continuously at the deadband. TARGET bound only.
++    """
++    if type(config) is not ForceFieldConfig or type(observation) is not ForceObservation:
++        raise ValueError('explicit field configuration and force observation required')
++    f = np.asarray(observation.force_world_N)
++    r = float(np.linalg.norm(f))
++    u = float(np.clip((r-config.deadband_N)/(config.full_activation_N-config.deadband_N), 0., 1.))
++    activation = u**3*(10.-15.*u+6.*u*u)
++    weight = config.weight*activation if config.enabled and config.gain_m_s_N > 0 else 0.
++    gamma = activation*config.target_speed_m_s*np.tanh(config.gain_m_s_N*r/config.target_speed_m_s)/r if r else 0.
++    target = gamma*f if weight else np.zeros(3)
++    return dict(config=asdict(config), observation=asdict(observation),
++                active=bool(weight > 0), w_effective=float(weight),
++                gamma_m_s_N=float(gamma if weight else 0.), target_world_m_s=target.tolist())
++
++
++def quadratic_value(H, g, delta, constant=0.):
++    d = np.asarray(delta, float)
++    return float(.5*d@np.asarray(H)@d + np.asarray(g)@d + constant)
++
++
++def commanded_objective(H, g, torque, nominal, constant=0.):
++    """Evaluate the exact represented command relative to represented nominal.
++
++    A solver's raw delta is diagnostic data: (nominal+delta)-nominal need not
++    equal delta in floating point. Producer, realization and validation use
++    this same convention without relaxing exact proof or physical checks.
++    """
++    return quadratic_value(H,g,np.asarray(torque,float)-np.asarray(nominal,float),constant)
++
++
++def assemble_objective(H0, GH, v0, field):
++    H0, GH, v0 = np.asarray(H0, float), np.asarray(GH, float), np.asarray(v0, float)
++    if GH.shape != (3, len(H0)) or v0.shape != (3,) or not np.isfinite(np.r_[H0.ravel(), GH.ravel(), v0]).all():
++        raise ValueError('finite endpoint material-point objective required')
++    if not field['active']: return H0.copy(), np.zeros(len(H0)), 0.
++    w = field['w_effective']; error = v0-np.asarray(field['target_world_m_s'])
++    return H0+w*GH.T@GH, w*GH.T@error, float(.5*w*(error@error))
++
++
++def tracking_objective(torque_limits, linear, field=None):
++    from .dual_candidate_qp import tracking_hessian
++    H0 = tracking_hessian(np.diag(1./np.asarray(torque_limits)**2), linear['Jlin'],
++                          linear['Jang'], linear['L'], 10.*np.eye(3), .1)
++    if field is None: return H0, np.zeros(len(H0)), 0., H0
++    H, g, c = assemble_objective(H0, linear['GH'], linear['vH0_plus'], field)
++    return H, g, c, H0
++
++
++def objective_record(field, snapshot_sha256, nominal, linear=None, H0=None):
++    record = dict(field=field, snapshot_sha256=snapshot_sha256, nominal_Nm=np.asarray(nominal).tolist())
++    if linear is not None:
++        H, g, c = assemble_objective(H0, linear['GH'], linear['vH0_plus'], field)
++        record.update(H0=np.asarray(H0).tolist(), GH=linear['GH'].tolist(),
++                      vH0_plus=linear['vH0_plus'].tolist(), H=H.tolist(), g=g.tolist(), constant=c)
++    return record
++
++
++def validate_record(record, config, observation, snapshot_sha256, torque=None):
++    """Reproduce the saved objective; caller binds the sealed FD map to a route.
++
++    No new physics replay or new force prediction occurs here. The current
++    observation is independently acquired by the runtime at the covered state.
++    """
++    expected = velocity_field(config, observation)
++    if (canonical(record['field']) != canonical(expected) or
++        record['snapshot_sha256'] != snapshot_sha256):
++        raise ValueError('stale force-field config/sample/contact/snapshot')
++    if expected['active']:
++        H, g, c = assemble_objective(record['H0'], record['GH'], record['vH0_plus'], expected)
++        if (not np.array_equal(H, record['H']) or not np.array_equal(g, record['g']) or c != record['constant']):
++            raise ValueError('saved force-field objective differs from assembly')
++        if torque is not None:
++            value = commanded_objective(H, g, torque, record['nominal_Nm'], c)
++            if value != record['executed_objective']:
++                raise ValueError('saved force-field executed objective differs')
++    return expected
+--- /dev/null
++++ b/kuka_table_sim/full3d_input.py
+@@ -0,0 +1,33 @@
++"""Explicit C simulation fixture: full-world 3D bilateral spring hand.
++
++These K/D/anchor parameters describe a simulator input, never the force-field
++behavior's observation interface. Historical planar episode builder is intact.
++"""
++import numpy as np
++import mujoco
++from .oracle_physics import HumanPort,restore_state,integration_state
++from .spring_hand import SmoothHandAnchor,QuinticAnchor
++from .stage12_planar import unit
++from .stage11_proximal import point_kinematics
++
++
++def make_episode(sim,name,config):
++    d=mujoco.MjData(sim.model);restore_state(sim.model,d,integration_state(sim.model,sim.data))
++    mujoco.mj_kinematics(sim.model,d);mujoco.mj_comPos(sim.model,d)
++    port=HumanPort(sim.model,config.human_body,config.human_local)
++    point,velocity,*_=port.sample(d,np.zeros(3))
++    direction=unit(config.planar_direction_world,'full 3D world input direction')
++    start=float(d.time)+sim.timing.control_period
++    duration=2*config.planar_ramp_s+config.planar_hold_s
++    initial=point+config.planar_offset_m*direction
++    final=initial+duration*config.planar_anchor_follow_fraction*velocity
++    hand=SmoothHandAnchor(QuinticAnchor(initial,final,start,duration),
++        config.planar_K_N_m*np.eye(3),config.planar_D_Ns_m*np.eye(3),
++        start=start,ramp=config.planar_ramp_s,hold=config.planar_hold_s,
++        body=config.human_body,local=config.human_local)
++    return hand,dict(name=name,time_s=start,end_s=hand.end,installed_s=float(d.time),
++        body=config.human_body,local=list(config.human_local),point=point,velocity=velocity,
++        direction_world=direction,anchor=initial,anchor_final=final,K=hand.K0,D=hand.D0,
++        ramp_s=hand.ramp,hold_s=hand.hold,
++        material_point_kinematics=point_kinematics(sim.model,d,config.human_body,config.human_local),
++        input_scope='C full-3D bilateral known simulator hand; no table-plane projection; not a measured human model')
+--- a/kuka_table_sim/lexicographic_recovery.py
++++ b/kuka_table_sim/lexicographic_recovery.py
+@@ -10,6 +10,7 @@
+ from types import SimpleNamespace
+ import numpy as np
+ from scipy.optimize import LinearConstraint,minimize,nnls
++from .force_field import quadratic_value
+ 
+ 
+ def subset_rows(soft_A,soft_upper,normalizers,weights,budget):
+@@ -25,8 +26,10 @@
+ 
+ def solve_torque_only(B,H,lo,hi,hard_A,hard_upper,soft_A,soft_upper,
+                       norms,weights,budget,lp_x,hard_tolerances,
+-                      torque_tolerance,solver_tolerance,max_iter):
++                      torque_tolerance,solver_tolerance,max_iter,*,qz=None,g=None):
+     n=B.shape[0];m=len(soft_upper);diagnostic={}
++    qz=np.zeros(n) if qz is None else np.asarray(qz,float)
++    g=np.zeros(n) if g is None else np.asarray(g,float)
+     def failed(reason,status=11,iterations=0):
+         diagnostic['recovery_failure']=reason
+         return SimpleNamespace(x=None,info=SimpleNamespace(status=reason,status_val=status,iter=iterations)),diagnostic
+@@ -41,10 +44,10 @@
+              np.all(np.maximum(lo-d0,d0-hi)<=torque_tolerance) and cost0<=budget+lex_allow)
+     diagnostic.update(level2_formulation='exact torque-only subset inequalities',
+         eliminated_slack_variables=m,subset_rows=len(Sb),certified_level1_witness=bool(witness),
+-        level1_witness_minimum_slack_cost=cost0,level1_witness_tracking_cost=float(.5*d0@H@d0),
++        level1_witness_minimum_slack_cost=cost0,level1_witness_tracking_cost=quadratic_value(H,g,d0),
+         recovery_iteration_cap=min(int(max_iter),5000),objective_ftol=min(solver_tolerance,1e-13))
+     if not witness:return failed('level1 witness original-unit rejection')
+-    result=minimize(lambda x:.5*x@x,x0,jac=lambda x:x,method='SLSQP',
++    result=minimize(lambda x:.5*x@x+qz@x,x0,jac=lambda x:x+qz,method='SLSQP',
+         constraints=[LinearConstraint(An,np.full(len(bn),-np.inf),bn)],
+         options=dict(ftol=min(solver_tolerance,1e-13),maxiter=min(int(max_iter),5000),disp=False))
+     diagnostic.update(recovery_status=int(result.status),recovery_message=str(result.message))
+@@ -52,11 +55,12 @@
+         return failed('torque-only solver failure',7 if result.status==9 else 11,int(result.nit))
+     z=result.x;residual=An@z-bn;active=residual>=-1e-7
+     try:
+-        multipliers,_=nnls(An[active].T,-z,maxiter=min(int(max_iter),10000))
++        multipliers,_=nnls(An[active].T,-(z+qz),maxiter=min(int(max_iter),10000))
+     except (RuntimeError,ValueError) as exc:return failed('torque-only dual certificate failure:'+type(exc).__name__)
+-    stationarity=z+An[active].T@multipliers
+-    dual=-.5*np.dot(An[active].T@multipliers,An[active].T@multipliers)-bn[active]@multipliers
+-    primal=.5*z@z;gap=primal-dual;complementarity=float(np.max(abs(multipliers*residual[active]),initial=0.))
++    stationarity=z+qz+An[active].T@multipliers
++    dual_vector=qz+An[active].T@multipliers
++    dual=-.5*np.dot(dual_vector,dual_vector)-bn[active]@multipliers
++    primal=.5*z@z+qz@z;gap=primal-dual;complementarity=float(np.max(abs(multipliers*residual[active]),initial=0.))
+     optimality_tolerance=10*solver_tolerance*max(1.,abs(primal))
+     diagnostic.update(kkt_stationarity_inf=float(abs(stationarity).max(initial=0.)),
+         kkt_complementarity_inf=complementarity,normalized_duality_gap=float(gap),
+--- a/kuka_table_sim/recover_reference.py
++++ b/kuka_table_sim/recover_reference.py
+@@ -194,6 +194,8 @@
+         if not isinstance(previous, CircularForceController):
+             raise TypeError("existing CircularForceController required")
+         obj = cls(previous.model, previous.arm, previous.dt, previous.cfg, circle=previous.circle)
++        if hasattr(previous,'force_field_config'):
++            obj.force_field_config=previous.force_field_config
+         for name in ("q_home", "x_ref", "quat_d", "z_surface", "z_floor", "z_good",
+                      "ft_latest", "torque_limit", "_sat_prev", "filter_intervened"):
+             setattr(obj, name, copy.deepcopy(getattr(previous, name)))
+--- a/kuka_table_sim/recovery_certificate.py
++++ b/kuka_table_sim/recovery_certificate.py
+@@ -131,6 +131,7 @@
+     boundary_state_ids: tuple | None
+     _common: object = field(repr=False)
+     _prefix_replay: object = field(repr=False)
++    objective_records: tuple = ()
+     _coverage_nonce: object = field(default_factory=object,init=False,repr=False)
+     _proof_binding: tuple = field(default=(),init=False,repr=False)
+ 
+@@ -141,13 +142,14 @@
+         for array in [self.commands,self.requested_commands,*self.trace.values()]:
+             array.flags.writeable=False
+         self._proof_binding=(self.snapshots,self.commands,self.requested_commands,
+-                             self.phases,self.trace)
++                             self.phases,self.trace,self.objective_records)
+ 
+     def _payload_signature(self,cursor):
+         n=self._prefix_replay.timing.control_interval
+         digest=hashlib.sha256(self.commands[cursor].tobytes()+
+             self.requested_commands[cursor].tobytes()+self.phases[cursor].encode()+
+             snapshot_signature(self.snapshots[cursor+1]).encode())
++        if cursor<len(self.objective_records):digest.update(self.objective_records[cursor].encode())
+         for name,values in sorted(self.trace.items()):
+             piece=values[cursor*n:(cursor+1)*n]
+             digest.update(name.encode()+piece.dtype.str.encode()+
+@@ -157,7 +159,7 @@
+     def check_boundary(self, cursor, snapshot, identity, *, boundary_state_id=None):
+         if not self.feasible:
+             return Coverage(False, 'route_not_certified')
+-        current=(self.snapshots,self.commands,self.requested_commands,self.phases,self.trace)
++        current=(self.snapshots,self.commands,self.requested_commands,self.phases,self.trace,self.objective_records)
+         if any(actual is not old for actual,old in zip(current,self._proof_binding)):
+             return Coverage(False,'certificate_proof_storage_rebound')
+         if identity != self.identity:
+@@ -201,7 +203,7 @@
+             return Coverage(False,'coverage_token_snapshot_changed')
+         if boundary_state_id!=coverage._boundary_state_id:
+             return Coverage(False,'coverage_token_auxiliary_state_changed')
+-        current=(self.snapshots,self.commands,self.requested_commands,self.phases,self.trace)
++        current=(self.snapshots,self.commands,self.requested_commands,self.phases,self.trace,self.objective_records)
+         if any(actual is not old for actual,old in zip(current,self._proof_binding)):
+             return Coverage(False,'certificate_proof_storage_rebound')
+         common,replay=self._common,self._prefix_replay
+@@ -249,9 +251,10 @@
+             0., True, self.identity.model_sha256, snapshot_signature(snapshot),
+             self.identity.hand_object_id,
+             ((self._prefix_replay.port.body_name,tuple(self._prefix_replay.port.local))
+-             if snapshot.controller_accounting=='gravity_settled' else None),
++             if snapshot.controller_accounting=='gravity_settled' or self._prefix_replay.limits.force_field.enabled else None),
+             self._prefix_replay.limits.native_force_upper_advisory,
+-            self._prefix_replay.task_dissipation_credit,self._prefix_replay.task_credit_in_run)
++            self._prefix_replay.task_dissipation_credit,self._prefix_replay.task_credit_in_run,
++            self._prefix_replay.limits.force_field)
+ 
+     def immediate_brake(self, cursor, snapshot, identity, *, boundary_state_id=None):
+         check = self.check_boundary(cursor, snapshot, identity, boundary_state_id=boundary_state_id)
+@@ -289,7 +292,7 @@
+ def certify_route(common, initial, requests, *, identity, prefix_steps=None,
+                   prefix_phase='Recover', prefix_replay=None,
+                   immediate_brake_indices=(), boundary_state_ids=None,
+-                  ledger_independent_policy=False):
++                  ledger_independent_policy=False,objective_records=()):
+     """Verify prefix ONCE and attach one common finite termination trajectory.
+ 
+     requests is N x 7 requested torque, or callback(index, actual_snapshot)
+@@ -337,6 +340,9 @@
+                 isinstance(value, str) and value for value in boundary_state_ids):
+             raise ValueError('N+1 nonempty augmented boundary-state IDs required')
+     snapshots = [initial];commands = [];wanted = [];parts = [];phases = []
++    objective_records=tuple(objective_records)
++    if replay.limits.force_field.enabled and prefix_phase=='Track' and len(objective_records)!=prefix_steps:
++        raise ValueError('force-field Track prefix requires one saved objective per command')
+     current = initial;failure = None;terminal = None;immediate = {}
+     if np.any(initial.balances < 0):
+         failure = dict(kind='initial_floor_crossing', balances_J=initial.balances.tolist())
+@@ -350,6 +356,11 @@
+         if not result.accepted:
+             failure = _prefix_failure(replay, current, result, k, prefix_phase)
+             break
++        if k<len(objective_records):
++            from .force_field import validate_record
++            record=json.loads(objective_records[k])
++            validate_record(record,replay.limits.force_field,replay.force_observation(current,result),
++                            snapshot_signature(current),torque)
+         final = result.trace['balances'][-1]
+         current = FastSnapshot(result.final_state.copy(), float(final[0]+current.E_min),
+             float(final[1]), current.E_min, current.E_cap, current.H_cap,
+@@ -410,7 +421,7 @@
+     return ExactRecoveryCertificate(failure is None, failure, identity,
+         tuple(_frozen_snapshot(s) for s in snapshots), commands, wanted,
+         tuple(phases), trace, prefix_steps, terminal, immediate,
+-        perf_counter()-started, metadata, boundary_state_ids, common, replay)
++        perf_counter()-started, metadata, boundary_state_ids, common, replay,objective_records)
+ 
+ 
+ def _settle_cached_accounts(trace, physical_snapshots, initial, dt, interval):
+@@ -582,6 +593,14 @@
+             credit_spill_J=(max(0.,old.E_c+amount-old.E_cap) if old.E_cap is not None else 0.),
+             post_source_sha256=snapshot_signature(post_snapshot))
+     ids=None if cert.boundary_state_ids is None else cert.boundary_state_ids[cursor:]
++    from .force_field import canonical
++    objectives=[]
++    for k,encoded in enumerate(cert.objective_records[cursor:cursor+prefix]):
++        record=json.loads(encoded)
++        if record['field']['active']:
++            raise ValueError('active force-field prefix requires fresh post-payment optimization')
++        record['snapshot_sha256']=snapshot_signature(snapshots[k])
++        objectives.append(canonical(record))
+     return ExactRecoveryCertificate(failure is None,failure,identity,snapshots,
+         commands,requests,phases,trace,prefix,terminal,immediate,
+-        perf_counter()-started,metadata,ids,cert._common,cert._prefix_replay)
++        perf_counter()-started,metadata,ids,cert._common,cert._prefix_replay,tuple(objectives))
+--- a/kuka_table_sim/stage13_study.py
++++ b/kuka_table_sim/stage13_study.py
+@@ -28,12 +28,14 @@
+ from .paid_recovery import PaidRecovery,RecoveryConfig
+ from .dual_fast_step import model_signature
+ from .current_experiment_policy import add_policy_arguments,policy_config_values
++from .force_field import ForceFieldConfig
+ 
+ 
+ @dataclass(frozen=True)
+ class GridConfig(PlanarConfig):
+     native_force_upper_advisory: bool=False
+     contact_governor: bool=False
++    c_full_3d: bool=False
+     case_id: str='S4_D1'
+     site_id: str='S4'
+     direction_id: str='D1'
+@@ -58,6 +60,7 @@
+     if config.contact_governor:
+         from .contact_governor import ContactGovernedCircle
+         sim.controller=ContactGovernedCircle.from_controller(sim.controller,float(sim.data.time))
++    if config.force_field.enabled:sim.controller.force_field_config=config.force_field
+     program=CompositeHand((),body=config.human_body,local=config.human_local)
+     paid=PaidRecovery(RecoveryConfig(transfer_rate_J_s=config.transfer_rate_J_s,target_B_H_J=config.B_target_J,
+         no_contact_dwell_s=config.no_contact_dwell_s,max_contact_gap_s=.0003,
+@@ -83,7 +86,7 @@
+         geometry_audit=str(Path(config.site_catalog_path).resolve()),geometry_audit_sha256=sha(config.site_catalog_path),
+         mesh_name=site['mesh_name'],geom_id=site['geom_id'],face_index=site['face_index'],
+         visual_surface_ray_check=site['visual_surface_ray_check'],
+-        scope='actual fixed body-local exposed visual-mesh material point; native collision envelope separately audited; virtual bilateral planar hand'))
++        scope='actual fixed body-local exposed visual-mesh material point; native collision envelope separately audited; virtual bilateral '+('full-3D' if config.c_full_3d else 'planar')+' hand'))
+     sim.initialization_scope=('Stage13 independent actual-source component: same physical/controller/previous-torque and source banks; '
+         'new actual body/local actor+observer, fresh supervisor/dwell+paired certificate, no in-run reset')
+     sim.stage9_entry_metadata=dict(case_id=config.case_id,site_id=config.site_id,direction_id=config.direction_id,
+@@ -140,26 +143,34 @@
+     p.add_argument('--task-credit-period-s',type=float,default=.25)
+     p.add_argument('--nominal-block-steps',type=int,default=1000)
+     p.add_argument('--maximum-s',type=float,help='explicit bounded observation duration override')
++    p.add_argument('--c-force-field',action='store_true',help='C opt-in material-point velocity field at Level2; enables A policies')
++    p.add_argument('--c-full-3d',action='store_true',help='C full-world 3D simulator fixture; preserves planar default')
++    p.add_argument('--c-direction',type=float,nargs=3,help='explicit C full-3D world input direction')
+     add_policy_arguments(p);a=p.parse_args(argv)
+     if a.task_credit_period_s<=0 or not np.isfinite(a.task_credit_period_s) or a.nominal_block_steps<=0:p.error('positive cadence and block steps required')
+     if a.prepare:
+         if a.out:p.error('--out is a case-run override, not a plan destination; use --plan for --prepare')
+         plan=prepare_plan(a.plan.parent);print(json.dumps(dict(plan=str(a.plan.resolve()),cases=[c['case_id'] for c in plan['cases']])));return 0
+     if not a.case:p.error('--case required')
++    if (a.c_force_field or a.c_full_3d) and (a.tcp_speed_policy!='disabled' or a.keep_track_floor):
++        p.error('C configuration requires disabled supplemental TCP gate and positive Track force floor')
++    if a.c_direction is not None and not a.c_full_3d:p.error('--c-direction requires --c-full-3d')
+     plan=json.loads(a.plan.read_text());case=next(c for c in plan['cases'] if c['case_id']==a.case)
+     out=Path(case['run_path']) if a.out is None else a.out;site=case['site']
+     if a.out is not None:case=dict(case,run_path=str(out.resolve()))
+     with np.load(case['anchor'],allow_pickle=False) as z:be=float(z['energy'])-float(z['E_min']);bh=float(z['B_H'])
+     config=GridConfig(case_id=case['case_id'],site_id=case['site_id'],direction_id=case['direction_id'],phase_id=case['phase_id'],
+-        native_force_upper_advisory=a.contact_policy_fixes,contact_governor=a.contact_policy_fixes,
++        native_force_upper_advisory=a.contact_policy_fixes or a.c_force_field or a.c_full_3d,
++        contact_governor=a.contact_policy_fixes or a.c_force_field or a.c_full_3d,
+         task_dissipation_credit=a.task_dissipation_credit or a.task_credit_in_run,
+         task_credit_in_run=a.task_credit_in_run,task_credit_period_s=a.task_credit_period_s,
+         nominal_block_steps=a.nominal_block_steps,
++        c_full_3d=a.c_full_3d,force_field=ForceFieldConfig(enabled=a.c_force_field),
+         **policy_config_values(a),
+         site_catalog_path=plan['site_catalog'],shared_native_model=plan['shared_native_model'],
+         component_anchor_path=case['anchor'],b_E0_J=be,B_H0_J=bh,maximum_s=case['maximum_s'] if a.maximum_s is None else a.maximum_s,
+         human_body=site['body'],human_local=tuple(site['local_m']),human_surface_normal_local=tuple(site['normal_local']),
+-        planar_direction_policy='world',planar_direction_world=tuple(case['direction_world']))
++        planar_direction_policy='world',planar_direction_world=tuple(a.c_direction or case['direction_world']))
+     frozen=out.with_name(out.name+'_sources');frozen.mkdir(parents=True,exist_ok=False);hashes={}
+     for f in Path(__file__).parent.glob('*.py'):
+         shutil.copyfile(f,frozen/f.name);hashes[f.name]=sha(f)
+@@ -167,7 +178,10 @@
+         source_head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+         executed_sources=str(frozen.resolve()),source_sha256=hashes,plan_sha256=sha(a.plan),
+         reproduction='python -m kuka_table_sim.stage13_study '+shlex.join(sys.argv[1:] if argv is None else argv)))
+-    raw=run(out,config,initialize_fn=lambda cfg:initialize(cfg,out),episode_factory=make_episode)
++    if a.c_full_3d:
++        from .full3d_input import make_episode as episode_factory
++    else:episode_factory=make_episode
++    raw=run(out,config,initialize_fn=lambda cfg:initialize(cfg,out),episode_factory=episode_factory)
+     result=summarize(out,raw,config)
+     write(out/'stage13_summary.json',dict(result,case_id=a.case,site_id=case['site_id'],direction_id=case['direction_id'],
+         phase_id=case['phase_id'],scope='new independent short actual native grid component; rendering active intervals only does not imply a continuous mission'))
+--- a/kuka_table_sim/stage5_feasibility.py
++++ b/kuka_table_sim/stage5_feasibility.py
+@@ -136,7 +136,7 @@
+ def save_problem(folder,problem,*,qp_data=None,metadata=None,solver_options=None):
+     folder=Path(folder)
+     arrays={k:getattr(problem,k) for k in ('nominal','previous','magnitude_limits','slew_limits_Nm_s','hard_A','hard_upper','hard_tolerances')}
+-    allowed={'soft_A','soft_upper','normalizers','slack_weights','H','soft_tolerances','soft_enabled'}
++    allowed={'soft_A','soft_upper','normalizers','slack_weights','H','g','soft_tolerances','soft_enabled'}
+     extra={}
+     if qp_data is not None:
+         if set(qp_data)-allowed:raise ValueError('unsupported saved QP data')
+@@ -180,6 +180,7 @@
+         hard_tolerances=p.hard_tolerances,torque_tolerance=p.torque_tolerance_Nm)
+     if 'soft_tolerances' in qp:options['soft_tolerances']=qp.pop('soft_tolerances')
+     if 'soft_enabled' in qp:options['soft_enabled']=qp.pop('soft_enabled')
++    if 'g' in qp:options['g']=qp.pop('g')
+     return solve_candidate(p.nominal,p.previous,p.magnitude_limits,p.slew_limits_Nm_s,p.dt,
+         p.hard_A,p.hard_upper,qp['soft_A'],qp['soft_upper'],qp['normalizers'],qp['slack_weights'],qp['H'],**options)
+ 
+--- a/kuka_table_sim/stage9_candidate.py
++++ b/kuka_table_sim/stage9_candidate.py
+@@ -14,6 +14,8 @@
+ from .compliant_yield import apply_torque_limits
+ from .demo_qp import candidate as _legacy_candidate
+ from .dual_candidate_qp import tracking_hessian
++from .force_field import tracking_objective, quadratic_value, validate_record, commanded_objective
++from .dual_fast_step import snapshot_signature
+ 
+ 
+ def _expanded(values,enabled,default):
+@@ -54,8 +56,12 @@
+         return reject('actuator_projection_exceeds_original_torque_tolerance')
+     try:
+         linear=predictor.linearize(snapshot,nominal)
+-        H=tracking_hessian(np.diag(1./sim.arm.torque_limit**2),linear['Jlin'],
+-            linear['Jang'],linear['L'],10.*np.eye(3),.1)
++        record=row.get('objective')
++        field=record['field'] if record is not None else None
++        if record is not None:
++            validate_record(record,predictor.limits.force_field,
++                predictor.force_observation(snapshot,linear['center']),snapshot_signature(snapshot))
++        H,g,constant,_=tracking_objective(sim.arm.torque_limit,linear,field)
+         A=np.asarray(row['affine_soft_A'],float);upper=np.asarray(row['soft_intercepts'],float)
+         sigma=np.asarray(row['slack'],float)
+         enabled=np.asarray(row['soft_model'].get('soft_enabled',np.ones(len(sigma),bool)),bool)
+@@ -67,7 +73,7 @@
+         lo=np.maximum(-sim.arm.torque_limit,snapshot.previous-np.asarray(predictor.limits.slew_Nm_s)*sim.timing.control_period)
+         hi=np.minimum(sim.arm.torque_limit,snapshot.previous+np.asarray(predictor.limits.slew_Nm_s)*sim.timing.control_period)
+         box_residual=np.maximum(lo-actual,actual-hi)
+-        raw_J=float(.5*raw_delta@H@raw_delta);J=float(.5*delta@H@delta)
++        raw_J=commanded_objective(H,g,raw,nominal);J=commanded_objective(H,g,actual,nominal)
+         J_bound=solver_tol*max(1.,abs(raw_J))
+         cost=float(weights[enabled]@(sigma[enabled]/norms[enabled]))
+         lex_error=cost-float(diagnostic['slack_cost_budget'])
+@@ -128,5 +134,7 @@
+         raw_solver_tracking_cost=raw_J,actuator_realization_rechecked=True,
+         numerical_solver_certificate_scope='solver attempts apply to raw point; realized point checked with unchanged rows/slacks/objective tolerance')
+     evidence.update(accepted=True,first_failure=None,seconds=perf_counter()-began)
++    if record is not None and field['active']:
++        record['executed_objective']=commanded_objective(H,g,actual,nominal,constant)
+     row['elapsed_s']=float(row.get('elapsed_s',0.))+evidence['seconds']
+     return realized_truth,row,None
+--- a/kuka_table_sim/stage9_study.py
++++ b/kuka_table_sim/stage9_study.py
+@@ -437,7 +437,7 @@
+                         if not actual_count:
+                             failure=dict(stage='source_raw_guard_not_dispatched',detail=stop);break
+                         N=actual_count;theta=theta[:N]
+-                    built,error=cache.build(sim,base,planned['commands'],config,reference=manager.mode.value)
++                    built,error=cache.build(sim,base,planned['commands'],config,reference=manager.mode.value,candidate_rows=planned['rows'])
+                     if error and N>config.active_block_steps:
+                         attempts.append(dict(time_s=now,N=N,reason='shorten_uncommitted_joint_prefix',detail=error))
+                         N=100 if N>100 else config.active_block_steps;continue
