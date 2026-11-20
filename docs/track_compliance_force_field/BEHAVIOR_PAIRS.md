@@ -8,6 +8,16 @@ release, rebounds, and reaches 61.12 N actual table force during Brake under
 A's advisory native upper-force policy. Higher weight is not justified by
 these results without addressing the observed limits and transitions.
 
+The final [common-Track and rejection audit](FINAL_EVIDENCE_AUDIT.md) uses
+identical clocks ending at ON's first Track exit. S4's force-active Track
+travel is negative in both arms (-.512449/-.126759 mm OFF/ON); its later
+positive travel belongs to Brake/Yield. S3's shared-active Track travel is
+-3.545910/+1.834149 mm, but release counter-motion leaves only +.125038 mm
+ON-minus-OFF fixed-normal point displacement at Track exit. The exact original
+S3 rejected hypothetical node is reproduced; the later actual 61.118726 N
+Brake pulse is a different continuation. Full interaction-window results below
+are preserved alongside these narrower comparisons.
+
 ## Exact source, review fix and execution scope
 
 The four runs use committed source
@@ -55,6 +65,8 @@ isotropic K=120 N/m, D=15 Ns/m, offset=.01 m and .25/.8/.25 s ramp/hold/release
 are identical within each pair. The world offset direction is fixed; the actual
 bilateral spring force can rotate or reverse as the robot moves. This is new C
 3D evidence, not A's projected planar evidence.
+In particular, `S3_normal` means **normal ANCHOR OFFSET**, not a guaranteed
+fixed world-normal realized force.
 
 Both arms explicitly select A's contact fixes/native upper advisory, retain the
 affine 15 N rows, disable supplemental TCP speed and positive Track force-floor
