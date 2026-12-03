@@ -1,0 +1,22 @@
+{
+  "snapshot_native_tick": 44000,
+  "time_s": 11.0,
+  "world_unit_direction": [
+    0.7071067811865475,
+    -0.7071067811865475,
+    0.0
+  ],
+  "local_frozen_wrench_per_N": [
+    0.7427239139947189,
+    -0.8657519200090654,
+    -0.005687358317724523,
+    0.23988409221129547,
+    0.17770037723741228,
+    2.268638334597348e-06
+  ],
+  "tangent_component_per_N": -1.0663886822495257,
+  "normal_component_per_N": -0.005687358317724523,
+  "assumptions": "Frozen local algebra only, not closed-loop guarantee; no integration",
+  "proposed_one_shot_peak_N": 8.0,
+  "nominal_zero_speed_restoring_tangent_N": 5.5
+}

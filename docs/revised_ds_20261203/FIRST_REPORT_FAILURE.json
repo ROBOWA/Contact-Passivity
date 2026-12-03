@@ -1,0 +1,7 @@
+{
+  "exception": "NameError",
+  "reason": "name 'save' is not defined",
+  "stage": "closure metadata after REPORT.md written",
+  "physics_or_raw_data_affected": false,
+  "resolution": "Use explicit strict JSON writer for closure only; no repeated simulation"
+}

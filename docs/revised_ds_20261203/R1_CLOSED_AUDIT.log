@@ -1,0 +1,10 @@
+AUDITED contact_push_matched
+AUDITED contact_push_stiffness_minus30
+AUDITED damping_plus100_beta_on
+AUDITED lift_release_matched
+AUDITED lift_release_stiffness_minus30
+AUDITED matched_beta_on
+AUDITED stiffness_minus30_beta_frozen
+AUDITED stiffness_minus30_beta_on
+AUDITED stiffness_plus30_beta_frozen
+AUDITED stiffness_plus30_beta_on

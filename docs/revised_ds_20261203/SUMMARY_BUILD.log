@@ -1,0 +1,35 @@
+{
+  "final_complete_cases": 12,
+  "final_native_intervals": 1152000,
+  "reversal_supplement": [
+    {
+      "case": "reverse8N_matched",
+      "prefix_0_to_11s_all_columns_exact": true,
+      "prefix_columns": 78,
+      "reverse_native": 5182,
+      "reverse_duration_s": 1.2955,
+      "valid_mu_while_reverse": 4918,
+      "reverse_FF_peak_N": 0.0,
+      "minimum_signed_speed_m_s": -0.009669302551305853,
+      "post_release_continuous_forward_loaded_s": 11.4,
+      "post_release_signed_arc_m": 0.09305016873545598,
+      "post_release_mean_speed_m_s": 0.008162295503110173,
+      "total_torque_limit_interventions": 3
+    },
+    {
+      "case": "reverse8N_stiffness_minus30",
+      "prefix_0_to_11s_all_columns_exact": true,
+      "prefix_columns": 78,
+      "reverse_native": 5182,
+      "reverse_duration_s": 1.2955,
+      "valid_mu_while_reverse": 4918,
+      "reverse_FF_peak_N": 0.0,
+      "minimum_signed_speed_m_s": -0.009665553949661985,
+      "post_release_continuous_forward_loaded_s": 11.4,
+      "post_release_signed_arc_m": 0.09305129995176487,
+      "post_release_mean_speed_m_s": 0.008162394732610953,
+      "total_torque_limit_interventions": 3
+    }
+  ],
+  "allocated_bytes": 4241928192
+}

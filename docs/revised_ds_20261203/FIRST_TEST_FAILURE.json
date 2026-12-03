@@ -1,0 +1,8 @@
+{
+  "command": "pytest -q tests/test_revised_normal_ds.py tests/test_ft_compensation.py::test_coordinate_acceleration_matches_finite_differences_of_the_com_velocity -p no:cacheprovider",
+  "result": "1 failed, 14 passed",
+  "test": "test_direction[v2-False]",
+  "observed_Fff_norm_N": 1.1690672841942825e-40,
+  "reason": "Test expected bit-zero for mathematically perpendicular motion; binary radius subtraction adds ~1e-14 direction cosine. Preserve formula; use numerical force comparison in test only.",
+  "pre_test_sha256": "cb508cb3a496f4daf32506f54cc023880cefc593918aa7434f0486e2b1a4ece2"
+}

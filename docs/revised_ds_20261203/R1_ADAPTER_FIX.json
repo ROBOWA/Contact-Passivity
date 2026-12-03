@@ -1,0 +1,11 @@
+{
+  "reason": "Actual body wrench attribution required for wrist F/T; no DS formula or numeric parameter change",
+  "old_runner_sha256": "02b83d674bf8a1feb2f5fe87706dda10752d3fc8666401b32fc08f21d5509168",
+  "new_runner_sha256": "14e89f397f62eb1fbe1231f8113f26e3070d9733b96e6e8f226dc7b1831e0c1a",
+  "controller_sha256_unchanged": true,
+  "config_sha256_unchanged": true,
+  "test_log_sha256": "690966242a5d877b373a2b31d0cfbc5a4c9e2c7620ab5690a265cab18c45622b",
+  "prior_attempt_status": "INVALID_MEASUREMENT_ADAPTER_ABORTED, own processSIGINT exit130; no acceptance of physical/completed prefix",
+  "prior_attempt": "results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt01",
+  "new_attempt": "matrix_attempt02"
+}

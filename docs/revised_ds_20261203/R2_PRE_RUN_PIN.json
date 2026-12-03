@@ -1,0 +1,13 @@
+{
+  "schema": "R2-exact-posture-only-pre-run-pin",
+  "source_hashes": {
+    "kuka_table_sim/revised_normal_ds.py": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6",
+    "kuka_table_sim/revised_ds_experiment.py": "0e09adeae8a171eca858544fb276f1396a2434d595a03047888ec633eb5ae39f",
+    "configs/revised_ds_20261203.json": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba",
+    "assets/revised_ds_scene.xml": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780",
+    "tests/test_revised_normal_ds.py": "35b731a00f8d19b6c809032f5357ef2a71b1e9c74a81286e7bf311156f8a129c"
+  },
+  "config_identical_to_original_pre_run": true,
+  "unit_tests": "..................                                                       [100%]\n18 passed in 0.33s\n",
+  "source_change": "Exact dynamic posture nullspace only; prior actual outputs immutable"
+}

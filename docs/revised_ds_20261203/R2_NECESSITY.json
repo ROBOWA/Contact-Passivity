@@ -1,0 +1,17 @@
+{
+  "reason": "Retained regularized nullspace projector leaks normal task wrench; static eight-state balance identifies ~.239N upward contribution, compromising force attribution",
+  "evidence": "NORMAL_BALANCE.json",
+  "R1_source_copy": "docs/revised_ds_20261203/R1_revised_ds_experiment.py.txt",
+  "R1_runner_SHA": "14e89f397f62eb1fbe1231f8113f26e3070d9733b96e6e8f226dc7b1831e0c1a",
+  "change": "Only tau_post becomes exact dynamic torque-null projection: tau_q-J.T solve(J M^-1 J.T, J M^-1 tau_q)",
+  "unchanged": [
+    "RSS equations1-3",
+    "allDSgains and config",
+    "2Hzorientation/full6DLambda orientation",
+    "home/posturegains",
+    "sensing/noise/plant/limits",
+    "ten scenario schedules and cold IK"
+  ],
+  "prior_results_retained": true,
+  "prospective": "rerun same ten cases under one common mapping; no threshold relaxation"
+}
