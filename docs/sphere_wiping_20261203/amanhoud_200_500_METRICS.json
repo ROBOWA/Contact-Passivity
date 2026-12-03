@@ -1,0 +1,526 @@
+{
+  "id": "amanhoud_200_500",
+  "status": "FAILED",
+  "replicates": 1,
+  "requested_duration_s": 60.0,
+  "observed_END_s": 0.5700000000000001,
+  "accepted_native": 2279,
+  "observed_integrated_native": 2280,
+  "outer_rate_hz": 200,
+  "inner_rate_hz": 500,
+  "physics_rate_hz": 4000,
+  "sphere_radius_m": 1.0,
+  "circle_contact_radius_m": 0.08,
+  "nominal_contact_speed_mm_s": 10.0,
+  "nominal_lap_s": 50.26548245743669,
+  "sphere_center_m": [
+    0.55,
+    0.0,
+    -0.846794863550169
+  ],
+  "circle_center_m": [
+    0.55,
+    0.0,
+    0.15
+  ],
+  "zero_depth_tool_center_circle_radius_mm": 80.72,
+  "target_normal_tilt_deg": 4.588565735785835,
+  "first_physical_touch_s": 0.5665,
+  "first_physical_touch_END_s": 0.5665,
+  "physical_contact_entries": 1,
+  "physical_contact_exits": 0,
+  "contact_entry_times_s": [
+    0.5665
+  ],
+  "contact_exit_times_s": [],
+  "reentries": 0,
+  "accepted_loaded_START_fraction": 0.005704256252742431,
+  "accepted_both_end_loaded_intervals": 13,
+  "accepted_loaded_interval_duration_s": 0.0032500000000000003,
+  "net_loaded_sweep_deg": 0.055337223009385136,
+  "net_circle_percent": 0.015371450835940315,
+  "completed_360": false,
+  "first360_END_s": null,
+  "circle_reference_signed_arc_mm": 0.07726533923393085,
+  "actual_signed_azimuth_arc_mm": 0.08313102220349693,
+  "actual_loaded_polyline_length_mm": 0.6475257747853378,
+  "failure_observed_tail_sweep_deg": 0.004596340975912177,
+  "negative_loaded_sweep_deg": 0.0,
+  "reverse_native_intervals": 0,
+  "loaded_radius_error_RMS_mm": 6.1360999756994925,
+  "loaded_radius_error_max_abs_mm": 6.364974675090313,
+  "first_controller_loaded_mode_s": null,
+  "first_full10_reference_s": null,
+  "force_10pm05_for_05s": null,
+  "reference_3to10_s": [],
+  "reference_10to3_s": [],
+  "mode_dwell_s": {
+    "1": 0.569749999999965
+  },
+  "steady_window_s": [
+    10.0,
+    60.0
+  ],
+  "steady_complete": false,
+  "steady_native_n": 0,
+  "steady_force_mean_N": null,
+  "steady_FT_mean_N": null,
+  "steady_force_RMSE_N": null,
+  "steady_FT_RMSE_N": null,
+  "steady_circle_speed_mean_mm_s": null,
+  "steady_circle_speed_RMSE_mm_s": null,
+  "native_force_peak_N": 15.194296796111894,
+  "native_force_peak_time_s": 0.5700000000000001,
+  "native_force_peak_source": "FIRST_FAILURE_END",
+  "orientation_actual_stats": {
+    "all_ori_deg": {
+      "n": 2279,
+      "mean": 1.1948274191628214,
+      "RMS": 1.7124873898448536,
+      "min": 0.09072507890786814,
+      "max": 4.588327891025483
+    },
+    "air_ori_deg": {
+      "n": 2266,
+      "mean": 1.1981907729927423,
+      "RMS": 1.7167720666015696,
+      "min": 0.09072507890786814,
+      "max": 4.588327891025483
+    },
+    "loaded_ori_deg": {
+      "n": 13,
+      "mean": 0.6085689746550647,
+      "RMS": 0.6094779512211419,
+      "min": 0.5520264270229469,
+      "max": 0.6582302632057281
+    },
+    "steady_ori_deg": null,
+    "plane_window_ori_deg": null
+  },
+  "all_statistics": {
+    "all_ori_deg": {
+      "n": 2279,
+      "mean": 1.1948274191628214,
+      "RMS": 1.7124873898448536,
+      "min": 0.09072507890786814,
+      "max": 4.588327891025483
+    },
+    "all_force_N": {
+      "n": 2279,
+      "mean": 0.05008573756996755,
+      "RMS": 0.7022563195239064,
+      "min": 0.0,
+      "max": 13.636735041380062
+    },
+    "all_force_error_N": {
+      "n": 2279,
+      "mean": -9.949914262430031,
+      "RMS": 9.97454004889007,
+      "min": -10.0,
+      "max": 3.636735041380062
+    },
+    "all_FT_error_N": {
+      "n": 2279,
+      "mean": -9.94989160343722,
+      "RMS": 9.974528282580446,
+      "min": -10.036226006645762,
+      "max": 3.6235318738511104
+    },
+    "all_FT_N": {
+      "n": 2279,
+      "mean": 0.05010839656278272,
+      "RMS": 0.7024118387761266,
+      "min": -0.03622600664576254,
+      "max": 13.62353187385111
+    },
+    "all_speed_mm_s": {
+      "n": 2279,
+      "mean": 8.538731108355458,
+      "RMS": 12.139677517113704,
+      "min": -11.29614441889417,
+      "max": 28.170691892786405
+    },
+    "all_speed_error_mm_s": {
+      "n": 2279,
+      "mean": -1.4612688916445409,
+      "RMS": 8.751979664761956,
+      "min": -21.296144418894173,
+      "max": 18.170691892786405
+    },
+    "all_radius_error_mm": {
+      "n": 2279,
+      "mean": 0.49389989848371435,
+      "RMS": 3.188689938267181,
+      "min": -5.030807877319063,
+      "max": 6.624194215589851
+    },
+    "all_tilt_deg": {
+      "n": 2279,
+      "mean": 4.588342327281232,
+      "RMS": 4.592325203757672,
+      "min": 4.262189393556416,
+      "max": 4.967900852852197
+    },
+    "all_material_slip_mm_s": {
+      "n": 2279,
+      "mean": 8.561900827816146,
+      "RMS": 12.391660710434545,
+      "min": -12.206293514117064,
+      "max": 28.8621023514791
+    },
+    "all_loaded_fraction": {
+      "n": 2279,
+      "mean": 0.005704256252742431,
+      "RMS": 0.020947289622255394,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "all_force_band_fraction": {
+      "n": 2279,
+      "mean": 0.0008775778850372971,
+      "RMS": 0.020947289622255394,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "all_tool_center_radius_mm": {
+      "n": 2279,
+      "mean": 81.21386090873985,
+      "RMS": 81.2760998852665,
+      "min": 75.63808121684215,
+      "max": 87.4035605359738
+    },
+    "all_contact_radius_mm": {
+      "n": 2279,
+      "mean": 80.49389989848372,
+      "RMS": 80.55551953329952,
+      "min": 74.96919212268094,
+      "max": 86.62419421558985
+    },
+    "all_material_point_z_m": {
+      "n": 2279,
+      "mean": 0.15630601958425167,
+      "RMS": 0.1563361613280751,
+      "min": 0.1492408377563411,
+      "max": 0.16000243104238415
+    },
+    "all_projection_z_m": {
+      "n": 2279,
+      "mean": 0.1499947605449654,
+      "RMS": 0.14999499816128276,
+      "min": 0.14944850597180404,
+      "max": 0.15043953276688182
+    },
+    "air_ori_deg": {
+      "n": 2266,
+      "mean": 1.1981907729927423,
+      "RMS": 1.7167720666015696,
+      "min": 0.09072507890786814,
+      "max": 4.588327891025483
+    },
+    "air_force_N": {
+      "n": 2266,
+      "mean": 0.0,
+      "RMS": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "air_force_error_N": {
+      "n": 2266,
+      "mean": -10.0,
+      "RMS": 10.0,
+      "min": -10.0,
+      "max": -10.0
+    },
+    "air_FT_error_N": {
+      "n": 2266,
+      "mean": -9.99998726322569,
+      "RMS": 9.999992129653275,
+      "min": -10.036226006645762,
+      "max": -9.969752878823625
+    },
+    "air_FT_N": {
+      "n": 2266,
+      "mean": 1.2736774311205941e-05,
+      "RMS": 0.009865526527819714,
+      "min": -0.03622600664576254,
+      "max": 0.03024712117637542
+    },
+    "air_speed_mm_s": {
+      "n": 2266,
+      "mean": 8.456655564857726,
+      "RMS": 12.049549194954889,
+      "min": -11.29614441889417,
+      "max": 28.170691892786405
+    },
+    "air_speed_error_mm_s": {
+      "n": 2266,
+      "mean": -1.5433444351422752,
+      "RMS": 8.72115385166914,
+      "min": -21.296144418894173,
+      "max": 18.170691892786405
+    },
+    "air_radius_error_mm": {
+      "n": 2266,
+      "mean": 0.46154175568047834,
+      "RMS": 3.163869220126098,
+      "min": -5.030807877319063,
+      "max": 6.624194215589851
+    },
+    "air_tilt_deg": {
+      "n": 2266,
+      "mean": 4.58631374296413,
+      "RMS": 4.59024260381217,
+      "min": 4.262189393556416,
+      "max": 4.967900852852197
+    },
+    "air_material_slip_mm_s": {
+      "n": 2266,
+      "mean": 8.478114581320032,
+      "RMS": 12.301263798087014,
+      "min": -12.206293514117064,
+      "max": 28.8621023514791
+    },
+    "air_loaded_fraction": {
+      "n": 2266,
+      "mean": 0.0,
+      "RMS": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "air_force_band_fraction": {
+      "n": 2266,
+      "mean": 0.0,
+      "RMS": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "air_tool_center_radius_mm": {
+      "n": 2266,
+      "mean": 81.18118519559255,
+      "RMS": 81.24265347409629,
+      "min": 75.63808121684215,
+      "max": 87.4035605359738
+    },
+    "air_contact_radius_mm": {
+      "n": 2266,
+      "mean": 80.46154175568049,
+      "RMS": 80.5223990536232,
+      "min": 74.96919212268094,
+      "max": 86.62419421558985
+    },
+    "air_material_point_z_m": {
+      "n": 2266,
+      "mean": 0.15634593652568854,
+      "RMS": 0.15637535021951487,
+      "min": 0.14947803873981882,
+      "max": 0.16000243104238415
+    },
+    "air_projection_z_m": {
+      "n": 2266,
+      "mean": 0.14999766994230931,
+      "RMS": 0.14999790396767973,
+      "min": 0.14944850597180404,
+      "max": 0.15043953276688182
+    },
+    "loaded_ori_deg": {
+      "n": 13,
+      "mean": 0.6085689746550647,
+      "RMS": 0.6094779512211419,
+      "min": 0.5520264270229469,
+      "max": 0.6582302632057281
+    },
+    "loaded_force_N": {
+      "n": 13,
+      "mean": 8.780415070919695,
+      "RMS": 9.298141317205317,
+      "min": 3.8372924187630746,
+      "max": 13.636735041380062
+    },
+    "loaded_force_error_N": {
+      "n": 13,
+      "mean": -1.2195849290803051,
+      "RMS": 3.293498221697825,
+      "min": -6.162707581236925,
+      "max": 3.636735041380062
+    },
+    "loaded_FT_error_N": {
+      "n": 13,
+      "mean": -1.2178327510774891,
+      "RMS": 3.2914158551138706,
+      "min": -6.162714879768727,
+      "max": 3.6235318738511104
+    },
+    "loaded_FT_N": {
+      "n": 13,
+      "mean": 8.782167248922509,
+      "RMS": 9.29928832275595,
+      "min": 3.8372851202312734,
+      "max": 13.62353187385111
+    },
+    "loaded_speed_mm_s": {
+      "n": 13,
+      "mean": 22.84512969034515,
+      "RMS": 22.96488557603548,
+      "min": 18.90658804642093,
+      "max": 26.407230858218174
+    },
+    "loaded_speed_error_mm_s": {
+      "n": 13,
+      "mean": 12.845129690345148,
+      "RMS": 13.056928264852322,
+      "min": 8.906588046420929,
+      "max": 16.407230858218174
+    },
+    "loaded_radius_error_mm": {
+      "n": 13,
+      "mean": 6.134173097878563,
+      "RMS": 6.1360999756994925,
+      "min": 5.873880728000366,
+      "max": 6.364974675090313
+    },
+    "loaded_tilt_deg": {
+      "n": 13,
+      "mean": 4.941940178247086,
+      "RMS": 4.941947390845251,
+      "min": 4.9276086577583875,
+      "max": 4.954568914469903
+    },
+    "loaded_material_slip_mm_s": {
+      "n": 13,
+      "mean": 23.166488101677484,
+      "RMS": 23.294562325430196,
+      "min": 19.06567398531405,
+      "max": 26.877491986652277
+    },
+    "loaded_loaded_fraction": {
+      "n": 13,
+      "mean": 1.0,
+      "RMS": 0.2773500981126146,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "loaded_force_band_fraction": {
+      "n": 13,
+      "mean": 0.15384615384615385,
+      "RMS": 0.2773500981126146,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "loaded_tool_center_radius_mm": {
+      "n": 13,
+      "mean": 86.9094890619521,
+      "RMS": 86.90962743227972,
+      "min": 86.64695385507497,
+      "max": 87.14226697151953
+    },
+    "loaded_contact_radius_mm": {
+      "n": 13,
+      "mean": 86.13417309787857,
+      "RMS": 86.13431034478856,
+      "min": 85.87388072800037,
+      "max": 86.36497467509031
+    },
+    "loaded_material_point_z_m": {
+      "n": 13,
+      "mean": 0.14934818963840538,
+      "RMS": 0.14934820516013445,
+      "min": 0.1492408377563411,
+      "max": 0.1494589850351735
+    },
+    "loaded_projection_z_m": {
+      "n": 13,
+      "mean": 0.14948763020794154,
+      "RMS": 0.14948763074683216,
+      "min": 0.14946862907597924,
+      "max": 0.14950915780343987
+    },
+    "steady_ori_deg": null,
+    "steady_force_N": null,
+    "steady_force_error_N": null,
+    "steady_FT_error_N": null,
+    "steady_FT_N": null,
+    "steady_speed_mm_s": null,
+    "steady_speed_error_mm_s": null,
+    "steady_radius_error_mm": null,
+    "steady_tilt_deg": null,
+    "steady_material_slip_mm_s": null,
+    "steady_loaded_fraction": null,
+    "steady_force_band_fraction": null,
+    "steady_tool_center_radius_mm": null,
+    "steady_contact_radius_mm": null,
+    "steady_material_point_z_m": null,
+    "steady_projection_z_m": null,
+    "plane_window_ori_deg": null,
+    "plane_window_force_N": null,
+    "plane_window_force_error_N": null,
+    "plane_window_FT_error_N": null,
+    "plane_window_FT_N": null,
+    "plane_window_speed_mm_s": null,
+    "plane_window_speed_error_mm_s": null,
+    "plane_window_radius_error_mm": null,
+    "plane_window_tilt_deg": null,
+    "plane_window_material_slip_mm_s": null,
+    "plane_window_loaded_fraction": null,
+    "plane_window_force_band_fraction": null,
+    "plane_window_tool_center_radius_mm": null,
+    "plane_window_contact_radius_mm": null,
+    "plane_window_material_point_z_m": null,
+    "plane_window_projection_z_m": null
+  },
+  "amplitude_limited_native": 0,
+  "slew_limited_native": 2279,
+  "max_slew_ratio": 1.0000000000000142,
+  "tank_min_J": 59.96383983675996,
+  "tank_output_corrections": 0,
+  "orientation_integrator": false,
+  "valid_beta_native": null,
+  "valid_mu_native": null,
+  "beta_final_N": null,
+  "mu_final": null,
+  "first_failure": {
+    "native_tick": 2279,
+    "reason": "actual physical violation: {'joint_position_margin': 0.8484491697379171, 'joint_speed_margin': 1.6346222607602638, 'force_margin': -0.1942967961118942, 'workspace_margin': 0.038173828091581374, 'collisions': 0}",
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_wiping_20261203/attempt01/amanhoud_200_500/FIRST_FAILURE.json"
+  },
+  "final_actual_endpoint": {
+    "point": [
+      0.6356176844687657,
+      0.0052009059400543005,
+      0.14920701839255032
+    ],
+    "projection": [
+      0.6356443588691554,
+      0.005202526295104722,
+      0.14951732523105832
+    ],
+    "normal": [
+      0.08564435886915532,
+      0.005202526295104722,
+      0.9963121887812273
+    ],
+    "tcp": [
+      0.636388483698588,
+      0.005247728676710243,
+      0.15817382809158137
+    ],
+    "gap": -0.00031145542732701446,
+    "Fn_true": 15.194296796111894,
+    "contact": true,
+    "mode": 1,
+    "speed_m_s": 0.027538623917901135,
+    "material_slip_m_s": 0.028056860357807162,
+    "ori_err_deg": 0.5305062940660238,
+    "normal_tilt_deg": 4.9221577411042965
+  },
+  "trace_csv": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_wiping_20261203/amanhoud_200_500_TRACE_0p1.csv",
+  "trace_rows": 6,
+  "trace_compressed_bytes": 252,
+  "trace_compressed_SHA256": "b33ff9ce0f862023e031c7d046d07221f8fcaa3ac7ff78f5b8c77e2ecead14e5",
+  "raw_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_wiping_20261203/attempt01/amanhoud_200_500/native",
+  "source_commit": "dd108f67351543644059942179aefcd79c450f6f",
+  "resolved_config_SHA": "c397324252d69fba89ca044e8056a19565f1d2baf301048d687a5197838b5093",
+  "steady_material_slip_mean_mm_s": null,
+  "steady_material_slip_RMSE_vs10_mm_s": null,
+  "observed_loaded_interval_duration_s": 0.0035000000000000005,
+  "observed_both_ends_loaded_fraction": 0.0061403508771929825
+}

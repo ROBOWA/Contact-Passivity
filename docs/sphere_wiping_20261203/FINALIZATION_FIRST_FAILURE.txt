@@ -1,0 +1,1 @@
+First documentation-finalization helper raised NameError: rt is not defined while building the raw-file hash index. REPORT.md and SUMMARY_2.csv had already been written. Corrected the helper import only; no source-control/physics change or rerun.

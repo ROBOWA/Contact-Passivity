@@ -1,0 +1,51 @@
+{
+  "native_chunks": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_wiping_20261203/attempt01/amanhoud_200_500/native/chunk_000000.npz",
+      "bytes": 1347612,
+      "sha256": "9cb08e4195332fd7ca30b8f0e61d5f1d8200e8bcd80532f34e78a40960529e5c",
+      "rows": 2279
+    }
+  ],
+  "max_errors": {
+    "surface_point_m": 0.0,
+    "normal_norm": 3.3306690738754696e-16,
+    "point_radius_m": 0.0,
+    "KV_N": 0.0,
+    "friction_N": 4.440892098500626e-16,
+    "FT_projection_N": 0.0,
+    "FT_noise_N": 7.502679033599691e-16,
+    "velocity_lift_m_s": 5.551115123125783e-17,
+    "normal_velocity_m_s": 4.163336342344337e-17,
+    "torque_sum_Nm": 0.0,
+    "FK_position_m": 0.0,
+    "FK_axis": 0.0,
+    "FK_torque_Nm": 0.0,
+    "FK_normal_m": 0.0,
+    "SLERP_quaternion": 0.0,
+    "normal_alignment": 2.220446049250313e-16,
+    "actual_orientation_deg": 8.881784197001252e-16,
+    "new_normal_law_N": 0.0,
+    "new_parallel_law_N": 0.0,
+    "new_FF_N": 0.0,
+    "beta_update_N": 0.0,
+    "mu_update": 0.0,
+    "outer_force_mean_N": 0.0
+  },
+  "static_FK_samples": 6,
+  "physics_steps_during_audit": 0,
+  "orientation_reference_enters_actual_torque": true,
+  "changed_orientation_reference_native": 113,
+  "orientation_integrator_absent": true,
+  "control_clocks_match": true,
+  "FT_causal": true,
+  "not_applicable_checks": [
+    "new_normal_law_N",
+    "new_parallel_law_N",
+    "new_FF_N",
+    "beta_update_N",
+    "mu_update"
+  ],
+  "audit_static_model_loads": 1,
+  "no_native_integration_in_audit": true
+}

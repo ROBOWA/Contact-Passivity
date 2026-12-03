@@ -1,0 +1,27 @@
+{
+  "state": "CLOSED",
+  "command": [
+    "/Users/carl/code/contactPassivity/.venv/bin/python",
+    "-B",
+    "-m",
+    "kuka_table_sim.sphere_wiping",
+    "--config",
+    "configs/sphere_wiping_20261203.json",
+    "--out",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_wiping_20261203/attempt01"
+  ],
+  "cwd": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance",
+  "source_commit": "dd108f67351543644059942179aefcd79c450f6f",
+  "wrapper_PID": 3790,
+  "environment": {
+    "PYTHONPATH": ".",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "duplicate_workers": [],
+  "PID": 3793,
+  "PID_start": "Thu Dec  3 17:01:02 2026",
+  "observed_OSexit": 0,
+  "wall_s": 103.30986183299683
+}

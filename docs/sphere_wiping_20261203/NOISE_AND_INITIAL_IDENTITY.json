@@ -1,0 +1,19 @@
+{
+  "common_q_equal": true,
+  "initials_exact_equal": true,
+  "full_noise_SHA": "0863c0c26c1f42b587c06a4286ff8eb8b59e84575fe9ac1c4a2710490378b5df",
+  "checks": [
+    {
+      "id": "amanhoud_200_500",
+      "accepted_noise_rows_exact": 2279,
+      "full_bank_SHA": "0863c0c26c1f42b587c06a4286ff8eb8b59e84575fe9ac1c4a2710490378b5df",
+      "old24s_prefix_identical": true
+    },
+    {
+      "id": "revised50_4000",
+      "accepted_noise_rows_exact": 240000,
+      "full_bank_SHA": "0863c0c26c1f42b587c06a4286ff8eb8b59e84575fe9ac1c4a2710490378b5df",
+      "old24s_prefix_identical": true
+    }
+  ]
+}

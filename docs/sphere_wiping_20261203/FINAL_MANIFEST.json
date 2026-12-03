@@ -1,0 +1,163 @@
+{
+  "schema": "C-sphere-final-v1",
+  "source_commit": "dd108f67351543644059942179aefcd79c450f6f",
+  "config_sha256": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156",
+  "actual_physics_runs": 2,
+  "statuses": {
+    "amanhoud_200_500": "FAILED_NORMAL_FORCE_AT_0.570S",
+    "revised50_4000": "COMPLETE60S_BUT_NO360_LAP"
+  },
+  "original_sources_unchanged": true,
+  "files": [
+    {
+      "path": "configs/sphere_wiping_20261203.json",
+      "bytes": 2061,
+      "sha256": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/CLOSURE.json",
+      "bytes": 24288,
+      "sha256": "b117e430a1e561418e6f871bd2752b42d7d4c0b38c4d5eb3dc580370c9d1df10"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/FINALIZATION_FIRST_FAILURE.txt",
+      "bytes": 247,
+      "sha256": "6e1f30a470b4df9e9fa0f649c9a297aa42106e15e735d70013480f03167170ec"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/FIRST_READOUT_FAILURE.txt",
+      "bytes": 2251,
+      "sha256": "6c11b578b22e3e76e738dd63f36713b218e875a2791005332be273a071e1a426"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/FUNCTION_INDEX.json",
+      "bytes": 1797,
+      "sha256": "66c866ec10dc5671ac16eff9987f298ff1cf62126fb1b83f6ee30037aa417065"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 822,
+      "sha256": "6b6bda5ebf2d1ae265e736ac9d1863527d6a48117c806207b7eac2bfbd51af91"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/NATIVE_PEAK_WITNESSES.json",
+      "bytes": 1939,
+      "sha256": "268cb589022cc01ca96ad2a73519c2c27ca0a9c2587f8493f045867af9852f13"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/NOISE_AND_INITIAL_IDENTITY.json",
+      "bytes": 597,
+      "sha256": "50f27fd66a3cf13bccf6bbfb77a3b21efff9e280dc873dbabb32828d3af7715f"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/NUMBERS_2.json",
+      "bytes": 41792,
+      "sha256": "6a3957aa1240d4382ba9671d272379739cae2a24ab788fa86fb6d6c9d55a7849"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/PRESERVATION.json",
+      "bytes": 691,
+      "sha256": "6e677236d086facece32d65750dba54d983f299b40de69c538c4c047110fe410"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/PRE_RUN_PLAN.json",
+      "bytes": 4380,
+      "sha256": "74b5af1a60d0ba1ba6c69cf5176c73fe19478972f7bfca4efa3fe48e541c4b35"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/REPORT.md",
+      "bytes": 15112,
+      "sha256": "66f1ef81b6abf7c7f4da6c0ece7cd394500c4861a22c00e62d351856f6b90428"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/REVISED_QUERY_DELTA.diff",
+      "bytes": 1041,
+      "sha256": "c932d815b9b4203b221fae339e70ecc98d65483eb22c00bd04425b5800df02a0"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/SUMMARY_2.csv",
+      "bytes": 1667,
+      "sha256": "dce078916624c1451f1ad372004c0b86b00c6a31e7ee433b0acab6b476dc7294"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/TEST_FINAL.log",
+      "bytes": 1307,
+      "sha256": "2ff5439d4fd51143623c9e25defbc52b2b39098fc532245d8b19d9b5b11299c0"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/TEST_FINAL_RESULT.json",
+      "bytes": 566,
+      "sha256": "fcad178369362726042c554c884b449c6fa0f405af929df66d8f1cb78021b3d6"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/TEST_FIRST.log",
+      "bytes": 1307,
+      "sha256": "130cbc59a0e7c7082231d8b6d71601e558dff79a8862c964b99612b575503536"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/TEST_FIRST_RESULT.json",
+      "bytes": 425,
+      "sha256": "3ab37ea76cc4fe2bc684f2cb4e2ee8e4c37a9f0c0275a33a74275bdf893f5f3a"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/amanhoud_200_500_AUDIT.json",
+      "bytes": 1584,
+      "sha256": "9e4330e000846faf6d3774ce3b922e665684a4af6d514f3e814e3dddd0d7e9d5"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/amanhoud_200_500_METRICS.json",
+      "bytes": 14827,
+      "sha256": "e040c52ce88db341cbaec47946d6e56763660135a3a05cfce0c8f09f20890507"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/amanhoud_200_500_TRACE_0p1.csv",
+      "bytes": 506,
+      "sha256": "6aba332a4220af3a886dce0fdffde5474965764e26eb37569d4e4b86b322508b"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/amanhoud_200_500_TRACE_0p1.csv.zlib",
+      "bytes": 252,
+      "sha256": "b33ff9ce0f862023e031c7d046d07221f8fcaa3ac7ff78f5b8c77e2ecead14e5"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/console.log",
+      "bytes": 334,
+      "sha256": "99a138518d1138560181b7ea27995065b750ff598d42d51967e8e55bd8a3d0bb"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/revised50_4000_AUDIT.json",
+      "bytes": 21115,
+      "sha256": "2d9d5ab8391c14ab78833f820efebbf7bf68e591fc28cf3465a1c74155db22b8"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/revised50_4000_METRICS.json",
+      "bytes": 21573,
+      "sha256": "8c616e57bd2d0bbafc8fa90acb8bfe64c8bf4db20451922fbaeef54757b30d85"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/revised50_4000_TRACE_0p1.csv",
+      "bytes": 44664,
+      "sha256": "20d13427c9cc3ce706cd1f0705df94eac7700afa23387b235cc28517e644a36b"
+    },
+    {
+      "path": "docs/sphere_wiping_20261203/revised50_4000_TRACE_0p1.csv.zlib",
+      "bytes": 17636,
+      "sha256": "2f2fd3cb434ecee67073f0b1b893d540d29a544c33f539a450d9146a4b97479c"
+    },
+    {
+      "path": "kuka_table_sim/sphere_readout.py",
+      "bytes": 23807,
+      "sha256": "3a422626fccdec9adb1369dc329fbf35526b935c3787fcb4c44dd08b4c6cce50"
+    },
+    {
+      "path": "kuka_table_sim/sphere_wiping.py",
+      "bytes": 21255,
+      "sha256": "b1e2d8cde192fd9bcd76e3df4f07aea692c3bcbf46db7ed818fb2f41b5cd674f"
+    },
+    {
+      "path": "tests/test_sphere_wiping.py",
+      "bytes": 5033,
+      "sha256": "a554fac01bb68ac7c94fa690fbaaeb02b0a76e02a4fc92b06ab27e4326172ae4"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "kuka_table_sim/sphere_wiping.py": [
+    {
+      "name": "sphere_center",
+      "line": 21
+    },
+    {
+      "name": "surface_state",
+      "line": 25
+    },
+    {
+      "name": "qmul",
+      "line": 43
+    },
+    {
+      "name": "loaded_increments",
+      "line": 47
+    },
+    {
+      "name": "orientation_reference",
+      "line": 55
+    },
+    {
+      "name": "SpherePlant",
+      "line": 72
+    },
+    {
+      "name": "SphereAmanhoud",
+      "line": 93
+    },
+    {
+      "name": "SphereRevisedDS",
+      "line": 115
+    },
+    {
+      "name": "torque",
+      "line": 157
+    },
+    {
+      "name": "fresh_robot",
+      "line": 170
+    },
+    {
+      "name": "make_common_initial",
+      "line": 179
+    },
+    {
+      "name": "endpoint",
+      "line": 192
+    },
+    {
+      "name": "run_case",
+      "line": 200
+    },
+    {
+      "name": "main",
+      "line": 289
+    },
+    {
+      "name": "turn",
+      "line": 65
+    },
+    {
+      "name": "__init__",
+      "line": 73
+    },
+    {
+      "name": "geometry",
+      "line": 77
+    },
+    {
+      "name": "sample",
+      "line": 82
+    },
+    {
+      "name": "apply",
+      "line": 87
+    },
+    {
+      "name": "__init__",
+      "line": 94
+    },
+    {
+      "name": "decision",
+      "line": 95
+    },
+    {
+      "name": "query",
+      "line": 116
+    }
+  ],
+  "kuka_table_sim/sphere_readout.py": [
+    {
+      "name": "Stats",
+      "line": 12
+    },
+    {
+      "name": "Sv",
+      "line": 22
+    },
+    {
+      "name": "analyse_case",
+      "line": 26
+    },
+    {
+      "name": "main",
+      "line": 226
+    },
+    {
+      "name": "__init__",
+      "line": 13
+    },
+    {
+      "name": "add",
+      "line": 14
+    },
+    {
+      "name": "value",
+      "line": 18
+    },
+    {
+      "name": "err",
+      "line": 38
+    }
+  ]
+}

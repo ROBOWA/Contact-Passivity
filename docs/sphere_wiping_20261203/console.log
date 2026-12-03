@@ -1,0 +1,4 @@
+START amanhoud_200_500
+CLOSED amanhoud_200_500 FAILED 2279 actual physical violation: {'joint_position_margin': 0.8484491697379171, 'joint_speed_margin': 1.6346222607602638, 'force_margin': -0.1942967961118942, 'workspace_margin': 0.038173828091581374, 'collisions': 0}
+START revised50_4000
+CLOSED revised50_4000 COMPLETE 240000 None
