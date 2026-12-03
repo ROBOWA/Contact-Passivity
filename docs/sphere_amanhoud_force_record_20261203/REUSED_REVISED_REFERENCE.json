@@ -1,0 +1,37 @@
+{
+  "recomputed": false,
+  "run_source_commit": "dd108f67351543644059942179aefcd79c450f6f",
+  "artifacts": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_wiping_20261203/attempt01/revised50_4000/summary.json",
+      "bytes": 345,
+      "sha256": "9d76ba189ba2a7cd02e1fdd2278744b8b0cad8090dc56199c4da1c29c5c06b57"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_wiping_20261203/attempt01/revised50_4000/CONFIG.json",
+      "bytes": 2111,
+      "sha256": "771f0e2e82c697f6c2f09585b551f0425f167c07230c4d86a2e3d3416e71f99e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_wiping_20261203/attempt01/revised50_4000/native/manifest.json",
+      "bytes": 10899,
+      "sha256": "8ab6b73284ec38d67484d3fada2e0cb478a109eb3d0e8fc3bd874dbbe3e181c4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_wiping_20261203/revised50_4000_METRICS.json",
+      "bytes": 21573,
+      "sha256": "8c616e57bd2d0bbafc8fa90acb8bfe64c8bf4db20451922fbaeef54757b30d85"
+    }
+  ],
+  "numbers": {
+    "observed_END_s": 60.0,
+    "net_loaded_sweep_deg": 344.3711808827727,
+    "steady_force_mean_N": 9.997705456676504,
+    "steady_force_RMSE_N": 0.005078938705247797,
+    "steady_FT_mean_N": 9.997701707071208,
+    "steady_FT_RMSE_N": 0.011194613500707402,
+    "steady_circle_speed_mean_mm_s": 8.143333517908655,
+    "steady_circle_speed_RMSE_mm_s": 1.856676958156104,
+    "native_force_peak_N": 10.00251317945407
+  }
+}

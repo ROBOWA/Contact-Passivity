@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/Users/carl/code/contactPassivity/.venv/bin/python",
+    "-B",
+    "-m",
+    "kuka_table_sim.sphere_force_diagnostic",
+    "--out",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01",
+    "--reference",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_wiping_20261203/attempt01"
+  ],
+  "cwd": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance",
+  "pid": 4924,
+  "pid_start": "Thu Dec  3 18:25:07 2026",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": ".",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "output": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01",
+  "source_commit": "e122fc07634e838830e88e78ed7cb13f16cb05d0",
+  "constructor_or_run_retries": 0
+}

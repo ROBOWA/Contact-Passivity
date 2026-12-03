@@ -1,0 +1,511 @@
+{
+  "schema": "C-sphere-force-record-closure-v1",
+  "source_commit": "e122fc07634e838830e88e78ed7cb13f16cb05d0",
+  "frozen_controller_commit": "dd108f67351543644059942179aefcd79c450f6f",
+  "config_sha256": "c397324252d69fba89ca044e8056a19565f1d2baf301048d687a5197838b5093",
+  "files": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/assets/iiwa14_torque.xml",
+      "bytes": 12257,
+      "sha256": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/assets/polishing_tool.xml",
+      "bytes": 2905,
+      "sha256": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/assets/revised_ds_scene.xml",
+      "bytes": 2206,
+      "sha256": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/sphere_wiping_20261203.json",
+      "bytes": 2061,
+      "sha256": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/CONSOLE.txt",
+      "bytes": 111,
+      "sha256": "c270f4cc6ec3ac75c2c446bd3b78e96e09c0edbb6ab168ba33782fd975fabc3b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/EVENT_WITNESSES.json",
+      "bytes": 2125,
+      "sha256": "8170d00ca6850438366cfcbbdf3ad5886cd2deffbd50e7623d9363865d26debf"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 1022,
+      "sha256": "b8a286a81ec6b02f31cab5b4c8ffa33ea7ebc42fb0d4991397a9d06d4d0421fb"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/METRICS.json",
+      "bytes": 11589,
+      "sha256": "c8f3f0630952fe58b05d41c3771d75e771697bfcee1955b710bc8cbe1e036ae9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/OS_EXIT.json",
+      "bytes": 45,
+      "sha256": "29bf1743b42f899612b152b654acaf147b1f6f3e2f7c7e098dc66b3fffb8d5d5"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/PREFIX_END_EXACT.json",
+      "bytes": 186,
+      "sha256": "28c2e0b2561e465f0c80607964bb06a250515696c36505801965743570ef8a4f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/PREFIX_EXACT.json",
+      "bytes": 402,
+      "sha256": "07f17ea37fbe71da48f726b465dd96b57cb659009bb16accccc2e11a3fc2bafc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/RAW_INDEX.json",
+      "bytes": 11061,
+      "sha256": "210720d58160971ec8ce575d78795eda2904ee841b6c86844e538b36da2084a9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/READOUT_01.txt",
+      "bytes": 2161,
+      "sha256": "13c869b762a99dcd52cea6795755dbbacdf5fd0c12e4028b08ce5b29a039ff53"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/REPORT.md",
+      "bytes": 6613,
+      "sha256": "73f8e65dafa33cf7cd0487f5fcc2cc0a9553dcf8ba73b3f2a2679c8044f0dc45"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/REUSED_REVISED_REFERENCE.json",
+      "bytes": 1708,
+      "sha256": "9e69f3b366bf7738c83bc123eeb37f3a78d5931676b899f0f622570728b5a198"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/TESTS.txt",
+      "bytes": 934,
+      "sha256": "33e0c1834820eb9adf95e41f71bb5828bf51ed9c7b531b8a612b47cb3b1bb211"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/TRACKING_TRACE.csv",
+      "bytes": 150034,
+      "sha256": "75009d28eb8b9a81297230a17c7794f99bdbc78892ce45e0d2f44519917b2504"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_force_record_20261203/TRACKING_TRACE.csv.zlib",
+      "bytes": 48571,
+      "sha256": "97995337ecea1a3f6f255a0082f1d38b4c1ab8cee296b5f8d52a5176f6b0a0b1"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/amanhoud_rss2019.py",
+      "bytes": 14891,
+      "sha256": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/ft_sensor.py",
+      "bytes": 6512,
+      "sha256": "e0c241bfb6363f6c84be88f913e4138fa4c15e206236223efe4e2803601b1c4f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/holding.py",
+      "bytes": 12812,
+      "sha256": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/ik.py",
+      "bytes": 7952,
+      "sha256": "21990b692b9dfc9afc99b086e6c9cc2c9286bc15b0c579a6cb7a9feac36ee0b3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/revised_ds_experiment.py",
+      "bytes": 23449,
+      "sha256": "c97dceb48b41bf35dbcb275cf901e1585fafb8e55eadf653ced7bcd9e000a5bb"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/revised_normal_ds.py",
+      "bytes": 6886,
+      "sha256": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/scene.py",
+      "bytes": 4530,
+      "sha256": "df192b203fda772ae153a326d8c7137fa6db7e97c637367a8ad0afe7f6d2af64"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_force_diagnostic.py",
+      "bytes": 4374,
+      "sha256": "0b90e2ed2472476cfcb8fcb2bb72683315b1259a1d144f58038efac7bf27263e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_force_readout.py",
+      "bytes": 13214,
+      "sha256": "76a3fd9a0df4a1c394d9b58cbe3cdf32babb0141cc0cd32f5eaae2b268defef7"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_wiping.py",
+      "bytes": 21577,
+      "sha256": "1dd35a2c8fb1da0a9afbc73df48bb7b46fa1d34aeaf26771632e9a5cb5cfccfc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/COMMON_INITIAL.json",
+      "bytes": 1270,
+      "sha256": "3b70a37411c574106f4c9ff123d2762a2561ed655bae2cef1e68d2c41f956d58"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/CONFIG.json",
+      "bytes": 2061,
+      "sha256": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/POLICY.json",
+      "bytes": 464,
+      "sha256": "0f5d9e84718638d1c7a3f6646a065448abc5f90be687edd059d9832470005cc5"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/SOURCE.json",
+      "bytes": 2204,
+      "sha256": "d74942e6b18e47fcabc78dded09f7ceb6e74e9a2224374ffa1db193b10958d51"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/STATUS.json",
+      "bytes": 514,
+      "sha256": "62111c46d636695ee04966e9f5a0dec0df4d2bac06f7785422a4a6c9c75eefab"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/CONFIG.json",
+      "bytes": 2268,
+      "sha256": "c397324252d69fba89ca044e8056a19565f1d2baf301048d687a5197838b5093"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/FINAL.json",
+      "bytes": 1501,
+      "sha256": "22ae2870dc17cfacf8acb971929c0f62e2a39a3faac0a32b04969790e3ab5b47"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/INITIAL.json",
+      "bytes": 1320,
+      "sha256": "8154a87256d739ddc6d6cbf28c202b1288516393098ef0244c3c62a55ca06330"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/PROGRESS.json",
+      "bytes": 120,
+      "sha256": "5216b67b592d90ccbcccc444145bc4490f4e8bac16ae6909635577f626006e86"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000000.npz",
+      "bytes": 2390624,
+      "sha256": "5f58a29e429d5fb5ae8ec6064767e55d617935961d71aed82355e09593a0b801"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000001.npz",
+      "bytes": 2207903,
+      "sha256": "60ff1759598b84f8db2fa411c29fb7224fa718c4bc0ab187015354970ce4f409"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000002.npz",
+      "bytes": 2159540,
+      "sha256": "77262c0774664f0188f334813abc62e5e6522a53c6510ef2d0b1db0899fd647b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000003.npz",
+      "bytes": 2159024,
+      "sha256": "12ffb2c2430e6a2d93ba16ee13f48e30013c9f8af40424b0fa6b2c1dad2e816b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000004.npz",
+      "bytes": 2155011,
+      "sha256": "f739530fdb2e42967d735cd7825b42c288c1ef961f2a5ea8b523802347603baa"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000005.npz",
+      "bytes": 2151827,
+      "sha256": "c086f4f399d9147f91df8da6b261c3e285681da56035ad136fb73d716136bb5b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000006.npz",
+      "bytes": 2150145,
+      "sha256": "9197402e95096bd1cc1188061ca31a5a38ee53550fe06f8069cfd788cd44a81f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000007.npz",
+      "bytes": 2149439,
+      "sha256": "d104c216f6e3ca252c4f000e955a748df777e56be511a93b0f043653ab05d147"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000008.npz",
+      "bytes": 2151348,
+      "sha256": "38d246f53f323e27890c39baadc40fa5fff67634b72ef79bf5d729f2d3bcb0fe"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000009.npz",
+      "bytes": 2152782,
+      "sha256": "f45e6fb48ae849c07ccd761c119015fed759d51a52cc7bfb46805d6192875696"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000010.npz",
+      "bytes": 2154021,
+      "sha256": "1e41ff518ab57b5a209f4e9a4fb00d2fb7f8aa90aa7b1833d15dbe4883bfad00"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000011.npz",
+      "bytes": 2154539,
+      "sha256": "68ae58e7bdf87a282591f6e339edfef6bc18ed96259c2efef634e40b74b97528"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000012.npz",
+      "bytes": 2152492,
+      "sha256": "903a3be916e26abac793c7107fa338e9690b176036e830972495112396fc4ed3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000013.npz",
+      "bytes": 2151009,
+      "sha256": "38088f1e6ceaf47d5a66af6b05721dd8e0497192164711da2b44d96009c1e57f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000014.npz",
+      "bytes": 2153717,
+      "sha256": "8cf4428adbe944bc1df783f4ec8a7aadd0948509e152b9ac9dff02c86b9ce86b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000015.npz",
+      "bytes": 2152293,
+      "sha256": "e0e183fb6c47ccefbc650559be462b88725d0fa410ad7408c3e33e5d01683bc1"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000016.npz",
+      "bytes": 2151619,
+      "sha256": "becdeed71fc2a98dc02ccc8aa134d73779a195889aa868e6e0bc288d1458eab9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000017.npz",
+      "bytes": 2152183,
+      "sha256": "ffa3517b48ca97e810ad7c84db0a7f4ec1ff5cd34f1aacd18ab63cb1d96c3598"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000018.npz",
+      "bytes": 2153467,
+      "sha256": "845dd6591f84a67b321be75caef72f9ca55a99cc925718adf9a2ef8be2a6d9f6"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000019.npz",
+      "bytes": 2154606,
+      "sha256": "831af314c88d5614768ea72ff9b4ff0ddc089590499092d0e46f26e41541b24f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000020.npz",
+      "bytes": 2155538,
+      "sha256": "d6b5019ac82b45bc0029add323cc1b7e0cfaeb46b7cfc2ec1fc240e21793bc7b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000021.npz",
+      "bytes": 2158041,
+      "sha256": "82442268952d9f8252edebdc860db8be6142dc0b71987aa81919f326d3818059"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000022.npz",
+      "bytes": 2158349,
+      "sha256": "b595e40a8c0ba565306115255150383ce4b7b399e24b13dcfe97883b6f45a561"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000023.npz",
+      "bytes": 2157101,
+      "sha256": "5eb91217a478977b12890a1ff78d66c095672c52d9f6336bc512b714fc0bbf23"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000024.npz",
+      "bytes": 2157762,
+      "sha256": "fb71291007a79752d85a348078b5f88d08f59ccb242e4d352646cc241348153b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000025.npz",
+      "bytes": 2158395,
+      "sha256": "2f41471a2f20cea2a0b8a95512b9a39a19be41dd6f53cf5cce41c9cb39fd2925"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000026.npz",
+      "bytes": 2159805,
+      "sha256": "50da9ca7fe8b096c76c1645d93f198e22771559001536a98d035ad3053285d6f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000027.npz",
+      "bytes": 2161607,
+      "sha256": "23f0c88b7c2e395329ef7bd7fd8f8cfa59e083918b2976b884435b56e4dce237"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000028.npz",
+      "bytes": 2162202,
+      "sha256": "1654190150cd52961e6787e43b9232c0420ab46e25745353247c8a75864c8195"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000029.npz",
+      "bytes": 2163199,
+      "sha256": "20b8d3b01260c3a6e7c7cdd52bd617b98db105fd5bd3e48c85c08db32624bc94"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000030.npz",
+      "bytes": 2164789,
+      "sha256": "22f41f664a604c56a42548e714227f68d45077598b68d07c1c0d2a6fb3b3e3fa"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000031.npz",
+      "bytes": 2164832,
+      "sha256": "3a3dbbc947718377b91b3f823857e5b82478b38069e3822001baf6708ed5d654"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000032.npz",
+      "bytes": 2164670,
+      "sha256": "cbe9f85c51d8ec34a2d7db7ad6cc4d4f11ae6275053b4e472f5a19aeb0b125d0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000033.npz",
+      "bytes": 2166577,
+      "sha256": "2ccd0f029da1386d7879b1ad6eaf65c123327ae4c9025fcf4caffd7fcd50950d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000034.npz",
+      "bytes": 2164999,
+      "sha256": "a4545d39e007af1813d3f215e076eed7cef1ddd5ca85045de28ee6ce37be33ae"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000035.npz",
+      "bytes": 2165321,
+      "sha256": "b69bc888e0ba895e25333ae9c454b30d4ebbd9b69b26fa64cfa6383679b6939a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000036.npz",
+      "bytes": 2166121,
+      "sha256": "2cd0795c981198a5e55a56f4a14c3cd2b03cb32b469e2e2a6f609b057bad5dcc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000037.npz",
+      "bytes": 2165972,
+      "sha256": "aa926575a28a10248ce3eb7e2ba4b5b4415bfce8fcb2e5dbd79947bccb8df685"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000038.npz",
+      "bytes": 2163854,
+      "sha256": "58bdd42c86e74e8ef5acd2d680dc582f9d7860e4f40050d95f1d60f3f3df3680"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000039.npz",
+      "bytes": 2164902,
+      "sha256": "9c68c5098f1ff38d28f9be3bcc274cf6a8dbe52b413ee62ed6dbc6bda2f08133"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000040.npz",
+      "bytes": 2162219,
+      "sha256": "70cd016d0a204bc759873abf5df1c8c69a9e445fd29421a7f527822928c30e8d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000041.npz",
+      "bytes": 2158851,
+      "sha256": "6d514926445d3bbb562e632a8dda7a87b2a5bff5128180fff54cf648bcbe8081"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000042.npz",
+      "bytes": 2157467,
+      "sha256": "d224a1e122be33d3da4473f97468990510fa16cd0a57a801aad5014c55e8c995"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000043.npz",
+      "bytes": 2158757,
+      "sha256": "c3227691edb8c43477706718d2cf96737bb2672f055056d5f90382dab83f73a1"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000044.npz",
+      "bytes": 2159270,
+      "sha256": "4f033830b22b905d2daa35b158f95f1195aff2c5791c0fbee6e6270a3b54b24c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000045.npz",
+      "bytes": 2158254,
+      "sha256": "94f794eaca607e5aa17264eb8450c281b4874caa8ceff4e26f4ff52963f436a3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000046.npz",
+      "bytes": 2156851,
+      "sha256": "89c59fabddfc53ded12976702fc93fdc8197c5e1c762d7603d03b33c9fe4edc1"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000047.npz",
+      "bytes": 2155449,
+      "sha256": "627fb454deb06f1d1d8b2a79a1c7b1d36d0a8b01630808e0eb3ca463562e6203"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000048.npz",
+      "bytes": 2151893,
+      "sha256": "727911bb3ad0f779ee849a3608fd9b9ef8332ce4cf024e25c2302c63030ff1ad"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000049.npz",
+      "bytes": 2153003,
+      "sha256": "80cdd1e3289379a6467ef2498fec6994c63ec9aa8c0d1b9b1567de3d637b4119"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000050.npz",
+      "bytes": 2153826,
+      "sha256": "6e680e01ed4e59ae8d681df646ed8ca7bd792ec5ef67aec0e908433fe83b1348"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000051.npz",
+      "bytes": 2152815,
+      "sha256": "a46e52a04e22d2643237c5e215f371fd028b0a75aeff3bd79002ac845ba9ae65"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000052.npz",
+      "bytes": 2152231,
+      "sha256": "4b506ed69b0065f9fb52a997127c236de7e73831812caba8fdb87ffb4cd3cf91"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000053.npz",
+      "bytes": 2150425,
+      "sha256": "0a3693c42d78295f150df5ffe4e88061efd2726417fab5f4d4495cbe24d80d67"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000054.npz",
+      "bytes": 2146423,
+      "sha256": "0284b184d0edac6c91b24bf3c3e8307ba5f97b27dd279eab4bc580398681074a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000055.npz",
+      "bytes": 2146697,
+      "sha256": "138706ef938aa8bdbdc2a59d003694323b10885d8f01a92e2e3231fdfec9ba97"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000056.npz",
+      "bytes": 2143309,
+      "sha256": "aa5749a07ff97ad05ea2d41550001c58a238db22a91e029f2741b6eb056e4e6f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000057.npz",
+      "bytes": 2145439,
+      "sha256": "6c5d568e87412bf64a9aa2ab43b095b57f474387bb64e93684afba1e99dcdb3d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000058.npz",
+      "bytes": 2150152,
+      "sha256": "4b03b31f1463caef1b0329541aa5812040fc758ed3c180e139cd327260c78df4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/chunk_000059.npz",
+      "bytes": 2152471,
+      "sha256": "5c0144dcf1be359943d12045b3e764c6ecb188517ad12ae6d2925702079dbef2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/native/manifest.json",
+      "bytes": 10899,
+      "sha256": "2ee7d3063cb46d9bb64132928df0d862f51ec4e852585221481887d88be5a588"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_force_record_20261203/attempt01/amanhoud_200_500/summary.json",
+      "bytes": 380,
+      "sha256": "f9758e83b1b41ebd62bd4d639fdf0f1bd5a0b7bd0590c62348133843d0285ab5"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/tests/test_sphere_force_diagnostic.py",
+      "bytes": 1985,
+      "sha256": "313372aeaac9680ab0bb56307892e9133ea6f47fc659f6247a6fd5e2f685557c"
+    }
+  ],
+  "self_hash_excluded": true,
+  "physics_trajectories": 1,
+  "old_revised_recomputed": false
+}

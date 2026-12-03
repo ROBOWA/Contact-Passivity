@@ -1,0 +1,2 @@
+START one Amanhoud cold sphere diagnostic; 15N record-only; other guards unchanged
+CLOSED COMPLETE 240000 None

@@ -1,0 +1,12 @@
+{
+  "old_rows": 2279,
+  "fields": 75,
+  "all_exact": true,
+  "mismatched_fields": [],
+  "failure_interval_tick": 2279,
+  "END_time_s": 0.5700000000000001,
+  "Fn_END_N": 15.194296796111894,
+  "endpoint_point_exact": true,
+  "old_chunk_SHA256": "9cb08e4195332fd7ca30b8f0e61d5f1d8200e8bcd80532f34e78a40960529e5c",
+  "new_chunk_SHA256": "5f58a29e429d5fb5ae8ec6064767e55d617935961d71aed82355e09593a0b801"
+}

@@ -1,0 +1,12 @@
+{
+  "q": true,
+  "v": true,
+  "raw_tau": true,
+  "command_tau": true,
+  "actual_tau": true,
+  "q_end": true,
+  "v_end": true,
+  "normal_END": true,
+  "gap_END": true,
+  "Fn_END": true
+}
