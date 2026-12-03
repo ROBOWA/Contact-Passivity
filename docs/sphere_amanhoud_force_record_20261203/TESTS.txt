@@ -1,0 +1,14 @@
+test_collision_still_stops (test_sphere_force_diagnostic.GuardTest.test_collision_still_stops) ... ok
+test_default_keeps_original_stop (test_sphere_force_diagnostic.GuardTest.test_default_keeps_original_stop) ... ok
+test_joint_position_still_stops (test_sphere_force_diagnostic.GuardTest.test_joint_position_still_stops) ... ok
+test_nonfinite_force_still_stops (test_sphere_force_diagnostic.GuardTest.test_nonfinite_force_still_stops) ... ok
+test_observe_retains_real_negative_margin (test_sphere_force_diagnostic.GuardTest.test_observe_retains_real_negative_margin) ... ok
+test_other_speed_guard_still_stops_with_force_over (test_sphere_force_diagnostic.GuardTest.test_other_speed_guard_still_stops_with_force_over) ... ok
+test_workspace_still_stops (test_sphere_force_diagnostic.GuardTest.test_workspace_still_stops) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+OSexit=0

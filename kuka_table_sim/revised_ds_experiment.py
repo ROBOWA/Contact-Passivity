@@ -81,13 +81,14 @@ class Plant:
             d.xfrc_applied[body,:3]+=force
             d.xfrc_applied[body,3:]+=np.cross(point-d.xipos[body],force)
 
-def physical(m,d,g,N,c,arm):
+def physical(m,d,g,N,c,arm,*,normal_force_record_only=False):
     facts=dict(joint_position_margin=float(np.min(np.r_[d.qpos-m.jnt_range[arm.joint_ids,0],m.jnt_range[arm.joint_ids,1]-d.qpos])),
         joint_speed_margin=c['joint_speed_limit_rad_s']-float(np.max(abs(d.qvel))),force_margin=c['Fn_hard_N']-N,
         workspace_margin=float(np.min(np.r_[g['x']-c['workspace_min_m'],np.array(c['workspace_max_m'])-g['x']])),
         collisions=int(d.ncon))
     if not np.isfinite(np.r_[d.qpos,d.qvel,g['x'],g['J'].ravel(),g['Jc'].ravel(),g['slip'],g['rotation'].ravel(),N]).all():raise RuntimeError('nonfinite physical state/geometry')
-    if min(v for k,v in facts.items() if k!='collisions')< -1e-10 or facts['collisions']:
+    checked=(v for k,v in facts.items() if k!='collisions' and not (normal_force_record_only and k=='force_margin'))
+    if min(checked)< -1e-10 or facts['collisions']:
         raise RuntimeError('actual physical violation: '+str(facts))
     return facts
 

@@ -197,7 +197,8 @@ def endpoint(g,N,mode,c):
                 ori_err_deg=o['axis_error_deg'],normal_tilt_deg=o['normal_tilt_deg'])
 
 
-def run_case(base,name,out,common):
+def run_case(base,name,out,common,*,normal_force_record_only=False):
+    if normal_force_record_only and name!='amanhoud_200_500':raise ValueError('force-record diagnostic is Amanhoud-only')
     out.mkdir();log=CompactLog(out);start=time.monotonic();h=base['native_dt_s'];Nsteps=round(base['duration_s']/h)
     c=copy.deepcopy(base);is_author=name=='amanhoud_200_500'
     if is_author:
@@ -220,7 +221,7 @@ def run_case(base,name,out,common):
         for k in range(Nsteps):
             context=dict(stage='native_START',tick=k,time_s=k*h,integrated=integrated)
             if time.monotonic()-start>c['wall_limit_s']:raise TimeoutError('wall limit')
-            mujoco.mj_step1(m,d);g=plant.geometry(d);Fn,F=plant.sample(g);check=rt.physical(m,d,g,Fn,c,arm)
+            mujoco.mj_step1(m,d);g=plant.geometry(d);Fn,F=plant.sample(g);check=rt.physical(m,d,g,Fn,c,arm,normal_force_record_only=normal_force_record_only)
             q=d.qpos.copy();v=d.qvel.copy();o=orientation_reference(g['rotation'],g['normal'],g['gap'],c)
             g.update(tick=k,measured_force=measured.copy(),valid=True)
             if not is_author or k%20==0:
@@ -243,7 +244,7 @@ def run_case(base,name,out,common):
             if np.max(abs(corrected-F))>1e-6:raise RuntimeError('FT provenance mismatch')
             actual=d.qfrc_actuator.copy();mujoco.mj_kinematics(m,d);mujoco.mj_comPos(m,d);mujoco.mj_collision(m,d)
             end=plant.geometry(d);Fn_end,_=plant.sample(end);context.update(stage='native_END',q_end=d.qpos.copy(),v_end=d.qvel.copy(),endpoint=endpoint(end,Fn_end,context['mode'],c),actual_tau=actual)
-            ec=rt.physical(m,d,end,Fn_end,c,arm)
+            ec=rt.physical(m,d,end,Fn_end,c,arm,normal_force_record_only=normal_force_record_only)
             if np.max(abs(actual-command))>1e-10:raise RuntimeError('actuator mismatch')
             ratio=float(np.max(abs(actual-previous)/(np.asarray(c['slew_Nm_s'])*h)))
             if ratio>1+1e-8:raise RuntimeError('actual slew violation')
@@ -282,7 +283,8 @@ def run_case(base,name,out,common):
         except Exception as e:secondary.append(repr(e))
     result=dict(id=name,status='COMPLETE' if failure is None and log.count==Nsteps and not secondary else 'FAILED',
                 integrated_native=integrated,accepted_native=log.count,requested_native=Nsteps,outer_updates=outer_updates,inner_updates=inner_updates,
-                first_failure=failure,secondary=secondary,wall_s=time.monotonic()-start,QP_calls=0,Brake_calls=0,orientation_integrator=False)
+                first_failure=failure,secondary=secondary,wall_s=time.monotonic()-start,QP_calls=0,Brake_calls=0,orientation_integrator=False,
+                normal_force_record_only=normal_force_record_only)
     rt.write(out/'summary.json',result);return result
 
 
