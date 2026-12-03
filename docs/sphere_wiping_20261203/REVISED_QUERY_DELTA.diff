@@ -1,0 +1,17 @@
+--- frozen_RevisedDS.query
++++ sphere_query
+@@ -1,10 +1,11 @@
+     def query(self,g):
++        self.n=np.asarray(g['normal']).copy()
+         c,st,n=self.cfg,self.state,self.n
+         x=np.asarray(g['x']);v=np.asarray(g['v']);delta=float(g['delta']);dd=float(g['delta_dot'])
+-        radial=x[:2]-np.array(c['centre_xy_m']);r=float(np.linalg.norm(radial))
++        radial=np.asarray(g['point'])[:2]-np.array(c['centre_xy_m']);r=float(np.linalg.norm(radial))
+         if not np.isfinite(r) or r<c['radial_domain_min_m']:raise ValueError('undefined radial direction')
+-        er=np.r_[radial/r,0.];et=np.cross(n,er)
+-        wipe=c['speed_m_s']*et-c['radial_gain_s']*(r-c['radius_m'])*er
++        er=g['meridian'];et=g['azimuth']
++        wipe=g['lift_scale']*(c['speed_m_s']*et-c['radial_gain_s']*(r-c['radius_m'])*er)
+         wn=float(np.linalg.norm(wipe));ell=wipe/wn if wn>0 else np.zeros(3)
+         psi=math.sin(math.pi/2*(1-math.tanh(max(-delta,0.)/c['approach_La_m'])))
+         vd_raw=c['penetration_gain_s']*(st['delta_c']-delta)

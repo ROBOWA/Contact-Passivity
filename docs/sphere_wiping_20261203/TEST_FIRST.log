@@ -1,0 +1,15 @@
+test_air_slerp_uses_measured_attitude (test_sphere_wiping.SphereTests.test_air_slerp_uses_measured_attitude) ... ok
+test_contact_circle_on_real_sphere (test_sphere_wiping.SphereTests.test_contact_circle_on_real_sphere) ... ok
+test_gap_penetration_and_two_points_are_distinct (test_sphere_wiping.SphereTests.test_gap_penetration_and_two_points_are_distinct) ... ok
+test_loaded_unwrap_keeps_reverse_and_skips_air (test_sphere_wiping.SphereTests.test_loaded_unwrap_keeps_reverse_and_skips_air) ... ok
+test_local_KV_and_tangent_friction (test_sphere_wiping.SphereTests.test_local_KV_and_tangent_friction) ... ok
+test_normal_varies_and_tangents_are_local (test_sphere_wiping.SphereTests.test_normal_varies_and_tangents_are_local) ... ok
+test_reverse_motion_suppresses_drag_ff (test_sphere_wiping.SphereTests.test_reverse_motion_suppresses_drag_ff) ... ok
+test_revised_air_model_is_zero (test_sphere_wiping.SphereTests.test_revised_air_model_is_zero) ... ok
+test_slerp_aligns_axis_without_fixed_yaw (test_sphere_wiping.SphereTests.test_slerp_aligns_axis_without_fixed_yaw) ... ok
+test_velocity_pullback_has_exact_contact_speed (test_sphere_wiping.SphereTests.test_velocity_pullback_has_exact_contact_speed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.017s
+
+OK

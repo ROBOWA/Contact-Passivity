@@ -1,0 +1,10 @@
+{
+  "pretest_hashes": {
+    "kuka_table_sim/sphere_wiping.py": "1c6b4b2cd3a97a1457d3c67f78b0e446ddbe8d6c3957470a52a8e863f899722c",
+    "configs/sphere_wiping_20261203.json": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156",
+    "tests/test_sphere_wiping.py": "a554fac01bb68ac7c94fa690fbaaeb02b0a76e02a4fc92b06ab27e4326172ae4"
+  },
+  "OSexit": 0,
+  "actual_native_intervals": 0,
+  "actual_robot_models": 0
+}

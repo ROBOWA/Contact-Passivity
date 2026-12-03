@@ -1,0 +1,45 @@
+{
+  "schema": "C-sphere-predata-plan-v1",
+  "cases": [
+    "amanhoud_200_500",
+    "revised50_4000"
+  ],
+  "duration_s": 60.0,
+  "replicates_each": 1,
+  "nominal_circle_s": 50.26548245743669,
+  "sphere_center_m": [
+    0.55,
+    0,
+    -0.846794863550169
+  ],
+  "circle_center_m": [
+    0.55,
+    0,
+    0.15
+  ],
+  "target_contact_radius_m": 0.08,
+  "target_contact_speed_m_s": 0.01,
+  "ideal_start_contact_m": [
+    0.63,
+    0,
+    0.15
+  ],
+  "ideal_start_tool_center_m": [
+    0.63136,
+    0.0,
+    0.16694551268035288
+  ],
+  "initial_axis": "Same old-plane quaternion [0,0,1,0], zero speed; one common IK to the normal-offset tool-center initial target, then fresh robot data/controller state for each case. Initial tool-center xy differs from contact-start xy by the required ball-radius+gap normal offset.",
+  "geometry": "rho=|xTCP-S|, n=(xTCP-S)/rho, gap=rho-(Rs+rt), actual tool material point p=xTCP-rt*n; sphere projection ps=S+Rs*n. KV force is applied at p. Under indentation p lies delta inside the ideal sphere: do not mislabel ps as actual material point.",
+  "task": "Reference circle is undeformed sphere/contact circle R=.08,z=.15, CCW about +z. Radial scoring and field use actual force-application material point horizontal radius. Height under penetration may differ by indentation. Tool-center circle is not80mm: nominal zero-depth horizontal radius80.72mm. Tangent er is projected onto actual sphere tangent plane; azimuth ephi is horizontal CCW.",
+  "coordinate_lift": "p=x-rt*n gives B=dp/dx=nnT+(1-rt/rho)PT. Define old circular DS in p task coordinates and pull desired velocity back via B^-1: normal unchanged, tangent multiplied rho/(rho-rt). This is purely geometric adaptation, preserving10mm/s contact-locus reference, not increasing configured task speed. Score primary speed ephi dot B*vx; also report actual material slip ephi dot Jc*qvel separately.",
+  "orientation": "Shared minimal world rotation taking measured tool +z to inward -n; qn=Deltaq*qmeasured; qd=SLERP(qmeasured,qn,w), w=1-tanh(5max(gap,0)); gap<=0 w1. No yaw target. Same finite2Hz inertia-shaped PD, old posture projection and bias once; old orientation integrator absent, no stale fixed quaternion after initialization. A reference updated200Hz/torque500Hz, new updated4kHz/torque4kHz.",
+  "author": "Inherited Eq33 normalized direction/radial1/omega pi, Eq34 Gamma<=.05 and mean10x200Hz measured normal FT threshold3N,3N->10N, d150, cap/initial60J delta6J tank outer200Hz. Local normal at each measurement used to project its measured force, not true force.",
+  "revised": "Exact old normal query/commit, beta/mu/filter/gates/loading/ramp retained; only normal/frame/radius-point and geometric velocity lift changed,50% measured-drag FF unchanged. No tank/QP/Brake.",
+  "surface": "Analytic local sphere work surface acts only on tool. No giant solid sphere geom overlapping robot base. Original scene/native non-tool collision guards retained; original tool native contact disabled, no plane reaction added.",
+  "scoring": "Physical load uses actual gap<0 and Fn_true>0. Net sweep sums signed principal angle increments only over native intervals whose START and END both loaded; reverse increments retained, no bridging air/gaps. Circle progress R*net_angle and actual signed azimuth arc separately. First360 confirmation at interval END. Fixed steady[10,60), separate20-24, include all samples; loaded-only diagnostics separate.",
+  "score_orientation": "Actual tool +z vs current inward normal, independent of qd; report air/contact/steady RMS/max and local-normal tilt. Both current and held orientation references logged, physical torque sum audited.",
+  "exports": "One SPHEREROW JSON/group. Separate exact native0.1s CSV per group, columns t_s,mode,contact,contact_x_mm,contact_y_mm,Fn_true_N,speed_mm_s,ori_err_deg. XY is actual material point if contact else sphere projection; contact flag truth; final60s END captured when complete. Each CSV zlib9 -> separate SPHASH/SPX command. No interpolation.",
+  "safety": "Existing normal15N, torque/slew/joint/workspace/native guards unchanged. Close at first failure, preserve actual vs accepted counts and observed endpoint. No gain/speed tuning or forced pose.",
+  "storage": "Compressed native audit/plot channels only; no raw copies, no deletion.1GiB forecast plus512MiB free reserve; check each closed chunk."
+}

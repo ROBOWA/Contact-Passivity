@@ -1,0 +1,11 @@
+{
+  "OSexit": 0,
+  "actual_native_intervals": 0,
+  "actual_robot_models": 0,
+  "reason_for_repeat": "Resolved per-mode tank/rate metadata and causal FT input logging before source freeze; same ten focused pure checks",
+  "source_hashes": {
+    "kuka_table_sim/sphere_wiping.py": "b1e2d8cde192fd9bcd76e3df4f07aea692c3bcbf46db7ed818fb2f41b5cd674f",
+    "tests/test_sphere_wiping.py": "a554fac01bb68ac7c94fa690fbaaeb02b0a76e02a4fc92b06ab27e4326172ae4",
+    "configs/sphere_wiping_20261203.json": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156"
+  }
+}
