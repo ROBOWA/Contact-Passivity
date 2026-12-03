@@ -1,0 +1,283 @@
+{
+  "schema": "Contact-gated-open-loop-DS-corrected-baseline-evidence-v1",
+  "source_commit": "8a600b1868c699ca7c61a723655e8f1483a3520d",
+  "analysis_and_evidence_commit": "cd2be4c560f6a2cc55bde3cf3ca14c3eb0be91f8",
+  "base_config": {
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/revised_ds_20261203.json",
+    "sha256": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba"
+  },
+  "baseline_spec": {
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/contact_gated_open_loop_20261203.json",
+    "sha256": "336a55e751ba0c097dc56389d4facf64d9d756cd15dd5e6faa5982a1989890fc"
+  },
+  "config_sha256": "336a55e751ba0c097dc56389d4facf64d9d756cd15dd5e6faa5982a1989890fc",
+  "exact_actual_source_bytes_preserved": true,
+  "all_preexisting_tracked_files_unchanged": true,
+  "prior_comparison_manifest_preserved": {
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/FINAL_MANIFEST.json",
+    "sha256": "6edfd98fee8b60635578b1f98ad861005e70a6b2214494db5cceaea5ace84f1f"
+  },
+  "files": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/contact_gated_open_loop_20261203.json",
+      "bytes": 1248,
+      "sha256": "336a55e751ba0c097dc56389d4facf64d9d756cd15dd5e6faa5982a1989890fc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/AIR_PREFIX_IDENTITY.json",
+      "bytes": 270,
+      "sha256": "4033e290f227aec3fdd09c7276dc6e834350bc23f12bb05c105b7c051fa93c88"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/ALL_METRICS.json",
+      "bytes": 224437,
+      "sha256": "f59feeb7e37aa9fb1de8e78cc6e472a700c40cd0d649d76db3d44666254542fc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/ANALYSIS_FINAL.jsonl",
+      "bytes": 9727,
+      "sha256": "280452fd0f002351b99b02985ed231032ae8b8e9449b5feff0f2b2870606df1c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/ANALYSIS_FIRST.jsonl",
+      "bytes": 859,
+      "sha256": "dd748b462a935d95fb52f4631084e5c7dcd3544d0b8b40a486835cfe6aaae32b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/CLOSURE.json",
+      "bytes": 1639,
+      "sha256": "c2b210baa8151dccc64fd0e05279bea12b27db49219546f570233dc3333a096e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/COLD_FORCE_GAP_SPEED.png",
+      "bytes": 227842,
+      "sha256": "37866c47fa4dbd2d3c1d9007ae6b4d4612f5b2bf1eaddcfce537abc00c4c79b1"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/CONTACT_BOUNDARY_WITNESSES.json",
+      "bytes": 9219,
+      "sha256": "9404f3ddcdb83cb88f16e88fd6686ab1cc23c0ac10e716e7abd0f1c07b853914"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/CURVES_100HZ.csv.gz",
+      "bytes": 923567,
+      "sha256": "911af8bb283754224c4262c7774c7d5961ab01ea768f63df54745c9a1eca8e02"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/FIGURE_QA.json",
+      "bytes": 1742,
+      "sha256": "2a23b48a24910ae25311f698476102f3493422e605b3eeb8cb46ef2177d3c14d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/FIRST_ANALYSIS_FAILURE.json",
+      "bytes": 809,
+      "sha256": "30fcc5157b25a8d45dc5d848015c286351cbb81e35c3bac01e92a018f14d8151"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/FIRST_POSTPROCESS_FAILURE.json",
+      "bytes": 226,
+      "sha256": "3b40f371509db09560590f1d161767d4c300678f7eba2e63ae9c69831da7c715"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/FUNCTION_INDEX.json",
+      "bytes": 2033,
+      "sha256": "95f31089d6a33acc18e85440d1fbb44c7215f83b8ef90e1102d0411ac0e86e3d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 852,
+      "sha256": "e887b08ebd864e97d9cc42baf80f4a2df93d975dc7e58904129f68964eca3dda"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/NUMBERS_12.json",
+      "bytes": 15510,
+      "sha256": "38adf5e4e2f4ec35ca3d54a156d5decc2c3e724f7b22a90279e6be346d65eeb4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/PDF_DECODE_CHECK.png",
+      "bytes": 128476,
+      "sha256": "186e8f93ca8a34fd096aacdff4272160209b68af0d96c887a47b3c5b058fc2d0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/PLOT_LABEL_CORRECTION.json",
+      "bytes": 975,
+      "sha256": "29c9b4de600005f07779be56f3d2d0a281dad4fa70715cdd8ae31208ed8c1f74"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/PRE_RUN_PLAN.json",
+      "bytes": 3717,
+      "sha256": "7d09f7632d9d1681e9f04c4f4557f9f5622b5ec59621c926fa83d6b801b0e14c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/RAW_INDEX.json",
+      "bytes": 83827,
+      "sha256": "2822a3905ec79b38cd641da501f409c120468616fe2353eb2c76d140b6fa3f30"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/REFERENCE_READOUT_CLARIFICATION.json",
+      "bytes": 841,
+      "sha256": "d01b5a7342930f53527bdfbe59eec7ee33a9a1ddb8d6e430e27533e8744fd4d3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/REPORT.md",
+      "bytes": 9957,
+      "sha256": "600609a17cf8813b79f6278898feeb1068f1545dc86fa710362022100a38034b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/RSS_STAGE1_CONTACT_GATED_COLD.pdf",
+      "bytes": 23814,
+      "sha256": "5502f78a78e448142f97fd1f34936e803963e53656002510f98e958f19d0363c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/RSS_STAGE1_CONTACT_GATED_COLD.png",
+      "bytes": 209248,
+      "sha256": "46e45a1f0ec6d76d110a3fae80b207230838c40fabff2c94908b8daf28582908"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/SUMMARY_12.csv",
+      "bytes": 4571,
+      "sha256": "8b1d246abdc33a8e3311bad8eee9096eb56be72c2933ae2c69ecacccc7a942f0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/TEST_FIRST.log",
+      "bytes": 99,
+      "sha256": "06cdf8bcb89efbe1e002f486792f1f4e5041790a94a9ede6adf87e5214f877f9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/TEST_REPORTING.log",
+      "bytes": 98,
+      "sha256": "cdf8d13a3f141b449c7d92c9b86d6fd681de17445a1d661236b92f93860eafac"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/TEST_RESULTS.json",
+      "bytes": 1089,
+      "sha256": "903dc9cf44d8b85b0cfefe6f9218fcd75d4b552130949ffd02c482c25fb5fd35"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/WINDOW_METRICS.csv",
+      "bytes": 22920,
+      "sha256": "a4db986cc462ffa7329afe5d2a314004a01a9a62224c9f0826c013ca0d0a93f2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/figure_revision0/COLD_FORCE_GAP_SPEED.png",
+      "bytes": 227842,
+      "sha256": "37866c47fa4dbd2d3c1d9007ae6b4d4612f5b2bf1eaddcfce537abc00c4c79b1"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/figure_revision0/RSS_STAGE1_CONTACT_GATED_COLD.pdf",
+      "bytes": 23929,
+      "sha256": "d0450be949d3d506bfd546150e87a656baad63a9ed00791c9325c3ef80b61221"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/figure_revision0/RSS_STAGE1_CONTACT_GATED_COLD.png",
+      "bytes": 207398,
+      "sha256": "a6ba0c99c0b742b72f6d9c45d0a9349cf99ec4d02199752e0e474bd9ebcb59e2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/reporting_revision0/ALL_METRICS.json",
+      "bytes": 185638,
+      "sha256": "8cd93787fcb504dbfdb43fca3c28cb8755680fc1d3d765c399bc2b2d783c6586"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/contact_gated_comparison.py",
+      "bytes": 14573,
+      "sha256": "fcec59a9e3438dec27aee32b7b7ba06a1bf98581adb650c3fed84669ce3c9775"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/analyze_contact_gated_comparison.py",
+      "bytes": 21280,
+      "sha256": "0bb2e70dc6fed28da6c10f52e9be9309e163ae30cd66ffa9845c96bd42599fe2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/reproduce_contact_gated_comparison.py",
+      "bytes": 1449,
+      "sha256": "cae3edb0991c594bd7b8615269ecd71fdaeea8031e693a5d87b3ebef4d04d1fe"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/tests/test_contact_gated_ds.py",
+      "bytes": 2961,
+      "sha256": "bd6732d12bf983aa8e487f542e96d985694d4efe6e5400c37bc9c31a1b3a55c3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/tests/test_contact_gated_reporting.py",
+      "bytes": 1166,
+      "sha256": "04b72135a879573f6fd60af63982018f0e77aa678b802ab5d2994bbc9101b01d"
+    }
+  ],
+  "raw_metadata": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01/SOURCE.json",
+      "bytes": 2060,
+      "sha256": "08007680bea81d62623a98b2f33cdfe3abeb34bcbab28dcfe5838cb361fe6221"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01/CONFIG.json",
+      "bytes": 1745,
+      "sha256": "57d2d82a29ba9761d4af82b1950b5d336defce9e150420eacef4eb4b87ac74fa"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01/BASELINE_SPEC.json",
+      "bytes": 1248,
+      "sha256": "336a55e751ba0c097dc56389d4facf64d9d756cd15dd5e6faa5982a1989890fc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01/PLAN.json",
+      "bytes": 3717,
+      "sha256": "7d09f7632d9d1681e9f04c4f4557f9f5622b5ec59621c926fa83d6b801b0e14c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01/REUSE.json",
+      "bytes": 4694,
+      "sha256": "ebd296a075b89b93a4910202c1b7d53d56d6c9a3ea3eeca2397d6afe3d83ef9a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01/RESULTS.json",
+      "bytes": 7032,
+      "sha256": "e5c8413d9b2da4cab3eeb57a4fda3d0367c584bb475b6f8d015e48780621af94"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01/STATUS.json",
+      "bytes": 7618,
+      "sha256": "7e3a1cb33e1e396975ff4c97e9cf15e654d317348a0222510f892a64497db8d3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01/AUXILIARY_DECISION.json",
+      "bytes": 2722,
+      "sha256": "bf1c76767dac2a1b54074961c6db6d55460833d07ef84606346de4f0bed664e7"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01.console.log",
+      "bytes": 637,
+      "sha256": "cf9753e61c089fc6078c485caf108d8f9963b0c050c9c9f73bb95f64547ac03a"
+    }
+  ],
+  "raw_native_index": {
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/RAW_INDEX.json",
+    "sha256": "2822a3905ec79b38cd641da501f409c120468616fe2353eb2c76d140b6fa3f30"
+  },
+  "experiments": {
+    "primary_cells": 12,
+    "new_cold_baseline_runs": 3,
+    "new_native_intervals": 288000,
+    "reused_new_method_runs": 9,
+    "evaluated_native_intervals": 1152000,
+    "independent_repeat_per_cell": 1,
+    "all_runtime_complete": true,
+    "auxiliary_executed": false,
+    "physical_failures": 0
+  },
+  "tests": {
+    "unique_pure_passed": 12,
+    "native_physics_in_tests": 0
+  },
+  "full_PDF_decode_checked": true,
+  "scope": "Only corrected nominal DS comparison; no K_delta/delta_ref/beta/model/preload/extra force/tangent FF in baseline, no QP/tank/Brake. No contacting other sessions or checkpoint release.",
+  "storage": {
+    "new_raw_allocated_bytes": 269983744,
+    "free_bytes_at_manifest": 4858228736,
+    "minimum_free_bytes": 805306368,
+    "no_deletion": true,
+    "free_space_changes_not_credited_to_C": true,
+    "subsequent_tiny_manifest_commit_overhead_not_included": true
+  }
+}
