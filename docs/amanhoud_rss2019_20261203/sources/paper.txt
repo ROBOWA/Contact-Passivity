@@ -1,0 +1,772 @@
+             A Dynamical System Approach to
+        Motion and Force Generation in Contact Tasks
+                                Walid Amanhoud, Mahdi Khoramshahi and Aude Billard
+                            LASA Laboratory, Ecole Polytechnique Federal de Lausanne (EPFL)
+                            Email: {walid.amanhoud, mahdi.khoramshahi, aude.billard}@epfl.ch
+
+
+   Abstract—Many tasks require the robot to enter in contact
+with surfaces, be it to take support, to polish or to grasp an
+object. It is crucial that the robot controls forces both upon
+making contact and while in contact. While many solutions exist
+to control for contact, none offer the required robustness to adapt
+to real-world uncertainties, such as sudden displacement of the
+object prior and once in contact. To adapt to such disturbances
+require to re-plan on the fly both the trajectory and the force.
+Dynamical systems (DS) offer a framework for instant re-planning
+of trajectories. They are however limited to control of motions.
+We extend this framework here to enable generating contact
+forces and trajectories through DS. The framework allows also
+to modulate the impedance so as to show rigidity to maintain
+contact, and compliance to ensure safe interaction with humans.
+We validate the approach in single and dual arm setting using           Fig. 1: Two compliant robot arms reach and grasp a cardboard
+KUKA LWR 4+ robotic arms. We show that the approach allows              box (top-left). A human manipulates the system by changing
+1) to make smooth contact while applying large forces, 2) to
+maintain desired contact force when scanning non-linear surfaces,       its pose (top-right and bottom-left) and breaking the grasp
+even when the surface is moved, and 3) to grasp and lift smoothly       (bottom-right) without endangering safety and stability.
+an object in the air, and to re-balance forces on the fly to maintain
+the grasp even when subjected to strong external disturbances.          disturbances and uncertainties and may lead to instabilities at
+                                                                        contact or contact loss at run time [4].
+                       I. I NTRODUCTION
+Force control is a major topic in robotics especially nowadays          Impedance control was offered as a solution to some of
+where numerous tasks require robots to interact with humans             these drawbacks [5]. Impedance control considers explicitly
+in dynamically changing environments (Figure 1). Object                 the interaction dynamics with the environment. It simulates
+manipulation, surface operation, tele-manipulation in surgery           the dynamical relationship between interaction forces and
+are a few examples where force control is crucial to react to           positional deviations through a mass-spring-damper system.
+unexpected situations. The robot must not only adapt on the             The relationship is called impedance when force is generated
+fly, but exhibit robustness to uncertainties on the surrounding         from motion deviation and admittance in the opposite way.
+environment. Approaches to force control can be divided into            Impedance controllers are suitable for providing a compliant
+two broad categories, namely direct force control where a               behavior in all phases of a contact task (non-contact, transition
+target force (and position) is achieved with an explicit force          and contact) [6], but are limited in their ability to track forces,
+feedback closure and indirect force control where interaction           mainly due to partial knowledge of the environment (e.g.,
+forces are controlled through an impedance control law [1].             location and stiffness). To overcome this limitation, two distinct
+Direct force control is still very much influenced by the               strategies are usually employed in the literature: impedance
+hybrid position/force control introduced in 1981 [2]. This              and set-point adaptation. Impedance adaptation adjusts the
+approach decomposes the task in two orthogonal decoupled                impedance parameters online (e.g., inertia, damping, and
+subspaces, that are task-specific [3], and where position and           stiffness) to improve tracking in response to force, position,
+force are controlled separately. Transition from free motion            or velocity measurements [7, 8, 9, 10]. Set-point adaptation
+to motion in contact is performed in stages. In free motion,            approach improves force tracking by adjusting the impedance
+a position controller drives the robot in all control directions.       set-point (e.g., reference position) based on force tracking
+Once the robot is in contact, the position controller switches          error or on real-time estimation of the environment’s change in
+to the hybrid force/position controller. The strength of such           stiffness [11, 12, 13, 14, 15]. Other strategies use impedance
+approach is that it ensures accurate position and force tracking.       control, but in combination with direct force control to
+However, as it neglects the interaction dynamics between the            provide accurate force tracking and a compliant robot behavior
+robot and the environment, it lacks robustness in the face of           in response to external forces [16, 17]. Even though the
+aforementioned works are effective in terms of motion and
+force tracking performance, the robustness of their methods
+to real-time disturbances is either not mentioned or limited to
+small disturbances, such as in the surface location or in the
+environment stiffness [8, 13, 14, 15]. Large disturbances such
+as those introduced by human interactions are not addressed.
+For example, let us consider a scenario where a human
+operator supervises a polishing task performed by a robot on a
+surface as illustrated in Figure 2. At any moment, the human
+might stop the robot or pull it away from the surface (e.g.,
+breaking the contact) to monitor the current execution of the
+task. In such situations, it is crucial for the robot to “react”
+and not only damp the disturbances using the impedance              Fig. 2: A robot arm comes in contact with a surface to perform
+control (which is only effective for small disturbances). To        a (circular) polishing task (top-left). Our strategy allows a
+properly react, the robot is required to re-plan the execution      human to safely interact with the robot while it is moving
+of the contact task from the disturbed state. This reactivity       on the surface (top-right), break the contact at any moment
+needs to be continuous and smooth as the human behavior             (bottom-left), and move the surface (bottom-right) without
+can be highly dynamic. Representing tasks with time-indexed         compromising the stability of the system.
+references for position and force profiles is the main drawback
+in current approaches in achieving fast reactivity toward large     We present our approach in section II. We evaluate it in section
+disturbances; see [14, 15] as examples where a time-dependent       III on two different real-world scenarios: a polishing task on a
+representation of the task (based on Dynamic Movement               non-flat surface and a reaching, grasping and manipulation task.
+Primitive) is used. In contrast, in a state-dependent and           We conclude with a discussion about the method and results
+time-invariant task representation, human disturbances can be       obtained and future work in section IV.
+captured by changes in the robot’s state which is used in the
+re-planning of the task.                                                              II. P ROPOSED A PPROACH
+                                                                    An autonomous dynamical system usually takes as input a
+In this work we design a control strategy to perform
+                                                                    state variable (e.g., real position x) and returns the rate of
+contact tasks with robustness to large real-time disturbances.
+                                                                    change of that variable (e.g., desired velocity ẋd = f (x)). It
+As illustrated in Figure 1 and 2, the controller reacts not
+                                                                    can be seen as a velocity vector field describing the desired
+only to human interactions (e.g., stopping the robot, breaking
+                                                                    behavior for any given position in space.
+the contact, and moving the robot arbitrarily), but also to
+unexpected changes in the environment (e.g., the position and
+                                                                    As illustrated in Figure 3, we assume the existence of a
+orientation of the surface/object). This controller is aimed for
+                                                                    nominal DS f (x) that brings the robot in contact with a
+industry 4.0 where robots need to perform dexterous contact
+                                                                    surface and moves it along the surface. We suppose that the
+task while remaining safe for their human co-workers [18].
+                                                                    contact surface is non-penetrable and that we have an explicit
+To this end, we propose to encode contact tasks by combining
+                                                                    expression for the normal vector n(x) and distance to the
+the desired motions and contact force profiles in a single
+                                                                    surface Γ(x) at all points in space. The nominal DS should
+mathematical expression, by ways of time-invariant dynamical
+                                                                    satisfy:
+system (DS). DS provide very fast reactivity and enable on-
+                                                                                  f (x)T n(x) = 0
+                                                                               
+the-fly re-planning of trajectories, as demonstrated for catching                                       in contact
+                                                                                                                              (1)
+smoothly objects in flight [19] or reaching and moving on a                       f (x)T n(x) > 0       in free motion
+surface [20]. They are also suitable for encoding tasks learned     Such dynamics can be learned from human demonstrations and
+from human demonstrations [21] and generating impedance             locally modulated to meet these constraints [21, 23]. Once the
+control laws providing a compliant and passive robot behavior       robot is on the surface, it must apply a state-dependent desired
+[22]. In this paper we contribute to this literature by extending   force profile along the normal to the surface Fd (x) ∈ [0, Fmax ]
+the time-invariant DS-based control framework to perform            with (Fmax > 0). Thereafter, we show how to modulate the
+contact tasks. We propose a strategy based on local modulation      nominal DS to generate contact forces in addition to motion.
+of the robot’s nominal task dynamics to generate the desired
+motion and contact forces when the robot is close to the            A. Robot dynamics and control
+surface. As a result, this strategy offers:                         The generated contact forces are not only the result of the
+• Stable and accurate motion and contact force generation.          desired motions but also of the dynamics of the robot. We
+• Compliant behavior in all phases of the contact task (in free     express the dynamics of a N degrees of freedom robotic
+  motion, upon making contact and when in contact).                 manipulator in the three-dimensional Cartesian space:
+• Robustness to real-time disturbances.                                           M (x)ẍ + C(x, ẋ)ẋ = Fc + Fe                  (2)
+      0.6                                                                                                                  0.3
+
+                                                                                                                           0.2
+
+                                                                                                                           0.1
+      0.4
+
+                                                                                                                           0
+
+
+      0.2
+
+
+
+
+        0
+         -1          -0.8     -0.6      -0.4       -0.2       0         0.2        0.4        0.6       0.8         1
+
+
+
+Fig. 3: Illustration of a robot driven by a nominal DS to come in contact with a surface and move towards a target, starting
+from an initial position x0 . The normal distance Γ(x) and vector n(x) to the surface can be learned using different learning
+algorithms such as Support Vector Regression (SVR) [24] or Gaussian Process Regression (GPR) [25]. Here, we use SVR with
+a Gaussian kernel (C = 100,  = 0.01, σ = 0.20).
+
+
+where x ∈ R3 denotes the robot’s position, M (x) ∈ R3×3             B. A DS-based strategy for contact task
+the mass matrix, C(x, ẋ)ẋ ∈ R3 the centrifugal forces, while
+Fc ∈ R3 and Fe ∈ R3 represent the control and external forces       To achieve the desired motion and force profile with a single
+respectively. Eq. 2 presumes that the gravity forces g(x) ∈ R3      DS, we decompose the system as follows:
+are already compensated. The control force Fc allows to track                            ẋd = f (x) + fn (x)                     (4)
+a desired velocity profile ẋd ∈ R3 and is obtained from the
+DS-impedance controller in [22]:                                    with ẋd , the desired velocity profile and fn (x), a modulation
+                                                                    term that applies only along the direction normal to the surface.
+              Fc = D(x)(ẋd − ẋ) = d1 ẋd − D(x)ẋ           (3)   Inserting Eq. 4 in Eq. 3, the control force becomes:
+where D(x) ∈ R3×3 is a state-varying damping matrix,                             Fc = d1 f (x) + d1 fn (x) − D(x)ẋ               (5)
+constructed in such a way that the first eigenvector is aligned
+with the desired dynamics ẋd with positive eigenvalue              The first term represents the driving force along the nominal
+d1 ∈ R+ . The first term in Eq. 3 represents the driving            dynamics, the third term is the damping force, while the second
+force along the desired dynamics where d1 appears as an             term denotes the modulation force along the normal direction
+impedance gain. The last term is the damping force that can         to the surface that we design as follows:
+be manipulated through the last two eigenvalues of D(x)                                             Fd (x)
+                                                                                         fn (x) =          n(x)                  (6)
+(d2 and d3 ∈ R+ ) to selectively damp disturbances that are                                          d1
+orthogonal to the desired velocity.                                 As an illustration of the strategy, in Figure 4 the nominal
+                                                                    DS presented in Figure 3 is modulated to generate a contact
+In this paper, the DS is applied only to the translation            force once the robot reaches the surface. Before contact with
+of the end-effector. The desired end-effector’s orientation         the surface, the desired and nominal DS are aligned and
+(see Appendix A for details) is tracked using the axis-angle        identical. Close to contact, the normal modulation component
+representation. The measured and desired orientation are            gets generated and modulates the nominal DS to produce the
+specified as full rotation matrix by R = [xE y E z E ] ∈ R3×3       desired force. To illustrate the robustness of our approach in
+and Rd = [xE        E   E
+               d yd zd ] ∈ R
+                               3×3
+                                    respectively. The orientation   face of disturbances, an external force disturbs the robot away
+error is computed as R̂ = Rd RT ∈ R3×3 and the                      from the surface while the robot is moving. The modulated
+corresponding axis-angle representation ζ̂ extracted to compute     DS reacts to the disturbance by realigning with the nominal
+a control moment using a PD-like control law. The control           one. Once the disturbance disappears, the robot reaches the
+wrench formed by the control moment and force (e.g., Fc ) is        surface and moves toward the target while applying the desired
+then converted into joint torques using the robot’s Jacobian        contact force.
+matrix J ∈ R6×N . Therefore, we assume that the robot
+has torque sensing ability and is torque-controlled. Torque-        When controlling a robot interacting with unknown
+controlled robots allow for compliant interaction control;          environments, one should make sure that the interaction
+specifically impedance control which exhibits satisfactory          is stable for both performance and safety purposes. A
+performance in interaction with stiff environments[26], as it is    sufficient condition to achieve stability is to ensure passivity
+the case in our work.                                               of the whole system [27, 28]. It implies that the system
+                                                                    never generates extra energy or in other words, that the total
+       0.6                                                                                                                        0.3
+
+                                                                                                                                  0.2
+
+                                                                                                                                  0.1
+       0.4
+
+                                                                                                                                  0
+
+
+       0.2
+
+
+
+
+        0
+         -1          -0.8      -0.6          -0.4   -0.2             0         0.2         0.4        0.6       0.8         1
+
+
+
+Fig. 4: Illustration of the modulation approach on the task of reaching and moving on a non-flat surface. The robot is driven by
+the modulated DS and undergoes a disturbance normal to the surface (dashed line).
+
+
+energy of the system is bounded by the initial stored energy                                 Left robot tool position, velocity and desired
+                                                                            xL ,ẋL ,ẋL
+                                                                                       d
+plus the one injected in the system from the interaction with                                dynamics
+the environment. To achieve passivity and stability of our                                   Right robot tool position, velocity and de-
+approach, we propose a formulation based on energy tanks                   xR ,ẋR ,ẋR
+                                                                                      d
+                                                                                             sired dynamics
+[29] to monitor the energy flow in the system and prevent the
+                                                                                   D         Measured object center position and dimen-
+generation of extra energy coming from the control actions.                xC
+                                                                            o and xo
+                                                                                             sion vector
+The details of the formulation are provided in Appendix B.
+                                                                                             Measured center position and distance vector
+C. Application to a reaching, grasping and manipulation task               xC and xD
+                                                                                             between the two robots
+                                                                                   D
+                                                                           xC
+                                                                            d and xd         Desired center position and distance vector
+                                                                                     D       Desired center position and distance vector
+                                                                           ẋC
+                                                                             d and ẋd
+                                                                                             dynamics
+                                 𝒙𝒙𝑪𝑪
+                                          𝒙𝒙𝑫𝑫                            TABLE I: Main variables used to describe the reaching, grasp-
+   Left                                                                   ing and manipulation task with two robots.
+  Left
+  Robot                                                Right
+                                                     Right
+    𝒙𝒙𝑳𝑳
+  Robot                                              Robot
+                                                     Robot
+                                                        𝑹𝑹
+                                                                          from where we can derive the relation below:
+    𝒙𝒙̇ 𝑳𝑳                                                 𝒙𝒙
+                               Object                                                               ẋD                    ẋD
+                                                           𝒙𝒙̇ 𝑹𝑹                     ẋR = ẋC +           ẋL = ẋC −                 (8)
+                             Object                                                                  2                      2
+                              𝒙𝒙𝑪𝑪𝒐𝒐                                      To reach and manipulate the object during the task, we choose
+                              𝒙𝒙𝑫𝑫
+                                                                          to couple the robots’ motion by controlling for a desired robots’
+                                𝒐𝒐                                                                                  D
+                                                                          centre position xC
+                                                                                           d and distance vector xd , using simple linear
+                                                                          dynamics:
+Fig. 5: Scenario for reaching, grasping and manipulating an                                ( C                        
+object with two robotic arms                                                                   ẋd = AC xC  d −x
+                                                                                                                    C
+                                                                                                                                       (9)
+In this section, we investigate how the modulation strategy                                    ẋD           D
+                                                                                                 d = AD xd − x
+                                                                                                                    D
+
+can be applied to the challenging task of reaching, grasping              where AC and AD are positive gain diagonal matrices.
+and manipulating an object using two robotic arms. The                    Basically, ẋC
+                                                                                       d specifies the desired positioning behavior of the
+formulation presented here is experimentally evaluated in                 robots’ center while ẋDd defines the desired closing behavior
+Section III-B. To start, let us consider the scenario illustrated         on the object’s surface. xC        D                 C
+                                                                                                     d and xd can be set to xo and xo
+                                                                                                                                        D
+
+in Figure 5. The main variables used to describe the problem              respectively during the reaching phase and modified during
+are provided in Table I. For the rest of this section, superscript        the manipulation phase.
+L and R will refer to the left and right robot respectively.
+                                                                          To do the grasping part of the task, we use the modulation
+The robots’ center position xC and distance vector xD                     strategy presented in section II-B. First, we introduce the
+are computed from their tool tip positions xR and xL :                    nominal DS f R (xL , xR ) and f L (xL , xR ). The nominal DS
+                     xL + xR                                              should bring each robot in contact with the target surface (e.g
+              xC =                      xD = xR − xL                (7)   the object’s surface). This role is achieved by ẋD
+                        2                                                                                                   d . Following
+         30
+
+         25
+
+         20
+
+         15
+
+         10
+
+          5
+
+          0
+              0            5          10         15          20          25        30          35         40         45         50
+
+
+
+                     Fig. 6: Polishing task under various human disturbances: Measured versus desired normal force.
+
+
+Eq. 8 the nominal DS are defined such that:                              the task. The robot is equipped with joint torque sensors
+                                                       ẋD               at the actuators and can be torque-controlled. A 6-axis ATI
+                  f R (xL , xR ) = -f L (xL , xR ) =     d
+                                                            (10)         force-torque sensor is also mounted on the end-effector on
+                                                  2
+                                                                         which a 3D printed finger tool is attached. The non-flat and
+Once the robots reach the object’s surface, they should generate
+                                                                         rigid surface is fabricated by deforming a Plexiglas sheet using
+the desired contact force profile Fd (xL , xR ) ≥ 0 which is
+                                                                         heat. It is attached on a wooden plate whose pose is tracked
+assumed to be the same for both of them. To this end, the
+                                                                         by a motion capture system. The robot’s behavior is evaluated
+normal modulation terms are defined as follows:
+                                                                         in a simple scenario: the robot comes in contact with the target
+                           Fd (xL , xR ) i
+          fni (xL , xR ) =              n i = L, R          (11)         surface to perform a circular motion on the surface while
+                                di1                                      applying the desired contact force and experiences disturbances
+The force application directions nR and nL are derived from              from a human. The technical details of the implementation are
+the desired distance vector. For a box (with two parallel                provided in Appendix D-A.
+surfaces), they are opposite for the two robots:
+                                           xD                            Figure 6 shows the measured and desired force profiles
+                                            d
+                         nL = −nR =                               (12)   recorded during the experiment. The robot firstly reaches the
+                                  kxDd k                                 surface to perform the polishing task without experiencing any
+From there, the desired robots’ velocity can be finally ex-              disturbances. The force generation is relatively accurate with a
+pressed:                                                                 RMS force error of around 1.9 N (19% of the desired force)
+  ẋid = f i (xL , xR ) + fni (xL , xR ) + ẋC         i = L, R   (13)   during this period. After a while, the human intentionally
+                                             d
+                                                                         breaks the contact with the surface by pulling the robot away
+which includes the desired robots’ center dynamics ẋC
+                                                     d , needed          from the surface. No instabilities are observed during this
+to properly positioned the robots’ centre. The modulated DS are          phase. Once released by the human, the robot simply returns
+then tracked with the DS impedance controller (Eq. 3). Finally,          back to the surface following the flow of the DS to perform
+in Appendix C we show how passivity can be preserved for                 the task. Then, the human interacts with the system by pushing
+this bi-manual task.                                                     and stalling the robot while the robot is in contact with the
+                   III. E XPERIMENTAL EVALUATION                         surface. The measured force remains smooth denoting a safe
+In this section, we evaluate the DS-based strategy proposed in           and stable interaction. Finally, after breaking the contact a
+two real world tasks: a) polishing of a non-flat surface using a         second time, the robot reaches the surface again and the
+single robotic arm robot and b) reaching, grasping and manipu-           human momentarily change the inclination of the surface. The
+lating an object with two robotic arms. We assess the ability of         robot smoothly complies to the disturbance without getting
+the approach to generate the desired force profile and to do so          unstable.
+in the different types of disturbances, by moving unexpectedly
+the surface/object prior and during contact, or breaking the             B. Reaching, grasping and manipulation task
+contact. These experimental evaluations can be watched in a              The second experimental evaluation is done with two KUKA
+video available on-line: https://youtu.be/lz0uxUEVc3g.                   LWR IV+ robots to reach and grasp a cardboard box as shown
+A. Polishing task on a non-flat surface                                  in Figure 1. The box has a mass of 0.65±0.05 kg and is
+                                                                         tracked by the motion capture system to get its pose. Both
+The DS modulation strategy is first tested on a circular                 robots are equipped with a 6-axis ATI force-torque sensor at
+polishing task on a non-flat surface as illustrated in Figure 2.         the end-effector on which a flat palm is mounted for grasping.
+A 7-DOF robotic arm (KUKA LWR IV+) is used to perform                    The evaluation scenario is designed such that the two arms
+      60
+
+      50
+
+      40
+
+      30
+
+      20
+
+      10
+
+       0
+            0            5                10               15                20               25                 30
+
+
+
+
+       4
+
+
+      3.9
+
+
+      3.8
+
+
+      3.7
+
+
+      3.6
+            0            5                10               15                20               25                 30
+
+
+                                                                                                             T         T
+Fig. 7: Reaching, grasping and manipulation
+                                           task under various human disturbances: (a): Measured (F R nR , F L nL ) and
+                           L   R
+desired contact force Fd (x , x ) / (b): Robots’ energy tank sL and sR (refer to Appendix C).
+
+
+reach and grasp the object before a human comes and interacts     the human moves the robots to lift the object. This dissipated
+with the system by moving it around, changing its orientation     energy is stored in the tanks but in a non-symmetrical way
+or even breaking the grasp. The implementation is based           due to the interaction. When the human applies fast shocks
+on section II-C while the technical details are provided in       on the object, the tanks level is barely changing as the robots
+Appendix D-B.                                                     barely move. Then, moving the system to the left direction
+                                                                  (from human’s point of view) cause the right arm to generate
+Figure 7a illustrates the measured and desired contact            extra energy as it moves in the direction where it applies the
+forces. The RMS force error when the object is grasped and        force while the left robot dissipates energy. A high amount of
+without human disturbances are around 1.7 N (11.3% of             energy is extracted from the tank of the right robot to execute
+the desired force) for both robots. The non-contact/contact       this non-passive action and maintain the grasp. When pushing
+transition in the reaching and grasping phases is smooth and      the system to the right, the opposite behavior happens with
+no instability is observed in the force profiles when the human   energy being generated by the left robot and dissipated by
+intentionally breaks the grasp. Similarly, despite disturbances   the right one, leading their associated tanks to be respectively
+applied on the system after grasping (e.g., fast shocks on the    drained and filled. A similar reasoning can be applied to the
+box, changing’s system pose), the measured forces remain          other disturbance phases where the human moves the arms to
+smooth guaranteeing the stability and delivering a satisfactory   change the object’s orientation or breaks the grasp.
+compliant behavior.
+                                                                                  IV. S UMMARY AND C ONCLUSION
+Figure 7b illustrates the behavior of the energy tanks for
+                                                                  In this work, we proposed a Dynamical System approach
+both robots (see Appendix C). The tanks are initialized at
+                                                                  to generate motion and force in contact tasks with robotic
+the maximum allowed level which is set to 4.0 J. When
+                                                                  manipulators. The strategy is based on local modulation of a
+the robots are initially moving toward the object, energy is
+                                                                  nominal DS that allows to reach a target surface and move
+mainly dissipated. However, this dissipated energy cannot
+                                                                  on it. The use of the DS framework provides flexibility
+be stored in the tanks since they are already full. Close to
+                                                                  and smoothness in the motion and force generation as well
+contact, a desired contact force starts to be generated while
+                                                                  as robustness to real-time disturbances. As in traditional
+the robots are still slightly moving. These non-passive actions
+                                                                  impedance controller, the generation of the contact forces
+are implemented by extracting energy from the tanks. Once
+                                                                  is achieved implicitly and results in a relatively accurate
+the object is grasped, the tanks levels remain constant until
+                                                                  tracking performance as demonstrated in the experimental
+results, despite the absence of force feedback. Moreover,                                        Substituting Fc by Eq. 5 finally leads to:
+the experiments confirm our theoretical proofs for stability                                                                    T                         T
+                                                                                                         Ẇ (x, ẋ) = d1 ẋ fr (x) + d1 ẋ fn (x) − ẋ D(x)ẋ + ẋ Fe
+                                                                                                                                                                              T              T
+                                                                                                                                                                                                 (21)
+and passivity where the robots’ behavior are smooth and                                          which can be rewritten into:
+compliant under drastic human disturbances (such as breaking                                                                Ẇ (x, ẋ) = pr + pn − pd + ẋ Fe
+                                                                                                                                                                              T
+                                                                                                                                                                                                 (22)
+the contact). The method assumes in return that the dynamics                                     pd = ẋ D(x)ẋ, pr = d1 ẋ fr (x) and pn = d1 ẋT fn (x) respectively denote
+                                                                                                          T                                 T
+
+of the robot (gravity etc.) are compensated and the contact                                      the dissipated power, the power due to the non-conservative part of the nominal DS and
+                                                                                                 the power generated by the normal modulation term. Thanks to the definition of D(x)
+surface is approximately known. Assuming such conditions in                                      (refer to section II-A) we can ensure that pd ≥ 0 while the sign of the first two terms in
+practice is not always possible and is reasonable as long as the                                 Eq. 22 is undefined. Therefore, we cannot guarantee passivity of the system with respect
+                                                                                                 to the environment. To restore passivity, we consider an approach based on energy tanks.
+errors in motion and force are small with respect to the task                                    First proposed in [29], energy tanks have been quite exploited in the literature since they
+tolerances. This is the case in the two real-world evaluation                                    appear as a very flexible way to keep track of the energy flow in the system and prevent
+                                                                                                 instabilities coming from control actions [30, 31, 32]. A tank is basically a reservoir of
+scenarios presented in that paper. However, if the errors are                                    energy with given initial and maximum (allowed) levels. The energy dissipated by the
+too large, the task cannot be achieved properly anymore. For                                     system is used to fill the tank from where energy is extracted to temporarily execute
+                                                                                                 potential non-passive actions. Energy extraction is allowed as long as the storage is not
+contact tasks, these errors mainly come from uncertainties                                       depleted such that passivity of the whole system (including the tank) is preserved.
+in the environment (e.g, location of the surface, normal of
+                                                                                                 Let us therefore introduce a virtual tank state s that stores the dissipated energy
+the surface, friction), robot model, measurement noises and                                      in the system mainly coming from the damping term pd . We use this energy to modulate
+other unmodeled dynamics. Most of these uncertainties are                                        the nominal DS without violating passivity. The resulting energy flow is governed by the
+                                                                                                 tank’s dynamics, which is coupled with the robot’s state (x and ẋ) as follows:
+however structural and can be modelled or corrected for. The
+robot can learn or adapt online to these uncertainties through                                                         ṡ = α(s)pd − βr (s, pr )pr − βn (s, pn )pn                               (23)
+
+the interaction with the surface. In future work, we will                                        The scalar functions α(s), βr (s, pr ) and βn (s, pn ) control the energy flow between
+                                                                                                 the virtual tank and the robot. Let us define sm as the maximum energy level allowed to
+explore such directions and investigate how we can adapt our                                     be stored in the tank. To ensure that s remains bounded between 0 and sm , we define
+DS-based strategy for contact tasks to deal with uncertainties                                   the scalar functions such that:
+                                                                                                                            −
+and improve the tracking of the task.                                                                         α(s) = Υsm −δs ,sm (s)
+                                                                                                                            
+                                                                                                                             0                 if s < 0 and pi > 0                              (24)
+                                     A PPENDIX A                                                              βi (s, pi ) =   0                 if s > sm and pi < 0                i = r, n
+                                                                                                                             1                 otherwise
+         D ESIRED END - EFFECTOR ORIENTATION PROFILE
+In this work, the desired orientation profile of the robot’s end-effector is defined based on    where δs ∈ [0, sm ] while the function Υ−
+                                                                                                                                         a,b (x) provides a smooth transition from 1 to
+the distance to the target surface. During the contact phase, the z E axis of the end-effector   0 as x transits from a to b:
+is controlled to align itself with the normal vector of the surface n(x). To generate a
+                                                                                                                          
+                                                                                                                             1                              x<a
+smooth orientation profile, it is convenient to use the quaternion representation. Let q and                   −
+                                                                                                                          
+                                                                                                                           1           
+                                                                                                                                              x−a
+                                                                                                                                                    
+qn denoting the quaternions corresponding to the orientation measured and normal to the                      Υa,b (x) =          1 + cos π                   a≤x≤b                 (25)
+                                                                                                                           2
+                                                                                                                                             b−a
+surface (aligned with n(x)) respectively. The desired quaternion qd (x) is obtained by                                    
+                                                                                                                              0                              x>b
+interpolating between q and qn using Spherical Linear Interpolation (SLERP):
+                                                                                                 with x, a, b ∈ R and a < b. If the tank is depleted, the controller should not generate the
+                             sin (Ω(1 − w(x))) q + sin(Ωw(x))qn
+                 qd (x) =                                                                (14)    potential non-passive actions. The control law should be corrected accordingly by taking
+                                           sin(Ω)                                                the state of the tank and the power variables into account. To this end, we correct the
+                                                                                                 modulation law in Eq. 4 as follows:
+where Ω = q T qn and w(x) ∈ [0, 1] is an interpolation parameter that can be designed
+as a function of the distance to the surface Γ(x). For w(x), we choose:                                                                            0                0
+                                                                                                                                        ẋd = f (x) + fn (x)                                     (26)
+                               w(x) = 1 − tanh(κΓ(x))                                    (15)    with:
+                                                                                                                            f 0 (x) = fc (x) + βr0 (s, pr )fr (x)
+                                                                                                                        
+where κ > 0 controls how fast the end-effector orientation should be aligned with the                                                                                                            (27)
+                                                                                                                              0         0
+normal vector to the surface based on the normal distance. The orientation error can be then                                fn  (x) = βn  (s, pn )fn (x)
+corrected either using the approach described in section II-A after converting qd (x) into
+Rd , or in a similar way by deriving the axis-angle error representation using quaternion        where βr0 (s, pr ) and βn
+                                                                                                                         0
+                                                                                                                           (s, pn ) are scalar functions satisfying:
+algebra.
+                                                                                                                                        
+                                                                                                                   0                        1                     if pi < 0
+                                                                                                                 βi (s, pi ) =                                                    i = r, n       (28)
+                                                                                                                                            βi (s, pi )           otherwise
+                            A PPENDIX B                                                          Let us now define the final storage function W (x, ẋ, s) taking the tank’s dynamics into
+                                                                                                 account:
+                 PASSIVITY ANALYSIS : SINGLE ROBOT
+                                                                                                                                      1 T
+Let us start by assuming that the nominal DS f (x) is composed by a conservative part                                W (x, ẋ, s) = ẋ M (x)ẋ + d1 Vc (x) + s                        (29)
+                                                                                                                                      2
+fc (x) and a non-conservative part fr (x):
+                                                                                                 Substituting ṡ by Eq. 23 and ẋd by Eq. 26, the rate of change of W (x, ẋ, s) becomes:
+                                  f (x) = fc (x) + fr (x)                                (16)
+                                                                                                                     0                       
+with fc (x) deriving from a potential function Vc (x) such that:                                    Ẇ (x, ẋ, s) = βr (s, pr ) − βr (s, pr ) pr
+                                                                                                                     0                                           T
+                                                                                                                                                                                                 (30)
+                                    fc (x) = −∇Vc (x)                                    (17)                     + βn (s, pn ) − βn (s, pn ) pn − 1 − α(s) pd + ẋ Fe
+
+Let us then consider a storage function W (x, ẋ) that includes the kinetic energy of the        The first two terms are now both non-positives, while the third one remains dissipative
+robot and the potential function Vc (x):                                                         since 1 − α(s) ≥ 0. As a result, the full system is passive with respect to ẋT Fe .
+
+                                    1 T
+                        W (x, ẋ) =   ẋ M (x)ẋ + d1 Vc (x)                             (18)
+                                    2
+                                                                                                                            A PPENDIX C
+Using Eq. 17, the rate of change of W (x, ẋ) is:
+                                                                                                                PASSIVITY ANALYSIS : B I - MANUAL TASK
+                              T               1 T                  T
+             Ẇ (x, ẋ) = ẋ M (x)ẍ +          ẋ Ṁ (x)ẋ − d1 ẋ fc (x)               (19)
+                                              2                                                  Guaranteeing the passivity of the bi-manual system is difficult in particular if the desired
+Substituting M (x)ẍ from Eq. 2 and using the skew-symmetry of Ṁ (x) − 2C(x, ẋ),               dynamics of both robots are coupled. However, let us assume that the desired dynamics
+Eq. 19 simplifies to:                                                                            ẋC       D
+                                                                                                   d and ẋd are both conservatives such that:
+                                      T         T              T                                                                    i                         i
+                     Ẇ (x, ẋ) = ẋ Fc + ẋ Fe − d1 ẋ fc (x)                           (20)                                   ẋd = −∇xi Vi (x )                  i = C, D                     (31)
+where VC (xC ) and VD (xD ) are potential functions. Setting the same impedance gains                                  where:
+for both robots: dL       R
+                   1 = d1 = d1 , one can consider similarly to Eq. 18 a global storage                                 • v0 > 0 is the target velocity norm of the nominal DS (set to 0.25 m/s).
+function W (xL , xR , ẋL , ẋR ) taking into account both robots’ kinetic energy and the                              • R(x) is a rotation matrix designed to progressively align n(x) with a circular motion
+potential functions such that:                                                                                           tangent to the surface, as the robot gets closer to contact. The motivation behind is
+                                                                                                                         to have a nominal DS with constant velocity norm that never vanishes. Moreover, the
+                                   "                                            #
+          L    R    L    R       1     RT   R    R    R      LT     L     L   L
+    W (x , x , ẋ , ẋ ) =          ẋ    B (x )ẋ + ẋ          B (x )ẋ                                                circular motion is defined around a fixed attractor on the surface with a radius of 0.05
+                                 2                                                                                       m.
+                                                                                     (32)
+                                          C      d1        D
+                              + 2d1 VC (x ) +       VD (x )                                                            The desired force profile in contact Fd (x) is implemented such that:
+                                                  2                                                                                              
+where B R (xR ) and B L (xL ) are the robots’ inertia matrices.                                                                                   FT             µF ≥ εF ∧ Γ(x) ≤ εΓ
+                                                                                                                                      Fd (x) =        FT ,min      µF < εF ∧ Γ(x) ≤ εΓ                      (34)
+                                                                                                                                                  0              otherwise
+Differentiating Eq. 32 using Eq. 31 leads to:
+                                                                                                                       where:
+                                      "                                   #
+          L    R    L    R      1 d       RT   R  R   R     LT  L  L    L
+    Ẇ (x , x , ẋ , ẋ ) =            ẋ     B (x )ẋ + ẋ    B (x )ẋ                                                • µF is the mean value of the measured normal force over a sliding window of n samples
+                                2 dt
+                                                                                                                         (set to 10) while εF ≥ 0 is a force threshold (set to 3 N ).
+                                         CT         C        d1 D T D                                                  • εΓ ≥ 0 is a tolerance margin on the surface location (set to 0.05 m)
+                              − 2d1 ẋ          ẋd −          ẋ  ẋd
+                                                             2                                                         • FT ,min is the target force close to contact (set to 3 N ). It ensures that the contact
+From the definition of xC and xD in Eq. 7, it becomes:                                                                   with the surface happens and contributes to reduce the impact at the contact.
+                                    "                                           #                                      • FT is the target force in contact. It takes a different value among 10, 15 and 20 N ,
+           L  R     L   R      1 d       RT   R     R   R      LT    L   L    L                                          every time the robot comes in contact with the surface (see Figure 6).
+    Ẇ (x , x , ẋ , ẋ ) =           ẋ    B (x )ẋ + ẋ         B (x )ẋ
+                               2 dt
+                                                          d1  R                                                       The desired end-effector orientation profile is derived as described in Appendix A with
+                                            L T                         L T
+                                                                       
+                                     R               C                         D
+                            − d1 ẋ + ẋ           ẋd −       ẋ − ẋ       ẋd                                       κ = 5 in Eq. 15.
+                                                           2
+Expanding the time derivative of the robots’ kinetic energy as done in Eq. 19 and 20                                   The energy tank-based passivity correction is used with sm = 60 J and δs = 0.1sm ,
+results in:                                                                                                            assuming that the nominal DS is fully non-conservative (refer to Appendix B).
+          L   R     L    R          RT       R              RT       R       LT       L           LT       L
+   Ẇ (x , x , ẋ , ẋ ) = ẋ       Fc + ẋ    Fe + ẋ   Fc + ẋ    Fe
+                                  
+                                     R     L T
+                                            
+                                                 C   d1  R      L T
+                                                                  
+                                                                       D
+                              − d1 ẋ + ẋ     ẋd −
+                                                     2
+                                                         ẋ − ẋ     ẋd                                               B. Bi-manual experiment
+Substituting FcR and FcL using Eq. 13 and 3 gives:                                                                     The control strategy runs at a frequency of 200 Hz, and the DS-impedance controller
+                                                                                                                       gains d1 , d2 and d3 are set to 150 for both robots.
+         L    R   L     R              RT       R       L        R           RT    R   L   R
+  Ẇ (x , x , ẋ , ẋ ) = d1 ẋ             f (x , x ) + d1 ẋ                    fn (x , x )
+                                                                                                                       The robots’ nominal and modulated DS are implemented by setting the positive
+                                       RT       C           RT       R   L        R       R          RT         R      gain matrices to AC = 4I3×3 and AD = 2I3×3 where I3×3 is the identity matrix.
+                             + d1 ẋ        ẋd − ẋ             D (x , x )ẋ                 + ẋ         Fe
+                                                                                                                       The desired force profile in contact Fd (xL , xR ) is implemented such that:
+                                       LT       L       L       R            LT       L       L      R
+                             + d1 ẋ        f (x , x ) + d1 ẋ                    fn (x , x )
+                                                                                                                                                                          L            R
+                                       LT       C           LT       L   L    R           L          LT        L
+                                                                                                                                                                      µF ≥ εF ∧ µF ≥ εF
+                             + d1 ẋ        ẋd − ẋ             D (x , x )ẋ                 + ẋ         Fe
+                                                                                                                                                    
+                                                                                                                                                     FT
+                                                                                                                                                                     ∧ eC ≤ εC ∧ eD ≤ εD
+                                                                                                                                                    
+                                                                                                                                                    
+                                                                                                                                                    
+                                                                                                                                                    
+                                                                                                                                                    
+                                                    d1  R                                                                             L    R                              L                R
+                                          L T                   L T                                                              Fd (x , x ) =                                                              (35)
+                                                               
+                                    R
+                             − d1 ẋ + ẋ
+                                                C
+                                              ẋd −     ẋ − ẋ
+                                                                      D
+                                                                    ẋd                                                                                              ¬(µF ≥ εF ∧ µF ≥ εF )
+                                                    2
+                                                                                                                                                    
+                                                                                                                                                     FT ,min
+                                                                                                                                                    
+                                                                                                                                                    
+                                                                                                                                                                      ∧ eC ≤ εC ∧ eD ≤ εD
+Cancelling the terms with ẋC       D                                                                                                               
+                            d and ẋd (using Eq. 10) finally leads to:
+                                                                                                                                                    
+                                                                                                                                                    
+                                                                                                                                                      0              otherwise
+              L   R     L     R             R       L       R        R        L       L       R        L
+         Ẇ (x , x , ẋ , ẋ ) = Ẇ (x , x , ẋ ) + Ẇ (x , x , ẋ )                                                   with:
+where:                                                                                                                                          C       C
+                                                                                                                                                                       
+                                                                                                                                                                           D       D
+                                                                                                                                                                                       T    xD
+                                                                                                                                                                                              o
+                                                                                                                                     eC = kx        − xo k      eD =       x   − xo                         (36)
+    i     L   R    i           iT    i   L   R      iT i L   R   i    iT i                                                                                                                  kxD
+                                                                                                                                                                                              o k
+ Ẇ (x , x , ẋ ) = d1 ẋ           fn (x , x ) − ẋ D (x , x )ẋ + ẋ Fe
+                                                                                                                       where:
+Ẇ i (xL , xR , ẋi ) with i = {L, R} is equivalent to Eq. 21 without the non-conservative                                 i
+                                                                                                                       • µF is the mean value of the measured normal force over a sliding window of n samples
+term. Thus, to guarantee the stability of the bi-manual system, we can use the energy tank
+                                                                                                                         (set to 10) for robot i with i=L, R while εF ≥ 0 is a force threshold (set to 3 N ).
+approach derived in Appendix B. To this end, two tanks sR and sL are defined to make
+                                                                               T                                       • FT ,min is the target force close to the contact grasp (set to 3 N ).
+Ẇ R (xL , xR , ẋR ) and Ẇ L (xL , xR , ẋL ) passive with regard to ẋR FeR and
+    T                                                                                                                  • FT is the target force in contact (set to 15 N ).
+ẋL FeL respectively, by modifying the control law of each robot.
+                                                                                                                       • eC and eD respectively denote the error to the object center position and distance
+                                                                                                                         vector while εC and εD are positive threshold values set to 0.2 m and 0.05 m
+                                                                                                                         respectively.
+                                  A PPENDIX D
+                              T ECHNICAL DETAILS                                                                       Using Eq. 14, a desired orientation profile is defined for the left and right robot such
+                                                                                                                       that their end-effectors’ direction converge to nL and nR respectively as the error
+                                                                                                                       eD decreases. Eq. 15 is therefore modified by replacing Γ(x) with eD while κ is set to 3.
+A. Polishing experiment
+                                                                                                                       The energy tank-based passivity corrections are encoded with sm = 4 J and
+The profile of the non-linear suface (e.g., the Plexiglas sheet) is learned with Support                               δs = 0.1sm for both robots (refer to Appendix C and B).
+Vector Regression (C-SVR) using a Gaussian kernel (C = 100,  = 0.01, σ = 0.20)
+to estimate the normal distance Γ(x) and vector n(x) to the surface at any position
+in space. These information are learned with respect to a local frame attached to the
+wooden plate which is tracked by the motion capture system.                                                                                         ACKNOWLEDGMENTS
+The control strategy runs at a frequency of 200 Hz (e.g., ∆t = 0.005 s) and
+the DS-impedance controller gains d1 , d2 and d3 are all set to 150. These gains are                                   The authors would like to thank for the support from the
+selected experimentally to obtain the best trade-off between tracking accuracy and                                     Hasler Foundation and the European Community’s Horizon
+compliant interaction with the environment (e.g., humans).
+                                                                                                                       2020, in particular the robotics program ICT-23-2014 under
+The nominal DS f (x) is defined as follows:                                                                            grant agreement 644727-CogIMon and the Research and Inno-
+                                  f (x) = R(x)n(x)v0                                                            (33)   vation programme ICT-2014-1 under grant agreement 643950-
+                                                                                                                       SecondHands.
+                        R EFERENCES                                    Ude, and Sami Haddadin. Adapting to contacts: Energy
+                                                                       tanks and task energy for passivity-based dynamic move-
+ [1] Luigi Villani and Joris De Schutter. Force control. In            ment primitives. In Humanoid Robotics (Humanoids),
+     Bruno Siciliano and Oussama Khatib, editors, Springer             2017 IEEE-RAS 17th International Conference on, pages
+     Handbook of Robotics, pages 195–220. Springer Interna-            136–142. IEEE, 2017.
+     tional Publishing, 2016.                                     [15] Aljaž Kramberger, Erfan Shahriari, Andrej Gams, Bojan
+ [2] Marc H Raibert and John J Craig. Hybrid position/force            Nemec, Aleš Ude, and Sami Haddadin. Passivity based
+     control of manipulators. Journal of Dynamic Systems,              iterative learning of admittance-coupled dynamic move-
+     Measurement, and Control, 103(2):126–133, 1981.                   ment primitives for interaction with changing environ-
+ [3] Matthew Thomas Mason. Compliance of force control for             ments. In 2018 IEEE/RSJ International Conference on
+     computer controlled manipulators. In Systems, Man and             Intelligent Robots and Systems (IROS), pages 6023–6028.
+     Cybernetics, IEEE Transactions on, volume 11, pages 418           IEEE, 2018.
+     – 432, 07 1981.                                              [16] Christopher Schindlbeck and Sami Haddadin. Unified
+ [4] Miomir Vukobratovic. Chapter 1 control of robots in               passivity-based cartesian force/impedance control for rigid
+     contact tasks: A survey. In Dynamics and robust control of        and flexible joint robots via task-energy tanks. In Robotics
+     robot-environment interaction, volume 2. World Scientific,        and Automation (ICRA), 2015 IEEE International Confer-
+     2009.                                                             ence on, pages 440–447. IEEE, 2015.
+ [5] Neville Hogan. Impedance control: An approach to             [17] Stefan Scherzinger, Arne Roennau, and Rüdiger Dillmann.
+     manipulation. In American Control Conference, 1984,               Forward dynamics compliance control (fdcc): A new ap-
+     pages 304–313. IEEE, 1984.                                        proach to cartesian compliance for robotic manipulators.
+ [6] Neville Hogan. Stable execution of contact tasks using            In 2017 IEEE/RSJ International Conference on Intelligent
+     impedance control. In Robotics and Automation. Proceed-           Robots and Systems (IROS), pages 4568–4575. IEEE,
+     ings. 1987 IEEE International Conference on, volume 4,            2017.
+     pages 1047–1054. IEEE, 1987.                                 [18] Mohd Aiman Kamarul Bahrin, Mohd Fauzi Othman,
+ [7] Ryojun Ikeura and Hikaru Inooka. Variable impedance               NH Nor Azli, and Muhamad Farihin Talib. Industry 4.0:
+     control of a robot for cooperation with a human. In               A review on industrial automation and robotic. Jurnal
+     Robotics and Automation, 1995. Proceedings., 1995 IEEE            Teknologi, 78(6-13):137–143, 2016.
+     International Conference on, volume 3, pages 3097–3102.      [19] Sina Mirrazavi, Mahdi Khoramshahi, and Aude Billard.
+     IEEE, 1995.                                                       A dynamical system approach for catching softly a flying
+ [8] K Lee and M Buss. Force tracking impedance control                object: Theory and experiment. IEEE Transactions on
+     with variable target stiffness. IFAC Proceedings Volumes,         Robotics, 32, 04 2016.
+     41(2):6751–6756, 2008.                                       [20] Seyed Sina Mirrazavi Salehian and Aude Billard. A
+ [9] Federica Ferraguti, Cristian Secchi, and Cesare Fantuzzi.         dynamical system based approach for controlling robotic
+     A tank-based approach to impedance control with variable          manipulators during non-contact/contact transitions. IEEE
+     stiffness. In Robotics and Automation (ICRA), 2013 IEEE           Robotics and Automation Letters, 2018.
+     International Conference on, pages 4948–4953. IEEE,          [21] S Mohammad Khansari-Zadeh and Aude Billard. Learn-
+     2013.                                                             ing stable nonlinear dynamical systems with gaussian
+[10] Fanny Ficuciello, Luigi Villani, and Bruno Siciliano.             mixture models. IEEE Transactions on Robotics, 27(5):
+     Variable impedance control of redundant manipulators              943–957, 2011.
+     for intuitive human–robot physical interaction. IEEE         [22] Klas Kronander and Aude Billard. Passive interaction
+     Transactions on Robotics, 31(4):850–863, 2015.                    control with dynamical systems. IEEE Robotics and
+[11] Seul Jung, Tien C Hsia, and Robert G Bonitz. Force                Automation Letters, 1(1):106–113, 2016.
+     tracking impedance control of robot manipulators under       [23] Klas Kronander, Mohammad Khansari, and Aude Billard.
+     unknown environment. IEEE Transactions on Control                 Incremental motion learning with locally modulated dy-
+     Systems Technology, 12(3):474–483, 2004.                          namical systems. Robotics and Autonomous Systems, 70:
+[12] Loris Roveda, Federico Vicentini, and Lorenzo Moli-               52–62, 2015.
+     nari Tosatti. Deformation-tracking impedance control in      [24] Florian Steinke, Bernhard Schölkopf, and Volker Blanz.
+     interaction with uncertain environments. In Intelligent           Support vector machines for 3d shape processing. In
+     Robots and Systems (IROS), 2013 IEEE/RSJ International            Computer Graphics Forum, volume 24, pages 285–294.
+     Conference on, pages 1992–1997. IEEE, 2013.                       Wiley Online Library, 2005.
+[13] Loris Roveda, Niccolo Iannacci, Federico Vicentini,          [25] Miao Li, Kaiyu Hang, Danica Kragic, and Aude Billard.
+     Nicola Pedrocchi, Francesco Braghin, and Lorenzo Moli-            Dexterous grasping under shape uncertainty. Robotics and
+     nari Tosatti. Optimal impedance force-tracking control            Autonomous Systems, 75:352–364, 2016.
+     design with impact formulation for interaction tasks. IEEE   [26] Christian Ott, Ranjan Mukherjee, and Yoshihiko Naka-
+     Robotics and Automation Letters, 1(1):130–136, 2016.              mura. Unified impedance and admittance control. In
+[14] Erfan Shahriari, Aljaž Kramberger, Andrej Gams, Aleš
+     2010 IEEE International Conference on Robotics and
+     Automation, pages 554–561. IEEE, 2010.
+[27] Abraham Jan van der Schaft and AJ Van Der Schaft.
+     L2-gain and passivity techniques in nonlinear control,
+     volume 2. Springer, 2000.
+[28] Stefano Stramigioli. Energy-Aware Robotics, pages 37–
+     50. 01 2015. ISBN 978-3-319-20987-6. doi: 10.1007/
+     978-3-319-20988-3 3.
+[29] Cristian Secchi, Stefano Stramigioli, and Cesare Fantuzzi.
+     Position drift compensation in port-hamiltonian based
+     telemanipulation. In Intelligent Robots and Systems, 2006
+     IEEE/RSJ International Conference on, pages 4211–4216.
+     IEEE, 2006.
+[30] Michel Franken, Stefano Stramigioli, Sarthak Misra, Cris-
+     tian Secchi, and Alessandro Macchelli. Bilateral tele-
+     manipulation with time delays: A two-layer approach
+     combining passivity and transparency. IEEE transactions
+     on robotics, 27(4):741–756, 2011.
+[31] Federica Ferraguti, Nicola Preda, Auralius Manurung,
+     Marcello Bonfe, Olivier Lambercy, Roger Gassert, Ric-
+     cardo Muradore, Paolo Fiorini, and Cristian Secchi. An
+     energy tank-based interactive control architecture for au-
+     tonomous and teleoperated robotic surgery. IEEE Trans-
+     actions on Robotics, 31(5):1073–1088, 2015.
+[32] Chiara Talignani Landi, Federica Ferraguti, Lorenzo
+     Sabattini, Cristian Secchi, and Cesare Fantuzzi. Admit-
+     tance control parameter adaptation for physical human-
+     robot interaction. In Robotics and Automation (ICRA),
+     2017 IEEE International Conference on, pages 2911–
+     2916. IEEE, 2017.
+

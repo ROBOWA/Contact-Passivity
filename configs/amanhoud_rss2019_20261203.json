@@ -1,0 +1,65 @@
+{
+  "native_dt_s": 0.00025,
+  "control_dt_s": 0.005,
+  "duration_s": 24.0,
+  "centre_xy_m": [
+    0.55,
+    0.0
+  ],
+  "radius_m": 0.08,
+  "speed_m_s": 0.01,
+  "radial_domain_min_m": 0.005,
+  "rotation_frequency_hz": 2.0,
+  "initial_gap_m": 0.008,
+  "noise_seed": 3122026,
+  "noise_sigma_N": 0.01,
+  "mu_plant": 0.15,
+  "slip_regularization_m_s": 0.002,
+  "human_body": "link6",
+  "human_local_m": [
+    0.052502078891799,
+    0.07008914343255171,
+    0.005654805746720813
+  ],
+  "Fn_hard_N": 15.0,
+  "joint_speed_limit_rad_s": 2.0,
+  "workspace_min_m": [
+    0.35,
+    -0.4,
+    0.12
+  ],
+  "workspace_max_m": [
+    0.95,
+    0.4,
+    0.5
+  ],
+  "slew_Nm_s": [
+    2000,
+    2000,
+    1600,
+    1200,
+    600,
+    300,
+    150
+  ],
+  "QP_enabled": false,
+  "Brake_enabled": false,
+  "schema": "C-Amanhoud-RSS2019-taskmatched-v1",
+  "d_normal_Ns_m": 150.0,
+  "d_tangent_Ns_m": 150.0,
+  "author_circle_omega_rad_s": 3.141592653589793,
+  "rotation_distance_gain_per_m": 10.0,
+  "force_distance_m": 0.05,
+  "force_threshold_N": 3.0,
+  "force_window_samples": 10,
+  "precontact_force_N": 3.0,
+  "desired_force_N": 10.0,
+  "tank_enabled": true,
+  "tank_cap_J": 60.0,
+  "tank_transition_J": 6.0,
+  "tank_initial_J": 60.0,
+  "wall_limit_s": 300.0,
+  "storage_forecast_bytes": 268435456,
+  "minimum_remaining_free_bytes": 536870912,
+  "reference_output_relative": "results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01"
+}

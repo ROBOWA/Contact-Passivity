@@ -1,0 +1,13 @@
+test_author_radial_normalization (test_amanhoud_rss2019.PaperAdapterTests.test_author_radial_normalization) ... ok
+test_constant_speed_and_inward_approach (test_amanhoud_rss2019.PaperAdapterTests.test_constant_speed_and_inward_approach) ... ok
+test_full_tank_energy_and_normal_modulation (test_amanhoud_rss2019.PaperAdapterTests.test_full_tank_energy_and_normal_modulation) ... ok
+test_paper_boundary (test_amanhoud_rss2019.PaperAdapterTests.test_paper_boundary) ... ok
+test_penetration_clamp_no_overrotation (test_amanhoud_rss2019.PaperAdapterTests.test_penetration_clamp_no_overrotation) ... ok
+test_slew_uses_actual_quarter_ms_not_control_period (test_amanhoud_rss2019.PaperAdapterTests.test_slew_uses_actual_quarter_ms_not_control_period) ... ok
+test_tank_empty_suppresses_only_outputting_branches (test_amanhoud_rss2019.PaperAdapterTests.test_tank_empty_suppresses_only_outputting_branches) ... ok
+test_window_is_ten_200Hz_samples_and_no_true_force (test_amanhoud_rss2019.PaperAdapterTests.test_window_is_ten_200Hz_samples_and_no_true_force) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.016s
+
+OK

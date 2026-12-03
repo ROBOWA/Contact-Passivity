@@ -1,0 +1,11 @@
+{
+  "pretest_hashes": {
+    "kuka_table_sim/amanhoud_rss2019.py": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d",
+    "tests/test_amanhoud_rss2019.py": "65ee009d4d225e243d7fda7624bdeed2cc22e14ed584892dc66bed35fae7718a",
+    "configs/amanhoud_rss2019_20261203.json": "f089b936623ebcfdeca0bfaad54f382dced9bddc647d958bab361989f0f5f9db"
+  },
+  "OSexit": 0,
+  "test_command": "python -B -m unittest discover -s tests -p test_amanhoud_rss2019.py -v",
+  "real_models": 0,
+  "real_native_intervals": 0
+}

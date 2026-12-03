@@ -1,0 +1,447 @@
+{
+  "sha": "9f7c58099e7d854ee387ea0f9c2423d6ee238f78",
+  "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/trees/9f7c58099e7d854ee387ea0f9c2423d6ee238f78",
+  "tree": [
+    {
+      "path": ".rosinstall",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92117afb1ea40e6e8e398a95fe9bd1bfecf41653",
+      "size": 75,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/92117afb1ea40e6e8e398a95fe9bd1bfecf41653"
+    },
+    {
+      "path": ".travis.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e6b243e307273751f38fd203c0a737f48bcbd0",
+      "size": 2615,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/98e6b243e307273751f38fd203c0a737f48bcbd0"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c8c20bd94cc10cfa75cc965f0e7d020b4d222e5",
+      "size": 2230,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/1c8c20bd94cc10cfa75cc965f0e7d020b4d222e5"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "size": 35149,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c585479217fdade24edf424460d3c5928eede6c",
+      "size": 9931,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/1c585479217fdade24edf424460d3c5928eede6c"
+    },
+    {
+      "path": "bou",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "bou.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "cfg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "43019c4daa27f1d8a90f4a8c437ad3eb74e20e52",
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/trees/43019c4daa27f1d8a90f4a8c437ad3eb74e20e52"
+    },
+    {
+      "path": "cfg/objectGrasping_params.cfg",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2851ef2f98960f80d769af3f9d155aaa11bc378f",
+      "size": 822,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/2851ef2f98960f80d769af3f9d155aaa11bc378f"
+    },
+    {
+      "path": "cfg/surfacePolishing_params.cfg",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "f882aa3d2eae45db7cdd8b2e4161b9326af36247",
+      "size": 794,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/f882aa3d2eae45db7cdd8b2e4161b9326af36247"
+    },
+    {
+      "path": "cmake",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "08eadc90e2db4b28364cbade6d6a45c9e5d040ba",
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/trees/08eadc90e2db4b28364cbade6d6a45c9e5d040ba"
+    },
+    {
+      "path": "cmake/FindEigen3.cmake",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e8bf8ba891bcd360c258b7e50d5ada5e1636fe3",
+      "size": 3225,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/5e8bf8ba891bcd360c258b7e50d5ada5e1636fe3"
+    },
+    {
+      "path": "config",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d109b67b15183250c304d937f5d48082a954d02f",
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/trees/d109b67b15183250c304d937f5d48082a954d02f"
+    },
+    {
+      "path": "config/optitrack_object_grasping.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d22555af06afc4a92deb5a272657b25c5db9282",
+      "size": 1328,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/0d22555af06afc4a92deb5a272657b25c5db9282"
+    },
+    {
+      "path": "config/optitrack_surface_polishing.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "961e3d163bfe7a4187e555781975ca70ef99f485",
+      "size": 966,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/961e3d163bfe7a4187e555781975ca70ef99f485"
+    },
+    {
+      "path": "data_surface",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "97e20a3f0adc4d1ed27a256b46880bae217eb72c",
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/trees/97e20a3f0adc4d1ed27a256b46880bae217eb72c"
+    },
+    {
+      "path": "data_surface/bou_data (copy).txt",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "6e1678db80061e6107077b5b499d0b755d7cb98e",
+      "size": 3402797,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/6e1678db80061e6107077b5b499d0b755d7cb98e"
+    },
+    {
+      "path": "data_surface/bou_data.txt",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "6e1678db80061e6107077b5b499d0b755d7cb98e",
+      "size": 3402797,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/6e1678db80061e6107077b5b499d0b755d7cb98e"
+    },
+    {
+      "path": "data_surface/bou_libsvm_data.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0303ff51c7e637828a254dd669b769a8a4bc258",
+      "size": 876405,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/e0303ff51c7e637828a254dd669b769a8a4bc258"
+    },
+    {
+      "path": "data_surface/bou_libsvm_model.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67ddc8ab933d8f74cbbe4cf7b644ea93c14f7e78",
+      "size": 3767,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/67ddc8ab933d8f74cbbe4cf7b644ea93c14f7e78"
+    },
+    {
+      "path": "data_surface/bou_raw_data.txt",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "4ece46a565f40a91168175911a9422de9e90bd07",
+      "size": 7197174,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/4ece46a565f40a91168175911a9422de9e90bd07"
+    },
+    {
+      "path": "data_surface/bou_svmgrad_model.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac3bc35876e0f9d50e949f2626058745a8cd835c",
+      "size": 2767,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/ac3bc35876e0f9d50e949f2626058745a8cd835c"
+    },
+    {
+      "path": "data_surface/test_optitrack_4_libsvm_data.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5d475213a08a069f9f3b1e30037e047067330c3",
+      "size": 1335888,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/a5d475213a08a069f9f3b1e30037e047067330c3"
+    },
+    {
+      "path": "data_surface/test_optitrack_4_libsvm_model.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "536b596efa9bdae496608a12d4e9f8cde8dc9b00",
+      "size": 15604,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/536b596efa9bdae496608a12d4e9f8cde8dc9b00"
+    },
+    {
+      "path": "data_surface/test_optitrack_4_raw_data.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef71c7fb273ad0126a88d3f78a9b94c789ce4149",
+      "size": 8920091,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/ef71c7fb273ad0126a88d3f78a9b94c789ce4149"
+    },
+    {
+      "path": "data_surface/test_optitrack_4_svmgrad_model.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1037029da8b55a9281aaec6d33d7c6e650d132f",
+      "size": 13914,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/a1037029da8b55a9281aaec6d33d7c6e650d132f"
+    },
+    {
+      "path": "data_workspace",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8d0d4dc573e93c9f4234d3771756c4d2cfc4d723",
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/trees/8d0d4dc573e93c9f4234d3771756c4d2cfc4d723"
+    },
+    {
+      "path": "data_workspace/LWR_workspace_Model_Sigma.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11a8228e5be730c6232a1fd9cb68fbc246f235ca",
+      "size": 3000,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/11a8228e5be730c6232a1fd9cb68fbc246f235ca"
+    },
+    {
+      "path": "data_workspace/LWR_workspace_Model_Threshold.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14cdbf0be5be7fe15e90b683e39bb212a27fd54c",
+      "size": 18,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/14cdbf0be5be7fe15e90b683e39bb212a27fd54c"
+    },
+    {
+      "path": "data_workspace/LWR_workspace_Model_mu.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5dd34ac96dbb6664c010bead01d494e505858f9",
+      "size": 1000,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/e5dd34ac96dbb6664c010bead01d494e505858f9"
+    },
+    {
+      "path": "data_workspace/LWR_workspace_Model_prior.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f2a813e571ff4f6a1537af02e85c25ad3134dfa",
+      "size": 360,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/7f2a813e571ff4f6a1537af02e85c25ad3134dfa"
+    },
+    {
+      "path": "dependencies.rosinstall",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9c2d5da31b9e5ba6287f0c5d2e49fa4ab82a8a1",
+      "size": 650,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/e9c2d5da31b9e5ba6287f0c5d2e49fa4ab82a8a1"
+    },
+    {
+      "path": "id_ci_rsa.enc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e53c1c43ad3b169c83f0c48af053d0e589d8ea6",
+      "size": 3248,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/3e53c1c43ad3b169c83f0c48af053d0e589d8ea6"
+    },
+    {
+      "path": "include",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1d9675f34b9e1e4946551899e1c2eb6337f8b76b",
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/trees/1d9675f34b9e1e4946551899e1c2eb6337f8b76b"
+    },
+    {
+      "path": "include/ObjectGrasping.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dc85863a8b647c1f5f97ad648ef04a9d144787f",
+      "size": 17862,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/4dc85863a8b647c1f5f97ad648ef04a9d144787f"
+    },
+    {
+      "path": "include/SurfaceLearning.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c814863109b31ddc86c8730ed843e32543b36b2",
+      "size": 9802,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/0c814863109b31ddc86c8730ed843e32543b36b2"
+    },
+    {
+      "path": "include/SurfacePolishing.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "392178e9c89f95a8141d352ddc9a59f73e5c015b",
+      "size": 13985,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/392178e9c89f95a8141d352ddc9a59f73e5c015b"
+    },
+    {
+      "path": "include/TwoRobotsTransform.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eba9220f6d76fd9ba5bc4ad8f897e0e289332655",
+      "size": 2493,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/eba9220f6d76fd9ba5bc4ad8f897e0e289332655"
+    },
+    {
+      "path": "include/Workspace.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff2935352faadd037efea775a96c34184b742672",
+      "size": 1032,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/ff2935352faadd037efea775a96c34184b742672"
+    },
+    {
+      "path": "install_dependencies.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99047679f4f98f4e10ba67ef1e1afbd3c39bbbaa",
+      "size": 1756,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/99047679f4f98f4e10ba67ef1e1afbd3c39bbbaa"
+    },
+    {
+      "path": "launch",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7fae5519ef4e938ceed509cc7de2465411a039b3",
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/trees/7fae5519ef4e938ceed509cc7de2465411a039b3"
+    },
+    {
+      "path": "launch/optitrack_object_grasping.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a1ed4fe30df0be7e431945453aaed6b1bd128fb",
+      "size": 254,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/5a1ed4fe30df0be7e431945453aaed6b1bd128fb"
+    },
+    {
+      "path": "launch/optitrack_surface_polishing.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb44c88317bf868947ec92c46b216fc6d4965314",
+      "size": 256,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/bb44c88317bf868947ec92c46b216fc6d4965314"
+    },
+    {
+      "path": "package.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "164e016e817d15ba84f532f45480860e6af28a72",
+      "size": 2815,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/164e016e817d15ba84f532f45480860e6af28a72"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "48bebd7b9f0049786c0bc4dee2a21a3820a2539b",
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/trees/48bebd7b9f0049786c0bc4dee2a21a3820a2539b"
+    },
+    {
+      "path": "src/ObjectGrasping.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "577afd7480311fc6c01d7915d18f96b4fe942dc4",
+      "size": 33614,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/577afd7480311fc6c01d7915d18f96b4fe942dc4"
+    },
+    {
+      "path": "src/SurfaceLearning.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5e26b3b8f22a234dcf32926dc4dfa5c5e24d484",
+      "size": 24006,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/f5e26b3b8f22a234dcf32926dc4dfa5c5e24d484"
+    },
+    {
+      "path": "src/SurfacePolishing.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fb06fa8fab60656f0c9fdfb9a50be23d5a71679",
+      "size": 29876,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/4fb06fa8fab60656f0c9fdfb9a50be23d5a71679"
+    },
+    {
+      "path": "src/TwoRobotsTransform.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fd9b227df3a078b25680b57597771a2f0193eac",
+      "size": 3812,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/6fd9b227df3a078b25680b57597771a2f0193eac"
+    },
+    {
+      "path": "src/Workspace.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90bf66ac1629899513799f9013a2ab6405622bfd",
+      "size": 2805,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/90bf66ac1629899513799f9013a2ab6405622bfd"
+    },
+    {
+      "path": "src/objectGrasping_node.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22fb71101446554673add40120955a18555db592",
+      "size": 2438,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/22fb71101446554673add40120955a18555db592"
+    },
+    {
+      "path": "src/surfaceLearning_node.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00b1ea26f13d3a88f6f796853825b069b75be9b1",
+      "size": 4667,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/00b1ea26f13d3a88f6f796853825b069b75be9b1"
+    },
+    {
+      "path": "src/surfacePolishing_node.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ac94295929b9691e067a6fa2470a72f2353762b",
+      "size": 3672,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/4ac94295929b9691e067a6fa2470a72f2353762b"
+    },
+    {
+      "path": "src/twoRobotsTransform_node.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d6222cf03897dc41a6964ed13aff9a083d6eeac",
+      "size": 886,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/3d6222cf03897dc41a6964ed13aff9a083d6eeac"
+    },
+    {
+      "path": "ssh_config.com",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb840e6c960ad475b247b2e7597dc3ed29f9a1d5",
+      "size": 131,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/fb840e6c960ad475b247b2e7597dc3ed29f9a1d5"
+    },
+    {
+      "path": "travis.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "803286083dddda6471ca3164ce6171672be43ebd",
+      "size": 3439,
+      "url": "https://api.github.com/repos/epfl-lasa/ds_based_contact_tasks/git/blobs/803286083dddda6471ca3164ce6171672be43ebd"
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "C-Amanhoud-predata-plan",
+  "cases": [
+    {
+      "name": "minus30",
+      "k_N_per_m": 26600.0,
+      "c_Ns_per_m": 40.0
+    },
+    {
+      "name": "matched",
+      "k_N_per_m": 38000.0,
+      "c_Ns_per_m": 40.0
+    },
+    {
+      "name": "plus30",
+      "k_N_per_m": 49400.0,
+      "c_Ns_per_m": 40.0
+    }
+  ],
+  "duration_s": 24.0,
+  "steady_window_s": [
+    20.0,
+    24.0
+  ],
+  "replicates_per_cell": 1,
+  "clock": "native START k*.00025; noisy FT captured START, available END. At each k%20==0 publish previous native FT to the 200Hz window. MuF0 until 10 real published samples; no synthetic0 window samples.",
+  "controller": "200Hz whole nominal torque ZOH; native4kHz physical/FT/true-time slew checks; no higher-rate nominal correction.",
+  "source": "9f7c58099e7d854ee387ea0f9c2423d6ee238f78",
+  "rotation": "Author SurfacePolishing.cpp:438-440,451-470,511-574; n=-worldZ. Signed geometric gap clamped Gamma=max(s,0). Circle tangent is normalized (-(r-R)er+r*pi*et); Rodrigues theta=(1-tanh(10Gamma))*pi/2 unless paper-contact (MuF>=3,Gamma<=.05), then pi/2. Author radial coefficient1 and omega pi retained; NOT revised DS kappa6.",
+  "eq34": "Paper <=.05 and >=3; no force integral, EMA, debounce, hysteresis or ramp; raw noisy wrist-task normal force.",
+  "tank": "Eq23-28, single60J cap,delta6J; fc0/fr=entire nominal. s0=60J is explicit implementation choice supported by public constructor:65-66 (not specified in paper). 200Hz explicit Euler+author clipping with logged clip. No dual-account or Brake. No whole-arm passivity certificate.",
+  "shared": "Same existing KUKA/model/plant/sensor/seed/q0/geometry/limits; shared exact torque-null posture and fixed2Hz orientation, rather than original kappa5 changing orientation. Orientation integral uses Eq34 contact permission, no extra contact monitor.",
+  "disclosures": [
+    "Task R=.08m,v0=.01m/s,FT10N instead of paper R=.05,v0=.25,10/15/20N.",
+    "Known static planar geometry and explicitKV instead of original learned nonlinear surface.",
+    "Author public code uses distance<.05; paper<=.05 used here.",
+    "Public window initialization mean0 until11th call; our0 until ten real available samples; recorded startup convention.",
+    "Public code has optional deltaF integral, extra FT EMA and post-modulation speed cap; none specified by paper Eq34, none added.",
+    "FT uses existing ideal subtree inertia compensation plus Gaussian.01N/axis; author raw gravity/bias compensation differs.",
+    "Original200Hz/d150 vs revised4kHz/d400 and different normalized path law; comparisons cannot isolate a single cause."
+  ],
+  "negative_policy": "Each of3 independently predeclared plants once; no retries or tuning; actual hard failures close original prefix, missing steady metrics NA.",
+  "initial": "Existing cold8mm gap; shared IK once per case, qvel0, no hidden warmup.",
+  "safety": "All existing physical/amplitude/slew retained; slew rates N m/s times actual250us each substep; hard normal15N. No cap relaxation."
+}
