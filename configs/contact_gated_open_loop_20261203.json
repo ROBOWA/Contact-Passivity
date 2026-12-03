@@ -1,0 +1,22 @@
+{
+  "schema": "Contact-gated-open-loop-DS-v1",
+  "base_config_path": "configs/revised_ds_20261203.json",
+  "base_config_sha256": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba",
+  "normal_world": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "approach_va_m_s": 0.003,
+  "approach_La_m": 0.004,
+  "geometry_normal_limit_m_s": 0.006,
+  "contact_predicate": "raw binary64 s=-delta <=0.0; both signed zeros contact; no epsilon/snap/rounding/deadband",
+  "geometry": "a=(pi/2)*tanh(max(s,0)/La); psi=cos(a); inward_geo=va*sin(a); v_geo=psi*v_wipe-inward_geo*n; algebraically original theta/sin/cos, stable at s=0",
+  "Fdesired_N": 10.0,
+  "d_normal_Ns_m": 400.0,
+  "bias_in_contact_m_s": 0.025,
+  "law": "v_cmd=v_geo-ac*.025*n; Fcmd=400*(v_cmd-v_TCP); no final velocity saturation of bias; joint amplitude/slew guards retained",
+  "forbidden": "No K_delta,delta_ref,beta,normal model,preload,force-error feedback or tangent FF in baseline output",
+  "historical_geometric_source_commit": "c79fc05edc8be3fc33460f60b40d2a59f1346bcd",
+  "historical_geometric_source_path": "kuka_table_sim/unified_contact_core.py:284-305; field approach_va .003 La .004 from EXPERIMENT_CONFIG_2HZ.json; only geometric part reused, not its force/adaptation terms"
+}

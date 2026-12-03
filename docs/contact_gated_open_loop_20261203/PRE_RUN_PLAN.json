@@ -1,0 +1,77 @@
+{
+  "schema": "Contact-gated-corrected-baseline-predata-v1",
+  "request_id": "8c7ced6c-fa71-40cd-848c-3e89937429c6",
+  "base_HEAD": "fa449cc63901c1ded20858ff99189873e0ce3b97",
+  "baseline_spec_path": "configs/contact_gated_open_loop_20261203.json",
+  "baseline_spec_sha256": "336a55e751ba0c097dc56389d4facf64d9d756cd15dd5e6faa5982a1989890fc",
+  "base_config_path": "configs/revised_ds_20261203.json",
+  "base_config_sha256": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba",
+  "output_relative": "results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01",
+  "duration_s": 24.0,
+  "native_dt_s": 0.00025,
+  "plant_k_N_m": [
+    26600.0,
+    38000.0,
+    49400.0
+  ],
+  "plant_c_Ns_m": 40.0,
+  "cold_initial": "Original R2 deterministic above-table fixture: gap7.999161448663583mm, zero qvel, same q/home/quat/noise. No initialization change for primary baseline.",
+  "modes": [
+    "contact_gated_open",
+    "new_0",
+    "new_50",
+    "new_100"
+  ],
+  "primary_new_runs": 3,
+  "primary_reused_runs": 9,
+  "prior_corrected_new_matrix_index": "docs/rss_stage1_ds_comparison_20261203/RAW_INDEX.json",
+  "prior_manifest_sha256": "6edfd98fee8b60635578b1f98ad861005e70a6b2214494db5cceaea5ace84f1f",
+  "windows_s": {
+    "steady": [
+      20.0,
+      24.0
+    ],
+    "common_tracking": [
+      3.5,
+      24.0
+    ],
+    "whole": [
+      0.0,
+      24.0
+    ]
+  },
+  "contact_aligned_window_s": [
+    0.0,
+    2.0
+  ],
+  "physical_loaded_predicate": "delta>0 AND Fn_true>0; geometry gate s<=0 is separately logged; no truth input to controller",
+  "conditional_metrics": "Report every fixed clock including air, and separate loaded subset/count. If loaded n=0 => contact metrics null/NA, never steady-contact claim.",
+  "band": "abs(Fn_true-10)<=.5 continuously2000native; entry START and confirmation END; do not censor air",
+  "asymptotic_prediction": {
+    "kinematic_near_plane_rate_per_s": 1.1780972450961724,
+    "time_constant_s": 0.8488263631567752,
+    "meaning": "Pure ideal kinematic field approaches s=0 asymptotically. Actual 7DOF inertia/coupling may or may not cross. No patch to force crossing."
+  },
+  "conditional_auxiliary": {
+    "trigger": "Any primary cold baseline has no 0.5s consecutive physical loaded contact, or ends incomplete before demonstrating it. Preserve primary negative; do not replace it.",
+    "scope": "At most ONE alternative fixture, all12 cells freshly simulated24s; separate table and figures, never pool cold/aux",
+    "initial": "Same IK fixture q/qvel0 for all12; target TCP z=.15+.009-10/38000, xy initial circle point(.63,0); same home/quat and noise, default controller states (no H or estimator reset fiction).",
+    "nominal_penetration_m": 0.0002631578947368421,
+    "IK_pos_tol_m": 1e-09,
+    "IK_ori_tol_rad": 1e-08,
+    "IK_n_restarts": 0,
+    "reason": "Conditional already-in-contact evaluation if geometry-only cold acquisition is not demonstrated; actual initial Fn is7/10/13N across stiffness, same q for all.",
+    "IK_null_gain": 0.0,
+    "IK_note": "Strict pose solution, seeded from same original cold IK, no random restart; common to all auxiliary methods. No physics or controller state restoration."
+  },
+  "storage": {
+    "free_bytes_preplan": 6478614528,
+    "forecast_max_new_bytes": 1946157056,
+    "minimum_free_bytes": 805306368,
+    "no_delete": true,
+    "NPZ_lossless_no_duplicate_CSV": true
+  },
+  "limits": "Same current R2 START/END physical guards, same amplitude/slew. No QP/Brake/tank or protection relaxation.",
+  "repeats_per_cell": 1,
+  "failure": "Each independent case stops first physical/code/storage failure; retain original witness, report incomplete. No hidden retry or timing/force tuning."
+}
