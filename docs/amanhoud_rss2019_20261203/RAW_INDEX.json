@@ -1,0 +1,23 @@
+{
+  "files": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/native/chunk_000000.npz",
+      "rows": 783,
+      "bytes": 369634,
+      "sha256": "1dc12c775e5ec7890e295087d338831d2002995486779ed561b5bb13c0b5c8da"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/native/chunk_000000.npz",
+      "rows": 782,
+      "bytes": 369073,
+      "sha256": "d730154ebe494cfc073198696ac73b1300fb85aa615231e9359233c852a5b271"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/native/chunk_000000.npz",
+      "rows": 781,
+      "bytes": 368477,
+      "sha256": "4a6a4cbf1fb99a5992fd1b2ca570c5bc348bbc82fb614d7d3d084d7188423a2f"
+    }
+  ],
+  "raw_bytes": 1107184
+}

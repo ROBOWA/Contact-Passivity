@@ -1,0 +1,27 @@
+{
+  "state": "CLOSED",
+  "command": [
+    "/Users/carl/code/contactPassivity/.venv/bin/python",
+    "-B",
+    "-m",
+    "kuka_table_sim.amanhoud_rss2019",
+    "--config",
+    "configs/amanhoud_rss2019_20261203.json",
+    "--out",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01"
+  ],
+  "cwd": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": ".",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source_commit": "959ad121055107bf3f42ab65484433d4e13e28c9",
+  "wrapper_pid": 2963,
+  "duplicate_workers": [],
+  "pid": 2966,
+  "pid_start": "Thu Dec  3 16:20:26 2026",
+  "observed_OSexit": 0,
+  "wall_s": 0.6959007910918444
+}

@@ -1,0 +1,6 @@
+START minus30
+CLOSED minus30 FAILED 783 failure actual physical violation: {'joint_position_margin': 0.748876317666767, 'joint_speed_margin': 0.958866322566889, 'force_margin': -0.8201581308948249, 'workspace_margin': 0.038728811788473844, 'collisions': 0}
+START matched
+CLOSED matched FAILED 782 failure actual physical violation: {'joint_position_margin': 0.7489887637169634, 'joint_speed_margin': 0.9904890684817378, 'force_margin': -1.8800563567840705, 'workspace_margin': 0.03878268956040534, 'collisions': 0}
+START plus30
+CLOSED plus30 FAILED 781 failure actual physical violation: {'joint_position_margin': 0.749100884177196, 'joint_speed_margin': 1.0222447375310577, 'force_margin': -1.711254432444104, 'workspace_margin': 0.03883662771224192, 'collisions': 0}

@@ -1,0 +1,160 @@
+{
+  "schema": "C-Amanhoud-taskmatched-evidence-v1",
+  "source_commit": "959ad121055107bf3f42ab65484433d4e13e28c9",
+  "config_sha256": "f089b936623ebcfdeca0bfaad54f382dced9bddc647d958bab361989f0f5f9db",
+  "author_source_commit": "9f7c58099e7d854ee387ea0f9c2423d6ee238f78",
+  "actual_results": "ALL_THREE_EARLY_HARD_FORCE_FAILURES",
+  "steady20_24_evaluable": false,
+  "files": [
+    {
+      "path": "configs/amanhoud_rss2019_20261203.json",
+      "bytes": 1436,
+      "sha256": "f089b936623ebcfdeca0bfaad54f382dced9bddc647d958bab361989f0f5f9db"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/CLOSED_AUDIT.json",
+      "bytes": 1963,
+      "sha256": "9b712bef4d54b7c58d659e2dad90bd56b1cc0dd110c0d427f97221cdec463ef5"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/CLOSURE.json",
+      "bytes": 8737,
+      "sha256": "82485e48aea85bb300f9345b52ed8745a7256caa4b7f478065ba5d193df151de"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/DIAGNOSTIC_PREFIX.json",
+      "bytes": 911,
+      "sha256": "7e036ce6f2ed535f9d04d2f7010720bb49d41977a76731ca9221d38ca192617b"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/FETCH_ADDITIONAL_FAILURES.json",
+      "bytes": 301,
+      "sha256": "ac5adf6bb20d4bf1833ed7c4149073316861a1b5b698f99c55b1255d099d4462"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/FETCH_FIRST_FAILURE.txt",
+      "bytes": 186,
+      "sha256": "944014695a2465fe23f8d717f8a4a685dc264be21e39bb6c24907eedf8adc8d9"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 823,
+      "sha256": "83eb64bb71e0e55bc1f5573463224ac59e9d342444e7320ce97d1d1831e913f3"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/MATCHED_TRACE_PREFIX.csv",
+      "bytes": 1340,
+      "sha256": "a044de32af8b8baa839f415743a8056c24e5d1fcc552b4fdaa475da70b2b223c"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/MATCHED_TRACE_PREFIX.csv.zlib",
+      "bytes": 151,
+      "sha256": "4b983c79c7ea36b8b6218ace93a35aaee4ca2a9939047e976edbf4c1de97b7ec"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/NUMBERS_3.json",
+      "bytes": 10126,
+      "sha256": "dc9ff41ea3d93e538c1a81cfbe4d58a49b3c35632e45c6fa47664ca751766b7f"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/PRE_RUN_PLAN.json",
+      "bytes": 3019,
+      "sha256": "2bb6d28affd01eda787bb88e118d1feaf7292be2afe808ef89cf85def29af8d8"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/RAW_INDEX.json",
+      "bytes": 1018,
+      "sha256": "c5dbe6b9fa40dd318fa08d351274ecc48bfc170bb8dd01a52867c256a411a652"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/REPORT.md",
+      "bytes": 8920,
+      "sha256": "0bb83286686c9eabe20338717590b09b4978661cb323daaaa3303e12a268b279"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/SUMMARY_3.csv",
+      "bytes": 634,
+      "sha256": "75a78303ff68682bd591d1f4a8d44a0d681f05b2dbec29efb957338d72510516"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/TEST_FIRST.log",
+      "bytes": 1152,
+      "sha256": "64418e3781cc0bf23c43c5946871ca06d0216330a581b321600e61332f86f206"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/TEST_RESULT.json",
+      "bytes": 516,
+      "sha256": "55487065c76e8601dfbc48d7fa547269877d472170a20fada5a2d2c9ed4213c8"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/console.log",
+      "bytes": 769,
+      "sha256": "b210a1a8c135c9f790894416105b53e098f02bcbb8d42d3e44bc29a88014ae3a"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/Amanhoud_RSS2019.pdf",
+      "bytes": 2106586,
+      "sha256": "63f35094bed150e7d8192ba11fec725be426a9b187c7b8fc44398c7ac057ced1"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/cfg/objectGrasping_params.cfg",
+      "bytes": 822,
+      "sha256": "98ad2d1d1d5c9956049dca7f48bdadb6816a32badcd4c48701c48fbb483bdc38"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/cfg/surfacePolishing_params.cfg",
+      "bytes": 794,
+      "sha256": "d491b40e17a77ab0e1916782f38b3775806f1490f7d015b02a9b2ce4d036b736"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/config/optitrack_surface_polishing.yaml",
+      "bytes": 966,
+      "sha256": "ff072235db1f97f8bd77d5d1916c607a79e91296d87b61c641f4556b2dd36540"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/include/SurfacePolishing.h",
+      "bytes": 13985,
+      "sha256": "836a36d3bd768fcb12bca0acdcd763f9f5b58d4dd493fcf8f6ae85813c252e22"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/paper.txt",
+      "bytes": 80149,
+      "sha256": "9288bc964d3c7d4f9d4ec1c1d6a0033ab1b5773aacc897f5f75ac1dab2184d4e"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/paper_raw.txt",
+      "bytes": 45455,
+      "sha256": "3db791aa502784e2837635798658431993e4ae7f4ca4559e020faddf630d0190"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/src/SurfacePolishing.cpp",
+      "bytes": 29876,
+      "sha256": "638f1f170093544a4bb1d472a93c4e978e4e623b5f23bcadfd83773b53147bfd"
+    },
+    {
+      "path": "docs/amanhoud_rss2019_20261203/sources/tree.json",
+      "bytes": 17198,
+      "sha256": "866f2910217d399981b5932e8b745085ca405d0a0e96e33ca5322d2e214dea4a"
+    },
+    {
+      "path": "kuka_table_sim/amanhoud_rss2019.py",
+      "bytes": 14891,
+      "sha256": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d"
+    },
+    {
+      "path": "kuka_table_sim/amanhoud_rss2019_readout.py",
+      "bytes": 11011,
+      "sha256": "e1dd6bbaeb0720ee874397b2de74b3f7b5047b142361edf2516bb061f64aa7f8"
+    },
+    {
+      "path": "tests/test_amanhoud_rss2019.py",
+      "bytes": 3353,
+      "sha256": "65ee009d4d225e243d7fda7624bdeed2cc22e14ed584892dc66bed35fae7718a"
+    }
+  ]
+}

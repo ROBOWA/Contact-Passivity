@@ -1,0 +1,150 @@
+{
+  "schema": "C-Amanhoud-closure",
+  "source_commit": "959ad121055107bf3f42ab65484433d4e13e28c9",
+  "author_commit": "9f7c58099e7d854ee387ea0f9c2423d6ee238f78",
+  "config_SHA": "f089b936623ebcfdeca0bfaad54f382dced9bddc647d958bab361989f0f5f9db",
+  "runtime_config_SHA": "f089b936623ebcfdeca0bfaad54f382dced9bddc647d958bab361989f0f5f9db",
+  "observed_parent_OSexit": 0,
+  "PID": 2966,
+  "PID_start": "Thu Dec  3 16:20:26 2026",
+  "actual_cases": 3,
+  "actual_constructors": 3,
+  "actual_integrated_native": 2349,
+  "accepted_native": 2346,
+  "status": "THREE_EARLY_HARD_FORCE_FAILURES_NO_STEADY_RESULTS",
+  "retries": 0,
+  "old_nine_rerun": false,
+  "readout_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/carl/code/contactPassivity/.venv/bin/python -B -m kuka_table_sim.amanhoud_rss2019_readout --out /Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01 --docs <fresh-existing-docs-directory>",
+  "raw_npz_bytes": 1107184,
+  "actual_output_total_bytes": 1163134,
+  "current_free_bytes": 3542556672,
+  "original_data_deleted": 0,
+  "raw_files": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/CONFIG.json",
+      "bytes": 1436,
+      "sha256": "f089b936623ebcfdeca0bfaad54f382dced9bddc647d958bab361989f0f5f9db"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/REFERENCE_COMPARABILITY.json",
+      "bytes": 4622,
+      "sha256": "25046e1b6611d3617111266a39972352ba0e40a1e7bcf5254c6cc07c69099cce"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/SOURCE.json",
+      "bytes": 1938,
+      "sha256": "e17cb45c5b2d824dc299f64bc97504af80d08e4373ed1845f970fdc7a4ccdf1e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/STATUS.json",
+      "bytes": 12743,
+      "sha256": "eadf8564dbe8ceb2f2709ba3f3bdb1d6d038c41108250d4a4a89b77380bdda1d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/FIRST_FAILURE.json",
+      "bytes": 3205,
+      "sha256": "f9ed0a9c3b47d874f2205abd360f8cc51e7a8b37b4417cbe5221f52218521967"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/INITIAL.json",
+      "bytes": 1302,
+      "sha256": "98856033ee66df5b69fe4497fb559f7e896cb5b2cdf765335fa6317c54c9568b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/METRICS.json",
+      "bytes": 3183,
+      "sha256": "2e5d27e3a2488e5fe578d8aa09c693a5075309b3eb8eee1a6018aeeb8bc1f919"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/SCENARIO.json",
+      "bytes": 76,
+      "sha256": "88f76ef1951280ce186ebf02a722fb7a842774a86a5807df2f3f9aa6b095af0e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/native/chunk_000000.npz",
+      "bytes": 369073,
+      "sha256": "d730154ebe494cfc073198696ac73b1300fb85aa615231e9359233c852a5b271"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/native/manifest.json",
+      "bytes": 215,
+      "sha256": "63c37023afc5a693f9457c0fd8dee6f8640f01bda1f7bab19f8cc8b28ea4762a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/summary.json",
+      "bytes": 3775,
+      "sha256": "8c2f9d1b601d296333fd5fa6c7e65b9684257c6b9d6cd99ed0884fdf4e2d1967"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/FIRST_FAILURE.json",
+      "bytes": 3208,
+      "sha256": "1252daf2295fc2b09cbb0545ee1aced5a7853b81cfbfc9cf9fd245a385e90d02"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/INITIAL.json",
+      "bytes": 1302,
+      "sha256": "98856033ee66df5b69fe4497fb559f7e896cb5b2cdf765335fa6317c54c9568b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/METRICS.json",
+      "bytes": 3177,
+      "sha256": "23be26b84aa9f36b17d3961c434f966064789d3da9384d3c83726af95c4462c4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/SCENARIO.json",
+      "bytes": 76,
+      "sha256": "4a14de3042dd069333ecbcdb8331bed0e0867d649fb42e2255e0fcd2e3bd83d2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/native/chunk_000000.npz",
+      "bytes": 369634,
+      "sha256": "1dc12c775e5ec7890e295087d338831d2002995486779ed561b5bb13c0b5c8da"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/native/manifest.json",
+      "bytes": 215,
+      "sha256": "d94f507b6656720543f42b873d253d9e3655906d85cd5510390b7466a30759f3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/summary.json",
+      "bytes": 3778,
+      "sha256": "d76134bbf98ddd1c14b7a15972fae787b0aa1fb403a2bcfddbf7db032839b6bf"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/FIRST_FAILURE.json",
+      "bytes": 3183,
+      "sha256": "544bf530f89073cda35cb581456f536a536360467e6bf683820401d6cc69c6b7"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/INITIAL.json",
+      "bytes": 1302,
+      "sha256": "98856033ee66df5b69fe4497fb559f7e896cb5b2cdf765335fa6317c54c9568b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/METRICS.json",
+      "bytes": 3172,
+      "sha256": "28eeeb0b5f7d4cf2aa3d794fe303e5c01e8a93465c30ab1ad1abe0cd46eae812"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/SCENARIO.json",
+      "bytes": 75,
+      "sha256": "93aef7f10b9ba2045b67c7c0f51f9491f7e0eacaa3f69c2b41d7347ce7a986b3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/native/chunk_000000.npz",
+      "bytes": 368477,
+      "sha256": "4a6a4cbf1fb99a5992fd1b2ca570c5bc348bbc82fb614d7d3d084d7188423a2f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/native/manifest.json",
+      "bytes": 215,
+      "sha256": "f19b50f86cf8cdcd1261aeaa631835d81259bf2c043e5f3628310e456db13413"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/summary.json",
+      "bytes": 3752,
+      "sha256": "ef4ae0fe4ca73c82054dfafa5662f7bf78337286ff501eecc5f440d05c846e8c"
+    }
+  ],
+  "known_limits": "200Hz whole-torque ZOH and shared orientation on this KUKA differs from original low-level robot implementation; no full paper reproduction/steady claim."
+}

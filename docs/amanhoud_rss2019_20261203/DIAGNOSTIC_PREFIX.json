@@ -1,0 +1,29 @@
+[
+  {
+    "id": "minus30",
+    "maximum_air_TCP_speed_m_s": 0.5391489729081664,
+    "maximum_air_normal_speed_m_s": 0.2169178129871936,
+    "first_amplitude_limit_s": 0.09,
+    "first_slew_limit_s": 0.0,
+    "muF_last_decision_N": 0.8731608612070225,
+    "actual_initial_gap_m": 0.007999161448663583
+  },
+  {
+    "id": "matched",
+    "maximum_air_TCP_speed_m_s": 0.5391489729081664,
+    "maximum_air_normal_speed_m_s": 0.2169178129871936,
+    "first_amplitude_limit_s": 0.09,
+    "first_slew_limit_s": 0.0,
+    "muF_last_decision_N": 0.8742610748428301,
+    "actual_initial_gap_m": 0.007999161448663583
+  },
+  {
+    "id": "plus30",
+    "maximum_air_TCP_speed_m_s": 0.5391489729081664,
+    "maximum_air_normal_speed_m_s": 0.2169178129871936,
+    "first_amplitude_limit_s": 0.09,
+    "first_slew_limit_s": 0.0,
+    "muF_last_decision_N": 0.8753612884786381,
+    "actual_initial_gap_m": 0.007999161448663583
+  }
+]

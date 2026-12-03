@@ -1,0 +1,7 @@
+{
+  "public_RSS_URL": "https://roboticsproceedings.org/rss15/p021.pdf",
+  "curl_exit": 56,
+  "HTTP": "404",
+  "successful_fallback": "https://khoramshahi.github.io/_files/2019-RSS-motionForce.pdf",
+  "PDF_reader_attempt": "pymupdf unavailable; used existing /opt/homebrew/bin/pdftotext, no install"
+}
