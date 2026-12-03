@@ -1,0 +1,456 @@
+{
+  "schema": "C-revised-RSS-DS-final-evidence-manifest-v1",
+  "source_freeze_commit": "64cef466bde7557c6c0074f69a5fd88cbf18ce83",
+  "actual_run_base_commit": "d9235cc",
+  "actual_code_identity": "Exact SOURCE.json file hashes; source commit freezes identical bytes after actual runs, not retroactive launch HEAD",
+  "config_sha256": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba",
+  "files": [
+    {
+      "path": "docs/revised_ds_20261203/CLOSURE.json",
+      "bytes": 5906,
+      "sha256": "f11d5a30b504ba8430bcb4cdaf0e951d06146453e66097f44726da307bb86b9f"
+    },
+    {
+      "path": "docs/revised_ds_20261203/DECISIVE_METRICS.json",
+      "bytes": 114013,
+      "sha256": "fbdb0aaf940ae09350bf8b7158fb2d0215ffe428decc8478a1dc9c5c9b405725"
+    },
+    {
+      "path": "docs/revised_ds_20261203/DISTURBANCE_DIAGNOSTICS.png",
+      "bytes": 315060,
+      "sha256": "ef33beab840fb116874716f3cf2d4778469b406567b24b47fec7d317d94917b1"
+    },
+    {
+      "path": "docs/revised_ds_20261203/FINAL_CLOSED_AUDIT.json",
+      "bytes": 85702,
+      "sha256": "db8c4c018c7a031d5f82e803d547726d8f0924b1171efc1c9229785f7cc9b420"
+    },
+    {
+      "path": "docs/revised_ds_20261203/FINAL_CLOSED_AUDIT.log",
+      "bytes": 334,
+      "sha256": "5285ee66974dcc1e26b16483f42253b1e1ef8f5e59586feea1ed3417b184b7ab"
+    },
+    {
+      "path": "docs/revised_ds_20261203/FINAL_CLOSED_AUDIT_ENRICHED.json",
+      "bytes": 90637,
+      "sha256": "bdbdc4b5b682fbebd61bc7969ba26361f098d6de63e9d3d5975e3bf25354a8bb"
+    },
+    {
+      "path": "docs/revised_ds_20261203/FINAL_CLOSED_AUDIT_ENRICHED.log",
+      "bytes": 334,
+      "sha256": "5285ee66974dcc1e26b16483f42253b1e1ef8f5e59586feea1ed3417b184b7ab"
+    },
+    {
+      "path": "docs/revised_ds_20261203/FIRST_REPORT_FAILURE.json",
+      "bytes": 261,
+      "sha256": "da283de9f2c0eaecccb81f3e07e94ed0c7915e92b632417e8bfe17bfe3571b08"
+    },
+    {
+      "path": "docs/revised_ds_20261203/FIRST_TEST_FAILURE.json",
+      "bytes": 597,
+      "sha256": "1c94e2a54c33cd8d130a038309425e718be1ddb34c5c187adc535ccae0a07d8f"
+    },
+    {
+      "path": "docs/revised_ds_20261203/NORMAL_BALANCE.json",
+      "bytes": 5063,
+      "sha256": "89a45072cf9571f6f65ffddce5b61721429ebdbd1c795323b1d0d21a3bf68d7a"
+    },
+    {
+      "path": "docs/revised_ds_20261203/PRE_RUN_SPEC.json",
+      "bytes": 4579,
+      "sha256": "fb03d4e7ba587ca16f3cc3980f1b29573bca06625f95082890a6e91ff5305c39"
+    },
+    {
+      "path": "docs/revised_ds_20261203/R0_revised_ds_experiment.py.txt",
+      "bytes": 22778,
+      "sha256": "02b83d674bf8a1feb2f5fe87706dda10752d3fc8666401b32fc08f21d5509168"
+    },
+    {
+      "path": "docs/revised_ds_20261203/R1_ADAPTER_FIX.json",
+      "bytes": 729,
+      "sha256": "bc45b12144681a55c1ec0145e8e077d79ae74dec30f96e6b9cec7a98a925d463"
+    },
+    {
+      "path": "docs/revised_ds_20261203/R1_CLOSED_AUDIT.json",
+      "bytes": 76374,
+      "sha256": "05a264a7d5d1a96a052eb0c1fc1ab22caa0244d5e604bac69a8fa23a50c48edf"
+    },
+    {
+      "path": "docs/revised_ds_20261203/R1_CLOSED_AUDIT.log",
+      "bytes": 334,
+      "sha256": "5285ee66974dcc1e26b16483f42253b1e1ef8f5e59586feea1ed3417b184b7ab"
+    },
+    {
+      "path": "docs/revised_ds_20261203/R1_revised_ds_experiment.py.txt",
+      "bytes": 23156,
+      "sha256": "14e89f397f62eb1fbe1231f8113f26e3070d9733b96e6e8f226dc7b1831e0c1a"
+    },
+    {
+      "path": "docs/revised_ds_20261203/R2_NECESSITY.json",
+      "bytes": 850,
+      "sha256": "61f4f95300ba79d314efb4f7b39383c8f56c2b6f4e33669d965ddd8891869fea"
+    },
+    {
+      "path": "docs/revised_ds_20261203/R2_PRE_RUN_PIN.json",
+      "bytes": 881,
+      "sha256": "07bc1a1691f3c4c31df939fdca4f2fedcdb3728f40db8b6de5681bee9945228b"
+    },
+    {
+      "path": "docs/revised_ds_20261203/REPORT.md",
+      "bytes": 10546,
+      "sha256": "c7228346e414cc2727585d085b0efba61f7dc71f69b14f9bfc94c0bfae6bf52e"
+    },
+    {
+      "path": "docs/revised_ds_20261203/REVERSAL_CLOSED_AUDIT.json",
+      "bytes": 20924,
+      "sha256": "ef576a056076e0af6e434a23b8c5b7573eb8dc4b313edfde495c4c3f27ebf32b"
+    },
+    {
+      "path": "docs/revised_ds_20261203/REVERSAL_CLOSED_AUDIT.log",
+      "bytes": 62,
+      "sha256": "e7e09f7439251a2928eb381d60de2373aa68823121b7fe4f4be07be4222443dc"
+    },
+    {
+      "path": "docs/revised_ds_20261203/REVERSAL_STATIC_PLAN.json",
+      "bytes": 608,
+      "sha256": "ec74ebb41fa6130df4f55625d33a853b6b25c7b05f8ef58c993a9aeab00ed1ed"
+    },
+    {
+      "path": "docs/revised_ds_20261203/STATIC_START.json",
+      "bytes": 1365,
+      "sha256": "0ced553aec85d1926cf768b92401dca06b57253cf28bdf1c9c6ca980cfa83db8"
+    },
+    {
+      "path": "docs/revised_ds_20261203/SUMMARY_BUILD.log",
+      "bytes": 1210,
+      "sha256": "94413f7cdf0e4d972c8cdec2c9f78698c1f97a0a473c7bd4b6b8c800cea1a5b9"
+    },
+    {
+      "path": "docs/revised_ds_20261203/TEST_R1.log",
+      "bytes": 99,
+      "sha256": "690966242a5d877b373a2b31d0cfbc5a4c9e2c7620ab5690a265cab18c45622b"
+    },
+    {
+      "path": "docs/revised_ds_20261203/TEST_R2.log",
+      "bytes": 99,
+      "sha256": "bcf90c38b8f06841524d35285acb47f7aed3489961bfce3db8a78803833308e3"
+    },
+    {
+      "path": "configs/revised_ds_20261203.json",
+      "bytes": 1635,
+      "sha256": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba"
+    },
+    {
+      "path": "assets/revised_ds_scene.xml",
+      "bytes": 2206,
+      "sha256": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780"
+    },
+    {
+      "path": "kuka_table_sim/revised_normal_ds.py",
+      "bytes": 6886,
+      "sha256": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6"
+    },
+    {
+      "path": "kuka_table_sim/revised_ds_experiment.py",
+      "bytes": 23337,
+      "sha256": "0e09adeae8a171eca858544fb276f1396a2434d595a03047888ec633eb5ae39f"
+    },
+    {
+      "path": "scripts/analyze_revised_ds.py",
+      "bytes": 13869,
+      "sha256": "766bb1fb1421f451cec8646ca5a59134bc0d4552747033cdc3141c664ad7604d"
+    },
+    {
+      "path": "scripts/diagnose_revised_ds_balance.py",
+      "bytes": 2810,
+      "sha256": "2987f31d03f8b8053a4c8406e161e93459eeea8d6b95f89c52243d9ee0cbe930"
+    },
+    {
+      "path": "scripts/run_revised_ds_reversal.py",
+      "bytes": 2114,
+      "sha256": "7c5e13c43c18702b5e32d70097cb402e4d0fde7aecd20c0beaab9ad1253d2861"
+    },
+    {
+      "path": "scripts/summarize_revised_ds_delivery.py",
+      "bytes": 5056,
+      "sha256": "eb341b25d171dfd5ec35b04721abf305993e415a535580a9e58031fe950e4fe8"
+    },
+    {
+      "path": "tests/test_revised_normal_ds.py",
+      "bytes": 4112,
+      "sha256": "35b731a00f8d19b6c809032f5357ef2a71b1e9c74a81286e7bf311156f8a129c"
+    }
+  ],
+  "inherited_asset_environment_inputs": [
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_0.obj",
+      "bytes": 633341,
+      "sha256": "6b607f6b5a601874863897ebfbb9821eb0c831c3115bca8350bf7856db6aaeee"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_1.obj",
+      "bytes": 662595,
+      "sha256": "47a82247b647639c3e1f384ce5b980d374323ca737d6ebc87447667a71981798"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_2_orange.obj",
+      "bytes": 245774,
+      "sha256": "0d2d8829d89aa888ee04b0d97bed5f215fa0d9fd03d0d4cee2b2e0c8dd3c0124"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_2_grey.obj",
+      "bytes": 503388,
+      "sha256": "842b8c3a9148b2fdf9c57ddfd80b595f8251792f94b71276dc9ce9a16674ba1a"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_3.obj",
+      "bytes": 591672,
+      "sha256": "b02d157e8090d82bfb78e7fd4dcd351033e0a5d7bb1937da01e66e7ff91a03a8"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/band.obj",
+      "bytes": 56069,
+      "sha256": "02cf16a93140489da3b05ce6bb30c5498bedaa5e5a77e56850ddbedb8d1ed23e"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/kuka.obj",
+      "bytes": 17749,
+      "sha256": "204a82d597d450f2a207731f8e3c17089f2de5a54c0d61feac454e96e325b834"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_4_orange.obj",
+      "bytes": 213084,
+      "sha256": "ef4cf2102e9df98636ff03b82d49d914a6e730b299b0a982d64947f038136cb7"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_4_grey.obj",
+      "bytes": 489420,
+      "sha256": "e4555ea6954fffa40174baee25e6dd1b9efcc3eaf830b6e91d13e2ddc10b414a"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_5.obj",
+      "bytes": 287260,
+      "sha256": "f0eef60cddf06e46bd943abcc49ada87510f095f2840bc9c117ed7a2b1a6a787"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_6_orange.obj",
+      "bytes": 154514,
+      "sha256": "54aa0141e7f48497302f45daf074fd5c69320c620618c12fa76e8841c2a8a9fc"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_6_grey.obj",
+      "bytes": 384096,
+      "sha256": "5b5f9883d4fc181c7aa06cb2037debfa4ca857fa0c3a5d55f8fd3e34d38c3100"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_7.obj",
+      "bytes": 767657,
+      "sha256": "7307d0c852715ea234e575a0617ea2d8faf053469e7b823ac0c7c6c4dff36dad"
+    },
+    {
+      "path": "assets/polishing_tool/ft_sensor.stl",
+      "bytes": 4518084,
+      "sha256": "1b4b196fa326b1d614e379670e3c709a162e3261894bd077564d0e4f19acf094"
+    },
+    {
+      "path": "assets/polishing_tool/sphere_tool.stl",
+      "bytes": 146084,
+      "sha256": "39535e178d171794cdd9e28ada7b9425d876ac6f57a44517f77416801a39453b"
+    },
+    {
+      "path": "assets/iiwa14_torque.xml",
+      "bytes": 12257,
+      "sha256": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e"
+    },
+    {
+      "path": "assets/polishing_tool.xml",
+      "bytes": 2905,
+      "sha256": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 431,
+      "sha256": "20de264cf3153b86fe73c44cb32501c52ce494b192147e45c593ac9bb7473518"
+    }
+  ],
+  "raw_roots": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt01",
+      "source_sha256": "dfd67264eddaa542318ac205bebc3d99ee98bce8eb03fd9bc7a6b65647c3b0c8",
+      "native_manifests": [
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt01/matched_beta_on/native/manifest.json",
+          "sha256": "20cd4ee04009634b98b28cf35a8a44719a2e0974cad3fb210d2e610a4091afb8",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt01/stiffness_minus30_beta_on/native/manifest.json",
+          "sha256": "d12ac20df468411c3440a20ea89ee027300a45ffcf38f6b6e8795b1685429ff8",
+          "rows": 34041,
+          "chunk_count": 9
+        }
+      ]
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02",
+      "source_sha256": "f0c557b5ba1470e5244c050f09848e4340cb06bc22cd45a4b614af6bd517926e",
+      "native_manifests": [
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/contact_push_matched/native/manifest.json",
+          "sha256": "31251de750c96a363ae20d6947e5c2cc5c7a1eb3bdc16f5f44d1b923cdf15c75",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/contact_push_stiffness_minus30/native/manifest.json",
+          "sha256": "6b3f36e3530c7ccbd35cb2720a19d083d7a02f74943a58988133a259e5075294",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/damping_plus100_beta_on/native/manifest.json",
+          "sha256": "460003faf02490a4490290dbf58210314498a0cf9ea6d24fc7a835cf2a1e617e",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/lift_release_matched/native/manifest.json",
+          "sha256": "a66e55c469fa7248e28f85985b410406b2a83620f335a476a2e98699c38fcdac",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/lift_release_stiffness_minus30/native/manifest.json",
+          "sha256": "4257232bbcfe8be8f7adbf07efed9217ada6d0eef09a736d5097b96df41078da",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/matched_beta_on/native/manifest.json",
+          "sha256": "2cbd2438154d442b7a7cfd96fd712d91d7011519e1ba28e96fb7ca8f09888718",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/stiffness_minus30_beta_frozen/native/manifest.json",
+          "sha256": "553191e8d1aafa685648dd0270e6fce7ed37c98b87da4281ec9ed2472ed50985",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/stiffness_minus30_beta_on/native/manifest.json",
+          "sha256": "495ad6118e8a5008a895094c0a825a9b24afc9075501b77d30cdc603a8efabf5",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/stiffness_plus30_beta_frozen/native/manifest.json",
+          "sha256": "7798126a3e2dc236e718db3def17d7945ba6227a2716152fe2faf0bfc4a2a86c",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt02/stiffness_plus30_beta_on/native/manifest.json",
+          "sha256": "6549797fd84938ae3b5c7059e8bdfd9bbdc8234bf3b1efd13890fd858635548b",
+          "rows": 96000,
+          "chunk_count": 24
+        }
+      ],
+      "manifest_sha256": "320df8e1dbedde3eedbfa885f61b1d3f1f18a536a30a78c3db8e19908c33043f",
+      "verified_non_npz_manifest_files": 85
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03",
+      "source_sha256": "9847ce2deac05559b08fabfcace13eea7db5bf9c4c2f96b1857095ae567968dd",
+      "native_manifests": [
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/contact_push_matched/native/manifest.json",
+          "sha256": "e33cf96a751aa2f07fe278d9cfb31343a29e977952be740f54e50f225ee1346b",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/contact_push_stiffness_minus30/native/manifest.json",
+          "sha256": "d6b74cf902e39823bd0bb82fbae7199b8829059488ae96732f9d458edd5a48cc",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/damping_plus100_beta_on/native/manifest.json",
+          "sha256": "b1afb9566a1371763127594d7e8267756a8bd772d4517f70f9e0c3b40e0af944",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/lift_release_matched/native/manifest.json",
+          "sha256": "b3b9f8901c812a09e727dcd2ce8aecd4e60f2ea57ec59c91894ff9e71b594692",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/lift_release_stiffness_minus30/native/manifest.json",
+          "sha256": "e3f3f74c5507f3d0d59eecc0ac4b1ec586bafeebef60e87588a475deb9c002ed",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/matched_beta_on/native/manifest.json",
+          "sha256": "9585a5f92143156cb4ca893a2ad8552d530456a87f8e6e9892b48a053d7e2ac6",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/stiffness_minus30_beta_frozen/native/manifest.json",
+          "sha256": "b08347490e6cb245690bbb60f398df93ece1938cf3169e4419194ab409e21b89",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/stiffness_minus30_beta_on/native/manifest.json",
+          "sha256": "f135e2e82fab707e0767f9b856d13195966ecb0ec83df76d4a721eb9cbfe4d8c",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/stiffness_plus30_beta_frozen/native/manifest.json",
+          "sha256": "120c8fd50739ff4d52e7b4afc3fde3e2e53374df4b7009c7aa238e3fa9744ec8",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03/stiffness_plus30_beta_on/native/manifest.json",
+          "sha256": "edd4b932850c9f690a2ce52d189d7d221be8342a1f163cbd54d5636a1bdc7cf3",
+          "rows": 96000,
+          "chunk_count": 24
+        }
+      ],
+      "manifest_sha256": "b040946787b1808f2637d3f11fa8559b1a3058768baa0112a42723825d332901",
+      "verified_non_npz_manifest_files": 85
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/reversal_pair_attempt01",
+      "source_sha256": "bb152bee6e4e93fdd116e1485a1cdec3dbc9ab65c9bcc5bc091ca0df3156306c",
+      "native_manifests": [
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/reversal_pair_attempt01/reverse8N_matched/native/manifest.json",
+          "sha256": "7d29500f1cd061aa3538fe2bd8254a8e97cb7a6ef7c56b542f7480bedb8b0303",
+          "rows": 96000,
+          "chunk_count": 24
+        },
+        {
+          "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/revised_rss_ds_20261203/reversal_pair_attempt01/reverse8N_stiffness_minus30/native/manifest.json",
+          "sha256": "6d400af8861e868db24f71d581b18170ae7cefd99afdc6526a27f08ffed6043f",
+          "rows": 96000,
+          "chunk_count": 24
+        }
+      ],
+      "manifest_sha256": "444721090d48188076e83064707a04a90997289a4fa366326dd964ecb9f8acde",
+      "verified_non_npz_manifest_files": 21
+    }
+  ],
+  "scope": "12final24snominalDS-onlyactualKUKAcases; preservedR0/R1; noQP/Brake/tank, nohardware/passivityproof",
+  "final_native_intervals": 1152000,
+  "all_original_tracked_files_preserved": true,
+  "R0_exact_source_copy_sha256": "02b83d674bf8a1feb2f5fe87706dda10752d3fc8666401b32fc08f21d5509168"
+}
