@@ -1,0 +1,342 @@
+{
+  "schema": "RSS-Stage1-DS-three-plants-four-modes-evidence-v1",
+  "source_commit": "c23039979e76389b4921b73201e3c4c139244815",
+  "analysis_and_evidence_commit": "ff4e3ce21d479d91024f03f4ddf275900d88fa37",
+  "historical_baseline_commit": "c79fc05edc8be3fc33460f60b40d2a59f1346bcd",
+  "new_method_frozen_base_commit": "64cef466bde7557c6c0074f69a5fd88cbf18ce83",
+  "config_sha256": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba",
+  "config": {
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/revised_ds_20261203.json",
+    "sha256": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba"
+  },
+  "current_source_files_match_actual_run": true,
+  "all_preexisting_tracked_files_unchanged": true,
+  "inherited_model_asset_environment_files_verified": [
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_0.obj",
+      "bytes": 633341,
+      "sha256": "6b607f6b5a601874863897ebfbb9821eb0c831c3115bca8350bf7856db6aaeee"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_1.obj",
+      "bytes": 662595,
+      "sha256": "47a82247b647639c3e1f384ce5b980d374323ca737d6ebc87447667a71981798"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_2_orange.obj",
+      "bytes": 245774,
+      "sha256": "0d2d8829d89aa888ee04b0d97bed5f215fa0d9fd03d0d4cee2b2e0c8dd3c0124"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_2_grey.obj",
+      "bytes": 503388,
+      "sha256": "842b8c3a9148b2fdf9c57ddfd80b595f8251792f94b71276dc9ce9a16674ba1a"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_3.obj",
+      "bytes": 591672,
+      "sha256": "b02d157e8090d82bfb78e7fd4dcd351033e0a5d7bb1937da01e66e7ff91a03a8"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/band.obj",
+      "bytes": 56069,
+      "sha256": "02cf16a93140489da3b05ce6bb30c5498bedaa5e5a77e56850ddbedb8d1ed23e"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/kuka.obj",
+      "bytes": 17749,
+      "sha256": "204a82d597d450f2a207731f8e3c17089f2de5a54c0d61feac454e96e325b834"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_4_orange.obj",
+      "bytes": 213084,
+      "sha256": "ef4cf2102e9df98636ff03b82d49d914a6e730b299b0a982d64947f038136cb7"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_4_grey.obj",
+      "bytes": 489420,
+      "sha256": "e4555ea6954fffa40174baee25e6dd1b9efcc3eaf830b6e91d13e2ddc10b414a"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_5.obj",
+      "bytes": 287260,
+      "sha256": "f0eef60cddf06e46bd943abcc49ada87510f095f2840bc9c117ed7a2b1a6a787"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_6_orange.obj",
+      "bytes": 154514,
+      "sha256": "54aa0141e7f48497302f45daf074fd5c69320c620618c12fa76e8841c2a8a9fc"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_6_grey.obj",
+      "bytes": 384096,
+      "sha256": "5b5f9883d4fc181c7aa06cb2037debfa4ca857fa0c3a5d55f8fd3e34d38c3100"
+    },
+    {
+      "path": "assets/kuka_iiwa_14/assets/link_7.obj",
+      "bytes": 767657,
+      "sha256": "7307d0c852715ea234e575a0617ea2d8faf053469e7b823ac0c7c6c4dff36dad"
+    },
+    {
+      "path": "assets/polishing_tool/ft_sensor.stl",
+      "bytes": 4518084,
+      "sha256": "1b4b196fa326b1d614e379670e3c709a162e3261894bd077564d0e4f19acf094"
+    },
+    {
+      "path": "assets/polishing_tool/sphere_tool.stl",
+      "bytes": 146084,
+      "sha256": "39535e178d171794cdd9e28ada7b9425d876ac6f57a44517f77416801a39453b"
+    },
+    {
+      "path": "assets/iiwa14_torque.xml",
+      "bytes": 12257,
+      "sha256": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e"
+    },
+    {
+      "path": "assets/polishing_tool.xml",
+      "bytes": 2905,
+      "sha256": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 431,
+      "sha256": "20de264cf3153b86fe73c44cb32501c52ce494b192147e45c593ac9bb7473518"
+    }
+  ],
+  "new_owned_source_evidence_files": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/ALL_METRICS.json",
+      "bytes": 115870,
+      "sha256": "4340f6faa2f22411737f51d9e0b80d6132c5c1b56c5c37a2124b7698818285ff"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/ANALYSIS_FIRST.log",
+      "bytes": 921,
+      "sha256": "26cab7f1fecbfc99c2c456c1eb1cbceeb0f9807e942a9118b188fc629a8792a5"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/BASELINE_PROVENANCE.json",
+      "bytes": 2089,
+      "sha256": "9d18429a7d19828c7e795cf2b424570b8ea8144e33bab9d2b9658952c404c9eb"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/COLD_TRANSIENTS.png",
+      "bytes": 230258,
+      "sha256": "e442b3d734910a69a9e0810e2ab93a6e1e54423dde1ca2a43dae001931f74685"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/CURVES_100HZ.csv.gz",
+      "bytes": 714677,
+      "sha256": "489a4154a7e309301c4354f17b572a5163e2613896c0dd5779de600cb7bfce1f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/FIGURE_QA.json",
+      "bytes": 1470,
+      "sha256": "adafe5e8fcbbead9020fb3b0892ea9dac27d97f995ffa82517b2a341792bae4a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/FINALIZE_FIRST.log",
+      "bytes": 204,
+      "sha256": "61d785b18c2726c5fa356a1ef8e777c5b75f27ce779f1e806dd0227d749fc694"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/FUNCTION_INDEX.json",
+      "bytes": 2271,
+      "sha256": "018d3fa58ee4a8bdb204b95fe84abfabd09993c6c7ec3feba15f5f601d8d909e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 820,
+      "sha256": "f6cfdd97e19b6d3e8cc765d2c47420fc5ce29d18b57a61ac3d2e5ed29c7d00f8"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/LOADING_COMPLEMENT.json",
+      "bytes": 13757,
+      "sha256": "f775d0b5383e7991378beada1b65496d0a58204bb08d561220cabfcf09d59070"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/PDF_DECODE_CHECK.png",
+      "bytes": 118897,
+      "sha256": "7ef050fa588d6374e93ce0e7574b1766895c96f0717cf36d7b394d9c321bf294"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/PLOT_DATA.json",
+      "bytes": 10047,
+      "sha256": "d4a14db534931c93c9c308b41fc05fc54d7d35c04b32c2632353e21fdabb65ea"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/PRE_RUN_PLAN.json",
+      "bytes": 2790,
+      "sha256": "4d66ab5b3633a17d2240319cc8f287f171ce8ca0e4793f4404a1bd1d8967db0a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/PROCESS_CLOSURE.json",
+      "bytes": 1514,
+      "sha256": "7fff70786ecfff9ad8b23534506c5ab91104b38997ef66c53bfd9ab7fa7c4b5d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/RAW_INDEX.json",
+      "bytes": 83358,
+      "sha256": "2e989d982bdbfa852c33a4805591b364cffc264faa45647085c2c9366ad777a5"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/REPORT.md",
+      "bytes": 9760,
+      "sha256": "7c6b3211f6c11043a7942e2fab7eead3c292e92c42d477265168facbd22ec586"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/RSS_STAGE1_TWO_PANEL.pdf",
+      "bytes": 24020,
+      "sha256": "64af1bfabe0b07e8cc049c93e6201e51772a92091b571db511dd2a0d32527afb"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/RSS_STAGE1_TWO_PANEL.png",
+      "bytes": 207780,
+      "sha256": "d85f935fa4386b6ca37ae5ac09299d3fd02d42b936d15b4fb77c3f82e0e14958"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/TEST_ADAPTER_FINAL.log",
+      "bytes": 99,
+      "sha256": "06cdf8bcb89efbe1e002f486792f1f4e5041790a94a9ede6adf87e5214f877f9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/TEST_FIRST.log",
+      "bytes": 2281,
+      "sha256": "8b885cb2c286636cdea8bce01476a9e8304041b997d387c3667a2645a3771958"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/TEST_RESULTS.json",
+      "bytes": 1908,
+      "sha256": "78e2c4de8d8b9f01a3a2446131e37d30e1e30c499c85482b0713e225aa9f9100"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/TEST_SCORING.log",
+      "bytes": 98,
+      "sha256": "bf22e88f0e3a0e89eddb09d252b1661a48c9dfc4bd5aa177b5efca41f2700a18"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/rss_legacy_ds/__init__.py",
+      "bytes": 71,
+      "sha256": "7052fc03dd76931e1801aa659a98f28ccdd859a9b0eb4b975285a66d129bfe2e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/rss_legacy_ds/ds_direct_track.py",
+      "bytes": 5363,
+      "sha256": "37954d308e504943ab40a4f725eaf317bcb60fed1088eb52720392050df444c8"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/rss_legacy_ds/ds_equal_translation.py",
+      "bytes": 1167,
+      "sha256": "da6b06dd6594d6179036dfec6b059c7d42ffbf8034d51d943753c66c944a0042"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/rss_legacy_ds/ds_feedforward.py",
+      "bytes": 16719,
+      "sha256": "b5ce9d5e46ecf79560b8d36ac99d1612934ef14306a7d4bcc641289a64683c83"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/rss_legacy_ds/ds_nominal.py",
+      "bytes": 8420,
+      "sha256": "bf2aeafe8ff0282cf8b56ddc1cc57092ecc0c38e090812822295d2355a09f2b8"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/rss_legacy_ds/force_control.py",
+      "bytes": 160,
+      "sha256": "29c57624b8833ec7f75a6f772d970eae84f1baefd5eaae8979a9263e17a27e8e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/rss_stage1_comparison.py",
+      "bytes": 14016,
+      "sha256": "45f9c8d455aa18dc8ead6dcb9bd56e91466c0a76339af4fbea7803d693a7d2eb"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/analyze_rss_stage1_comparison.py",
+      "bytes": 20982,
+      "sha256": "41d5d42a92030274a43c88852b1ecfe159a351eb0c6eff4fff774a284e07bef8"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/finalize_rss_stage1_comparison.py",
+      "bytes": 11942,
+      "sha256": "1e0b8eee962b2f04cd34be278047a14e9d2aece2de3b8cda9e2c67dd0add7c3f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/reproduce_rss_stage1_comparison.py",
+      "bytes": 1816,
+      "sha256": "2cd03f8b6fed9704bd5407f91e9f5d13e0ea2f070ab0625b2956ffdace535116"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/tests/test_rss_stage1_comparison.py",
+      "bytes": 4108,
+      "sha256": "a74c8f0c847d9c8bd902f47f332411a5e700d6b0256c57f82e002bb9016bdf80"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/tests/test_rss_stage1_scores.py",
+      "bytes": 1363,
+      "sha256": "94190a199851884ddf94d40343378d6e485a6f548e62b38f9b6de1c511c748cf"
+    }
+  ],
+  "raw_campaign_metadata": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01/SOURCE.json",
+      "bytes": 2790,
+      "sha256": "f8e4abb2c5950393ef180771fec735c4370db809ea632ae8545f955b7c8b1d85"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01/CONFIG.json",
+      "bytes": 1745,
+      "sha256": "57d2d82a29ba9761d4af82b1950b5d336defce9e150420eacef4eb4b87ac74fa"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01/PLAN.json",
+      "bytes": 2790,
+      "sha256": "4d66ab5b3633a17d2240319cc8f287f171ce8ca0e4793f4404a1bd1d8967db0a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01/REUSE.json",
+      "bytes": 1569,
+      "sha256": "9036fa1cb8c27f146693d659fa2ace3dacd43ec22b63be565d762895def4ff2f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01/RESULTS.json",
+      "bytes": 6844,
+      "sha256": "d8182ef6f23377e449d4843d1241fdf90314766e8db8126f49e70af8fa00ef9d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01/STATUS.json",
+      "bytes": 7419,
+      "sha256": "522a3b844e3ed9f622e329a2f0d85832476188e79df2e2083bed9bc2cb9cb0c6"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01.console.log",
+      "bytes": 687,
+      "sha256": "ece5484a5e6ec7df0fa483a01fe6d536f753dfd1e9922f69ddaa2ddc23521784"
+    }
+  ],
+  "raw_native_index": {
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/RAW_INDEX.json",
+    "sha256": "2e989d982bdbfa852c33a4805591b364cffc264faa45647085c2c9366ad777a5"
+  },
+  "native_rows": {
+    "new": 864000,
+    "reused": 288000,
+    "evaluated": 1152000,
+    "per_case": 96000,
+    "per_steady_window": 16000
+  },
+  "independent_repetitions_per_case": 1,
+  "tests": {
+    "unique_passed": 13,
+    "first_2_test_failures_preserved": true,
+    "external_peer_review": "not requested by C; user will arrange"
+  },
+  "scope": "Nominal DS-only actual KUKA / explicit KV. No QP, Brake, tanks, hardware, stress or passivity certification. All12 cells complete, no scientific parameters retuned.",
+  "storage": {
+    "new_raw_allocated_bytes": 849575936,
+    "forecast_bytes": 822083584,
+    "minimum_free_bytes": 805306368,
+    "free_bytes_at_manifest": 6458441728,
+    "no_cleanup": true,
+    "global_free_delta_not_credited_to_C": true,
+    "tiny_subsequent_manifest_commit_overhead_not_yet_measured": true
+  }
+}
