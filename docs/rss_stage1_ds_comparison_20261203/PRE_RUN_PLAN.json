@@ -1,0 +1,77 @@
+{
+  "schema": "RSS-stage1-DS-comparison-predata-v1",
+  "user_request": "da993e2b-f8f8-43d8-a523-7000422905cc",
+  "base_HEAD": "91cfbf484767f787bf335ae701c4ec78d5e3e90c",
+  "configuration_path": "configs/revised_ds_20261203.json",
+  "configuration_sha256": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba",
+  "new_output": "results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01",
+  "plant_factors": [
+    0.7,
+    1.0,
+    1.3
+  ],
+  "modes": [
+    "legacy_open",
+    "new_0",
+    "new_50",
+    "new_100"
+  ],
+  "repeat_count_per_cell": 1,
+  "ticks_per_trajectory": 96000,
+  "duration_s": 24,
+  "native_dt_s": 0.00025,
+  "steady_window_halfopen_s": [
+    20,
+    24
+  ],
+  "common_tracking_window_halfopen_s": [
+    3.5,
+    24
+  ],
+  "whole_clock_halfopen_s": [
+    0,
+    24
+  ],
+  "common_force_reference_N": 10,
+  "common_force_clock": "10 N task target on entire fixed windows; also report each methods own applied Fref/injection without substituting it for common target",
+  "velocity_score": "ell=current v_wipe/|v_wipe| at actual TCP; signed=ell^T P v_TCP; desired=|v_wipe|; scalar error signed-desired, vector error Pv-v_wipe; SI native, display mm/s",
+  "new_tangent_gains": [
+    0,
+    0.5,
+    1.0
+  ],
+  "only_new_method_change": "FF scalar coefficient; same measured prior-available FT, same gates/direction; beta normal method unchanged",
+  "legacy_parameters": {
+    "K_delta_N_m": 1000,
+    "delta_ref_m": 0.0002631578947368421,
+    "d_tangent_Ns_m": 400,
+    "d_radial_Ns_m": 400,
+    "B_normal_Ns_m": 400,
+    "acquisition_damping_Ns_m": 400,
+    "acquisition_speed_m_s": 0.004,
+    "acquisition_creep_m_s": 0.0015,
+    "acquisition_gap_scale_m": 0.002,
+    "acquisition_normal_limit_N": 10
+  },
+  "reuse_new_50": {
+    "source_root": "results/track-compliance/outputs/revised_rss_ds_20261203/matrix_attempt03",
+    "cases": {
+      "matched": "matched_beta_on",
+      "minus30": "stiffness_minus30_beta_on",
+      "plus30": "stiffness_plus30_beta_on"
+    },
+    "must_verify": "every source/config/model/noise/initial and native manifest/hash/tick; no physics replay"
+  },
+  "new_runs": 9,
+  "storage": {
+    "free_bytes_preplan": 3415392256,
+    "new_forecast_upper_bytes": 822083584,
+    "minimum_free_bytes": 805306368,
+    "no_deletion": true,
+    "new_native_compressed": true,
+    "new_CSV_duplicate": false
+  },
+  "claims": "single deterministic trajectory each cell; native samples are not independent replicates; no global passivity/hardware/real-time proof",
+  "abort": "first physical/integrity/storage error retained; remaining arms NOT_RUN, no hidden retry",
+  "plot": "one primary two-panel PNG/PDF: steady true force baseline vs new50, signed speed for four modes, each across three stiffnesses; no stochastic SEM"
+}

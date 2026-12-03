@@ -1,0 +1,34 @@
+{
+  "historical_commit": "c79fc05edc8be3fc33460f60b40d2a59f1346bcd",
+  "original_geometric_introduction_commit": "e9bed78949e945689fca6618b1a57eebf8b90af2",
+  "historical_files_byte_identical": {
+    "ds_nominal.py": {
+      "git_path": "kuka_table_sim/ds_nominal.py",
+      "sha256": "bf2aeafe8ff0282cf8b56ddc1cc57092ecc0c38e090812822295d2355a09f2b8",
+      "bytes": 8420
+    },
+    "ds_direct_track.py": {
+      "git_path": "kuka_table_sim/ds_direct_track.py",
+      "sha256": "37954d308e504943ab40a4f725eaf317bcb60fed1088eb52720392050df444c8",
+      "bytes": 5363
+    },
+    "ds_equal_translation.py": {
+      "git_path": "kuka_table_sim/ds_equal_translation.py",
+      "sha256": "da6b06dd6594d6179036dfec6b059c7d42ffbf8034d51d943753c66c944a0042",
+      "bytes": 1167
+    },
+    "ds_feedforward.py": {
+      "git_path": "kuka_table_sim/ds_feedforward.py",
+      "sha256": "b5ce9d5e46ecf79560b8d36ac99d1612934ef14306a7d4bcc641289a64683c83",
+      "bytes": 16719
+    }
+  },
+  "actual_runtime_entry": "rss_legacy_ds.ds_nominal.nominal_wrench -> ds_direct_track.wrench -> normal_request",
+  "contact_law": "u_contact=10+1000*(delta_ref-delta)-400*delta_dot",
+  "acquisition_law": "u_acq=clip(400*(.0015+.0025*tanh((max(-delta,0)/.002)^2)-delta_dot),-10,10); w=S((Fn_meas-.2)/1.8); un=(1-w)*u_acq+w*u_contact",
+  "tangent_law": "Fparallel=400*(v_wipe-Pv); no tangent FF",
+  "fixed_delta_ref_m": 0.0002631578947368421,
+  "delta_ref_scope": "Nominal matched KV loaded equilibrium fixed across every plant; replaces historical once-per-admission loaded-state calibration, never recomputed from mismatch truth. Original historical runs used a captured loaded state and native soft contact, not this cold explicit KV.",
+  "shared_torque": "Original revised R2 torque; exact posture torque null projection, identical orientation/bias, no QP/tank/Brake. This isolates DS and does not recreate old regularized posture leakage.",
+  "other_scope": "No historical force PI or new DS beta freezing substituted for baseline translational wrench; shadow contact detector/mu only, no output connection."
+}

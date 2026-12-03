@@ -1,0 +1,48 @@
+......FF..                                                               [100%]
+=================================== FAILURES ===================================
+________________ test_gain_only_changes_feedforward_scalar[0.5] ________________
+
+gain = 0.5
+
+    @pytest.mark.parametrize('gain', [0., .5, 1.])
+    def test_gain_only_changes_feedforward_scalar(gain):
+        d = ready(m.GainDS(C, gain)); g = geometry(); f = d.query(g)
+        expected = gain*f['a_T']*f['chi']*1.5*np.array([0., 1., 0.])
+>       np.testing.assert_allclose(f['Fff'], expected, atol=1e-14, rtol=0)
+E       AssertionError: 
+E       Not equal to tolerance rtol=0, atol=1e-14
+E       
+E       Mismatched elements: 1 / 3 (33.3%)
+E       Mismatch at index:
+E        [0]: 1.8735013540549517e-14 (ACTUAL), 0.0 (DESIRED)
+E       Max absolute difference among violations: 1.87350135e-14
+E       Max relative difference among violations: inf
+E        ACTUAL: array([1.873501e-14, 7.500000e-01, 0.000000e+00])
+E        DESIRED: array([0.  , 0.75, 0.  ])
+
+tests/test_rss_stage1_comparison.py:69: AssertionError
+________________ test_gain_only_changes_feedforward_scalar[1.0] ________________
+
+gain = 1.0
+
+    @pytest.mark.parametrize('gain', [0., .5, 1.])
+    def test_gain_only_changes_feedforward_scalar(gain):
+        d = ready(m.GainDS(C, gain)); g = geometry(); f = d.query(g)
+        expected = gain*f['a_T']*f['chi']*1.5*np.array([0., 1., 0.])
+>       np.testing.assert_allclose(f['Fff'], expected, atol=1e-14, rtol=0)
+E       AssertionError: 
+E       Not equal to tolerance rtol=0, atol=1e-14
+E       
+E       Mismatched elements: 1 / 3 (33.3%)
+E       Mismatch at index:
+E        [0]: 3.7470027081099033e-14 (ACTUAL), 0.0 (DESIRED)
+E       Max absolute difference among violations: 3.74700271e-14
+E       Max relative difference among violations: inf
+E        ACTUAL: array([3.747003e-14, 1.500000e+00, 0.000000e+00])
+E        DESIRED: array([0. , 1.5, 0. ])
+
+tests/test_rss_stage1_comparison.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rss_stage1_comparison.py::test_gain_only_changes_feedforward_scalar[0.5]
+FAILED tests/test_rss_stage1_comparison.py::test_gain_only_changes_feedforward_scalar[1.0]
+2 failed, 8 passed in 0.06s
