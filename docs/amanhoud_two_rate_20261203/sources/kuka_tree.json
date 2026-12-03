@@ -1,0 +1,2386 @@
+{
+  "sha": "8e49229a1c81e550bcabe772209030ccda254c40",
+  "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/8e49229a1c81e550bcabe772209030ccda254c40",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08b5b7034e9d3d0cbede88d9d532cab5b637e272",
+      "size": 505,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/08b5b7034e9d3d0cbede88d9d532cab5b637e272"
+    },
+    {
+      "path": ".travis.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b17e86e17a0385c6717f07228841897d9e253767",
+      "size": 4114,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b17e86e17a0385c6717f07228841897d9e253767"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "478caf69150912f0b5701be7d29a623e339803ac",
+      "size": 5236,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/478caf69150912f0b5701be7d29a623e339803ac"
+    },
+    {
+      "path": "dependencies.rosinstall",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "040ceeb2ed0c83b9e99e8300e18d58c439f7813b",
+      "size": 326,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/040ceeb2ed0c83b9e99e8300e18d58c439f7813b"
+    },
+    {
+      "path": "kuka_lwr",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8de034584a997ce96a3095b5c756af1b57eaaf44",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/8de034584a997ce96a3095b5c756af1b57eaaf44"
+    },
+    {
+      "path": "kuka_lwr/.travis.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8596a6f1610de703b96e17ccb0da4a92cb38768",
+      "size": 1103,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e8596a6f1610de703b96e17ccb0da4a92cb38768"
+    },
+    {
+      "path": "kuka_lwr/LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf1ab25da0349f84a3fdd40032f0ce99db813b8b",
+      "size": 1210,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/cf1ab25da0349f84a3fdd40032f0ce99db813b8b"
+    },
+    {
+      "path": "kuka_lwr/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4925e8ce7e3dd0f007aede559e6751bae0c773f9",
+      "size": 4410,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4925e8ce7e3dd0f007aede559e6751bae0c773f9"
+    },
+    {
+      "path": "kuka_lwr/lwr_console",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dbdabc6b9332d5f0c5c95aee9f6b9937520b0585",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/dbdabc6b9332d5f0c5c95aee9f6b9937520b0585"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "199bb17b09188a747d0cd8f51fc548b90ddeac9b",
+      "size": 4449,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/199bb17b09188a747d0cd8f51fc548b90ddeac9b"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "712b8a122fccd9b791b9a7d236834a6319d9f00e",
+      "size": 309,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/712b8a122fccd9b791b9a7d236834a6319d9f00e"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/include",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "aa786f0eced4e2640b15a1f72c6ab1968a76d3bc",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/aa786f0eced4e2640b15a1f72c6ab1968a76d3bc"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/include/lwr_console",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0b353f35e41eb896216b787b092eff443d52f633",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/0b353f35e41eb896216b787b092eff443d52f633"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/include/lwr_console/Console.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "178dea30edcafb0f93de9aabf0d33e7c5f0ff624",
+      "size": 4364,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/178dea30edcafb0f93de9aabf0d33e7c5f0ff624"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/include/lwr_console/ConsoleInterface.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9fdc3cc28ff247c1d7ff457d02b464a98cabdca",
+      "size": 1679,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c9fdc3cc28ff247c1d7ff457d02b464a98cabdca"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/include/lwr_console/NCConsole.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c691e0278c9f3135218df6b39cadfb1793ad15e",
+      "size": 1485,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9c691e0278c9f3135218df6b39cadfb1793ad15e"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/include/lwr_console/Various.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f182aed2caa47893e68bf4149390792f0c99d5e",
+      "size": 2555,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/8f182aed2caa47893e68bf4149390792f0c99d5e"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/package.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e4d66ce151696e19aa61ef9a81ed7522f43d8a2",
+      "size": 1973,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/7e4d66ce151696e19aa61ef9a81ed7522f43d8a2"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e8ceae993a62118a6925a32c1704172b593aeb31",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/e8ceae993a62118a6925a32c1704172b593aeb31"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/src/Console.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a0d5ea55e48cae30a80353fdd7e4a8ba19cce3b",
+      "size": 17497,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/5a0d5ea55e48cae30a80353fdd7e4a8ba19cce3b"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/src/ConsoleInterface.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "317b63bf92cb853f7b7f1e16f651fae4235fcd40",
+      "size": 1584,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/317b63bf92cb853f7b7f1e16f651fae4235fcd40"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/src/NCConsole.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18754da8540a04418380d29f24161187a238ae35",
+      "size": 5811,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/18754da8540a04418380d29f24161187a238ae35"
+    },
+    {
+      "path": "kuka_lwr/lwr_console/src/Various.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97f38da78df006a7207ba381359593695c94f9f8",
+      "size": 9473,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/97f38da78df006a7207ba381359593695c94f9f8"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "53e5e9b53c4f7186890e63288cf95a936041fb78",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/53e5e9b53c4f7186890e63288cf95a936041fb78"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61fd4415f714d3716724b09fb47470606130eb50",
+      "size": 9,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/61fd4415f714d3716724b09fb47470606130eb50"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0552133a00a137c03c1552ff73119e692e7bc011",
+      "size": 4064,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0552133a00a137c03c1552ff73119e692e7bc011"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebc74ade12e705c87f338cdebb6f1e8e6bd0b2de",
+      "size": 220,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/ebc74ade12e705c87f338cdebb6f1e8e6bd0b2de"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/cfg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9239d3170a23489eb5f004cdfd5375602f776587",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/9239d3170a23489eb5f004cdfd5375602f776587"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/cfg/PID.cfg",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2b04848eed901d765ea82dbe82883f65d8dc1d7c",
+      "size": 341,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/2b04848eed901d765ea82dbe82883f65d8dc1d7c"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/cfg/damping_param.cfg",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "dfb9189eae6c0f64cd4464fccfe06a4626859856",
+      "size": 778,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/dfb9189eae6c0f64cd4464fccfe06a4626859856"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/cfg/damping_param_all.cfg",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "0dfbcbda21f2c1afa24ad0f529a86a6f706ae264",
+      "size": 277,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0dfbcbda21f2c1afa24ad0f529a86a6f706ae264"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/cfg/passive_ds_param.cfg",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "07901dbd1098ef6089af1e534fc92e70831fe19e",
+      "size": 1321,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/07901dbd1098ef6089af1e534fc92e70831fe19e"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/cfg/stiffness_param.cfg",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "318622c7b7c1000e9e73abad54df01e30d0ed79e",
+      "size": 795,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/318622c7b7c1000e9e73abad54df01e30d0ed79e"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/cfg/stiffness_param_all.cfg",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ec3b18822717d544658574295b637a946c517ea5",
+      "size": 300,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/ec3b18822717d544658574295b637a946c517ea5"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f6314d1cc73d8faaf7f574d81790eda419280782",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/f6314d1cc73d8faaf7f574d81790eda419280782"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/controllers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c8ab00ce9c85c329385b8e1f6130367f786889af",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/c8ab00ce9c85c329385b8e1f6130367f786889af"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/controllers/base_controllers.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e99e95f9ea6ee3013cd6cd2644179e8c2d5f0284",
+      "size": 446,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e99e95f9ea6ee3013cd6cd2644179e8c2d5f0284"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/controllers/cartesian_position.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27a1f396ef77006ee02d769f0374916f291cbc97",
+      "size": 1873,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/27a1f396ef77006ee02d769f0374916f291cbc97"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/controllers/cartesian_velocity.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "506064800f94d804ca1753d0b36e11a4c7e305ba",
+      "size": 2109,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/506064800f94d804ca1753d0b36e11a4c7e305ba"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/controllers/change_ctrl_mode.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d57893344723c8678f5c442c4c5f6438b65230d1",
+      "size": 1128,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/d57893344723c8678f5c442c4c5f6438b65230d1"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/controllers/ff_fb_cartesian.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04f155d2d821c0e616f83a29ee8e7b3aa14b0bde",
+      "size": 1232,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/04f155d2d821c0e616f83a29ee8e7b3aa14b0bde"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/controllers/gravity_compensation.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3d5ffc96ef9ea0fd0b680957dd4879070eb0bc4",
+      "size": 908,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c3d5ffc96ef9ea0fd0b680957dd4879070eb0bc4"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/controllers/joint_position.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ced772a575d4f3d141f2c30cafdac9ab449b6326",
+      "size": 1196,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/ced772a575d4f3d141f2c30cafdac9ab449b6326"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/controllers/passive_ds.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "614e9e64de5d0b0d7e1dd5339763c6651bd4fbd5",
+      "size": 4364,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/614e9e64de5d0b0d7e1dd5339763c6651bd4fbd5"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/lwr_controllers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6111de73bd536252f7eef5e7a188c625067b4761",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/6111de73bd536252f7eef5e7a188c625067b4761"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/lwr_controllers/KinematicChainControllerBase.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a09edfd5dec466e9bbaff0ea572206676f208c84",
+      "size": 7509,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a09edfd5dec466e9bbaff0ea572206676f208c84"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/lwr_controllers/PIDKinematicChainControllerBase.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2fb1f24de137030dd2f984bce1317d0da3e114a",
+      "size": 1317,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/f2fb1f24de137030dd2f984bce1317d0da3e114a"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/lwr_controllers/joint_controllers.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bccf78f2252f2f381e3b68deb60c27b88daf599",
+      "size": 6249,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/5bccf78f2252f2f381e3b68deb60c27b88daf599"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/lwr_controllers/joint_kinematics_imp.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0142b2f9a9a4ef452da9335bd2d76c8cc674a55a",
+      "size": 3603,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0142b2f9a9a4ef452da9335bd2d76c8cc674a55a"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/lwr_controllers/joint_position_impedance_controller.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3b4f97d23fd455d06a9543660b000a55afbdfaf",
+      "size": 1426,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b3b4f97d23fd455d06a9543660b000a55afbdfaf"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/lwr_controllers/kuka_joint_state_controller.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9458885eb90cc7da99c24858b38f1f68ef0968c",
+      "size": 2314,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a9458885eb90cc7da99c24858b38f1f68ef0968c"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/lwr_controllers/one_task_inverse_kinematics.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24e14a2e4e97097821127d37672262355aa8ffb8",
+      "size": 4231,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/24e14a2e4e97097821127d37672262355aa8ffb8"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a4b3679a5e2546c0cb85c6d9cab957a072c37e3d",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/a4b3679a5e2546c0cb85c6d9cab957a072c37e3d"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/utils/base_safety.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27885136c9c2304c7779bdc8ec37e77a4e8eed91",
+      "size": 226,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/27885136c9c2304c7779bdc8ec37e77a4e8eed91"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/utils/contact_safety.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a7012d07b01a03760e2b7c62f3efa407e367b1d",
+      "size": 1257,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4a7012d07b01a03760e2b7c62f3efa407e367b1d"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/utils/definitions.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b34557c9833de56189a568f74ccf7afab188255",
+      "size": 1113,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3b34557c9833de56189a568f74ccf7afab188255"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/utils/pseudo_inversion.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c866ca1b6b7a87eb182579dd02dec9a0c4b30e17",
+      "size": 927,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c866ca1b6b7a87eb182579dd02dec9a0c4b30e17"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/utils/safety.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27be95f1c754dcacfd388acf67903ce9d55ccacf",
+      "size": 667,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/27be95f1c754dcacfd388acf67903ce9d55ccacf"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/utils/skew_symmetric.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34dc8ba3bbd5f0a6ccdc8e0e9d14379b19a12eb7",
+      "size": 556,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/34dc8ba3bbd5f0a6ccdc8e0e9d14379b19a12eb7"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/include/utils/speed_safety.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d6e7be1c1a1d168147ddb4fe60239860542d572",
+      "size": 686,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4d6e7be1c1a1d168147ddb4fe60239860542d572"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3ac3ca2a96c53d031b201c3c88327d602a17ae90",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/3ac3ca2a96c53d031b201c3c88327d602a17ae90"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "154fd5d2df9a9836760b38bbfacc939e2663977c",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/154fd5d2df9a9836760b38bbfacc939e2663977c"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/backstepping_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba594fc445c229694c4dfd35ee08901d679f32fa",
+      "size": 169,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/ba594fc445c229694c4dfd35ee08901d679f32fa"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/computed_torque_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7701b47f57bd32365929c8c326e88e316837cd24",
+      "size": 168,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/7701b47f57bd32365929c8c326e88e316837cd24"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/dynamic_sliding_mode_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e75e2d57e018158e1ca80fb86e0267c9657c7a03",
+      "size": 175,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e75e2d57e018158e1ca80fb86e0267c9657c7a03"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/dynamic_sliding_mode_task_space_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5d03b6b06a2ffca8a92c1d538b96b142aab4967",
+      "size": 184,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/f5d03b6b06a2ffca8a92c1d538b96b142aab4967"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/inverse_dynamics_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "256759997c2367aa25ec357efa052eb903170d96",
+      "size": 169,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/256759997c2367aa25ec357efa052eb903170d96"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/joint_effort_position_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82204751add8f27927ac5ec443e3309b32d2802b",
+      "size": 384,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/82204751add8f27927ac5ec443e3309b32d2802b"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/joint_effort_trajectory_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "258c253300d6d73791ad8ce93ca85c4cb5d86b9f",
+      "size": 181,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/258c253300d6d73791ad8ce93ca85c4cb5d86b9f"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/joint_impedance_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e04df73cee9f86117297910533a68b18da184207",
+      "size": 168,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e04df73cee9f86117297910533a68b18da184207"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/joint_position_position_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3287968bc74bcc04bd6cdeeed75ac2c2e48531ac",
+      "size": 398,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3287968bc74bcc04bd6cdeeed75ac2c2e48531ac"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/joint_position_trajectory_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0d5af8dc38f9404fc9bb88e107f8e059f8cecc8",
+      "size": 183,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/d0d5af8dc38f9404fc9bb88e107f8e059f8cecc8"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/joint_state_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "941cdd8b5122f80ca372a6a2069f055bebc03271",
+      "size": 343,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/941cdd8b5122f80ca372a6a2069f055bebc03271"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/minimum_effort_inverse_dynamics_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccbd7b760d4db168d4db64b522db4108f30524fc",
+      "size": 175,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/ccbd7b760d4db168d4db64b522db4108f30524fc"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/multi_task_priority_inverse_dynamics_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f68613d4022add8c4838ab03ac0c80c3a4bcc2f",
+      "size": 179,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9f68613d4022add8c4838ab03ac0c80c3a4bcc2f"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/multi_task_priority_inverse_kinematics_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b262315ca80401daf0e43709f0b2df2925daa37",
+      "size": 181,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0b262315ca80401daf0e43709f0b2df2925daa37"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/one_task_inverse_dynamics_jl_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b041d2cca127ea75f59e352b2d7824839f41906f",
+      "size": 171,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b041d2cca127ea75f59e352b2d7824839f41906f"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/controllers/one_task_inverse_kinematics_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a227ea159cab09211912f1f3f61f4fe30b307516",
+      "size": 171,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a227ea159cab09211912f1f3f61f4fe30b307516"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/launch/load_controller.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20956d3338ca18fab7c19dea24249869ee9ddfe5",
+      "size": 880,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/20956d3338ca18fab7c19dea24249869ee9ddfe5"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/lwr_controllers_plugins.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5260178979f8418903a5cde1c941f44cef0bff68",
+      "size": 989,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/5260178979f8418903a5cde1c941f44cef0bff68"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/msg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0b8a25c3780b1732d489dca7b5081472d5871ce6",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/0b8a25c3780b1732d489dca7b5081472d5871ce6"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/msg/FF_FB_plan.msg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e10bd7051a5888f19fb7e7907d32d98c06ce2532",
+      "size": 133,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e10bd7051a5888f19fb7e7907d32d98c06ce2532"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/msg/MultiPriorityTask.msg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59a6401150ae4fb7d6007d394d0987c3159ee200",
+      "size": 30,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/59a6401150ae4fb7d6007d394d0987c3159ee200"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/msg/PoseRPY.msg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4124bd61d8a563967c2665f33ce1d4116bc9b7b4",
+      "size": 90,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4124bd61d8a563967c2665f33ce1d4116bc9b7b4"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/msg/RPY.msg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c963632f3dafeb885d7a19f9365f3537d544ac85",
+      "size": 39,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c963632f3dafeb885d7a19f9365f3537d544ac85"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/package.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9bdb3a98015efb0f36d3aa239f11a82d125cf86",
+      "size": 2047,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/d9bdb3a98015efb0f36d3aa239f11a82d125cf86"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c48d0c3dd7d64926d77dad56b12a5ec6cf5bac62",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/c48d0c3dd7d64926d77dad56b12a5ec6cf5bac62"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/controllers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "36700394825a171509ff60d7524187f2c53cb723",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/36700394825a171509ff60d7524187f2c53cb723"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/controllers/cartesian_position.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66d5873e1fb2a804cea67b7bed983fc67daf7662",
+      "size": 7635,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/66d5873e1fb2a804cea67b7bed983fc67daf7662"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/controllers/cartesian_velocity.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d15b5bd0a9c00d6248a1d1608c9ff460e7e65c1d",
+      "size": 2607,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/d15b5bd0a9c00d6248a1d1608c9ff460e7e65c1d"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/controllers/change_ctrl_mode.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0e27537c26387aea6e7e44352445f36c19eefe6",
+      "size": 2872,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b0e27537c26387aea6e7e44352445f36c19eefe6"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/controllers/ff_fb_cartesian.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b75757808c88293387f22803a644b49812d304b",
+      "size": 3082,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3b75757808c88293387f22803a644b49812d304b"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/controllers/gravity_compensation.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d0205ce3ad4dfb24cc4bbe9eca15ebf836502db",
+      "size": 2129,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/2d0205ce3ad4dfb24cc4bbe9eca15ebf836502db"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/controllers/joint_position.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e59eee29389447b60f79036a075f0cc240718e32",
+      "size": 2039,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e59eee29389447b60f79036a075f0cc240718e32"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/controllers/passive_ds.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d2f06213339a23b530726f1c6a50dc2e2eec8c0",
+      "size": 14084,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/5d2f06213339a23b530726f1c6a50dc2e2eec8c0"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/joint_controllers.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c09b6bc2ba1fcb655bc5dcb8d0af48e6fb0b3e4",
+      "size": 18689,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4c09b6bc2ba1fcb655bc5dcb8d0af48e6fb0b3e4"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/joint_impedance_controller.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f52f23aed5780f7ca1d1c06afd15c5e5d1363c9",
+      "size": 4741,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9f52f23aed5780f7ca1d1c06afd15c5e5d1363c9"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/joint_kinematics_imp.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98a009d49be472a12cecc3e47779df1403f0c8db",
+      "size": 12480,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/98a009d49be472a12cecc3e47779df1403f0c8db"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/joint_position_impedance_controller.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "206413f5e64abf5acb31d7c0734cd1bde408d1c1",
+      "size": 5849,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/206413f5e64abf5acb31d7c0734cd1bde408d1c1"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/kuka_joint_state_controller.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d11c0bb8d1b28d689ceba7f314fcdc456f548c4",
+      "size": 9927,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/8d11c0bb8d1b28d689ceba7f314fcdc456f548c4"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/one_task_inverse_kinematics.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23cfa8d6adc8835dd35833e0bdbcf376d90fe3f0",
+      "size": 12140,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/23cfa8d6adc8835dd35833e0bdbcf376d90fe3f0"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "15c3239788f3fcb2072e5ebc192102ecf0ff5bda",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/15c3239788f3fcb2072e5ebc192102ecf0ff5bda"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/utils/contact_safety.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cad9ea9695d963c168df2eee94788e7a2883b4b",
+      "size": 1134,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0cad9ea9695d963c168df2eee94788e7a2883b4b"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/utils/safety.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52085bd8fd0dbdfa57b9b25132c26dea15a9a352",
+      "size": 845,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/52085bd8fd0dbdfa57b9b25132c26dea15a9a352"
+    },
+    {
+      "path": "kuka_lwr/lwr_controllers/src/utils/speed_safety.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eedbac32d0a24ef89b3680da12fb355ed848b0f4",
+      "size": 1674,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/eedbac32d0a24ef89b3680da12fb355ed848b0f4"
+    },
+    {
+      "path": "kuka_lwr/lwr_description",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "62e7065d7d0031da27efcc1a9f18553a8a196f52",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/62e7065d7d0031da27efcc1a9f18553a8a196f52"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/CMakeLists.txt",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5efd96be54a3b7de3885fab353418aeaf8fa94f5",
+      "size": 111,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/5efd96be54a3b7de3885fab353418aeaf8fa94f5"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b55e1041ee6841a70f50bdcd6a4a19c04c39501b",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/b55e1041ee6841a70f50bdcd6a4a19c04c39501b"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/COPYRIGHT",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "0e3f4162f894870b761444b30f3d43baef83c290",
+      "size": 477,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0e3f4162f894870b761444b30f3d43baef83c290"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_base.dae",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "fe2338c9be657f5689180808b8fd5f44141edc58",
+      "size": 332276,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/fe2338c9be657f5689180808b8fd5f44141edc58"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_base.mesh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "637d50a4f49510936f8f0b8f9c9e938c2f348dd7",
+      "size": 64610,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/637d50a4f49510936f8f0b8f9c9e938c2f348dd7"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_segment_a.dae",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "c033f97c597b17065ce70511a09e868f5f00cd7d",
+      "size": 180363,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c033f97c597b17065ce70511a09e868f5f00cd7d"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_segment_a.mesh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "51222cae9f3076b10d6323f295b111dfbfdf6b05",
+      "size": 164930,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/51222cae9f3076b10d6323f295b111dfbfdf6b05"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_segment_b.dae",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "f9d966ec83677cb17f18b6d23c68c43aff011148",
+      "size": 180234,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/f9d966ec83677cb17f18b6d23c68c43aff011148"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_segment_b.mesh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a4489f4828327b2a62f443d15280f6fa2ace4169",
+      "size": 164930,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a4489f4828327b2a62f443d15280f6fa2ace4169"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_segment_last.dae",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "b85f6c4241d1a3566c1e8395b89ec6ef3622b615",
+      "size": 121200,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b85f6c4241d1a3566c1e8395b89ec6ef3622b615"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_segment_last.mesh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "9a8d4ac8ad70b422cc07a09480e30b3ce8096140",
+      "size": 107761,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9a8d4ac8ad70b422cc07a09480e30b3ce8096140"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_wrist.dae",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "c2ceb63084e0a91786465e373b776fa015bcd004",
+      "size": 129772,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c2ceb63084e0a91786465e373b776fa015bcd004"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/arm_wrist.mesh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2d5c7ee00a1d613a3ff002a98321933482edccb1",
+      "size": 115477,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/2d5c7ee00a1d613a3ff002a98321933482edccb1"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/base.STL",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "fe4d0d9e74f4e546e8deb30e6ac772dcdd8b82fa",
+      "size": 221784,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/fe4d0d9e74f4e546e8deb30e6ac772dcdd8b82fa"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/base.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c04386a2802934b6b57eb04b6a6b6d634ae3f28",
+      "size": 332276,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3c04386a2802934b6b57eb04b6a6b6d634ae3f28"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/convex",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e14f3dcd450d242963b943aa9173db210d79fa0f",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/e14f3dcd450d242963b943aa9173db210d79fa0f"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/convex/README",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "9a1518040f474b8ecd871423c9711ce4e18b5e42",
+      "size": 171,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9a1518040f474b8ecd871423c9711ce4e18b5e42"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/convex/arm_base_convex.stl",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "3e648ceedac47df792a83f6b92863d7f6ad1516e",
+      "size": 2284,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3e648ceedac47df792a83f6b92863d7f6ad1516e"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/convex/arm_segment_a_convex.stl",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "13804536fccca142e6ba6e17f96e5368fa036d8f",
+      "size": 4884,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/13804536fccca142e6ba6e17f96e5368fa036d8f"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/convex/arm_segment_b_convex.stl",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "9457cb1fe843feff9abdef71e0dfeabeaf3f258f",
+      "size": 4484,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9457cb1fe843feff9abdef71e0dfeabeaf3f258f"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/convex/arm_segment_last_convex.stl",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a813becb8a41ebfb33c59c245405d3f6233ea5bd",
+      "size": 5984,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a813becb8a41ebfb33c59c245405d3f6233ea5bd"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/convex/arm_wrist_convex.stl",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "89bfe6e848cb48cce03470a0155a30da506f94f2",
+      "size": 4784,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/89bfe6e848cb48cce03470a0155a30da506f94f2"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_1.STL",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d54523d93a19154911de8942e39287771b218390",
+      "size": 153384,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/d54523d93a19154911de8942e39287771b218390"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_1.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78945db90616bb50d7544a394f225abce257d8b7",
+      "size": 647814,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/78945db90616bb50d7544a394f225abce257d8b7"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_2.STL",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "c9a73831ce19eb765049a0d61b79a342bf23df95",
+      "size": 156784,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c9a73831ce19eb765049a0d61b79a342bf23df95"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_2.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47cbb857b31e4283d47a8ba5e40da7d8f272baaa",
+      "size": 247681,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/47cbb857b31e4283d47a8ba5e40da7d8f272baaa"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_3.STL",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "6690c1c4d8c159822eaff511c480a84f4bd92944",
+      "size": 153384,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/6690c1c4d8c159822eaff511c480a84f4bd92944"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_3.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b15da0645e64b265186ee033b48ae06f176afbe9",
+      "size": 240747,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b15da0645e64b265186ee033b48ae06f176afbe9"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_4.STL",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e70ff85faee59867172c5b6e55f7ed8b17a26ca6",
+      "size": 156784,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e70ff85faee59867172c5b6e55f7ed8b17a26ca6"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_4.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b29eef033ed2d636d6e915e5624d6b7d3dc0e89",
+      "size": 248848,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/2b29eef033ed2d636d6e915e5624d6b7d3dc0e89"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_5.STL",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "9abe816df740e1045605e7f80cf1af46284f8653",
+      "size": 166484,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9abe816df740e1045605e7f80cf1af46284f8653"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_5.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf9ff722c99a98a7d1bee1d381e8f39b2158e85b",
+      "size": 259336,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/bf9ff722c99a98a7d1bee1d381e8f39b2158e85b"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_6.STL",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "40e5a75c17fd8b73dcdbcd368791cfc2f52aaf1a",
+      "size": 92284,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/40e5a75c17fd8b73dcdbcd368791cfc2f52aaf1a"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_6.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f39b352337ceb9986c3ca26416764b51eb1ad688",
+      "size": 141481,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/f39b352337ceb9986c3ca26416764b51eb1ad688"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_7.STL",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "f06e9c43eaa8efcd34b2db84936a7d3fe59501db",
+      "size": 54984,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/f06e9c43eaa8efcd34b2db84936a7d3fe59501db"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes/link_7.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89305904c95f21d62a9fbd0428ec6b6cbd20719f",
+      "size": 74106,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/89305904c95f21d62a9fbd0428ec6b6cbd20719f"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a7156809d163b41a6fbf5360fd0c4f61d8d3de0f",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/a7156809d163b41a6fbf5360fd0c4f61d8d3de0f"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/COPYRIGHT",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e3f4162f894870b761444b30f3d43baef83c290",
+      "size": 477,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0e3f4162f894870b761444b30f3d43baef83c290"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_base.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8172aef2779dad014fe0e4df4b146f67bffdfc5a",
+      "size": 66654,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/8172aef2779dad014fe0e4df4b146f67bffdfc5a"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_base.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e29e07fa3a5b391b32b6476e545b1e1bfdaa739",
+      "size": 28884,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/6e29e07fa3a5b391b32b6476e545b1e1bfdaa739"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_base_v2.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcab16162795f15386a89f1fd08f4eacdeb1136e",
+      "size": 352795,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/fcab16162795f15386a89f1fd08f4eacdeb1136e"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_flanche.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7feaede45cd09feb9d7520a7616c617149eece99",
+      "size": 21062,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/7feaede45cd09feb9d7520a7616c617149eece99"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_flanche.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "678b00ff190e9b1d963b9ba7e2a4d5331b6701bd",
+      "size": 4784,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/678b00ff190e9b1d963b9ba7e2a4d5331b6701bd"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_flanche_angle.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a924505abce5707cba9d802d48fbd7cfe605711a",
+      "size": 12889,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a924505abce5707cba9d802d48fbd7cfe605711a"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_flanche_angle.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be51883753cb4a7ca9bf9a374f82dcd4d5f2b5be",
+      "size": 7084,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/be51883753cb4a7ca9bf9a374f82dcd4d5f2b5be"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_segment_a.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c033f97c597b17065ce70511a09e868f5f00cd7d",
+      "size": 180363,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c033f97c597b17065ce70511a09e868f5f00cd7d"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_segment_a.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70e651b7343b05855286ed001d2485d4407c04b3",
+      "size": 76884,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/70e651b7343b05855286ed001d2485d4407c04b3"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_segment_b.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9d966ec83677cb17f18b6d23c68c43aff011148",
+      "size": 180234,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/f9d966ec83677cb17f18b6d23c68c43aff011148"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_segment_b.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "232f23f15c47ed9090ce36a779676fb779362003",
+      "size": 76884,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/232f23f15c47ed9090ce36a779676fb779362003"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_segment_last.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b85f6c4241d1a3566c1e8395b89ec6ef3622b615",
+      "size": 121200,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b85f6c4241d1a3566c1e8395b89ec6ef3622b615"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_segment_last.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ec5e3360b5684dd3cb95a4f43026a1ed092658b",
+      "size": 51284,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9ec5e3360b5684dd3cb95a4f43026a1ed092658b"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_wrist.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2ceb63084e0a91786465e373b776fa015bcd004",
+      "size": 129772,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c2ceb63084e0a91786465e373b776fa015bcd004"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/arm_wrist.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac5b13d5dcdd20bdf046e3f3e63faca7c9438492",
+      "size": 55284,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/ac5b13d5dcdd20bdf046e3f3e63faca7c9438492"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/convex",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "aedfcb6c846fc2151df7b2d3ad25d098eae28459",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/aedfcb6c846fc2151df7b2d3ad25d098eae28459"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/convex/README",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a1518040f474b8ecd871423c9711ce4e18b5e42",
+      "size": 171,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9a1518040f474b8ecd871423c9711ce4e18b5e42"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/convex/arm_base_convex.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e648ceedac47df792a83f6b92863d7f6ad1516e",
+      "size": 2284,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3e648ceedac47df792a83f6b92863d7f6ad1516e"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/convex/arm_flanche_angle_convex.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b575da910e4161a98c3e436695a13ea78d606168",
+      "size": 4184,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b575da910e4161a98c3e436695a13ea78d606168"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/convex/arm_flanche_convex.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fcdeb0a54d92b5262e0060ff1015d0613eaa13d",
+      "size": 2284,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/6fcdeb0a54d92b5262e0060ff1015d0613eaa13d"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/convex/arm_segment_a_convex.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13804536fccca142e6ba6e17f96e5368fa036d8f",
+      "size": 4884,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/13804536fccca142e6ba6e17f96e5368fa036d8f"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/convex/arm_segment_b_convex.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9457cb1fe843feff9abdef71e0dfeabeaf3f258f",
+      "size": 4484,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9457cb1fe843feff9abdef71e0dfeabeaf3f258f"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/convex/arm_segment_last_convex.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a813becb8a41ebfb33c59c245405d3f6233ea5bd",
+      "size": 5984,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a813becb8a41ebfb33c59c245405d3f6233ea5bd"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/convex/arm_wrist_convex.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89bfe6e848cb48cce03470a0155a30da506f94f2",
+      "size": 4784,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/89bfe6e848cb48cce03470a0155a30da506f94f2"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/other",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "04c20ea1ccaf59173b32a20c8c343586ac38ec2f",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/04c20ea1ccaf59173b32a20c8c343586ac38ec2f"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/other/prt0379.dae",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd0883c3cd4feb562e04dbd029cda5d6b1b1e445",
+      "size": 150516,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/bd0883c3cd4feb562e04dbd029cda5d6b1b1e445"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/meshes_arm/other/prt0379.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "407da24ac06bcdad142906d773935a047f50c235",
+      "size": 54684,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/407da24ac06bcdad142906d773935a047f50c235"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/model",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "550977ea9746c25b31d9b0009eeab4c0eb1f998e",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/550977ea9746c25b31d9b0009eeab4c0eb1f998e"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/model/kuka_lwr.gazebo.xacro",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e1353a270776f1745fb3e210b27aa08c1d9e71c",
+      "size": 1163,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/5e1353a270776f1745fb3e210b27aa08c1d9e71c"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/model/kuka_lwr.transmission.xacro",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52e250648f77248818703e3269fdc73c04aeaefe",
+      "size": 3029,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/52e250648f77248818703e3269fdc73c04aeaefe"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/model/kuka_lwr.urdf.xacro",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a5b2d71594e650f758b80f05578e72e4b2804221",
+      "size": 11839,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a5b2d71594e650f758b80f05578e72e4b2804221"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/model/kuka_materials.xacro",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "dcb723121f3e8eab7ab21994ec237679b3aba99b",
+      "size": 734,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/dcb723121f3e8eab7ab21994ec237679b3aba99b"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/model/utils.xacro",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "506785f0f656b102c63f6ee2549c636e87ac0f97",
+      "size": 925,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/506785f0f656b102c63f6ee2549c636e87ac0f97"
+    },
+    {
+      "path": "kuka_lwr/lwr_description/package.xml",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2948b8c95e49c6c6912b444912c2877d9c344f54",
+      "size": 370,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/2948b8c95e49c6c6912b444912c2877d9c344f54"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3c32e8b40837e7cc4270df172699876a56781b81",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/3c32e8b40837e7cc4270df172699876a56781b81"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "165e104073feb1d1c41e5f41919673e83d29113c",
+      "size": 4175,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/165e104073feb1d1c41e5f41919673e83d29113c"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b9a6231dcda69e8c9f0eb6fecea744c41d9b959",
+      "size": 18,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4b9a6231dcda69e8c9f0eb6fecea744c41d9b959"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "518e9ce56d298ecb9211165823b1dbb22f2a5cf4",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/518e9ce56d298ecb9211165823b1dbb22f2a5cf4"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/data/980039-FRI-Driver.init",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "da850d7afee115ad8856632b8373bbacd9df2efd",
+      "size": 412,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/da850d7afee115ad8856632b8373bbacd9df2efd"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/include",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "885536f6e087e5cebfaa8a34e004acaf5c4a6f2e",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/885536f6e087e5cebfaa8a34e004acaf5c4a6f2e"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/include/lwr_fri",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a8bd951dc73d3e332767cdc17be9f6e6d0343f48",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/a8bd951dc73d3e332767cdc17be9f6e6d0343f48"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/include/lwr_fri/LWRRobot_FRI.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78f7b27c350fe0da4a5d924dfa3345e722cf2fc7",
+      "size": 1642,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/78f7b27c350fe0da4a5d924dfa3345e722cf2fc7"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/include/lwr_fri/lwr_fri_console.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c511efc7e8ef8cb9807b50b4273d380f7a74d42",
+      "size": 2442,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4c511efc7e8ef8cb9807b50b4273d380f7a74d42"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/include/lwr_fri/lwr_fri_interface.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ccad4b361e570c08b0be9b60db4b549b51b0881",
+      "size": 1117,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4ccad4b361e570c08b0be9b60db4b549b51b0881"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/include/lwr_fri/utilities.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0268cc777e963c27a0b912d1e2eb145621fe71ec",
+      "size": 3644,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0268cc777e963c27a0b912d1e2eb145621fe71ec"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/launch",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d7b3fa57f68d3010c6b4586ac02f72f1cf650aff",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/d7b3fa57f68d3010c6b4586ac02f72f1cf650aff"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/launch/lwr_fri.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29d2f42b231e67332b7fdb36765b32b52fdca20c",
+      "size": 2323,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/29d2f42b231e67332b7fdb36765b32b52fdca20c"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/launch/lwr_fri_console.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7676b92f7c9cb1208bfe940b4d24553190ee6c15",
+      "size": 133,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/7676b92f7c9cb1208bfe940b4d24553190ee6c15"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/msg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "39d2a1143d38855756c0a41fb65aec120665b67c",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/39d2a1143d38855756c0a41fb65aec120665b67c"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/msg/FRI.msg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2734c638888008e8ecaf470dfd27dad0c51d81a9",
+      "size": 236,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/2734c638888008e8ecaf470dfd27dad0c51d81a9"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/msg/JointStates.msg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07be7a7428ba0e74adf4e71aab09701669d6b200",
+      "size": 130,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/07be7a7428ba0e74adf4e71aab09701669d6b200"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/package.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f89264073ecc14aee8abdbf34e3038ec341ddd2",
+      "size": 2888,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0f89264073ecc14aee8abdbf34e3038ec341ddd2"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/setup_kuka_rights.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "3a83bd28d91ff83418f94cf1acaa0177a08911c9",
+      "size": 1303,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3a83bd28d91ff83418f94cf1acaa0177a08911c9"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dc6b2a4b230001fab471f4a7223a1a5972e969d0",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/dc6b2a4b230001fab471f4a7223a1a5972e969d0"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/src/lwr_fri",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49dad5fc73b282b851ad56cd487e0d6377858d11",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/49dad5fc73b282b851ad56cd487e0d6377858d11"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/src/lwr_fri/LWRRobot_FRI.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e513381e725e9e8ca3d2b146407661f79ac77a06",
+      "size": 8202,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e513381e725e9e8ca3d2b146407661f79ac77a06"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/src/lwr_fri/lwr_fri_console.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc7e35a30de0b260ebfe0f3ea0b0196da3894020",
+      "size": 8655,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/fc7e35a30de0b260ebfe0f3ea0b0196da3894020"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/src/lwr_fri/lwr_fri_interface.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ee122b2e8d5cf6b4a3f553d6b14f53ddfd9426c",
+      "size": 3158,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3ee122b2e8d5cf6b4a3f553d6b14f53ddfd9426c"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/src/lwr_fri_console_node.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e3aca273e6e4be94a9a3e6ec77f3350f099226f",
+      "size": 502,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3e3aca273e6e4be94a9a3e6ec77f3350f099226f"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/src/lwr_fri_node.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2f31465d8d30bdac956fb79b1b9ec70a06b9d5a",
+      "size": 3712,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/d2f31465d8d30bdac956fb79b1b9ec70a06b9d5a"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/srv",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "991ecf00beea37c2f149e74924bf6df0d38b06fa",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/991ecf00beea37c2f149e74924bf6df0d38b06fa"
+    },
+    {
+      "path": "kuka_lwr/lwr_fri/srv/StringService.srv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28c9b5abf0157c9bdc9fb506438edcfc085460b0",
+      "size": 26,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/28c9b5abf0157c9bdc9fb506438edcfc085460b0"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c67c761a346bdd30c62d89017b3a923e6f76ea64",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/c67c761a346bdd30c62d89017b3a923e6f76ea64"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4324a2d64c7b3920e27993cf1e3ccc85e351b52",
+      "size": 2640,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/d4324a2d64c7b3920e27993cf1e3ccc85e351b52"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8268aa3abc0c4fe202031b3c5bcb916ed1687eaf",
+      "size": 263,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/8268aa3abc0c4fe202031b3c5bcb916ed1687eaf"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/doc",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2a6b56bc58172da14ed4f9f84c1f69e406f8e428",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/2a6b56bc58172da14ed4f9f84c1f69e406f8e428"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/doc/KUKA_FRI_from_WS_Proceedings_ICRA2010.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49fb876e9c868756666a6917aea4273086ac1599",
+      "size": 485234,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/49fb876e9c868756666a6917aea4273086ac1599"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/include",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f8e3944c28de17c4016efad10d06ce8eb115dc7a",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/f8e3944c28de17c4016efad10d06ce8eb115dc7a"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/include/lwr_hw",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cd39147fe1461257320ae0f55d94cb36b8d97434",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/cd39147fe1461257320ae0f55d94cb36b8d97434"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/include/lwr_hw/lwr_hw.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "683fa0f2223145c9978844aeb95d0fb53b4a0b91",
+      "size": 7484,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/683fa0f2223145c9978844aeb95d0fb53b4a0b91"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/include/lwr_hw/lwr_hw_fril.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15a6878504aa6de41f394e5419775f167708d80b",
+      "size": 7392,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/15a6878504aa6de41f394e5419775f167708d80b"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/include/lwr_hw/lwr_hw_gazebo.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "358789539a40edb20c67349de7d2e52862b9d4ec",
+      "size": 4649,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/358789539a40edb20c67349de7d2e52862b9d4ec"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/include/lwr_hw/lwr_kuka_interface.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9de65256d64824c025fef250136c5b5ba5cbea61",
+      "size": 4724,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9de65256d64824c025fef250136c5b5ba5cbea61"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/package.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "969586ddc78f20b70e30575f450cbd764ddfd5fc",
+      "size": 1873,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/969586ddc78f20b70e30575f450cbd764ddfd5fc"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "929006c53d7b3d22968365a215fed465b8598183",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/929006c53d7b3d22968365a215fed465b8598183"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/src/lwr_hw.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfa3a96807f6b63f23d6054cfb9689386fb654bf",
+      "size": 20795,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/bfa3a96807f6b63f23d6054cfb9689386fb654bf"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/src/lwr_hw_fril_node.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54bcdeae3adabc414a85cd47cab72d2903798da1",
+      "size": 3309,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/54bcdeae3adabc414a85cd47cab72d2903798da1"
+    },
+    {
+      "path": "kuka_lwr/lwr_hw/src/lwr_hw_gazebo_plugin.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d98098f1f5a4b08aaededc0b11bf5df64ed9a94",
+      "size": 7226,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/6d98098f1f5a4b08aaededc0b11bf5df64ed9a94"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e5b3ac45ce17ebca1aefbaf2f0f269bd40895e01",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/e5b3ac45ce17ebca1aefbaf2f0f269bd40895e01"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdb462b320fe319295167d645203d7dbb0820c96",
+      "size": 6200,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/fdb462b320fe319295167d645203d7dbb0820c96"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/empty_world.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cf0738663f8b3cd682abb5bfcce4b24246ba250",
+      "size": 1707,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/7cf0738663f8b3cd682abb5bfcce4b24246ba250"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/launch",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "614135942ca5fc4de4c683318a0d648c4a41c946",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/614135942ca5fc4de4c683318a0d648c4a41c946"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/launch/ft_rqt.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35f235ec443446d9c9d7bd7beb7ee63e3d7bca83",
+      "size": 104,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/35f235ec443446d9c9d7bd7beb7ee63e3d7bca83"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/launch/perspective",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "181cfe3299983d5bbd0fd53232102dafbbc194d3",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/181cfe3299983d5bbd0fd53232102dafbbc194d3"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/launch/perspective/external_force_torque.perspective",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22fad0d64553c9296f09e5460315778c5b26b9d3",
+      "size": 12431,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/22fad0d64553c9296f09e5460315778c5b26b9d3"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/launch/rqt_viz.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "788a00dd28a4e629ad0ff29781e8a4f9f2c92941",
+      "size": 113,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/788a00dd28a4e629ad0ff29781e8a4f9f2c92941"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/launch/rviz",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b4dc5d782dc8bc68511980f2fd0db4810d96785e",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/b4dc5d782dc8bc68511980f2fd0db4810d96785e"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/launch/rviz/rviz_config.rviz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b67ec9487d7d196fdbce160ad383ec7ea9a149aa",
+      "size": 8115,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b67ec9487d7d196fdbce160ad383ec7ea9a149aa"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/launch/rviz_config.rviz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4927b538671debcfd16e5a7a90d8c66ea6df7589",
+      "size": 5240,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4927b538671debcfd16e5a7a90d8c66ea6df7589"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/launch/simulation.launch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "836dbcb129e8775713ac1d5056b794c0cec0d952",
+      "size": 3081,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/836dbcb129e8775713ac1d5056b794c0cec0d952"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/package.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43b92231fe091e5f7e8c01819a86bed85b2ed4e6",
+      "size": 1937,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/43b92231fe091e5f7e8c01819a86bed85b2ed4e6"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/test",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bcf6cbbbcfbdda2c6025c8db9ee493c6ce6377df",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/bcf6cbbbcfbdda2c6025c8db9ee493c6ce6377df"
+    },
+    {
+      "path": "kuka_lwr/lwr_launch/test/test_lwr_launch.test",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23fdf66cae365147a00027da9e56cb6c44a69a7d",
+      "size": 163,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/23fdf66cae365147a00027da9e56cb6c44a69a7d"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "24a729951c308800d13349ea08a621209be27784",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/24a729951c308800d13349ea08a621209be27784"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2336a2f3879a020a05f99c2a2562ef99dbf0739d",
+      "size": 1805,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/2336a2f3879a020a05f99c2a2562ef99dbf0739d"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "795c6d5b8a9c50d17422cce6976b7036eb32ce59",
+      "size": 155,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/795c6d5b8a9c50d17422cce6976b7036eb32ce59"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/include",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3f566d49240ad7d764b1a7fcdae8aec0b830a687",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/3f566d49240ad7d764b1a7fcdae8aec0b830a687"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/include/lwr_ros_interface",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0111d3541220426128c36f157c467dcf3facf79f",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/0111d3541220426128c36f157c467dcf3facf79f"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/include/lwr_ros_interface/lwr_ros_utilities.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e14c397a26e3011b7ab1cdbb77fee9c925736b06",
+      "size": 612,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e14c397a26e3011b7ab1cdbb77fee9c925736b06"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/include/lwr_ros_interface/ros_ee.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63e6d1688da014c5fa2f2c521bad84e645d830fe",
+      "size": 1721,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/63e6d1688da014c5fa2f2c521bad84e645d830fe"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/include/lwr_ros_interface/ros_ee_j.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3db27d9a4516d767c0e3e059582659a0fa0538d",
+      "size": 2882,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/f3db27d9a4516d767c0e3e059582659a0fa0538d"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/include/lwr_ros_interface/ros_joint.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86077fbe56593edec2be7be8ba5dbb58ba1817c4",
+      "size": 1408,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/86077fbe56593edec2be7be8ba5dbb58ba1817c4"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/include/lwr_ros_interface/ros_passive_ds.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e01cbd96028933f2d0626ddfe65fcb9511d8605",
+      "size": 1417,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9e01cbd96028933f2d0626ddfe65fcb9511d8605"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/include/lwr_ros_interface/switch_controller.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bbaccfd1f70f488536f2e6545db312d257dffe3",
+      "size": 4750,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/6bbaccfd1f70f488536f2e6545db312d257dffe3"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/package.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fa63786a71d0ea0fd0707a641d6b4dc7bb2b77f",
+      "size": 3335,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4fa63786a71d0ea0fd0707a641d6b4dc7bb2b77f"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ec6656bc2e3e4a48dc6c6622600fbb118eb3a5b8",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/ec6656bc2e3e4a48dc6c6622600fbb118eb3a5b8"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/src/base_ee_action.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b266a7ba61e4cf042971f5b2e00d98c497d4b703",
+      "size": 1680,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/b266a7ba61e4cf042971f5b2e00d98c497d4b703"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/src/default_topics.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb10b9bd1800f20258ca218172025a00bab4f5bc",
+      "size": 1004,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/fb10b9bd1800f20258ca218172025a00bab4f5bc"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/src/ros_ee_j.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b6fe4a091fd59763de2d444e055c610721ef3b1",
+      "size": 2597,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3b6fe4a091fd59763de2d444e055c610721ef3b1"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/src/ros_joint.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6aa9b26c061042855ec3cc60e77c4742937be775",
+      "size": 1833,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/6aa9b26c061042855ec3cc60e77c4742937be775"
+    },
+    {
+      "path": "kuka_lwr/lwr_ros_interface/src/ros_passive_ds.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec92a1d30f32ab88f51d4e7194b385d6b70949d0",
+      "size": 1500,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/ec92a1d30f32ab88f51d4e7194b385d6b70949d0"
+    },
+    {
+      "path": "lwr_ros_client",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5274f090fed0754e86ebe63f397e41babd248878",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/5274f090fed0754e86ebe63f397e41babd248878"
+    },
+    {
+      "path": "lwr_ros_client/CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f82fb4937dcf1062d34e45cd7e038966d9325cd",
+      "size": 2079,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/4f82fb4937dcf1062d34e45cd7e038966d9325cd"
+    },
+    {
+      "path": "lwr_ros_client/include",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "23fb507a7d654b349f54b9e0585bc49cd78a74d8",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/23fb507a7d654b349f54b9e0585bc49cd78a74d8"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_action",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4f15b70c247661bb195d023213cb3ffa92d39d01",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/4f15b70c247661bb195d023213cb3ffa92d39d01"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_action/base_action.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70143ad5e1acff41e0a40f8ede27aaf102bc6d1c",
+      "size": 200,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/70143ad5e1acff41e0a40f8ede27aaf102bc6d1c"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_action/joint_action.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b5084408f679df8f0ce78a8a9bdf95757a379ce",
+      "size": 1097,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9b5084408f679df8f0ce78a8a9bdf95757a379ce"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_client",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cba9d835e2a980c0b8fff0477c93f6775e316e9f",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/cba9d835e2a980c0b8fff0477c93f6775e316e9f"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_client/action_client_cmd_interface.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d3d32f6565071c53456c522d506dd4b6f7f320a",
+      "size": 1539,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0d3d32f6565071c53456c522d506dd4b6f7f320a"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_client/common_action_client",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f22e15f9950f0985fcc085b3933eb0891f155662",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/f22e15f9950f0985fcc085b3933eb0891f155662"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_client/common_action_client/joint_position_ac.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2459294b13158e90a3befbcd5fa3a06a6ab7cb2",
+      "size": 810,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c2459294b13158e90a3befbcd5fa3a06a6ab7cb2"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_client/kuka_action_client.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6089778de39e5ec57b10b545e7fa347b17b40b80",
+      "size": 2165,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/6089778de39e5ec57b10b545e7fa347b17b40b80"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_client/kuka_action_console.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ac75300fc92ae15aa08c3edfd6691b6d112674f",
+      "size": 1652,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/2ac75300fc92ae15aa08c3edfd6691b6d112674f"
+    },
+    {
+      "path": "lwr_ros_client/include/lwr_ros_client/ros_param_parser.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49c75a1d6fed52c092589be1da7cbf0b798b8bea",
+      "size": 383,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/49c75a1d6fed52c092589be1da7cbf0b798b8bea"
+    },
+    {
+      "path": "lwr_ros_client/package.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1793e79a7c4d044fbb7d080ed0c2b7425178729",
+      "size": 3228,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e1793e79a7c4d044fbb7d080ed0c2b7425178729"
+    },
+    {
+      "path": "lwr_ros_client/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "95e20b2f9b98244e6eba1deb35047e62afc56f13",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/95e20b2f9b98244e6eba1deb35047e62afc56f13"
+    },
+    {
+      "path": "lwr_ros_client/src/action_client_cmd_interface.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f2b0c32fa3b1f775ac80ff73a49ebaf4a2aa102",
+      "size": 3078,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/7f2b0c32fa3b1f775ac80ff73a49ebaf4a2aa102"
+    },
+    {
+      "path": "lwr_ros_client/src/common_action_client",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2b2904081b34650fcf5b00fdc6ffd845ca971c9b",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/2b2904081b34650fcf5b00fdc6ffd845ca971c9b"
+    },
+    {
+      "path": "lwr_ros_client/src/common_action_client/joint_position_ac.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee9a3101d34963ae77b880c5ed776c19fb99fe13",
+      "size": 2158,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/ee9a3101d34963ae77b880c5ed776c19fb99fe13"
+    },
+    {
+      "path": "lwr_ros_client/src/kuka_action_client.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "417776be644894cab2ee5ffb80d6e19db386d286",
+      "size": 2074,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/417776be644894cab2ee5ffb80d6e19db386d286"
+    },
+    {
+      "path": "lwr_ros_client/src/kuka_action_console.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa9db67b77193a259a914e6f8f1ec53fe89abac5",
+      "size": 2499,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/aa9db67b77193a259a914e6f8f1ec53fe89abac5"
+    },
+    {
+      "path": "lwr_ros_client/src/lwr_ros_action",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "245cc5f9adb4e7d1ec9e599944a8985862344f2a",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/245cc5f9adb4e7d1ec9e599944a8985862344f2a"
+    },
+    {
+      "path": "lwr_ros_client/src/lwr_ros_action/joint_action.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18327702e0cf9bcbf9cd9d9395a31afd624df5a7",
+      "size": 2593,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/18327702e0cf9bcbf9cd9d9395a31afd624df5a7"
+    },
+    {
+      "path": "lwr_ros_client/src/ros_param_parser.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a38e40d4e912e13205864d2c82725513cf337920",
+      "size": 971,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a38e40d4e912e13205864d2c82725513cf337920"
+    },
+    {
+      "path": "lwr_ros_client/srv",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9ea9ffb79e5686f43df73a2e06593f052a4ce17c",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/9ea9ffb79e5686f43df73a2e06593f052a4ce17c"
+    },
+    {
+      "path": "lwr_ros_client/srv/String_cmd.srv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2400050d20acb3952b6fbeb69087c068649e47d",
+      "size": 26,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a2400050d20acb3952b6fbeb69087c068649e47d"
+    },
+    {
+      "path": "readme",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9fa2a1f4b89e63c2023a60ff028c5fce4e8c4f49",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/9fa2a1f4b89e63c2023a60ff028c5fce4e8c4f49"
+    },
+    {
+      "path": "readme/command_mode.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "988e5e03d36b044dfccec802d26a612e2c417c79",
+      "size": 148594,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/988e5e03d36b044dfccec802d26a612e2c417c79"
+    },
+    {
+      "path": "readme/concept.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfe6eed3613d69f5f030a7d35ff22e3c94c2c3b1",
+      "size": 5029402,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/bfe6eed3613d69f5f030a7d35ff22e3c94c2c3b1"
+    },
+    {
+      "path": "readme/concept.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e685c9a47c24e74ed7248383a7a76eeff5e047b6",
+      "size": 121174,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/e685c9a47c24e74ed7248383a7a76eeff5e047b6"
+    },
+    {
+      "path": "readme/concept.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "566138c9109d4b2d939c6bbd95e570adae26aedf",
+      "size": 5653926,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/566138c9109d4b2d939c6bbd95e570adae26aedf"
+    },
+    {
+      "path": "readme/console.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fd46647467d4ae7079449e685fc668ba8d4dcd1",
+      "size": 677740,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/6fd46647467d4ae7079449e685fc668ba8d4dcd1"
+    },
+    {
+      "path": "readme/console.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78619c722534608380c5be4c5e91181f2c54b3d3",
+      "size": 380728,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/78619c722534608380c5be4c5e91181f2c54b3d3"
+    },
+    {
+      "path": "readme/fri_console.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a0ce89b10be05aee09c0832f783f0e3a8c6bf73",
+      "size": 21799,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/0a0ce89b10be05aee09c0832f783f0e3a8c6bf73"
+    },
+    {
+      "path": "readme/gazebo_kuka.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "835a6bdbe13cecc0376b4e31f0950d362cf74613",
+      "size": 80244,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/835a6bdbe13cecc0376b4e31f0950d362cf74613"
+    },
+    {
+      "path": "readme/gazebo_rviz.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fb4133415e47514d4b84cef35ff150043f91afc",
+      "size": 235265,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/3fb4133415e47514d4b84cef35ff150043f91afc"
+    },
+    {
+      "path": "readme/kuka-lwr-documentation.odg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0e12ae2d29a1865b726233f927ff2a17d7ac658",
+      "size": 25433,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/f0e12ae2d29a1865b726233f927ff2a17d7ac658"
+    },
+    {
+      "path": "readme/real_rviz.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "229a341ee9123de9e25a0dde28f631f085843331",
+      "size": 229396,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/229a341ee9123de9e25a0dde28f631f085843331"
+    },
+    {
+      "path": "readme/rviz_kuka.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2e6bc021617202f4b87e983abf3a326ef2fe7bd",
+      "size": 89340,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/c2e6bc021617202f4b87e983abf3a326ef2fe7bd"
+    },
+    {
+      "path": "robot_motion_generation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "091120792965cae0ca659d47c6af11d79c84fd56",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/091120792965cae0ca659d47c6af11d79c84fd56"
+    },
+    {
+      "path": "robot_motion_generation/CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2234e28f5fb59f69dd0719e81ab83f5763a7240",
+      "size": 1059,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a2234e28f5fb59f69dd0719e81ab83f5763a7240"
+    },
+    {
+      "path": "robot_motion_generation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05517376604c527bc389268efe12cd2bbd9a9170",
+      "size": 54,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/05517376604c527bc389268efe12cd2bbd9a9170"
+    },
+    {
+      "path": "robot_motion_generation/include",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dfcfafe61f3aa4f50d844b6552cd43c13e86e00b",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/dfcfafe61f3aa4f50d844b6552cd43c13e86e00b"
+    },
+    {
+      "path": "robot_motion_generation/include/robot_motion_generation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0363e1934b06f682c306138c648fe75b65c3cf7b",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/0363e1934b06f682c306138c648fe75b65c3cf7b"
+    },
+    {
+      "path": "robot_motion_generation/include/robot_motion_generation/CDDynamics.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d317b59fe56d68c7f55e9cabb4f0c5294c9bce4f",
+      "size": 1365,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/d317b59fe56d68c7f55e9cabb4f0c5294c9bce4f"
+    },
+    {
+      "path": "robot_motion_generation/include/robot_motion_generation/angular_velocity.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b2963b9520a1eb0e0982cc32b274924e0e9dc24",
+      "size": 743,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/9b2963b9520a1eb0e0982cc32b274924e0e9dc24"
+    },
+    {
+      "path": "robot_motion_generation/include/robot_motion_generation/speed_generator.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a92d62caeef90dacdbb2a94e86a46ba09f8dea38",
+      "size": 720,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/a92d62caeef90dacdbb2a94e86a46ba09f8dea38"
+    },
+    {
+      "path": "robot_motion_generation/include/robot_motion_generation/speed_generator.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb86d349ff68ce0fa4e3f24206a37589c976efc8",
+      "size": 1115,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/bb86d349ff68ce0fa4e3f24206a37589c976efc8"
+    },
+    {
+      "path": "robot_motion_generation/package.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "513bc4b83c79b92055510d77829ac72e9385fac0",
+      "size": 2139,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/513bc4b83c79b92055510d77829ac72e9385fac0"
+    },
+    {
+      "path": "robot_motion_generation/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "66c3e2758b66fd27ea5e862e32606c9c3d0a0339",
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/trees/66c3e2758b66fd27ea5e862e32606c9c3d0a0339"
+    },
+    {
+      "path": "robot_motion_generation/src/CDDynamics.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c7a8f2213877fc3f6e3b72a3dd11f53ed4a56d5",
+      "size": 4492,
+      "url": "https://api.github.com/repos/epfl-lasa/kuka-lwr-ros/git/blobs/2c7a8f2213877fc3f6e3b72a3dd11f53ed4a56d5"
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,6 @@
+{
+  "repo": "epfl-lasa/passive-ds-control",
+  "commit": "58f73316d0b68752c9ff8cce724107032b04abb4",
+  "date": "2018-08-07T13:41:46Z",
+  "qualification": "Latest dev-branch history commit before RSS2019; dependency only pinned branch dev. This is source provenance, not proof of exact installed paper binary."
+}

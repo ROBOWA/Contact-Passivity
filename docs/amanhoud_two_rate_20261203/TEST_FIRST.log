@@ -1,0 +1,11 @@
+test_4k_updates_every_native_step (test_amanhoud_two_rate.TwoRateTests.test_4k_updates_every_native_step) ... ok
+test_500_clock_not_reset_by_outer_clock (test_amanhoud_two_rate.TwoRateTests.test_500_clock_not_reset_by_outer_clock) ... ok
+test_configs_change_only_inner_cadence (test_amanhoud_two_rate.TwoRateTests.test_configs_change_only_inner_cadence) ... ok
+test_inherit_exact_outer_policy (test_amanhoud_two_rate.TwoRateTests.test_inherit_exact_outer_policy) ... ok
+test_slew_remains_native_time_for_both_inner_rates (test_amanhoud_two_rate.TwoRateTests.test_slew_remains_native_time_for_both_inner_rates) ... ok
+test_velocity_hold_is_not_force_hold (test_amanhoud_two_rate.TwoRateTests.test_velocity_hold_is_not_force_hold) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.011s
+
+OK

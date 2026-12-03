@@ -1,0 +1,58 @@
+{
+  "schema": "C-Amanhoud-corrected-two-rate-predata-v1",
+  "source_parent_commit": "506a91024711b4d2bb200dd6e9b769ad54211bb4",
+  "cases": [
+    {
+      "inner_rate_hz": 4000,
+      "k_N_m": 26600.0,
+      "c_Ns_m": 40.0,
+      "replicates": 1
+    },
+    {
+      "inner_rate_hz": 4000,
+      "k_N_m": 38000.0,
+      "c_Ns_m": 40.0,
+      "replicates": 1
+    },
+    {
+      "inner_rate_hz": 4000,
+      "k_N_m": 49400.0,
+      "c_Ns_m": 40.0,
+      "replicates": 1
+    },
+    {
+      "inner_rate_hz": 500,
+      "k_N_m": 26600.0,
+      "c_Ns_m": 40.0,
+      "replicates": 1
+    },
+    {
+      "inner_rate_hz": 500,
+      "k_N_m": 38000.0,
+      "c_Ns_m": 40.0,
+      "replicates": 1
+    },
+    {
+      "inner_rate_hz": 500,
+      "k_N_m": 49400.0,
+      "c_Ns_m": 40.0,
+      "replicates": 1
+    }
+  ],
+  "duration_s": 24.0,
+  "steady_window_s": [
+    20,
+    24
+  ],
+  "outer_hz": 200,
+  "physics_hz": 4000,
+  "algorithm": "Unchanged Policy from amanhoud_rss2019: Eq33 normalized Rodrigues, Eq34 paper thresholds,10 actual200Hz FT samples,one tank60J initial/cap delta6J, every outer20native ticks. No extra controller state or transitions.",
+  "held": "Outer tank-modulated vd and shared fixed orientation quaternion; position/twist/FT read at outer samples. Torque recomputed on inner clock using current actual twist/Jacobian/orientation/model and same exact torque-null posture. Fc=150(vd_held-v_actual).",
+  "inner_scheduling": "4k: every native step;500Hz: ticks0,8,... . Outer ticks0,20,... run before coincident inner. Noncoincident outer500Hz commands wait until next tick divisible8 (0 or1ms latency); no extra torque updates at outer-only ticks.",
+  "limits": "Exact same native amplitude and slew rates*250us and START/END physical15N guard. Inner torque held between updates, native actuator slew limiter still4kHz. No safety relaxations.",
+  "orientation": "Same fixed target/2Hz gains/operational inertia and exact projected posture/bias as old attempt01 and prior comparisons. Only Eq34 mode permits the pre-existing orientation integrator, no new contact logic. Integrator physical dt is chosen inner dt rather than outer dt. Not a port of the author KDL orientation/nullspace implementation.",
+  "defaults": "200/500Hz is the public launch default chain using980241 external config CycleTime.002. It is not proof of the actual paper run override settings.4kHz is research-model task-matching only.",
+  "storage": "Six compressed native lossless necessary-channel trajectories. No old data deleted/duplicated.512MiB local free reserve,512MiB forecast per3case campaign, fresh available checked between chunks.",
+  "negative_policy": "Each6predeclared cold case once. Real failures retain first witness and missing-tail NA. No retuning or retry.",
+  "exports": "AMANROW for4k, AMANAUX for500; exact-native0..9s every20ticks matched CSV, zlib9/Base64 AMHASH/AMX trace and500."
+}

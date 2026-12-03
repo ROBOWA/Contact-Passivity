@@ -1,0 +1,12 @@
+{
+  "pretest_hashes": {
+    "kuka_table_sim/amanhoud_two_rate.py": "11758a0fda51ceaac1c27a39f50b5a58995ce58c540c1218473c0863cdac979f",
+    "tests/test_amanhoud_two_rate.py": "f422192c061ef23f148d8d49af7688157386705de1e15fb340a6ed1af184c203",
+    "configs/amanhoud_two_rate_4000_20261203.json": "f0f0c8afcdeff381c643e26ee33aa0e5c9aae7efbb5588b2447fddf32e7d843e",
+    "configs/amanhoud_two_rate_500_20261203.json": "498b67e359a64759c718d811075b07dd9727a1c623a905a10a0c3aabf0774759"
+  },
+  "OSexit": 0,
+  "actual_models": 0,
+  "actual_native_intervals": 0,
+  "inherited_outer_tests": "8 previously passed, unchanged source, not rerun"
+}

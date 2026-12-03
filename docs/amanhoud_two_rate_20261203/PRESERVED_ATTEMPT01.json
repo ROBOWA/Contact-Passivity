@@ -1,0 +1,33 @@
+{
+  "files": {
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/amanhoud_rss2019_20261203.json": "f089b936623ebcfdeca0bfaad54f382dced9bddc647d958bab361989f0f5f9db",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/amanhoud_rss2019_20261203/FINAL_MANIFEST.json": "73ace78d36df76eac21765d87056b9cbffeceecd11ab359b1097ae005b009490",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/amanhoud_rss2019.py": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/amanhoud_rss2019_readout.py": "e1dd6bbaeb0720ee874397b2de74b3f7b5047b142361edf2516bb061f64aa7f8",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/CONFIG.json": "f089b936623ebcfdeca0bfaad54f382dced9bddc647d958bab361989f0f5f9db",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/REFERENCE_COMPARABILITY.json": "25046e1b6611d3617111266a39972352ba0e40a1e7bcf5254c6cc07c69099cce",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/SOURCE.json": "e17cb45c5b2d824dc299f64bc97504af80d08e4373ed1845f970fdc7a4ccdf1e",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/STATUS.json": "eadf8564dbe8ceb2f2709ba3f3bdb1d6d038c41108250d4a4a89b77380bdda1d",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/FIRST_FAILURE.json": "f9ed0a9c3b47d874f2205abd360f8cc51e7a8b37b4417cbe5221f52218521967",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/INITIAL.json": "98856033ee66df5b69fe4497fb559f7e896cb5b2cdf765335fa6317c54c9568b",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/METRICS.json": "2e5d27e3a2488e5fe578d8aa09c693a5075309b3eb8eee1a6018aeeb8bc1f919",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/SCENARIO.json": "88f76ef1951280ce186ebf02a722fb7a842774a86a5807df2f3f9aa6b095af0e",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/native/chunk_000000.npz": "d730154ebe494cfc073198696ac73b1300fb85aa615231e9359233c852a5b271",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/native/manifest.json": "63c37023afc5a693f9457c0fd8dee6f8640f01bda1f7bab19f8cc8b28ea4762a",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/matched/summary.json": "8c2f9d1b601d296333fd5fa6c7e65b9684257c6b9d6cd99ed0884fdf4e2d1967",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/FIRST_FAILURE.json": "1252daf2295fc2b09cbb0545ee1aced5a7853b81cfbfc9cf9fd245a385e90d02",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/INITIAL.json": "98856033ee66df5b69fe4497fb559f7e896cb5b2cdf765335fa6317c54c9568b",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/METRICS.json": "23be26b84aa9f36b17d3961c434f966064789d3da9384d3c83726af95c4462c4",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/SCENARIO.json": "4a14de3042dd069333ecbcdb8331bed0e0867d649fb42e2255e0fcd2e3bd83d2",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/native/chunk_000000.npz": "1dc12c775e5ec7890e295087d338831d2002995486779ed561b5bb13c0b5c8da",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/native/manifest.json": "d94f507b6656720543f42b873d253d9e3655906d85cd5510390b7466a30759f3",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/minus30/summary.json": "d76134bbf98ddd1c14b7a15972fae787b0aa1fb403a2bcfddbf7db032839b6bf",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/FIRST_FAILURE.json": "544bf530f89073cda35cb581456f536a536360467e6bf683820401d6cc69c6b7",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/INITIAL.json": "98856033ee66df5b69fe4497fb559f7e896cb5b2cdf765335fa6317c54c9568b",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/METRICS.json": "28eeeb0b5f7d4cf2aa3d794fe303e5c01e8a93465c30ab1ad1abe0cd46eae812",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/SCENARIO.json": "93aef7f10b9ba2045b67c7c0f51f9491f7e0eacaa3f69c2b41d7347ce7a986b3",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/native/chunk_000000.npz": "4a6a4cbf1fb99a5992fd1b2ca570c5bc348bbc82fb614d7d3d084d7188423a2f",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/native/manifest.json": "f19b50f86cf8cdcd1261aeaa631835d81259bf2c043e5f3628310e456db13413",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_rss2019_20261203/attempt01/plus30/summary.json": "ef4ae0fe4ca73c82054dfafa5662f7bf78337286ff501eecc5f440d05c846e8c"
+  }
+}
