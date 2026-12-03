@@ -1,0 +1,31 @@
+{
+  "pure_baseline_tests": {
+    "passed": 10,
+    "log_sha256": "06cdf8bcb89efbe1e002f486792f1f4e5041790a94a9ede6adf87e5214f877f9",
+    "robot_and_other_controller_tripwires": true
+  },
+  "pure_reporting_tests": {
+    "passed": 2,
+    "log_sha256": "cdf8d13a3f141b449c7d92c9b86d6fd681de17445a1d661236b92f93860eafac"
+  },
+  "total_unique_passed": 12,
+  "extra_physics_in_tests": 0,
+  "actual_native_cases": {
+    "new": 3,
+    "reused": 9,
+    "all_complete": true,
+    "auxiliary": 0
+  },
+  "all_step_bias_in_air_exact0": true,
+  "all_step_contact_bias_exact025_m_s": true,
+  "idempotence_and_force_input_poison_test": true,
+  "field_geometry_clip_cannot_clip_contact_bias": true,
+  "exact_operational_normal_form_verified": true,
+  "expanded_arithmetic_rounding_residual_max_N": 1.7763568394002505e-15,
+  "physical_limits_changed": false,
+  "postprocess_errors_retained": [
+    "FIRST_POSTPROCESS_FAILURE.json",
+    "FIRST_ANALYSIS_FAILURE.json"
+  ],
+  "reference_diagnostic_added": "Both unblended wiping task and psi-weighted geometric references; primary loaded numbers unchanged."
+}

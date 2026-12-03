@@ -1,0 +1,38 @@
+{
+  "status": "COMPLETE",
+  "source_commit": "8a600b1868c699ca7c61a723655e8f1483a3520d",
+  "baseline_spec_sha256": "336a55e751ba0c097dc56389d4facf64d9d756cd15dd5e6faa5982a1989890fc",
+  "base_config_sha256": "c96196d77bcfc19deb4ad2cb514a5aaf2f1ed88e725f4c7c78acc60847387bba",
+  "pid": 1483,
+  "pid_start": "Thu Dec  3 15:30:21 2026",
+  "observed_OS_exit": 0,
+  "wall_s": 73.70910000801086,
+  "new_cold_runs": 3,
+  "new_native": 288000,
+  "reused_runs": 9,
+  "evaluated_native": 1152000,
+  "auxiliary_executed": false,
+  "auxiliary_reason": "All three original cold baselines actually achieved16.9705s continuous physical contact; auxiliary trigger false, no extra fixture/model construction",
+  "independent_repeat_per_cell": 1,
+  "all_runtime_complete": true,
+  "physical_failures": [],
+  "tests": {
+    "pure_controller_passed": 10,
+    "pure_reporting_passed": 2,
+    "physics_in_tests": 0
+  },
+  "postprocess_failures_retained": [
+    "FIRST_POSTPROCESS_FAILURE.json",
+    "FIRST_ANALYSIS_FAILURE.json"
+  ],
+  "postprocess_correction": "Use project venv; compare the exact 400*(.025-dd) operation instead of bit-equating an expanded symbolic expression. Maximum expanded rounding residual1.7763568394002505e-15N. No physics/control/limit/window changed.",
+  "new_raw_allocated_bytes": 269983744,
+  "free_bytes_at_closure": 4842790912,
+  "global_free_change_not_credited": true,
+  "no_deletion": true,
+  "QP_calls": 0,
+  "Brake_calls": 0,
+  "tank_events": 0,
+  "original_tracked_files_preserved": true,
+  "scope": "Finite actual MuJoCo nominal comparison; external review reserved to user; no hardware/stability/passivity certificate"
+}

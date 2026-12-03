@@ -1,0 +1,13 @@
+{
+  "added": "Corresponding geometric tangent reference psi*|v_wipe| alongside common unblended wiping-task reference; required to interpret air tracking fairly. No data/mask/window/control changed.",
+  "all_steady_primary_numbers_unchanged": true,
+  "new_columns_only_in_full_metrics": [
+    "geometric_desired_all_mm_s",
+    "geometric_speed_error_all_mm_s",
+    "geometric_desired_air_mm_s",
+    "geometric_speed_error_air_mm_s"
+  ],
+  "prior_full_metrics_sha256": "8cd93787fcb504dbfdb43fca3c28cb8755680fc1d3d765c399bc2b2d783c6586",
+  "prior_bytes_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/reporting_revision0/ALL_METRICS.json",
+  "operation": "Only five existing raw channels read to add requested diagnostic columns; no repeated simulation or full gate audit."
+}

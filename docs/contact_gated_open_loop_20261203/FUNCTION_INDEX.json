@@ -1,0 +1,113 @@
+{
+  "kuka_table_sim/contact_gated_comparison.py": {
+    "sha256": "fcec59a9e3438dec27aee32b7b7ba06a1bf98581adb650c3fed84669ce3c9775",
+    "functions": [
+      {
+        "name": "geometric_terms",
+        "line": 30
+      },
+      {
+        "name": "ContactGatedDS",
+        "line": 42
+      },
+      {
+        "name": "Logs",
+        "line": 99
+      },
+      {
+        "name": "contact_initial",
+        "line": 116
+      },
+      {
+        "name": "quick_contact",
+        "line": 131
+      },
+      {
+        "name": "verify_reused",
+        "line": 147
+      },
+      {
+        "name": "source_receipt",
+        "line": 184
+      },
+      {
+        "name": "main",
+        "line": 194
+      },
+      {
+        "name": "__init__",
+        "line": 50
+      },
+      {
+        "name": "query",
+        "line": 57
+      },
+      {
+        "name": "commit",
+        "line": 81
+      },
+      {
+        "name": "append",
+        "line": 100
+      },
+      {
+        "name": "run_cell",
+        "line": 207
+      },
+      {
+        "name": "factory",
+        "line": 210
+      }
+    ]
+  },
+  "scripts/analyze_contact_gated_comparison.py": {
+    "sha256": "0bb2e70dc6fed28da6c10f52e9be9309e163ae30cd66ffa9845c96bd42599fe2",
+    "functions": [
+      {
+        "name": "sha",
+        "line": 14
+      },
+      {
+        "name": "write",
+        "line": 15
+      },
+      {
+        "name": "load",
+        "line": 18
+      },
+      {
+        "name": "longest",
+        "line": 32
+      },
+      {
+        "name": "window",
+        "line": 39
+      },
+      {
+        "name": "analyze",
+        "line": 61
+      },
+      {
+        "name": "figures",
+        "line": 175
+      },
+      {
+        "name": "window_csv",
+        "line": 221
+      },
+      {
+        "name": "main",
+        "line": 237
+      }
+    ]
+  },
+  "scripts/reproduce_contact_gated_comparison.py": {
+    "sha256": "cae3edb0991c594bd7b8615269ecd71fdaeea8031e693a5d87b3ebef4d04d1fe",
+    "functions": [
+      {
+        "name": "main",
+        "line": 8
+      }
+    ]
+  }
+}

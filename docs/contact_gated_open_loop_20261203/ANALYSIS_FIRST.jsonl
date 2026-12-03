@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/analyze_contact_gated_comparison.py", line 246, in <module>
+    try:main()
+        ~~~~^^
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/analyze_contact_gated_comparison.py", line 219, in main
+    row,curve,wit=analyze(cell,c,spec,plan,initials)
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/analyze_contact_gated_comparison.py", line 106, in analyze
+    assert np.all(z['Fn_inward'][geometry] == 10.-400.*dd[geometry])
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

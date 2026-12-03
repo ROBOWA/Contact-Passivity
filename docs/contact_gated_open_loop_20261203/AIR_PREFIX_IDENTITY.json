@@ -1,0 +1,16 @@
+{
+  "native_START_range_halfopen": [
+    0,
+    28118
+  ],
+  "duration_s": 7.0295,
+  "columns": [
+    "q",
+    "v",
+    "gap",
+    "actual_tau"
+  ],
+  "baseline_all_three_air_prefixes_bit_identical": true,
+  "before_first_geometry_contact": true,
+  "extra_physics": 0
+}

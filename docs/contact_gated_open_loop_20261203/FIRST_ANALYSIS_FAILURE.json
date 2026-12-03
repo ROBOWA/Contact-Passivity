@@ -1,0 +1,4 @@
+{
+  "reason": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/analyze_contact_gated_comparison.py\", line 246, in <module>\n    try:main()\n        ~~~~^^\n  File \"/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/analyze_contact_gated_comparison.py\", line 219, in main\n    row,curve,wit=analyze(cell,c,spec,plan,initials)\n                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/carl/code/contactPassivity/results/worktrees/track-compliance/scripts/analyze_contact_gated_comparison.py\", line 106, in analyze\n    assert np.all(z['Fn_inward'][geometry] == 10.-400.*dd[geometry])\n           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

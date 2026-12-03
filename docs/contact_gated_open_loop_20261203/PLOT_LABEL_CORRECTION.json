@@ -1,0 +1,14 @@
+{
+  "reason": "Disable Matplotlib +9.999N y-axis offset; show complete true force values. No metrics/control/physics rerun.",
+  "previous_figure_sha256": {
+    "RSS_STAGE1_CONTACT_GATED_COLD.png": "a6ba0c99c0b742b72f6d9c45d0a9349cf99ec4d02199752e0e474bd9ebcb59e2",
+    "RSS_STAGE1_CONTACT_GATED_COLD.pdf": "d0450be949d3d506bfd546150e87a656baad63a9ed00791c9325c3ef80b61221",
+    "COLD_FORCE_GAP_SPEED.png": "37866c47fa4dbd2d3c1d9007ae6b4d4612f5b2bf1eaddcfce537abc00c4c79b1"
+  },
+  "previous_bytes_retained": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/figure_revision0",
+  "new_sha256": {
+    "RSS_STAGE1_CONTACT_GATED_COLD.png": "46e45a1f0ec6d76d110a3fae80b207230838c40fabff2c94908b8daf28582908",
+    "RSS_STAGE1_CONTACT_GATED_COLD.pdf": "5502f78a78e448142f97fd1f34936e803963e53656002510f98e958f19d0363c",
+    "COLD_FORCE_GAP_SPEED.png": "37866c47fa4dbd2d3c1d9007ae6b4d4612f5b2bf1eaddcfce537abc00c4c79b1"
+  }
+}

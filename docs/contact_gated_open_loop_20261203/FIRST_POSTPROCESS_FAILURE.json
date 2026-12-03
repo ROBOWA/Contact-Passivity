@@ -1,0 +1,6 @@
+{
+  "stage": "read-only contact sample lookup",
+  "reason": "System python3 lacks numpy; no model or physics executed; corrected to project venv for all numeric reporting",
+  "observed_exit_code": 1,
+  "data_changed": false
+}

@@ -1,0 +1,9 @@
+{
+  "source_commit": "8a600b1868c699ca7c61a723655e8f1483a3520d",
+  "time": "2026-12-03T15:30:18.332484-05:00",
+  "free_bytes": 6327046144,
+  "existing_identical_workers": [],
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/carl/code/contactPassivity/.venv/bin/python -B -m kuka_table_sim.contact_gated_comparison --out /Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01",
+  "console": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/contact_gated_open_loop_20261203/attempt01.console.log",
+  "new_physics_scope": "3 primary cold cases and only preregistered conditional12 common-contact-initial cases; no changes to9 reused new-method cold traces"
+}

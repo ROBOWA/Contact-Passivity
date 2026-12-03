@@ -1,0 +1,49 @@
+{
+  "self_review_only": true,
+  "external_reviewers_contacted": [],
+  "plots": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/RSS_STAGE1_CONTACT_GATED_COLD.png",
+      "bytes": 209248,
+      "sha256": "46e45a1f0ec6d76d110a3fae80b207230838c40fabff2c94908b8daf28582908",
+      "width_height": [
+        2520,
+        936
+      ]
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/RSS_STAGE1_CONTACT_GATED_COLD.pdf",
+      "bytes": 23814,
+      "sha256": "5502f78a78e448142f97fd1f34936e803963e53656002510f98e958f19d0363c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/PDF_DECODE_CHECK.png",
+      "bytes": 128476,
+      "sha256": "186e8f93ca8a34fd096aacdff4272160209b68af0d96c887a47b3c5b058fc2d0",
+      "width_height": [
+        1600,
+        595
+      ]
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/contact_gated_open_loop_20261203/COLD_FORCE_GAP_SPEED.png",
+      "bytes": 227842,
+      "sha256": "37866c47fa4dbd2d3c1d9007ae6b4d4612f5b2bf1eaddcfce537abc00c4c79b1",
+      "width_height": [
+        2125,
+        1360
+      ]
+    }
+  ],
+  "full_pdf_decode_command": "pdftoppm -singlefile -scale-to1600 -png RSS_STAGE1_CONTACT_GATED_COLD.pdf PDF_DECODE_CHECK",
+  "pdfinfo_exit": 0,
+  "pdftoppm_exit": 0,
+  "pdf_pages": 1,
+  "pdf_page_size_points": [
+    756,
+    280.8
+  ],
+  "axes_units_and_full_force_values_checked": true,
+  "label_exact": "Contact-gated open-loop DS",
+  "old_figure_and_old_experiments_not_overwritten": true
+}
