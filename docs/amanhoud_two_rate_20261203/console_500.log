@@ -1,0 +1,6 @@
+START minus30
+CLOSED minus30 COMPLETE 96000 failure None
+START matched
+CLOSED matched COMPLETE 96000 failure None
+START plus30
+CLOSED plus30 COMPLETE 96000 failure None

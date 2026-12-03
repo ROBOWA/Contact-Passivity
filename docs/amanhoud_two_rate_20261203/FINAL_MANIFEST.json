@@ -1,0 +1,292 @@
+{
+  "schema": "C-Amanhoud-corrected-two-rate-final-v1",
+  "source_commit": "bcdd8345521803712138dd5cbfb62cdae553257b",
+  "config_sha256": "f0f0c8afcdeff381c643e26ee33aa0e5c9aae7efbb5588b2447fddf32e7d843e",
+  "auxiliary_config_sha256": "498b67e359a64759c718d811075b07dd9727a1c623a905a10a0c3aabf0774759",
+  "actual_runs": 6,
+  "actual_native_intervals": 576000,
+  "all_completed_24s": true,
+  "steady_window_s": [
+    20.0,
+    24.0
+  ],
+  "replicates_each": 1,
+  "inherited_outer_source_SHA": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d",
+  "files": [
+    {
+      "path": "configs/amanhoud_two_rate_4000_20261203.json",
+      "bytes": 1475,
+      "sha256": "f0f0c8afcdeff381c643e26ee33aa0e5c9aae7efbb5588b2447fddf32e7d843e"
+    },
+    {
+      "path": "configs/amanhoud_two_rate_500_20261203.json",
+      "bytes": 1472,
+      "sha256": "498b67e359a64759c718d811075b07dd9727a1c623a905a10a0c3aabf0774759"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/CLOCK_FIELD_CLARIFICATION.json",
+      "bytes": 696,
+      "sha256": "721ab65f006a37b8992aa4c67d2fb673f1516b976cdb165774493b45a363e324"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/CLOSURE.json",
+      "bytes": 62964,
+      "sha256": "8f9514fd2d2bb7612259152c0e54e212d6de5001b1a5ae752afce1675170037c"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/LAUNCH_4000.json",
+      "bytes": 861,
+      "sha256": "762f0929ac9d00c7577fddc991015184f06a8bb6d908f06152339c0aee7560d7"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/LAUNCH_500.json",
+      "bytes": 858,
+      "sha256": "0e5deba2c2a31a075446a844e39c608a04f24379fb00c5513ca69b333d6da882"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/NUMBERS_6.json",
+      "bytes": 35493,
+      "sha256": "2013d3382d8d2291e5eb8bdf5c367f7b8986b42b53342daf09d19360a1392a97"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/PRESERVED_ATTEMPT01.json",
+      "bytes": 6666,
+      "sha256": "b66989406ed67ac3220ad43feb9d8667ade2ae426b643bb86ae445c9d4ca2f41"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/PRE_RUN_PLAN.json",
+      "bytes": 2894,
+      "sha256": "2b55cdf9e7d17992bc2b2557dc65e75486341d8db9391f1f36d9772f45bdc9ee"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/REPORT.md",
+      "bytes": 12560,
+      "sha256": "392304bc352018a835dc9817776814b0adc77f08c7c3918ff2c22c3a5faf821f"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/SOURCE_DELTA.diff",
+      "bytes": 14301,
+      "sha256": "1420d6b870a806ee3ccb0badc1851e2bbb9572a0ec429ca6a11f40562ef43d30"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/SOURCE_INTERFACE.md",
+      "bytes": 3422,
+      "sha256": "5244af5a2f7cc6f2bd3ce70ee695c2b04fbe54f6859213277f4c6f90b053dff8"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/SUMMARY_6.csv",
+      "bytes": 2810,
+      "sha256": "1393ae7ad6557ffa29d2757c36f8e5641b56d9611ab757d8c7feb611090f5c87"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/TEST_FIRST.log",
+      "bytes": 834,
+      "sha256": "d77643b69cf1a49befd8fae59ddd20e380f5010544d883aca3054fd93493aa84"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/TEST_RESULT.json",
+      "bytes": 634,
+      "sha256": "a43324e5ee7622b88e39dfcc983021d4e02efd5d54b583f753472c9c1bb0bf7b"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/aux500/CLOSED_AUDIT.json",
+      "bytes": 2328,
+      "sha256": "81570c688ec066342bf0e047d647078b91b548273d5aeb24745127990ccba680"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/aux500/EXPORT_META.json",
+      "bytes": 310,
+      "sha256": "6fc7882c7c3dd360bafbabe45cf02f9f1e6cc5c1170266611a7370de0768ed74"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/aux500/MATCHED_TRACE_PREFIX.csv",
+      "bytes": 62735,
+      "sha256": "ef20c6a81a86cfc952867299a812d1e0f586d0f4cdb31e053ceeae8f6967eaec"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/aux500/MATCHED_TRACE_PREFIX.csv.zlib",
+      "bytes": 9232,
+      "sha256": "44dbaf42e0c8486e39a874b764183c3065531f9183b4f6868b9593ca2ca28077"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/aux500/NUMBERS_3.json",
+      "bytes": 17738,
+      "sha256": "89cc1679ed6395e210a6d2e8a12b8c7e21bb4a70c979ddca0dc69a72e0f3de1f"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/aux500/RAW_INDEX.json",
+      "bytes": 24286,
+      "sha256": "ad9cd2d85c169af11b0466dbfb457b38bd62e6af65c370ae695d1915d6913475"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/aux500/SUMMARY_3.csv",
+      "bytes": 559,
+      "sha256": "3d963150d311f0b3e0a6f9c251bd319be271b590da82abc958692345e6da6a12"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/console_4000.log",
+      "bytes": 169,
+      "sha256": "7f6ce0761cb8c81fa033cf7d934e889658436fa75bfaaa9b3d37a7b2b233dc85"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/console_500.log",
+      "bytes": 169,
+      "sha256": "7f6ce0761cb8c81fa033cf7d934e889658436fa75bfaaa9b3d37a7b2b233dc85"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/main4k/CLOSED_AUDIT.json",
+      "bytes": 2331,
+      "sha256": "d5c40190eb7a691b53681f75485df2688496903971ea6720ff38d3e48afd2530"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/main4k/EXPORT_META.json",
+      "bytes": 311,
+      "sha256": "f9568fce8027843d856946eed4a1575fce559114e9bd71edd26a44fb0f29b0f8"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/main4k/MATCHED_TRACE_PREFIX.csv",
+      "bytes": 62741,
+      "sha256": "717938f98b1e26ae8d2130be4be3faba5fc199fcc2a986dd0d42c5010587d11b"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/main4k/MATCHED_TRACE_PREFIX.csv.zlib",
+      "bytes": 7412,
+      "sha256": "194b46f5071f6ea7d7cf3c0672c1e6d5df1e2483fb6b2add27bd16f2b7f3834a"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/main4k/NUMBERS_3.json",
+      "bytes": 17758,
+      "sha256": "35c20a8152ca73e28e6739eabc63a359daf6e999ee3a536e6885fb4188a04b97"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/main4k/RAW_INDEX.json",
+      "bytes": 24358,
+      "sha256": "5e556c7abba547a421459e4422ad8e14666b7471e5c0a5bbacd6b0815153e53e"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/main4k/SUMMARY_3.csv",
+      "bytes": 557,
+      "sha256": "3317821a3f411a0e4fc241fe8e2f2775324b8f04c8c1ed174a5439366ac66737"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/LIBRARY_PIN.json",
+      "bytes": 311,
+      "sha256": "1bc19a776b00e3807e621640f4be16762c89f872ec81b4c0582cc7ef37d36ae0"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/MANIFEST.json",
+      "bytes": 3791,
+      "sha256": "5301a7a15a27bd3862a411d6e1c64cdbe9787a3dffa33b1d4dd2866bf739b8c4"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/ds_based_contact_tasks/dependencies.rosinstall",
+      "bytes": 650,
+      "sha256": "2479ada7bb005b69e4057d143d1dc6e2dd124f9230d816b5518584f73d779dbd"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/dependencies.rosinstall",
+      "bytes": 326,
+      "sha256": "3908bc296c0a8e4b3b4e14dfe7a1ca2ab81c18a3e1eb4ab3a74ef66a383bec6f"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/kuka_lwr/lwr_controllers/CMakeLists.txt",
+      "bytes": 4064,
+      "sha256": "ef14b17df343f8198b1d3ac684826ba72698768d4831e0b0d0c1cca965757ff5"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/kuka_lwr/lwr_controllers/cfg/passive_ds_param.cfg",
+      "bytes": 1321,
+      "sha256": "cd583e9f9c11df130d171ccf8168ce53791335cc7ec74efaf6b578b117061769"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/kuka_lwr/lwr_controllers/include/controllers/passive_ds.h",
+      "bytes": 4364,
+      "sha256": "71c6b04d47d897e93aecf485ce410490a8320090a3796e282ad778b0523e4a7c"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/kuka_lwr/lwr_controllers/package.xml",
+      "bytes": 2047,
+      "sha256": "9fa2bf4a4951fa92ab43889da3d6098dc3d1387da442fed0c46eee56769f4d14"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/kuka_lwr/lwr_controllers/src/controllers/passive_ds.cpp",
+      "bytes": 14084,
+      "sha256": "259c5bbef5aec53df0b7a0e1ab547a982feebcabe45a03a50a5a64aabc863d28"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/kuka_lwr/lwr_fri/data/980039-FRI-Driver.init",
+      "bytes": 412,
+      "sha256": "b3a4b264a2cd6ffbd02d46a084b2092b105b25abdbd9c1d27079e24e450ef27c"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/kuka_lwr/lwr_fri/launch/lwr_fri.launch",
+      "bytes": 2323,
+      "sha256": "499ab4d7903aa836ca912042e2527872f7b2dfece19d826fd616c63a3ec1163b"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/kuka_lwr/lwr_ros_interface/include/lwr_ros_interface/ros_passive_ds.h",
+      "bytes": 1417,
+      "sha256": "9ad900352ee29d5e2e2d41857a965d95c873a7ae158c346200d11efd58ec0fe7"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros/kuka_lwr/lwr_ros_interface/src/ros_passive_ds.cpp",
+      "bytes": 1500,
+      "sha256": "f8f851c7169b8ed37a316890520a2f00fbd7ef6f10b09809e6ff7e1e7dd0071c"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka-lwr-ros-examples/lwr_robot_examples/kuka-lwr-single/lwr_robot/single_lwr_robot/config/980241-FRI-Driver.init",
+      "bytes": 412,
+      "sha256": "fa6f77138961f1fc08a72851052cf0d0de0094b50712d05fca4198c615fdebc7"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/kuka_tree.json",
+      "bytes": 95933,
+      "sha256": "5a9e9566c7a406f4323c1977d8920eca908c6c2b94bc349468cfacf4453401b4"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/passive-ds-control/include/cascade_ds_controller.h",
+      "bytes": 1252,
+      "sha256": "8678d1a6776e8cb47eca46fc1ad0c95c1a8042e179694841e85bb1c06c14aaad"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/passive-ds-control/include/openloop_ds_controller.h",
+      "bytes": 1438,
+      "sha256": "8224b91641ee9e97bd6b33a5528d3a4041bfb1a205942d9c2b4c331c66a7e343"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/passive-ds-control/include/passive_ds_controller.h",
+      "bytes": 1507,
+      "sha256": "19044efe80fcf8bd5946ffc19eaf36fa0d1dd8e15798fa4f4bd17d4e91b0a97c"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/passive-ds-control/src/cascade_ds_controller.cpp",
+      "bytes": 2103,
+      "sha256": "8d44d03d11528709a43cb29b9eb12c98e42e12f00c9422604f671cea8e8f11dc"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/passive-ds-control/src/openloop_ds_controller.cpp",
+      "bytes": 3245,
+      "sha256": "8395dce1d26a2dfeca3753990774e27623f6462bfe510dae1b99c96d52638dd2"
+    },
+    {
+      "path": "docs/amanhoud_two_rate_20261203/sources/passive-ds-control/src/passive_ds_controller.cpp",
+      "bytes": 6067,
+      "sha256": "4001968e98185af6045262eb9d62aa1c08138eda7f35f1a9b7e177ccb5c7e1d0"
+    },
+    {
+      "path": "kuka_table_sim/amanhoud_two_rate.py",
+      "bytes": 11973,
+      "sha256": "11758a0fda51ceaac1c27a39f50b5a58995ce58c540c1218473c0863cdac979f"
+    },
+    {
+      "path": "kuka_table_sim/amanhoud_two_rate_readout.py",
+      "bytes": 15678,
+      "sha256": "7747f4f4b984376f531eb09f0da447ca44e93d381724b446c012f9fe528ae53c"
+    },
+    {
+      "path": "tests/test_amanhoud_two_rate.py",
+      "bytes": 2523,
+      "sha256": "f422192c061ef23f148d8d49af7688157386705de1e15fb340a6ed1af184c203"
+    }
+  ]
+}

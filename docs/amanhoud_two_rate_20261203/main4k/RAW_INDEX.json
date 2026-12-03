@@ -1,0 +1,437 @@
+{
+  "files": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000000.npz",
+      "rows": 4000,
+      "bytes": 3267419,
+      "sha256": "51d43e6b35cd6c2ad5b5caf9d9c8821c06b3ab3ddd461b49d3f12ba431de293c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000001.npz",
+      "rows": 4000,
+      "bytes": 3022054,
+      "sha256": "92b23e2fa4c302a07a58e5aeed61ae3cf059ef9e19b5c02f5721392ac0ccfd08"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000002.npz",
+      "rows": 4000,
+      "bytes": 2916712,
+      "sha256": "9b3dd85c9f2d977af902b5f5b7a74ebb1f49da1419d40ed0611919c6368c9fcc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000003.npz",
+      "rows": 4000,
+      "bytes": 2846850,
+      "sha256": "12822af598b3457ac2c7bf84f41602650e2cf4524715ce04fd7b78a1b984e416"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000004.npz",
+      "rows": 4000,
+      "bytes": 2826372,
+      "sha256": "38f77be482d685cd8dbc0121813a4990bb25e451fd0afdcfd050a4e8eca31cdd"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000005.npz",
+      "rows": 4000,
+      "bytes": 2823130,
+      "sha256": "38a7a62db98fb1e5a67d5c1e7cdd9b3e24b4933a7887688b439a56fa4601ba2f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000006.npz",
+      "rows": 4000,
+      "bytes": 2811553,
+      "sha256": "a9effc7c49575fabac0516b52f84c5425fab9423c91f5cdb869ccf9381d9aae4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000007.npz",
+      "rows": 4000,
+      "bytes": 2804701,
+      "sha256": "609a2b8fbd117354880870818a702fe4cb5ca5a212b3b6f14dc0827f35809b96"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000008.npz",
+      "rows": 4000,
+      "bytes": 2803758,
+      "sha256": "0c801c63ec0adcb0b19df5c4e0191e468097f7a25ece7efe05b032158b90daaa"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000009.npz",
+      "rows": 4000,
+      "bytes": 2805056,
+      "sha256": "7970cf455946b397d01bbba6fd8372efa65106a212b344380112d1e0de0cfe32"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000010.npz",
+      "rows": 4000,
+      "bytes": 2806856,
+      "sha256": "be968791666dfd775490413ccd2ded1704b3af1e807450bdbf5a19ca4702524b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000011.npz",
+      "rows": 4000,
+      "bytes": 2808224,
+      "sha256": "5a217f066242bdb18d1791290cd5579b447af9b793c35dee6e755b5d63f15d03"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000012.npz",
+      "rows": 4000,
+      "bytes": 2802459,
+      "sha256": "d110c2e5d8aec27e0d5a47dc29fa2dfd5040e1d67293f922148436fed8cb6c0f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000013.npz",
+      "rows": 4000,
+      "bytes": 2802126,
+      "sha256": "8fea00f600595b0f03fa6f31b0d705d5cc93e400a98769cc30fec98686913a1b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000014.npz",
+      "rows": 4000,
+      "bytes": 2804458,
+      "sha256": "fa042d09c2eb4c8834e7bff5a2e21012cb1ffa72bce8a7e99765c2bcb277b554"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000015.npz",
+      "rows": 4000,
+      "bytes": 2801668,
+      "sha256": "07d6a5975410a6c79eaf02af118a97ccd70afdf39053a1679c5e51a1715aaecc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000016.npz",
+      "rows": 4000,
+      "bytes": 2800870,
+      "sha256": "7c8111327937fd0f21c01d6f951b3cc34c8dccbb64510fc51ff811554f737504"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000017.npz",
+      "rows": 4000,
+      "bytes": 2801292,
+      "sha256": "fc7f60f08eecc846790f3bdbf5e9e0109b7289b9a4395b94cd3c531592120a52"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000018.npz",
+      "rows": 4000,
+      "bytes": 2804274,
+      "sha256": "c9d56bb499e9a0d48cfa016311f6c6a25fffbd0561250a3d397978c3f088692e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000019.npz",
+      "rows": 4000,
+      "bytes": 2805418,
+      "sha256": "5270738da26ec0bdc020db3904a08dce0d24c6e96324bee187c595c9d5109075"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000020.npz",
+      "rows": 4000,
+      "bytes": 2806003,
+      "sha256": "d1f2328972c7489ea4dbe8c2b6f52e48e0a2d6ef74ac22cf64d186f10171554b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000021.npz",
+      "rows": 4000,
+      "bytes": 2805581,
+      "sha256": "eb8c9c834edc9da9a7178ae8adda873afe58c2a289c9be8d477a6d823c2461bf"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000022.npz",
+      "rows": 4000,
+      "bytes": 2809734,
+      "sha256": "f8407c998d9d6e27fc6e1a000cdbcb71d97c6ad50ff2836ff5fa5eda3c4f331f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/minus30/native/chunk_000023.npz",
+      "rows": 4000,
+      "bytes": 2811541,
+      "sha256": "af14701e52c205cdfccf2b684ba45e702d4a42591f2238c7860ceee4247b2a2e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000000.npz",
+      "rows": 4000,
+      "bytes": 3263186,
+      "sha256": "90adf22f71274b99bb03f606b62b9556f17e7d962f18036f432f82bc9be1685a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000001.npz",
+      "rows": 4000,
+      "bytes": 3019212,
+      "sha256": "16028f20b162b3585f950f02b22eed050cf3d5d97984fd5b3b3c4d4bc52dbb24"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000002.npz",
+      "rows": 4000,
+      "bytes": 2915150,
+      "sha256": "3e71c6bcd829c51716a06d6e5bc4de36352e1bd3982744b2bbbbc4dab7bf8f03"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000003.npz",
+      "rows": 4000,
+      "bytes": 2846788,
+      "sha256": "e01e4dfc5533221d6fd0d050cace92180dcccf4273584b328848440b2f4c39aa"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000004.npz",
+      "rows": 4000,
+      "bytes": 2826436,
+      "sha256": "1593f7de5d4601ec35ca835a7156f1904c410507b3f75a09e13bb170eff38794"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000005.npz",
+      "rows": 4000,
+      "bytes": 2824360,
+      "sha256": "6cba19247498bb10bf93c178f253ab8ab491d890b3cbad3faa0c558771f83d6d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000006.npz",
+      "rows": 4000,
+      "bytes": 2812953,
+      "sha256": "857aa6d0fd352b920688e964c580839a102f3ad3131d41f78adae2f4a81ed08b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000007.npz",
+      "rows": 4000,
+      "bytes": 2805562,
+      "sha256": "ff8eb3a1fd1e969406ceb07b0d93c85c4db47bcc232df7c3e4a8596dd416b157"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000008.npz",
+      "rows": 4000,
+      "bytes": 2804432,
+      "sha256": "f095ba0a4a9ab332395441e75e38e5782d8f0c64a31e5f4dcc0fe24ab2a989e4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000009.npz",
+      "rows": 4000,
+      "bytes": 2805634,
+      "sha256": "3ccf56174cfac951dc05582d1a200af509de6faaaa47a1919b00828f4ce7a81d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000010.npz",
+      "rows": 4000,
+      "bytes": 2807641,
+      "sha256": "1e30dbece248445dd5ceabc6a10b171e4fbd087c850226f9259e62438d561aff"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000011.npz",
+      "rows": 4000,
+      "bytes": 2808326,
+      "sha256": "ec924c3414b2074eacb136a77c8d5368b1d9fe794c709a3f819a1bdcd0fffa36"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000012.npz",
+      "rows": 4000,
+      "bytes": 2803882,
+      "sha256": "fd99859f270621b041752ec2d7306edc25fc0ba6424a61263b67fbc32cf99428"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000013.npz",
+      "rows": 4000,
+      "bytes": 2802354,
+      "sha256": "61fbecc0347d69216728fe4c9a8d94a6d8537a5132b21ecd5dc26cce60805f53"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000014.npz",
+      "rows": 4000,
+      "bytes": 2805719,
+      "sha256": "ea4478fe668f34c2134c740ff8da6def61a6698b28196230d6a2f2b3f2b28a99"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000015.npz",
+      "rows": 4000,
+      "bytes": 2802522,
+      "sha256": "0adf3183b33b9e84118e4a5163c83e3650a2a0ccd42363bd593f0ed4e0dee604"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000016.npz",
+      "rows": 4000,
+      "bytes": 2801151,
+      "sha256": "6e521b4aa957e0af503b58bf6a36f48e1e16aeaf7672046b7cbd72c59968472d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000017.npz",
+      "rows": 4000,
+      "bytes": 2802037,
+      "sha256": "b8fe82d9f098338e1dfb6e6661defcd1f6ead57a57eb9abaea928a319663b7c0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000018.npz",
+      "rows": 4000,
+      "bytes": 2804553,
+      "sha256": "7042354eaa604cebdc9bf87febc0419c93fcbaa512e005123bff2de361384389"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000019.npz",
+      "rows": 4000,
+      "bytes": 2806656,
+      "sha256": "d24029b9ab86880bde17f25c490b2715bc2d5f0bb133bbf8fe8aed404fd2d6da"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000020.npz",
+      "rows": 4000,
+      "bytes": 2807134,
+      "sha256": "c4ee6af2bc9aa4012bacab6fcce8ffa00f2115512e04c42a4afa702d77cd3dbc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000021.npz",
+      "rows": 4000,
+      "bytes": 2805709,
+      "sha256": "8d47430adc14eb76466518ebe28a33a6d13d329af18ec98f4b2e8e5e319987dd"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000022.npz",
+      "rows": 4000,
+      "bytes": 2810501,
+      "sha256": "ba77b45c502a2a34885848cc3532100cc29497377b36ebff6ca1853c4d60ec47"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/matched/native/chunk_000023.npz",
+      "rows": 4000,
+      "bytes": 2811960,
+      "sha256": "9a50b4f27481fe9ab39a633be25392587fa3e3e187cba81e671c4c5978e4821f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000000.npz",
+      "rows": 4000,
+      "bytes": 3262795,
+      "sha256": "cf55790e3dfd935ecdd2f3ccf69c7df44a2e51a27281e0998bd1e6ca8401d3ab"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000001.npz",
+      "rows": 4000,
+      "bytes": 3017811,
+      "sha256": "d356a6a224b2b0150c821f07fc2632b1e6c948e30fbf9aa6f573ba4f40ba2cbb"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000002.npz",
+      "rows": 4000,
+      "bytes": 2913894,
+      "sha256": "62cacc4ebca61ab4e3b1a18d7dca9dd5c861fa377a9eb4e828a28d755ec00e6b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000003.npz",
+      "rows": 4000,
+      "bytes": 2848332,
+      "sha256": "92bdc654edeb53778255817adb6516f286a9dbf2ac182b08b1c16fe092930171"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000004.npz",
+      "rows": 4000,
+      "bytes": 2828285,
+      "sha256": "b734d737ae2ce1cebc3ec1ace99011926ea342f3f41f8076f83f2b7056e7bb49"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000005.npz",
+      "rows": 4000,
+      "bytes": 2825009,
+      "sha256": "1ae02d8ba42a39b6cd4d74c12a31a0d578e9ad5124b826456352196b100ccca4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000006.npz",
+      "rows": 4000,
+      "bytes": 2814192,
+      "sha256": "14e96b9bfceb80ee768e1b2cfa12bb7120a37a380a056f5083c66cf1ddf8d043"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000007.npz",
+      "rows": 4000,
+      "bytes": 2806632,
+      "sha256": "81113e2e39b109b8cb3f87ccf6a3326f294507c0eed10f2091f5da7625af510d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000008.npz",
+      "rows": 4000,
+      "bytes": 2806026,
+      "sha256": "7e6d978662d1c39170583685e18903ae6e1e0e348b768b37e9c92cd1c2a03d77"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000009.npz",
+      "rows": 4000,
+      "bytes": 2806701,
+      "sha256": "46c1353a3195f16d3efcd8b7786abca8d6c4e36389397ba319a9037544faa670"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000010.npz",
+      "rows": 4000,
+      "bytes": 2808850,
+      "sha256": "8d970d4f14eeb1659a82e7a1b0d46fb0b6766e59c556a6d09f3c14d13c1957f4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000011.npz",
+      "rows": 4000,
+      "bytes": 2810095,
+      "sha256": "791d23df16fe0bec66163481a23fa8d46a072ce732d86e8579ff44229bda80a3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000012.npz",
+      "rows": 4000,
+      "bytes": 2804811,
+      "sha256": "c4837d4e1e83a2623ad0b09147fb553324c60af0818e2784615c3ea64ab07b95"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000013.npz",
+      "rows": 4000,
+      "bytes": 2803539,
+      "sha256": "1cc0a57e2cacb142f58e4ddbaad2127bae34101ead5492618484850350862454"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000014.npz",
+      "rows": 4000,
+      "bytes": 2806989,
+      "sha256": "b0653aa9e60fab7a91fc3bb6d07b62b23c688779f5abd86b842d6fc41058d371"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000015.npz",
+      "rows": 4000,
+      "bytes": 2804282,
+      "sha256": "1341b90d26d70d4db285017cd90ca62e53ce4b989b39b028220b8fa288cdb194"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000016.npz",
+      "rows": 4000,
+      "bytes": 2802735,
+      "sha256": "c425430189af487668844cfee2abd0b7f92f919b629aaa63fd2e8b5c67f2e843"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000017.npz",
+      "rows": 4000,
+      "bytes": 2803717,
+      "sha256": "b286f28442623b96e9e63ce8f097935a254d2eb49d2abd8944ec63f85d6eee15"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000018.npz",
+      "rows": 4000,
+      "bytes": 2805660,
+      "sha256": "819a906878f38932a1451fd5e54484d0607f5993650713ecb4ba56e8c0b09b1d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000019.npz",
+      "rows": 4000,
+      "bytes": 2808207,
+      "sha256": "1ac0ba8b500defbec656205da95b621499c05d4d38cfdd63f5f6507a1e059b5b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000020.npz",
+      "rows": 4000,
+      "bytes": 2808589,
+      "sha256": "1f637131ae194416a026645afdee79eb88c5f5eb540ee35f0765e22abb24a31b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000021.npz",
+      "rows": 4000,
+      "bytes": 2806253,
+      "sha256": "d2f717ba36f5eda36735659bd3d8d25562da529ce2878369f816e6ccdbd9e1fe"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000022.npz",
+      "rows": 4000,
+      "bytes": 2811649,
+      "sha256": "0e3532363c5a0949cd2d293976998d461ae0b0e2a982ddcfac6cf214c3564d76"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner4000_attempt01/plus30/native/chunk_000023.npz",
+      "rows": 4000,
+      "bytes": 2814235,
+      "sha256": "0f27f32056282dc77c72fad188ddb16823c1b1b687868541d7933f36b09ddc16"
+    }
+  ],
+  "raw_bytes": 204631255
+}

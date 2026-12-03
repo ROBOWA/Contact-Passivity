@@ -1,0 +1,70 @@
+{
+  "audits": [
+    {
+      "id": "minus30",
+      "closed_chunk_hashes": "PASS",
+      "native_clock": "PASS",
+      "decision_count": 4800,
+      "Eq34_all_decisions": "PASS",
+      "rotation_closed_form_max_error_m_s": 3.469446951953614e-18,
+      "force_law_max_error_N": 6.661338147750939e-16,
+      "tank_recursion_max_error_J": 0.0,
+      "outer_command_ZOH": "PASS",
+      "inner_feedback_and_cadence": "PASS",
+      "inner_rate_hz": 500,
+      "actual_torque_native_limiter": "PASS",
+      "native_noise_exact": "PASS",
+      "KV_exact": "PASS",
+      "actual_slew_ratio": 1.0000000000000024,
+      "accepted_vs_observed_distinct": true,
+      "first_failure_preserved": true
+    },
+    {
+      "id": "matched",
+      "closed_chunk_hashes": "PASS",
+      "native_clock": "PASS",
+      "decision_count": 4800,
+      "Eq34_all_decisions": "PASS",
+      "rotation_closed_form_max_error_m_s": 3.469446951953614e-18,
+      "force_law_max_error_N": 6.661338147750939e-16,
+      "tank_recursion_max_error_J": 0.0,
+      "outer_command_ZOH": "PASS",
+      "inner_feedback_and_cadence": "PASS",
+      "inner_rate_hz": 500,
+      "actual_torque_native_limiter": "PASS",
+      "native_noise_exact": "PASS",
+      "KV_exact": "PASS",
+      "actual_slew_ratio": 1.0000000000000024,
+      "accepted_vs_observed_distinct": true,
+      "first_failure_preserved": true
+    },
+    {
+      "id": "plus30",
+      "closed_chunk_hashes": "PASS",
+      "native_clock": "PASS",
+      "decision_count": 4800,
+      "Eq34_all_decisions": "PASS",
+      "rotation_closed_form_max_error_m_s": 3.469446951953614e-18,
+      "force_law_max_error_N": 6.661338147750939e-16,
+      "tank_recursion_max_error_J": 0.0,
+      "outer_command_ZOH": "PASS",
+      "inner_feedback_and_cadence": "PASS",
+      "inner_rate_hz": 500,
+      "actual_torque_native_limiter": "PASS",
+      "native_noise_exact": "PASS",
+      "KV_exact": "PASS",
+      "actual_slew_ratio": 1.0000000000000024,
+      "accepted_vs_observed_distinct": true,
+      "first_failure_preserved": true
+    }
+  ],
+  "source_pins_unchanged": true,
+  "physics_reexecuted": 0,
+  "trace": {
+    "data_rows": 1801,
+    "last_time_s": 9.0,
+    "original_CSV_bytes": 62735,
+    "compressed_bytes": 9232,
+    "compressed_SHA256": "44dbaf42e0c8486e39a874b764183c3065531f9183b4f6868b9593ca2ca28077"
+  }
+}

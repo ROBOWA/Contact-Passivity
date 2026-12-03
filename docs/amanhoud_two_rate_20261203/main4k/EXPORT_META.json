@@ -1,0 +1,11 @@
+{
+  "trace": {
+    "data_rows": 1801,
+    "last_time_s": 9.0,
+    "original_CSV_bytes": 62741,
+    "compressed_bytes": 7412,
+    "compressed_SHA256": "194b46f5071f6ea7d7cf3c0672c1e6d5df1e2483fb6b2add27bd16f2b7f3834a"
+  },
+  "inner_rate_hz": 4000,
+  "source_commit": "bcdd8345521803712138dd5cbfb62cdae553257b"
+}

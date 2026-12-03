@@ -1,0 +1,20 @@
+[
+  {
+    "inner_rate_hz": 4000,
+    "old_export_field": "max_inner_command_age_s",
+    "definition": "published vs applied generation timestamp difference",
+    "reported_generation_lag_s": 0.0,
+    "maximum_setpoint_age_at_native_START_s": 0.00475,
+    "maximum_new_outer_command_delivery_wait_s": 0.0,
+    "physics_or_score_change": false
+  },
+  {
+    "inner_rate_hz": 500,
+    "old_export_field": "max_inner_command_age_s",
+    "definition": "published vs applied generation timestamp difference",
+    "reported_generation_lag_s": 0.005,
+    "maximum_setpoint_age_at_native_START_s": 0.00575,
+    "maximum_new_outer_command_delivery_wait_s": 0.001,
+    "physics_or_score_change": false
+  }
+]

@@ -1,0 +1,4 @@
+id,k_N_m,status,observed_END_s,first_physical_touch_START_s,cold_and_touch_peak_observed_N,first_3_to_10_s,transitions_3_to_10,fallbacks_10_to_3,steady_n,steady_reason,loaded_native_n,amplitude_limited_native,slew_limited_native,tank_minimum_J
+minus30,26600.0,COMPLETE,24.0,0.43625,11.284943553868768,0.46,1,0,16000,,94255,0,250,59.89212294729808
+matched,38000.0,COMPLETE,24.0,0.43625,10.758455322877118,0.46,1,0,16000,,94255,0,251,59.893008869460864
+plus30,49400.0,COMPLETE,24.0,0.43625,11.348638036179432,0.455,1,0,16000,,94255,0,241,59.893374205180066

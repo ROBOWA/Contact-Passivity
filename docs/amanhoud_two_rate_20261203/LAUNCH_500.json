@@ -1,0 +1,28 @@
+{
+  "state": "CLOSED",
+  "inner_rate_hz": 500,
+  "command": [
+    "/Users/carl/code/contactPassivity/.venv/bin/python",
+    "-B",
+    "-m",
+    "kuka_table_sim.amanhoud_two_rate",
+    "--config",
+    "configs/amanhoud_two_rate_500_20261203.json",
+    "--out",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/amanhoud_two_rate_20261203/inner500_attempt01"
+  ],
+  "cwd": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": ".",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source_commit": "bcdd8345521803712138dd5cbfb62cdae553257b",
+  "wrapper_pid": 3137,
+  "prior_existing_workers": [],
+  "pid": 3150,
+  "pid_start": "Thu Dec  3 16:31:38 2026",
+  "OSexit": 0,
+  "wall_s": 46.10738354199566
+}
