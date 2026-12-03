@@ -1,0 +1,42 @@
+{
+  "unique_final_tests": 13,
+  "adapter": {
+    "final_passed": 10,
+    "final_failed": 0,
+    "real_model_constructor_tripwire": true
+  },
+  "scoring": {
+    "passed": 3,
+    "failed": 0
+  },
+  "first_failure_retained": {
+    "failed": 2,
+    "passed": 8,
+    "reason": "Test assumed exactly y-directed field; binary .63-.55 differs from .08, producing expected real radial component. Corrected expected ell from actual f0 without changing control, scoring windows or assertion tolerances."
+  },
+  "logs": {
+    "TEST_FIRST.log": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/TEST_FIRST.log",
+      "sha256": "8b885cb2c286636cdea8bce01476a9e8304041b997d387c3667a2645a3771958"
+    },
+    "TEST_ADAPTER_FINAL.log": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/TEST_ADAPTER_FINAL.log",
+      "sha256": "06cdf8bcb89efbe1e002f486792f1f4e5041790a94a9ede6adf87e5214f877f9"
+    },
+    "TEST_SCORING.log": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/TEST_SCORING.log",
+      "sha256": "bf22e88f0e3a0e89eddb09d252b1661a48c9dfc4bd5aa177b5efca41f2700a18"
+    },
+    "ANALYSIS_FIRST.log": {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/ANALYSIS_FIRST.log",
+      "sha256": "26cab7f1fecbfc99c2c456c1eb1cbceeb0f9807e942a9118b188fc629a8792a5"
+    }
+  },
+  "actual_physics_runs": {
+    "new": 9,
+    "reused": 3,
+    "all_complete": true,
+    "OS_exit": 0
+  },
+  "closed_array_integrity": "All12 complete 96000 native rows; hashes/ticks/availability/state and torque chains, true KV, actual wrist FT, actual legacy formula/call count, beta/mu and measured-FF formulas checked; not external peer review"
+}

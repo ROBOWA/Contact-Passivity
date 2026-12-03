@@ -1,0 +1,49 @@
+{
+  "review": "Self readback of both complete figures and decoded whole PDF page; no external independent reviewer claimed",
+  "images": {
+    "RSS_STAGE1_TWO_PANEL.png": {
+      "width_height": [
+        2448,
+        912
+      ],
+      "bytes": 207780,
+      "sha256": "d85f935fa4386b6ca37ae5ac09299d3fd02d42b936d15b4fb77c3f82e0e14958"
+    },
+    "PDF_DECODE_CHECK.png": {
+      "width_height": [
+        1600,
+        597
+      ],
+      "bytes": 118897,
+      "sha256": "7ef050fa588d6374e93ce0e7574b1766895c96f0717cf36d7b394d9c321bf294"
+    },
+    "COLD_TRANSIENTS.png": {
+      "width_height": [
+        1785,
+        1360
+      ],
+      "bytes": 230258,
+      "sha256": "e442b3d734910a69a9e0810e2ab93a6e1e54423dde1ca2a43dae001931f74685"
+    }
+  },
+  "pdf": {
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/rss_stage1_ds_comparison_20261203/RSS_STAGE1_TWO_PANEL.pdf",
+    "bytes": 24020,
+    "sha256": "64af1bfabe0b07e8cc049c93e6201e51772a92091b571db511dd2a0d32527afb",
+    "pages": 1,
+    "page_points": [
+      734.4,
+      273.6
+    ],
+    "pdfinfo_exit": 0,
+    "full_page_pdftoppm_exit": 0,
+    "commands": [
+      "pdfinfo RSS_STAGE1_TWO_PANEL.pdf",
+      "pdftoppm -singlefile -scale-to1600 -png RSS_STAGE1_TWO_PANEL.pdf PDF_DECODE_CHECK"
+    ]
+  },
+  "legible_axes_units_and_legend": true,
+  "no_fake_replicate_errorbars": true,
+  "negative_matched_force_result_disclosed": true,
+  "external_sessions_contacted": []
+}

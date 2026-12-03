@@ -1,0 +1,100 @@
+{
+  "kuka_table_sim/rss_stage1_comparison.py": {
+    "sha256": "45f9c8d455aa18dc8ead6dcb9bd56e91466c0a76339af4fbea7803d693a7d2eb",
+    "entries": [
+      {
+        "function_or_class": "GainDS",
+        "line": 31
+      },
+      {
+        "function_or_class": "LegacyOpenLoop",
+        "line": 48
+      },
+      {
+        "function_or_class": "main",
+        "line": 198
+      },
+      {
+        "function_or_class": "query",
+        "line": 38
+      },
+      {
+        "function_or_class": "query",
+        "line": 71
+      }
+    ]
+  },
+  "kuka_table_sim/rss_legacy_ds/ds_nominal.py": {
+    "sha256": "bf2aeafe8ff0282cf8b56ddc1cc57092ecc0c38e090812822295d2355a09f2b8",
+    "entries": [
+      {
+        "function_or_class": "nominal_wrench",
+        "line": 22
+      }
+    ]
+  },
+  "kuka_table_sim/rss_legacy_ds/ds_direct_track.py": {
+    "sha256": "37954d308e504943ab40a4f725eaf317bcb60fed1088eb52720392050df444c8",
+    "entries": [
+      {
+        "function_or_class": "normal_request",
+        "line": 56
+      },
+      {
+        "function_or_class": "wrench",
+        "line": 70
+      }
+    ]
+  },
+  "kuka_table_sim/revised_ds_experiment.py": {
+    "sha256": "0e09adeae8a171eca858544fb276f1396a2434d595a03047888ec633eb5ae39f",
+    "entries": [
+      {
+        "function_or_class": "exact_posture",
+        "line": 105
+      },
+      {
+        "function_or_class": "torque",
+        "line": 110
+      },
+      {
+        "function_or_class": "run_one",
+        "line": 147
+      },
+      {
+        "function_or_class": "main",
+        "line": 284
+      }
+    ]
+  },
+  "kuka_table_sim/revised_normal_ds.py": {
+    "sha256": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6",
+    "entries": [
+      {
+        "function_or_class": "query",
+        "line": 33
+      },
+      {
+        "function_or_class": "commit",
+        "line": 72
+      }
+    ]
+  },
+  "scripts/analyze_rss_stage1_comparison.py": {
+    "sha256": "41d5d42a92030274a43c88852b1ecfe159a351eb0c6eff4fff774a284e07bef8",
+    "entries": [
+      {
+        "function_or_class": "velocity_scores",
+        "line": 51
+      },
+      {
+        "function_or_class": "check_and_measure",
+        "line": 86
+      },
+      {
+        "function_or_class": "main",
+        "line": 279
+      }
+    ]
+  }
+}

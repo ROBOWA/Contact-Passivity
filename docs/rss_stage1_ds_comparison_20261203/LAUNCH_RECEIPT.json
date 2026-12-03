@@ -1,0 +1,9 @@
+{
+  "prelaunch_time": "2026-12-03T14:54:10.975593-05:00",
+  "source_commit": "c23039979e76389b4921b73201e3c4c139244815",
+  "free_bytes": 3414028288,
+  "duplicate_workers": [],
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/carl/code/contactPassivity/.venv/bin/python -B -m kuka_table_sim.rss_stage1_comparison --out /Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01",
+  "console": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/rss_stage1_comparison_20261203/attempt01.console.log",
+  "scope": "9 new cold24s, 3 exact reused50percent; no repeats unless witnessed implementation defect, no changes to existing data"
+}
