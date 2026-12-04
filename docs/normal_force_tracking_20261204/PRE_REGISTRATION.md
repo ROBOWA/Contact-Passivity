@@ -112,3 +112,20 @@ its normal by h(arc position): offset +0.1 mm, offset -0.1 mm, waviness 50 um am
 height errors faster than the estimator (~1 Hz) as force error, while the constant-force
 baseline transmits mostly d_n*dh/dt. **No pass rule**; reported as a limitation whichever way
 it comes out.
+
+## Addendum 2 (written after Addendum 1's nominal runs, before any run below)
+
+Addendum 1's arm does not produce a wiping task: with its Coulomb friction every method stalls
+(mean speed 1.4 mm/s vs 12.5 mm/s target on the nominal task), so its grid was stopped after
+the first runs and is reported only as "stalled, uninformative". Its +0.1 mm offset case also
+showed that contact is never confirmed when the true surface is higher than the model (both of
+our laws; a contact-logic limitation, reported).
+
+Corrected arm: the same armature and damping, Coulomb friction scaled by a factor s.
+**Feasibility rule (baseline only, decided now):** run `amanhoud` on the nominal task for
+s in {0.1, 0.2, 0.3}; pick the largest s for which its mean speed on [10, 15) s is at least
+80% of its ideal-arm value (4.4 mm/s -> >= 3.5 mm/s). No other method is run for this choice.
+
+Then, with that arm, **at the archived 500 Hz rate**: the same 36 conditions x 4 methods
+(pass rule 1 applied separately), the nominal task at 1 kHz, and the four geometry stress cases
+(no pass rule).
