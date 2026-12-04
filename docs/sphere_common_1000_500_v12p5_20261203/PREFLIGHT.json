@@ -1,0 +1,14 @@
+{
+  "config_sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9",
+  "config_diff": {
+    "speed_m_s": {
+      "old": 0.01,
+      "new": 0.0125
+    }
+  },
+  "runtime_source_unchanged": true,
+  "free_before_bytes": 1561616384,
+  "projected_output_bytes": 268435456,
+  "reserve_bytes": 536870912,
+  "physics_before_launch": 0
+}
