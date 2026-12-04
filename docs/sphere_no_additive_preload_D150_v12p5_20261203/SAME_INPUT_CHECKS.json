@@ -1,0 +1,24 @@
+{
+  "revised50_khat38000_nopreload_500_1000": {
+    "control_queries": 30000,
+    "all_other_query_fields_max_error": 0.0,
+    "removed_term_identity_max_error_N": 4.3021142204224816e-16,
+    "additive_preload_max_abs_N": 0.0,
+    "option_enabled_all_native_rows": true,
+    "original_velocity_feedback_D_Ns_m": 150.0,
+    "reference_preload_N": 2.0,
+    "controller_khat_N_m": 38000.0,
+    "replay": "unmodified original controller on identical recorded causal history; no integration"
+  },
+  "revised50_khat47500_nopreload_500_1000": {
+    "control_queries": 30000,
+    "all_other_query_fields_max_error": 0.0,
+    "removed_term_identity_max_error_N": 4.3021142204224816e-16,
+    "additive_preload_max_abs_N": 0.0,
+    "option_enabled_all_native_rows": true,
+    "original_velocity_feedback_D_Ns_m": 150.0,
+    "reference_preload_N": 2.0,
+    "controller_khat_N_m": 47500.0,
+    "replay": "unmodified original controller on identical recorded causal history; no integration"
+  }
+}

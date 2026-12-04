@@ -1,0 +1,26 @@
+{
+  "pid": 10253,
+  "pid_start": "Thu Dec  3 21:31:40 2026",
+  "commit": "091551c7fb3648c7a2cf77cda1652250e9d09ffa",
+  "argv": [
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_normal_preload_option.py",
+    "--scenario",
+    "configs/sphere_no_additive_preload_D150_v12p5_20261203.json",
+    "--drop-additive-preload",
+    "--out",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt02"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.5.4",
+  "mujoco": "3.15.0",
+  "cwd": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance",
+  "tool_session": 53382,
+  "output": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt02",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": ".",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+  }
+}

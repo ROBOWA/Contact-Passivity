@@ -1,0 +1,4 @@
+START revised50_khat38000_nopreload_500_1000 khat 38000.0 drop_additive_preload True
+CLOSED revised50_khat38000_nopreload_500_1000 COMPLETE 60000 None
+START revised50_khat47500_nopreload_500_1000 khat 47500.0 drop_additive_preload True
+CLOSED revised50_khat47500_nopreload_500_1000 COMPLETE 60000 None

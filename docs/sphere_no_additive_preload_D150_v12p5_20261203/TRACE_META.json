@@ -1,0 +1,26 @@
+{
+  "compressed_bytes": 9392,
+  "compressed_sha256": "1151bbf1c9d8447bab6577419e282889acb70d04b787a9776171c0d6fc666ec0",
+  "JSON_bytes": 37821,
+  "JSON_sha256": "14fa54ff01052a8a6412b22046eaf54ab98cb3c0c5811300fba1873210503e51",
+  "parts": 4,
+  "part_max_chars": 3500,
+  "case_order": [
+    "old_khat38000",
+    "new_khat38000",
+    "old_khat47500",
+    "new_khat47500"
+  ],
+  "relative_rows": {
+    "old_khat38000": 61,
+    "new_khat38000": 61,
+    "old_khat47500": 61,
+    "new_khat47500": 61
+  },
+  "absolute_rows": {
+    "old_khat38000": 121,
+    "new_khat38000": 121,
+    "old_khat47500": 121,
+    "new_khat47500": 121
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "old_method": "revised50_D150_500_1000",
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000",
+    "metrics_sha256": "70a122bab644cddf8bab1ca0f2a1c8ce03aeb1b3906060fc016986a85caab4aa",
+    "native_manifest_sha256": "718bcd4b10aea82a89de79efdcdcfd63cb3daf6045ad8656e18e88c4007b5cfc",
+    "new_physics": false
+  },
+  {
+    "old_method": "revised50_D150_khat47500_500_1000",
+    "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000",
+    "metrics_sha256": "8a49ac529b479cc69de41c0dc5524f68591f1d3a370bb3f8e9399e847c0724c4",
+    "native_manifest_sha256": "50cff93a73f2399d5be9ab127835394719dee6bcf49145c0c29dc06a504f308e",
+    "new_physics": false
+  }
+]

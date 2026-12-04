@@ -1,0 +1,7 @@
+{
+  "import_fix_only": true,
+  "functions_and_classes_AST_identical_c7028a7_to_091551c": true,
+  "failed_source_matches_git_blob": true,
+  "actual_run_source": "091551c7fb3648c7a2cf77cda1652250e9d09ffa",
+  "normal_option_default": false
+}
