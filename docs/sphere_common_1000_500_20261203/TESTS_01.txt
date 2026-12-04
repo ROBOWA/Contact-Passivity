@@ -1,0 +1,11 @@
+test_config_only_time_grid_changed (test_sphere_common_hz.ClockTests.test_config_only_time_grid_changed) ... ok
+test_control_slew_uses_two_ms (test_sphere_common_hz.ClockTests.test_control_slew_uses_two_ms) ... ok
+test_revised_seconds_and_contact_clock (test_sphere_common_hz.ClockTests.test_revised_seconds_and_contact_clock) ... ok
+test_source_has_one_mj_step_site_and_no_split_steps (test_sphere_common_hz.ClockTests.test_source_has_one_mj_step_site_and_no_split_steps) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.053s
+
+OK
+
+OSexit=0
