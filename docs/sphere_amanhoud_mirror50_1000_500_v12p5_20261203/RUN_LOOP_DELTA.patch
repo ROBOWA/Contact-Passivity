@@ -1,0 +1,53 @@
+--- frozen sphere_common_hz.run_case
++++ owned sphere_amanhoud_mirror50.run_case
+@@ -1,5 +1,7 @@
+ def run_case(base,name,out,common,reference_initial=None):
+-    out.mkdir();log=CompactLog(out);author=name.startswith('amanhoud')
++    assert name==METHOD
++    out.mkdir();log=CompactLog(out);author=True
++    mirror=MirrorFF(mirror_config(base));mirror_held=None
+     c=copy.deepcopy(base)
+     c.update(method=name,outer_rate_hz=500,inner_rate_hz=500,physics_rate_hz=1000)
+     if author:c.update(d_normal_Ns_m=150.,d_tangent_Ns_m=150.,force_distance_m=.05,force_threshold_N=3.,
+@@ -40,10 +42,13 @@
+                 before=copy.deepcopy(ctl.state) if not author else None
+                 g.update(tick=k//2,measured_force=measured.copy(),valid=k>0)
+                 held=ctl.decision(k,g,last_fn) if author else ctl.query(g);ds_calls+=1
++                mirror_held=mirror.advance(g,packet_g,measured,(amp or slew) if k else False)
+                 qd=o['qd'].copy();control_tick=k
+                 if author:
+                     Fc=c['d_normal_Ns_m']*(held['vd']-g['v']);parallel=g['P']@Fc;inward=-float(g['normal']@Fc)
+                 else:parallel=held['Fparallel'];inward=held['Fn_inward'];Fc=parallel-inward*g['normal']
++                baseline_Fc=Fc.copy();baseline_parallel=parallel.copy()
++                parallel,inward,Fc=add_mirror_force(g,baseline_Fc,mirror_held)
+                 raw,parts=sw.torque(m,d,g,parallel,inward,qd,c,home);tau_calls+=1
+                 command,amp,slew=limit_at_control(raw,previous,arm.torque_limit,c['slew_Nm_s'],dt)
+                 ratio=float(np.max(abs(command-previous)/(np.array(c['slew_Nm_s'])*dt)))
+@@ -88,12 +93,19 @@
+                 row.update(state_tick=before['tick'],ramp_age=before['ramp_age'],entry_count=before['entry'],exit_count=before['exit'],
+                     blend_age=before['blend_age'],u_beta=bool(due and update and update['u_beta']),u_mu=bool(due and update and update['u_mu']),
+                     estimator_commit=bool(due and update),estimator_packet_tick=k-1 if due and update else -1,transition=bool(due and update and update['transition']))
++            row.update(Fff=mirror_held['Fff'],mirror_ell=mirror_held['ell'],mirror_v_wipe=mirror_held['v_wipe'],
++                mirror_gates=mirror_held['gates'],a_T=mirror_held['a_T'],chi=mirror_held['chi'],rho=mirror_held['rho'],
++                mirror_contact=mirror_held['contact'],mirror_beta=mirror_held['beta'],mirror_mu=mirror_held['mu'],
++                mirror_Fn_hat=mirror_held['Fn_hat'],mirror_psi=mirror_held['psi'],mirror_state_tick=mirror_held['state_tick'],
++                mirror_delta_c=mirror_held['delta_c'],mirror_delta_star=mirror_held['delta_star'],
++                baseline_force_command_world=baseline_Fc,baseline_parallel=baseline_parallel)
+             log.append(row)
+             if (k+1)%1000==0:
+                 if os.statvfs(ROOT).f_bavail*os.statvfs(ROOT).f_frsize<c['minimum_remaining_free_bytes']:raise RuntimeError('storage reserve')
+                 sw.rt.write(out/'PROGRESS.json',dict(native=k+1,time_s=(k+1)*h,simulation_time=d.time,Fn=Fn_end,mode=context['mode']))
+         sw.rt.write(out/'FINAL.json',dict(tick=N,time_s=N*h,simulation_time=d.time,q=d.qpos,v=d.qvel,endpoint=sw.endpoint(end,Fn_end,context['mode'],c),
+-            controller=dict(window=list(ctl.window),energy=ctl.energy) if author else ctl.state))
++            controller=dict(window=list(ctl.window),energy=ctl.energy) if author else ctl.state,
++            mirror_controller=mirror.core.state))
+     except Exception as e:
+         failed=dict(reason=str(e),type=type(e).__name__,native_tick=context.get('tick'),context=context,traceback=traceback.format_exc())
+         sw.rt.write(out/'FIRST_FAILURE.json',failed)
+@@ -104,4 +116,6 @@
+         integrated_native=integrated,accepted_native=log.count,requested_native=N,n_steps=integrated,mj_step_calls=integrated,
+         DS_updates=ds_calls,tau_updates=tau_calls,estimator_commits=commits,model_dt=h,ctrl_dt=dt,sim_end_s=integrated*h,
+         first_failure=failed,secondary=secondary,wall_s=time.monotonic()-start,QP_calls=0,Brake_calls=0,normal_force_record_only=True)
++    result['mirror_estimator_commits']=mirror.commits
++    result['extra_FF_inside_original_tank']=False
+     sw.rt.write(out/'summary.json',result);return result

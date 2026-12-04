@@ -1,0 +1,25 @@
+{
+  "schema": "C-SPHERE-AMANHOUD-MIRROR50-PLAN-V1",
+  "run_id": "sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01",
+  "physics_trajectories": 1,
+  "reference": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01",
+  "expected_steps": 60000,
+  "expected_control_updates": 30000,
+  "expected_held_steps": 30000,
+  "model_dt": 0.001,
+  "control_dt": 0.002,
+  "steady_window_half_open_s": [
+    10,
+    60
+  ],
+  "speed_target_mm_s": 12.5,
+  "Fn_target_N": 10,
+  "only_new_wrench": "50% exact Revised50 Fff",
+  "baseline_nominal": "unchanged SphereAmanhoud, d=150, strict 3N threshold to10N, original tank",
+  "mirror_normal_control": "not applied; exact module state retained only to reproduce its gates/rho",
+  "additional_FF_account": "outside original single tank; no passivity claim",
+  "force_input": "previous completed physical START wrist FT, available1ms later, consumed at500Hz",
+  "ell": "normalized Revised50 v_wipe, includes own radial direction only for added FF; baseline field unchanged",
+  "application": "world tangent TCP force through J_x.T before shared limits",
+  "free_before_bytes": 10718932992
+}

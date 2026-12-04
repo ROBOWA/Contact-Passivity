@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "inherited_exact_source_pins": 16,
+  "config_diff_from_Amanhoud": [
+    "method"
+  ],
+  "mirror_config_exact_to_revised50": true,
+  "duplicate_sphere_workers": [],
+  "free_bytes": 10237325312,
+  "forecast_bytes": 1073741824,
+  "reserve_bytes": 536870912,
+  "focused_tests": 4,
+  "physics_calls_in_tests": 0,
+  "test_fixture_history": "01: missing synthetic slip and too-strict perpendicular floating-zero assertion;02: fixed fixtures,4pass;runtime code unchanged",
+  "files": {
+    "kuka_table_sim/sphere_amanhoud_mirror50.py": "6937971564dccbcfdd6b9422b679a0ce7b1758cf4b3a251dfc45ec29e9ed6dfe",
+    "tests/test_sphere_amanhoud_mirror50.py": "dd556ba51301964a37de628cb38a53379e17ac84294d19635785993de1040015",
+    "configs/sphere_common_1000_500_v12p5_20261203.json": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9"
+  }
+}

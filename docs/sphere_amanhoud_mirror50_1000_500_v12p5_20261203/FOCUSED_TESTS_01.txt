@@ -1,0 +1,52 @@
+test_cold_contact_gate_and_rho_use_real_control_dt (test_sphere_amanhoud_mirror50.MirrorTests.test_cold_contact_gate_and_rho_use_real_control_dt) ... ERROR
+test_forward_half_drag_and_no_normal_takeover (test_sphere_amanhoud_mirror50.MirrorTests.test_forward_half_drag_and_no_normal_takeover) ... ok
+test_mirror_does_not_mutate_original_policy_or_geometry (test_sphere_amanhoud_mirror50.MirrorTests.test_mirror_does_not_mutate_original_policy_or_geometry) ... ok
+test_reverse_zero_perpendicular_and_air (test_sphere_amanhoud_mirror50.MirrorTests.test_reverse_zero_perpendicular_and_air) ... 
+  test_reverse_zero_perpendicular_and_air (test_sphere_amanhoud_mirror50.MirrorTests.test_reverse_zero_perpendicular_and_air) (velocity=[0.01, 0.0, 0.0]) ... FAIL
+
+======================================================================
+ERROR: test_cold_contact_gate_and_rho_use_real_control_dt (test_sphere_amanhoud_mirror50.MirrorTests.test_cold_contact_gate_and_rho_use_real_control_dt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/tests/test_sphere_amanhoud_mirror50.py", line 69, in test_cold_contact_gate_and_rho_use_real_control_dt
+    q=m.advance(g,g,g['measured_force'])
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_amanhoud_mirror50.py", line 32, in advance
+    self.core.commit(completed,self.previous,intervened=intervened)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/revised_normal_ds.py", line 99, in commit
+    slip=np.asarray(g['slip']);slip=slip-self.n*(self.n@slip);speed=float(np.linalg.norm(slip))
+                    ~^^^^^^^^
+KeyError: 'slip'
+
+======================================================================
+FAIL: test_reverse_zero_perpendicular_and_air (test_sphere_amanhoud_mirror50.MirrorTests.test_reverse_zero_perpendicular_and_air) (velocity=[0.01, 0.0, 0.0])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/tests/test_sphere_amanhoud_mirror50.py", line 48, in test_reverse_zero_perpendicular_and_air
+    q=m.advance(g,None,g['measured_force']);np.testing.assert_array_equal(q['Fff'],np.zeros(3))
+                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carl/code/contactPassivity/.venv/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/Users/carl/code/contactPassivity/.venv/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 2 / 3 (66.7%)
+Mismatch at indices:
+ [0]: 1.1961680636146208e-54 (ACTUAL), 0.0 (DESIRED)
+ [1]: 5.985624495074772e-41 (ACTUAL), 0.0 (DESIRED)
+Max absolute difference among violations: 5.9856245e-41
+Max relative difference among violations: inf
+ ACTUAL: array([1.196168e-54, 5.985624e-41, 0.000000e+00])
+ DESIRED: array([0., 0., 0.])
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+FAILED (failures=1, errors=1)

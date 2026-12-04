@@ -1,0 +1,1 @@
+Metadata-only preflight before any physics: ps output UTF-8 decode failed at bytes78465..78466 (UnicodeDecodeError). No output/robot construction. Recheck decodes non-UTF8 process arguments with replacement; runtime unchanged.

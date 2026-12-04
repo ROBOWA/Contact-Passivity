@@ -1,0 +1,9 @@
+test_cold_contact_gate_and_rho_use_real_control_dt (test_sphere_amanhoud_mirror50.MirrorTests.test_cold_contact_gate_and_rho_use_real_control_dt) ... ok
+test_forward_half_drag_and_no_normal_takeover (test_sphere_amanhoud_mirror50.MirrorTests.test_forward_half_drag_and_no_normal_takeover) ... ok
+test_mirror_does_not_mutate_original_policy_or_geometry (test_sphere_amanhoud_mirror50.MirrorTests.test_mirror_does_not_mutate_original_policy_or_geometry) ... ok
+test_reverse_zero_perpendicular_and_air (test_sphere_amanhoud_mirror50.MirrorTests.test_reverse_zero_perpendicular_and_air) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.020s
+
+OK
