@@ -80,7 +80,7 @@ def main(argv=None):
         f_, Pm, rmse = spectra[tag]
         mean_sq = float(np.mean(np.load(a.runs / tag / 'trace.npz')['Fn_true'][10000:60000].astype(float)) - 10.) ** 2
         pred = float(np.sqrt(np.trapezoid(Ppred, f) + mean_sq))
-        k_rest = KS + (DN * kd) - (gm * KM if law == 'ours' else 0.)
+        k_rest = KS + DN * kd - gm * KM if law == 'ours' else KS
         rows.append(dict(tag=tag, law=law, gamma=gm, k_delta=kd, restoring_stiffness_N_m=k_rest,
                          measured_rmse_N=rmse, predicted_rmse_N=pred, ratio=pred / rmse,
                          static_gain=float(np.abs(T[0]))))
@@ -91,10 +91,11 @@ def main(argv=None):
         print(f"{r['tag']:28s} k_rest={r['restoring_stiffness_N_m']:8.0f}  measured {r['measured_rmse_N']:.4f}  "
               f"predicted {r['predicted_rmse_N']:.4f}  ratio {r['ratio']:.2f}  |T(0)|={r['static_gain']:.2f}")
     print('m_eff median %.2f kg (range %.2f-%.2f)' % (m, mass.min(), mass.max()))
-    np.savez_compressed(a.out / 'linear_model_spectra.npz', f=f, D2=D2,
-                        **{f'P_{k}': v[1] for k, v in spectra.items()},
-                        **{f'T_{k}': np.abs(transfer(f, m, *variants[k])) for k in variants},
-                        T_amanhoud=np.abs(transfer(f, m, 'amanhoud')))
+    keep = f < 60.  # figure range; keeps the archived file small
+    np.savez_compressed(a.out / 'linear_model_spectra.npz', f=f[keep].astype(np.float32), D2=D2[keep].astype(np.float32),
+                        **{f'P_{k}': v[1][keep].astype(np.float32) for k, v in spectra.items()},
+                        **{f'T_{k}': np.abs(transfer(f, m, *variants[k]))[keep].astype(np.float32) for k in variants},
+                        T_amanhoud=np.abs(transfer(f, m, 'amanhoud'))[keep].astype(np.float32))
     return 0
 
 

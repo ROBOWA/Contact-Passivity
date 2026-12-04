@@ -1,0 +1,93 @@
+{
+ "effective_mass_kg": {
+  "median": 6.613207145029381,
+  "samples": [
+   6.042167546957099,
+   6.560378001743789,
+   7.314980953396275,
+   7.414753370340389,
+   6.666036288314972,
+   6.0963699843278985
+  ]
+ },
+ "tau_s": 0.001,
+ "rows": [
+  {
+   "tag": "nominal__mirror50",
+   "law": "amanhoud",
+   "gamma": 0.0,
+   "k_delta": 80.0,
+   "restoring_stiffness_N_m": 38000.0,
+   "measured_rmse_N": 0.10938858995135092,
+   "predicted_rmse_N": 0.1093885889798316,
+   "ratio": 0.9999999911186411,
+   "static_gain": 1.0
+  },
+  {
+   "tag": "nominal__ours_measured",
+   "law": "ours",
+   "gamma": 1.0,
+   "k_delta": 80.0,
+   "restoring_stiffness_N_m": 12000.0,
+   "measured_rmse_N": 0.31098667770019245,
+   "predicted_rmse_N": 0.30881227750582674,
+   "ratio": 0.9930080599900747,
+   "static_gain": 3.1666666666666665
+  },
+  {
+   "tag": "gamma0.75__ours",
+   "law": "ours",
+   "gamma": 0.75,
+   "k_delta": 80.0,
+   "restoring_stiffness_N_m": 21500.0,
+   "measured_rmse_N": 0.1899264066822192,
+   "predicted_rmse_N": 0.18258836313302812,
+   "ratio": 0.9613637530589997,
+   "static_gain": 1.767441860465116
+  },
+  {
+   "tag": "gamma0.5__ours",
+   "law": "ours",
+   "gamma": 0.5,
+   "k_delta": 80.0,
+   "restoring_stiffness_N_m": 31000.0,
+   "measured_rmse_N": 0.1376739020164364,
+   "predicted_rmse_N": 0.1336048714199028,
+   "ratio": 0.9704444303754257,
+   "static_gain": 1.2258064516129032
+  },
+  {
+   "tag": "gamma0.25__ours",
+   "law": "ours",
+   "gamma": 0.25,
+   "k_delta": 80.0,
+   "restoring_stiffness_N_m": 40500.0,
+   "measured_rmse_N": 0.10295813077229012,
+   "predicted_rmse_N": 0.1050560696871928,
+   "ratio": 1.0203766220226225,
+   "static_gain": 0.9382716049382716
+  },
+  {
+   "tag": "nominal__ours_reference",
+   "law": "ours",
+   "gamma": 0.0,
+   "k_delta": 80.0,
+   "restoring_stiffness_N_m": 50000.0,
+   "measured_rmse_N": 0.0851342521676958,
+   "predicted_rmse_N": 0.08851909974469668,
+   "ratio": 1.0397589394493474,
+   "static_gain": 0.76
+  },
+  {
+   "tag": "kdelta253__ours_measured",
+   "law": "ours",
+   "gamma": 1.0,
+   "k_delta": 253.33333333333334,
+   "restoring_stiffness_N_m": 38000.0,
+   "measured_rmse_N": 0.11764483260687018,
+   "predicted_rmse_N": 0.11519463157107582,
+   "ratio": 0.9791728970877784,
+   "static_gain": 1.0
+  }
+ ]
+}
