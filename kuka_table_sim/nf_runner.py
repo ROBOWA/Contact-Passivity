@@ -57,7 +57,7 @@ class OursDS(hz.ControlClockDS):
 
     def __init__(self, c, ff_eval='measured', ff_gamma=None):
         super().__init__(c)
-        if ff_eval not in ('measured', 'reference'):
+        if ff_eval not in ('measured', 'reference', 'target'):  # 'target': teammate's a_n*F_ref (track/compliance 1e7b087)
             raise ValueError(ff_eval)
         self.ff_eval = ff_eval; self.ff_gamma = ff_gamma
         self.scale = float(c['target_force_N']) / 10.
@@ -95,6 +95,8 @@ class OursDS(hz.ControlClockDS):
         an = st['rho'] * S(max(delta, 0.) / c['blend_depth_m'])
         if self.ff_gamma is not None:
             gm = float(self.ff_gamma); used = (1. - gm) * hat_ref + gm * hat
+        elif self.ff_eval == 'target':
+            used = self.reference()  # current force reference itself, no model evaluation
         else:
             used = hat if self.ff_eval == 'measured' else hat_ref
         model_ff = an * used

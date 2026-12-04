@@ -181,13 +181,33 @@ has a near-constant force; (ii) the proposed law is about as hard to lift as the
 (9-10 N here), stiffer to a lifting person than the archived law and than Amanhoud (whose 3 N
 force threshold lets go at 6-8 N).
 
-## 9. Reproduce
+## 9. Relation to the teammate's law (`track/compliance` 1e7b087, `a_n * F_ref`)
+
+The teammate replaced `a_n * phi(delta, delta_dot)` by `a_n * F_ref`; this study uses
+`a_n * phi(delta_c, delta_c_dot)`. Since delta_c = (F_ref - beta_hat)/k_m, the two are equal in
+steady contact and differ only while delta_c is rate-limited or clipped. Same harness and
+conditions (`grid_teammate.json`; this harness reproduces the teammate's 0.086 / 0.089 / 1.374 N
+and 16.05 N peak exactly):
+
+| Case | model at commanded depth | a_n * F_ref | archived law |
+|---|---:|---:|---:|
+| Nominal, Fn RMSE | 0.0851 N | 0.0855 N | 0.311 N |
+| Model stiffness +25% (47.5 kN/m), Fn RMSE / peak | 0.0891 N / 10.36 N | 0.0889 N / 10.36 N | 1.374 N / 16.05 N |
+| Surface -30% (26.6 kN/m), Fn RMSE | 0.0780 N | 0.0785 N | 8.716 N |
+| 9 N lift | holds, min 1.85 N | holds, min 1.84 N | lifts off |
+| 10 N lift | lifts off, 78.3 mm | lifts off, 78.4 mm | lifts off |
+
+So every grid and compliance result above applies to the teammate's law as well. The choice
+between the two is about wording: here the feedforward is still the contact model's prediction
+(at the planned depth); in `a_n * F_ref` the model only sets delta_c.
+
+## 10. Reproduce
 
 ```sh
 cd results/worktrees/normal-force-tracking
 PY=/Users/carl/code/contactPassivity/.venv/bin/python
 $PY -m kuka_table_sim.nf_grids
-for g in ablation evaluation grid_1khz compliance extras posthoc realistic_extra; do
+for g in ablation evaluation grid_1khz compliance extras posthoc realistic_extra teammate; do
   $PY -m kuka_table_sim.nf_runner --grid configs/normal_force_tracking_20261204/grid_$g.json \
       --out results/normal-force-tracking/$g --jobs 6
 done

@@ -98,6 +98,24 @@ def grid_1khz():
     return out
 
 
+def teammate():
+    """Comparison with the teammate's law (a_n*F_ref, track/compliance 1e7b087): same harness, same conditions."""
+    out = []
+    ev = lambda F: [dict(onset=20., rise=.5, hold=1., release=.5, force=[0., 0., F])]
+    for lab, extra in [('ours_target', dict(method='ours', ff_eval='target')), ('ours_reference', dict(method='ours', ff_eval='reference')),
+                       ('ours_measured', dict(method='ours', ff_eval='measured'))]:
+        cases = [('nominal', {}), ('khat47500', dict(model_k_N_m=47500.)),
+                 ('k26.6_F10_v12.5_mu0.15', dict(plant_k_N_m=26600., log_decimate=10)),
+                 ('lift9', dict(human_events=ev(9.), duration_s=30., steady_window_s=[10., 20.])),
+                 ('lift10', dict(human_events=ev(10.), duration_s=30., steady_window_s=[10., 20.]))]
+        for key, kw in cases:
+            if lab != 'ours_target' and key != 'khat47500':
+                continue  # already run in the pre-registered grids
+            c = dict(extra); c.update(kw); c['tag'] = f'{key}__{lab}'; c['label'] = lab
+            out.append(c)
+    return out
+
+
 def posthoc():
     """POST-HOC diagnostic (not pre-registered): the estimator bias bound (6 N) and innovation clip (4 N) were
     left at their 10 N values; at 15 N on the -30% surface the needed bias is -6.4 N. Scale both with target/10."""
@@ -114,7 +132,7 @@ def posthoc():
 def main():
     for name, fn in [('ablation', ablation), ('evaluation', evaluation), ('extras', extras), ('compliance', compliance),
                      ('realistic_grid', realistic_grid), ('realistic_extra', realistic_extra), ('posthoc', posthoc),
-                     ('grid_1khz', grid_1khz)]:
+                     ('grid_1khz', grid_1khz), ('teammate', teammate)]:
         conds = fn()
         tags = [c['tag'] for c in conds]
         assert len(tags) == len(set(tags)), name

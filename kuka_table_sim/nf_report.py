@@ -7,7 +7,7 @@ import argparse, csv, json, math
 from pathlib import Path
 import numpy as np
 
-GRIDS = ['ablation', 'evaluation', 'grid_1khz', 'extras', 'compliance', 'realistic_extra', 'posthoc']
+GRIDS = ['ablation', 'evaluation', 'grid_1khz', 'extras', 'compliance', 'realistic_extra', 'posthoc', 'teammate']
 COLS = ['Fn_rmse', 'Fn_mean', 'Fn_std', 'Fn_p95_abs', 'Fn_max_abs', 'Fn_meas_rmse', 'speed_mean', 'speed_rmse',
         'radius_rms_mm', 'sweep_deg_window', 'contact_frac_window', 'first_contact_peak_N', 'settle_s', 'slew_frac']
 

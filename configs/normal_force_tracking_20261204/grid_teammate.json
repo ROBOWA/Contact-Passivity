@@ -1,0 +1,88 @@
+{
+ "name": "teammate",
+ "conditions": [
+  {
+   "method": "ours",
+   "ff_eval": "target",
+   "tag": "nominal__ours_target",
+   "label": "ours_target"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "target",
+   "model_k_N_m": 47500.0,
+   "tag": "khat47500__ours_target",
+   "label": "ours_target"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "target",
+   "plant_k_N_m": 26600.0,
+   "log_decimate": 10,
+   "tag": "k26.6_F10_v12.5_mu0.15__ours_target",
+   "label": "ours_target"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "target",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      9.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift9__ours_target",
+   "label": "ours_target"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "target",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      10.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift10__ours_target",
+   "label": "ours_target"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "model_k_N_m": 47500.0,
+   "tag": "khat47500__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "model_k_N_m": 47500.0,
+   "tag": "khat47500__ours_measured",
+   "label": "ours_measured"
+  }
+ ]
+}
