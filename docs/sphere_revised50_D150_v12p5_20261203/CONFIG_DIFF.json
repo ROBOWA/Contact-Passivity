@@ -1,0 +1,14 @@
+{
+  "d_normal_Ns_m": {
+    "old": 400.0,
+    "new": 150.0
+  },
+  "d_tangent_Ns_m": {
+    "old": 400.0,
+    "new": 150.0
+  },
+  "method": {
+    "old": "revised50_500_1000",
+    "new": "revised50_D150_500_1000"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "C-SPHERE-REVISED50-D150-CLOSED-V1",
+  "request_receipt": "6fa00095-d43c-4944-adc8-7d3b3ee6431d",
+  "status": "COMPLETE",
+  "new_physics_trajectories": 1,
+  "retries": 0,
+  "old_physics_reruns": 0,
+  "source_commit": "3ae48174f776ee16950559814a1f10593ab9da28",
+  "runtime_source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "reference_run_commit": "1b9e00fd79e29a900649cc7d1ac33a970b06a0b5",
+  "observed_OS_exit": 0,
+  "pid": 8344,
+  "pid_start": "Thu Dec  3 20:16:57 2026",
+  "first_failure": null,
+  "secondary_errors": [],
+  "n_steps": 60000,
+  "mj_step_calls": 60000,
+  "DS_updates": 30000,
+  "tau_updates": 30000,
+  "estimator_commits": 29999,
+  "model_dt_s": 0.001,
+  "control_dt_s": 0.002,
+  "actual_sim_end_s": 59.999999999950866,
+  "held_tau_mismatch": 0,
+  "held_aux_mismatch": 0,
+  "new_output": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01",
+  "source_pins_current_exact": true,
+  "config_diff": {
+    "d_normal_Ns_m": {
+      "old": 400.0,
+      "new": 150.0
+    },
+    "d_tangent_Ns_m": {
+      "old": 400.0,
+      "new": 150.0
+    },
+    "method": {
+      "old": "revised50_500_1000",
+      "new": "revised50_D150_500_1000"
+    }
+  },
+  "full_initial_equal_to_D400": true,
+  "effective_gains": {
+    "configured_normal": 150,
+    "configured_tangent": 150,
+    "recovered_normal": {
+      "n": 30000,
+      "mean": 150.00000000000028,
+      "RMS": 150.00000000000026,
+      "min": 149.99999999404525,
+      "max": 150.00000000750302
+    },
+    "recovered_tangent": {
+      "n": 30000,
+      "mean": 150.0,
+      "RMS": 150.0,
+      "min": 149.9999999999999,
+      "max": 150.0000000000001
+    }
+  },
+  "intrinsic_gains": {
+    "radial_s": 6,
+    "penetration_s": 80
+  },
+  "QP_calls": 0,
+  "Brake_calls": 0,
+  "human_force": "off",
+  "normal_force_action": "record_only",
+  "steady_window_half_open_s": [
+    10,
+    60
+  ],
+  "steady_n": 50000,
+  "contact_entries_s": [
+    0.892,
+    0.96
+  ],
+  "contact_exits_s": [
+    0.937
+  ],
+  "loaded_net_angle_deg": 331.32734270169254,
+  "completed_circle": false,
+  "force_peak_N": 11.344885792463403,
+  "force_peak_s": 5.66,
+  "over15_duration_s": 0.0,
+  "metrics_sha256": "70a122bab644cddf8bab1ca0f2a1c8ce03aeb1b3906060fc016986a85caab4aa",
+  "config_file_sha256": "4d48b956742b7b4b1ad9e978574c2993ea40b4eb6763c4339ebfa362764fafb0",
+  "native_manifest_sha256": "718bcd4b10aea82a89de79efdcdcfd63cb3daf6045ad8656e18e88c4007b5cfc",
+  "initial_sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd",
+  "final_sha256": "8aae1ebfa03668f2d5b2a20ed041656492208a1d178dd6e7aa4f5bce96e07bca",
+  "inherited_references": [
+    {
+      "method": "amanhoud_500_1000",
+      "D_normal_Ns_m": 150.0,
+      "D_tangent_Ns_m": 150.0,
+      "metrics_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_v12p5_20261203/amanhoud_500_1000_METRICS.json",
+      "metrics_sha256": "ab5fbe62cc8640e50056445f80ac87116b70482e65b43ccbec1265098f62c4dc",
+      "native_manifest_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/manifest.json",
+      "native_manifest_sha256": "886f119feee4cd6f044179b353e7a7f4b8e525396d2088497380977b72bc63c6",
+      "new_physics": false
+    },
+    {
+      "method": "amanhoud_mirror50_500_1000",
+      "D_normal_Ns_m": 150.0,
+      "D_tangent_Ns_m": 150.0,
+      "metrics_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/METRICS.json",
+      "metrics_sha256": "adc41291cabf04f6b04d4920f7d81a02ad0f298d6303c569886193427bed2976",
+      "native_manifest_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/manifest.json",
+      "native_manifest_sha256": "02943b112e6bf342d4583b30f43e8f3b32878718d25512d25b57c11911b88941",
+      "new_physics": false
+    },
+    {
+      "method": "revised50_500_1000",
+      "D_normal_Ns_m": 400.0,
+      "D_tangent_Ns_m": 400.0,
+      "metrics_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_v12p5_20261203/revised50_500_1000_METRICS.json",
+      "metrics_sha256": "8695043fa48f9e8162baba4423a0e3270a9259909ecf7a74546b504a059a966c",
+      "native_manifest_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/manifest.json",
+      "native_manifest_sha256": "592b1b22b8e0986b2bc546cc185cbe2e7a6ba5e2e10c737046b319ca26634f0e",
+      "new_physics": false
+    }
+  ],
+  "logical_output_bytes": 47153278,
+  "allocated_output_bytes": 47218688,
+  "free_observed_bytes": 10093486080,
+  "storage_note": "after reports, before closure/manifest/git metadata; no deletions",
+  "no_passivity_claim": true
+}

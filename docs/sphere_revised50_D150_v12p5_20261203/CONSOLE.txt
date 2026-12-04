@@ -1,0 +1,2 @@
+START revised50_D150_500_1000 D_normal 150.0 D_tangent 150.0
+CLOSED revised50_D150_500_1000 COMPLETE 60000 None

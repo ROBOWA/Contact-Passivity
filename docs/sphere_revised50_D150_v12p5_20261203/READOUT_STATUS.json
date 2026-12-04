@@ -1,0 +1,7 @@
+{
+  "first_analysis_exit": 1,
+  "first_failure": "relative CLI evidence path could not relative_to absolute ROOT; preserved READOUT_01",
+  "fix": "normalize three CLI paths to absolute in closed analysis only",
+  "second_analysis_exit": 0,
+  "physical_reruns": 0
+}

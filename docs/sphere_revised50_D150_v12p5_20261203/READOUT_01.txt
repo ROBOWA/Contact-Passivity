@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_revised50_gain_readout.py", line 115, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_revised50_gain_readout.py", line 93, in main
+    pinned=next(v for v in manifest['files'] if v['path']==str(evidence.relative_to(ROOT)))
+  File "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_revised50_gain_readout.py", line 93, in <genexpr>
+    pinned=next(v for v in manifest['files'] if v['path']==str(evidence.relative_to(ROOT)))
+                                                               ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 385, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/manifest.json' is not in the subpath of '/Users/carl/code/contactPassivity/results/worktrees/track-compliance'

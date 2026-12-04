@@ -1,0 +1,41 @@
+{
+  "config_speed_m_s": 0.0125,
+  "effective_geometry_speed_m_s": {
+    "n": 30000,
+    "mean": 0.012500000000000002,
+    "RMS": 0.0125,
+    "min": 0.012499999999999994,
+    "max": 0.012500000000000008
+  },
+  "max_command_field_reconstruction_error_m_s": 3.469446951953614e-18,
+  "coupling": "tangent scalar changes; radial gain unchanged; normalized FF direction follows resulting field",
+  "window_vt_mm_s": {
+    "n": 50000,
+    "mean": 7.768998710811014,
+    "RMS": 7.905943260172563,
+    "min": 4.504073040282433,
+    "max": 10.824638441230523
+  },
+  "window_vt_error_mm_s": {
+    "n": 50000,
+    "mean": -4.7310012891889865,
+    "RMS": 4.9526731229501335,
+    "min": -7.995926959717567,
+    "max": -1.6753615587694775,
+    "std": 1.4651272519766927
+  },
+  "window_Fn_N": {
+    "n": 50000,
+    "mean": 10.013360692686023,
+    "RMS": 10.018179803041432,
+    "min": 9.002877103314944,
+    "max": 11.043953677342834
+  },
+  "window_Fn_error_N": {
+    "n": 50000,
+    "mean": 0.013360692686023667,
+    "RMS": 0.31098667551328196,
+    "min": -0.997122896685056,
+    "max": 1.0439536773428344
+  }
+}

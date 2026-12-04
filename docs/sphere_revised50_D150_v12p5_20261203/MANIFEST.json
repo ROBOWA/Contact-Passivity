@@ -1,0 +1,314 @@
+{
+  "schema": "C-SPHERE-REVISED50-D150-MANIFEST-V1",
+  "source_commit": "3ae48174f776ee16950559814a1f10593ab9da28",
+  "runtime_source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "config_sha256": "4d48b956742b7b4b1ad9e978574c2993ea40b4eb6763c4339ebfa362764fafb0",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "assets/iiwa14_torque.xml",
+      "bytes": 12257,
+      "sha256": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e"
+    },
+    {
+      "path": "assets/polishing_tool.xml",
+      "bytes": 2905,
+      "sha256": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+    },
+    {
+      "path": "assets/revised_ds_scene.xml",
+      "bytes": 2206,
+      "sha256": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780"
+    },
+    {
+      "path": "configs/sphere_common_1000_500_20261203.json",
+      "bytes": 2066,
+      "sha256": "da69c1b81efb523c620f97d6380f4369eaa69eeb2ec637c0d07870615ad891fd"
+    },
+    {
+      "path": "configs/sphere_common_1000_500_v12p5_20261203.json",
+      "bytes": 2068,
+      "sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9"
+    },
+    {
+      "path": "configs/sphere_revised50_D150_v12p5_20261203.json",
+      "bytes": 2068,
+      "sha256": "4d48b956742b7b4b1ad9e978574c2993ea40b4eb6763c4339ebfa362764fafb0"
+    },
+    {
+      "path": "configs/sphere_wiping_20261203.json",
+      "bytes": 2061,
+      "sha256": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/CLOSURE.json",
+      "bytes": 5140,
+      "sha256": "f6d68e7b031e565f63f09bdebff67e31f9e1b5ac6e419b3b98fe169a762aa1ff"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/CONFIG_DIFF.json",
+      "bytes": 215,
+      "sha256": "1bfa5846f1b75ff58de32ac4c6f3023a1880c0e5ab3dd93360545812127ba4b2"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/CONSOLE.txt",
+      "bytes": 112,
+      "sha256": "12b4a343dbb7211b88af051a43509a823a29cbdcab9349dd509bce4656dbedd3"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/GAIN150_THREE_WAY.json",
+      "bytes": 18631,
+      "sha256": "b410bc2bd6397d24e5efd93054a9f8c407ae0592bb820204c64f2b64f2c7dfea"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/GAIN_BINDING.json",
+      "bytes": 2510,
+      "sha256": "c4680eb0b31d92726ef328861a04a14e3747677a85a0e6fa0c46698633aaf48f"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/INHERITED_REFERENCES.json",
+      "bytes": 2128,
+      "sha256": "7226cc52be2d61d6895abe500367a115f7925e586f66721ed7d7b0ba01421895"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 1176,
+      "sha256": "987ce1f3280a762057cc5771927459b4a22f4dbd13068942d4569ba575118cc7"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/METRICS.json",
+      "bytes": 6661,
+      "sha256": "70a122bab644cddf8bab1ca0f2a1c8ce03aeb1b3906060fc016986a85caab4aa"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/OS_EXIT.json",
+      "bytes": 68,
+      "sha256": "ae7c98e76ac707db66c2f18bc771e2f66cd555aaf52f80cfde360f8450b23444"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/PRE_RUN_PLAN.json",
+      "bytes": 1529,
+      "sha256": "0332c3b0eb3f83608029a302ac1518c112cf7b6330222e0d3cfd6b289be78f8a"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/README.md",
+      "bytes": 7027,
+      "sha256": "61b1da6966e42d9c0982b054f45f216918d500f22c209d21df3860e9e64ed52e"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/READOUT_01.txt",
+      "bytes": 1354,
+      "sha256": "6789c920304af7663ab45de0742711023f8e392f76e675194745a5e8ee82eb35"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/READOUT_02.txt",
+      "bytes": 11991,
+      "sha256": "2558d5c3b43327accb02eba65e49827ab663398ac8d4ab3c70ae6146712334b1"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/READOUT_STATUS.json",
+      "bytes": 265,
+      "sha256": "84209f9c4a9b275153ee4efd4163244c1347f990b03bb1f4e9d9e27dfb37999a"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/REVISED_D400_VS_D150.json",
+      "bytes": 11367,
+      "sha256": "059800f81c491501e07813489ee24beca033607f42e9ec747479a0277870a988"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_v12p5_20261203/SPEED_BINDING.json",
+      "bytes": 1097,
+      "sha256": "7d662090df08a62ef7837ca2132453c3fdc3de06dcc60fa81241f6e55f2a94af"
+    },
+    {
+      "path": "kuka_table_sim/amanhoud_rss2019.py",
+      "bytes": 14891,
+      "sha256": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d"
+    },
+    {
+      "path": "kuka_table_sim/ft_sensor.py",
+      "bytes": 6512,
+      "sha256": "e0c241bfb6363f6c84be88f913e4138fa4c15e206236223efe4e2803601b1c4f"
+    },
+    {
+      "path": "kuka_table_sim/holding.py",
+      "bytes": 12812,
+      "sha256": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b"
+    },
+    {
+      "path": "kuka_table_sim/ik.py",
+      "bytes": 7952,
+      "sha256": "21990b692b9dfc9afc99b086e6c9cc2c9286bc15b0c579a6cb7a9feac36ee0b3"
+    },
+    {
+      "path": "kuka_table_sim/revised_ds_experiment.py",
+      "bytes": 23449,
+      "sha256": "c97dceb48b41bf35dbcb275cf901e1585fafb8e55eadf653ced7bcd9e000a5bb"
+    },
+    {
+      "path": "kuka_table_sim/revised_normal_ds.py",
+      "bytes": 6886,
+      "sha256": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6"
+    },
+    {
+      "path": "kuka_table_sim/scene.py",
+      "bytes": 4530,
+      "sha256": "df192b203fda772ae153a326d8c7137fa6db7e97c637367a8ad0afe7f6d2af64"
+    },
+    {
+      "path": "kuka_table_sim/sphere_common_hz.py",
+      "bytes": 12879,
+      "sha256": "a1aa4b17e9a5d190ed4a1ef51c98e70a0ca8d3228981497c14b321ab60f66ab9"
+    },
+    {
+      "path": "kuka_table_sim/sphere_revised50_gain150.py",
+      "bytes": 3638,
+      "sha256": "72ab065d70204d451a33d5d6c1c6b2b7eeca747c123feea30c4676812a18a2a8"
+    },
+    {
+      "path": "kuka_table_sim/sphere_revised50_gain_readout.py",
+      "bytes": 9779,
+      "sha256": "85698def3782715dd8e4679d4c5b55b69e7a157621b4678e406818568405c5f9"
+    },
+    {
+      "path": "kuka_table_sim/sphere_speed_pair.py",
+      "bytes": 3856,
+      "sha256": "f5157338a1a99c0c2232713b958056302f3232ca665d7fdaf95b36dbf47bbbf8"
+    },
+    {
+      "path": "kuka_table_sim/sphere_wiping.py",
+      "bytes": 21577,
+      "sha256": "1dd35a2c8fb1da0a9afbc73df48bb7b46fa1d34aeaf26771632e9a5cb5cfccfc"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/COMMON_INITIAL.json",
+      "bytes": 1270,
+      "sha256": "3b70a37411c574106f4c9ff123d2762a2561ed655bae2cef1e68d2c41f956d58"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/CONFIG.json",
+      "bytes": 2068,
+      "sha256": "4d48b956742b7b4b1ad9e978574c2993ea40b4eb6763c4339ebfa362764fafb0"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/SCENARIO.json",
+      "bytes": 554,
+      "sha256": "36d8ff0d6f4b5fc440d557faaeb974499764c9fb133404f6153d312804aea707"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/SOURCE.json",
+      "bytes": 2982,
+      "sha256": "695edae820a808e58e0d4e11b1de649e21969bd9ac87fb0303cce7b193403ceb"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/STATUS.json",
+      "bytes": 640,
+      "sha256": "a628c22325ce51a204624eda919f662970ec18b86b25b1f299eaa404d5fd3458"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/CONFIG.json",
+      "bytes": 2182,
+      "sha256": "e3e52a2bef5f31e9fe1de3da7c81224638f2472e0f75644a8107025a282e1056"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/FINAL.json",
+      "bytes": 1585,
+      "sha256": "8aae1ebfa03668f2d5b2a20ed041656492208a1d178dd6e7aa4f5bce96e07bca"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/INITIAL.json",
+      "bytes": 1591,
+      "sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/PROGRESS.json",
+      "bytes": 122,
+      "sha256": "bec46ae876f0407a545e50dc6170ea2216512bd6c7854249b0fd22ea919769e5"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000000.npz",
+      "bytes": 3119568,
+      "sha256": "ad5f9ac90cd9f6016ac92d40b5118649ec447a51ee640494d2145111ed9fd4ca"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000001.npz",
+      "bytes": 3162939,
+      "sha256": "f201518ffcb336c11bad66f785e5baec7e91fd4b101dcdfb43e4e526085e135a"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000002.npz",
+      "bytes": 3172047,
+      "sha256": "f85549303b1a503aef62f5046624ac4ecc462b534eb9c90fc315ab2e8a4f78ed"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000003.npz",
+      "bytes": 3158076,
+      "sha256": "2ddf050feb64336fd14543746c2595b11d2f6b98659110b8c40f6c0842cccaed"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000004.npz",
+      "bytes": 3129542,
+      "sha256": "eb0c0e51d6b27f5c7dad8a5b1bf9ce5dd50afa2717b7bd755b706408aceb1091"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000005.npz",
+      "bytes": 3137024,
+      "sha256": "11d54cc5810c52ace36ea9ed895da16256ed4b5fcf2e280a4b5b8fe65c64043f"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000006.npz",
+      "bytes": 3177825,
+      "sha256": "ef7a806d1111847578bf20a66587cb8248c00cdfee22da935b76396b54709f99"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000007.npz",
+      "bytes": 3164840,
+      "sha256": "2d0120eee7fb8ab184513ac49081654ec47e95c6d3de1d14517a64399ad4ed35"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000008.npz",
+      "bytes": 3123026,
+      "sha256": "e51c393b6ce13f8b9ed75e3c9cdf7f45456e78f753cea478320bbea2b1a8c3a2"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000009.npz",
+      "bytes": 3153260,
+      "sha256": "3c6ba5afffcdfac42727d3b5e12991ed10f2037118c059803e63047a10076c94"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000010.npz",
+      "bytes": 3139990,
+      "sha256": "51ab05c875332e6dbe4040e6dd5a586cfab11d08f72ab240fcb19969f6673213"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000011.npz",
+      "bytes": 3130610,
+      "sha256": "12927135ebebeceea53033a9ed25671be53dcc86995628a8afe3e7515473efe3"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000012.npz",
+      "bytes": 3133533,
+      "sha256": "af84e4e8b346bdbed6bc91a86a8d2713045d6fe2099ba5538d34f0d62af728c4"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000013.npz",
+      "bytes": 3125861,
+      "sha256": "c4461cadd673bafe56fe37359c9d162fe721bf6052500d80cb51e80695dfa630"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/chunk_000014.npz",
+      "bytes": 3108907,
+      "sha256": "995af2de2cdf88aecb2b0e8cbfb329a22e8a0573375cb1d8618509c04d78fc9f"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/native/manifest.json",
+      "bytes": 2753,
+      "sha256": "718bcd4b10aea82a89de79efdcdcfd63cb3daf6045ad8656e18e88c4007b5cfc"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01/revised50_D150_500_1000/summary.json",
+      "bytes": 483,
+      "sha256": "f89643b4f83c8a2e3cf8b6a1021653e68bef0eb383ba4052e46eb94d0e649a16"
+    }
+  ]
+}
