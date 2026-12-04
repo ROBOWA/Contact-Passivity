@@ -1,0 +1,8 @@
+test_bias_residual_and_next_inverse_use_same_khat (test_sphere_controller_stiffness.StiffnessTests.test_bias_residual_and_next_inverse_use_same_khat) ... ok
+test_initial_inverse_and_no_alias (test_sphere_controller_stiffness.StiffnessTests.test_initial_inverse_and_no_alias) ... ok
+test_prediction_inverse_and_independent_plant_law (test_sphere_controller_stiffness.StiffnessTests.test_prediction_inverse_and_independent_plant_law) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

@@ -1,0 +1,10 @@
+{
+  "schema": "C-CONTROLLER-ONLY-SPHERE-STIFFNESS-V1",
+  "controller_khat_N_m": 47500.0,
+  "old_controller_khat_N_m": 38000.0,
+  "plant_k_N_m": 38000.0,
+  "controller_c_Ns_m": 40.0,
+  "plant_c_Ns_m": 40.0,
+  "duration_s": 60.0,
+  "mode": "Revised50 D150, controller stiffness only"
+}

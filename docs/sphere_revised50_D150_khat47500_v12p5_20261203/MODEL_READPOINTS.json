@@ -1,0 +1,35 @@
+{
+  "controller_readpoints": [
+    {
+      "path": "kuka_table_sim/revised_normal_ds.py",
+      "line": 25,
+      "role": "initial delta_c=2/khat"
+    },
+    {
+      "path": "kuka_table_sim/sphere_wiping.py",
+      "line": 128,
+      "role": "L=khat*delta+c*delta_dot+beta"
+    },
+    {
+      "path": "kuka_table_sim/sphere_wiping.py",
+      "line": 145,
+      "role": "query inverse target"
+    },
+    {
+      "path": "kuka_table_sim/revised_normal_ds.py",
+      "line": 93,
+      "role": "completed-measurement beta residual"
+    },
+    {
+      "path": "kuka_table_sim/revised_normal_ds.py",
+      "line": 109,
+      "role": "commit inverse target and rate-limited delta_c"
+    }
+  ],
+  "physical_readpoint": {
+    "path": "kuka_table_sim/sphere_wiping.py",
+    "line": 83,
+    "role": "plant retains km38000,cm40"
+  },
+  "separation": "deepcopy controller config at sole controller construction; inherited model/query/commit code unchanged"
+}

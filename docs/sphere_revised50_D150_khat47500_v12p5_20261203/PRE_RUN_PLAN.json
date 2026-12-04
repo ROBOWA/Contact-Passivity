@@ -1,0 +1,49 @@
+{
+  "schema": "C-CONTROLLER-ONLY-STIFFNESS-PLAN-V1",
+  "run_id": "sphere_revised50_D150_khat47500_v12p5_20261203/attempt01",
+  "method": "revised50_D150_khat47500_500_1000",
+  "new_physics_trajectories": 1,
+  "reference": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01",
+  "controller_khat_old_N_m": 38000.0,
+  "controller_khat_new_N_m": 47500.0,
+  "plant_k_N_m": 38000.0,
+  "controller_and_plant_c_Ns_m": 40.0,
+  "D_normal_and_tangent_Ns_m": 150.0,
+  "radial_gain_s": 6.0,
+  "penetration_gain_s": 80.0,
+  "speed_m_s": 0.0125,
+  "duration_s": 60,
+  "model_dt_s": 0.001,
+  "control_dt_s": 0.002,
+  "expected_steps": 60000,
+  "expected_DS_tau": 30000,
+  "steady_window_s": [
+    10,
+    60
+  ],
+  "old_XML_pins": {
+    "assets/revised_ds_scene.xml": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780",
+    "assets/iiwa14_torque.xml": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e",
+    "assets/polishing_tool.xml": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+  },
+  "inherited_pins_exact": 18,
+  "physical_initial": "exact same q/v/geometry/sensor/noise JSON",
+  "derived_controller_delta_c0_mm": {
+    "old": 0.052631578947368425,
+    "new": 0.042105263157894736
+  },
+  "other_initial_controller_states": "unchanged",
+  "MuJoCo_contact": "tool tip collisions remain disabled; sphere contact is explicit KV, not a solref stiffness equivalence",
+  "old_compiled_geom_properties": "not archived; exact XML/runtime/config and same dependency versions are the old-side evidence",
+  "free_bytes": 10068815872,
+  "forecast_bytes": 1073741824,
+  "reserve_bytes": 536870912,
+  "duplicate_workers": [],
+  "focused_tests": 3,
+  "tests_real_model_or_native_calls": 0,
+  "files": {
+    "kuka_table_sim/sphere_controller_stiffness.py": "a30f52e4debfdfb1e46b715bee85d22224578e20fba5a1491cf48d7f5fe36506",
+    "tests/test_sphere_controller_stiffness.py": "4722fcc8571a3583264c7b8c940e12695ddf4cda59dd4d73f2b3d940720ef77f",
+    "configs/sphere_revised50_D150_khat47500_v12p5_20261203.json": "ef21c2f2b30fbf2ed30f9c0c6fd7e915b769e1600fe32b1add48ab7cc7aa34a1"
+  }
+}
