@@ -1,0 +1,158 @@
+{
+ "n_runs": 72,
+ "H1_protection_proposed_qp_on": {
+  "n": 18,
+  "min_true_H_positive": 18,
+  "no_budget_failure": 18,
+  "no_qp_failure": 17
+ },
+ "H2_H3_qp_on": {
+  "n": 18,
+  "fn_better": 17,
+  "inband_not_lower": 15,
+  "fn_ratio_median": 0.2776224494859769
+ },
+ "qp_off_pairs": {
+  "n": 18,
+  "fn_better": 18,
+  "inband_not_lower": 11,
+  "fn_ratio_median": 0.35831729121051414
+ },
+ "stops": {
+  "measured_D150_k26600_v10_qpoff": [
+   0.9780000000000008,
+   "ACTUAL_INVALID_STATE",
+   "FORCE_UPPER"
+  ],
+  "measured_D150_k26600_v15_qpoff": [
+   0.9550000000000007,
+   "ACTUAL_INVALID_STATE",
+   "FORCE_UPPER"
+  ],
+  "measured_D150_k26600_v20_qpoff": [
+   0.9370000000000007,
+   "ACTUAL_INVALID_STATE",
+   "FORCE_UPPER"
+  ],
+  "measured_D150_k26600_v20_qpon": [
+   7.422000000000813,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D150_k38000_v20_qpon": [
+   8.598000000000674,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D150_k49400_v20_qpon": [
+   8.614000000000665,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D400_k26600_v10_qpon": [
+   7.678000000000899,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D400_k26600_v15_qpon": [
+   6.508000000000508,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D400_k26600_v20_qpon": [
+   6.178000000000398,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D400_k38000_v10_qpon": [
+   7.656000000000891,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D400_k38000_v15_qpon": [
+   6.526000000000514,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D400_k38000_v20_qpon": [
+   6.190000000000402,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D400_k49400_v10_qpon": [
+   7.6920000000009034,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D400_k49400_v15_qpon": [
+   6.508000000000508,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "measured_D400_k49400_v20_qpon": [
+   6.190000000000402,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D150_k26600_v20_qpon": [
+   8.536000000000708,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D150_k38000_v20_qpon": [
+   8.5500000000007,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D150_k49400_v20_qpon": [
+   8.546000000000703,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D400_k26600_v10_qpon": [
+   7.65200000000089,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D400_k26600_v15_qpon": [
+   6.506000000000507,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D400_k26600_v20_qpon": [
+   4.881999999999965,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "UNEXPECTED_COLLISION"
+  ],
+  "reference_D400_k38000_v10_qpon": [
+   7.632000000000883,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D400_k38000_v15_qpon": [
+   6.51400000000051,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D400_k38000_v20_qpon": [
+   6.15400000000039,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D400_k49400_v10_qpon": [
+   7.7040000000009075,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D400_k49400_v15_qpon": [
+   6.490000000000502,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ],
+  "reference_D400_k49400_v20_qpon": [
+   6.15400000000039,
+   "NO_ADMISSIBLE_CONTINUING_BRAKE",
+   "WORKSPACE"
+  ]
+ }
+}
