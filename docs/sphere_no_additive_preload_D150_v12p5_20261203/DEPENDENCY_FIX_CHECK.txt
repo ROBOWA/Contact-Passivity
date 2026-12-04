@@ -1,0 +1,6 @@
+test_copied_run_loop_has_all_global_dependencies (test_sphere_normal_preload_option.PreloadOptionTests.test_copied_run_loop_has_all_global_dependencies) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK

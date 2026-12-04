@@ -1,8 +1,9 @@
 """Opt-in force-law wiring, pure controller objects; no simulated trajectory."""
-import copy,json,unittest
+import builtins,copy,dis,json,unittest
 from unittest.mock import patch
 import numpy as np
 from kuka_table_sim.sphere_normal_preload_option import ROOT,NormalPreloadOption,hz
+from kuka_table_sim.sphere_normal_preload_option import run_case
 
 
 class PreloadOptionTests(unittest.TestCase):
@@ -55,6 +56,11 @@ class PreloadOptionTests(unittest.TestCase):
                 a.commit(g,qa);b.commit(g,qb)
                 self.assertEqual(a.state,b.state);self.assertEqual(a.reference(),b.reference())
             self.assertEqual(a.cfg['km_N_m'],khat);self.assertEqual(self.base['km_N_m'],38000.)
+
+    def test_copied_run_loop_has_all_global_dependencies(self):
+        for instruction in dis.get_instructions(run_case):
+            if instruction.opname=='LOAD_GLOBAL':
+                self.assertTrue(instruction.argval in run_case.__globals__ or hasattr(builtins,instruction.argval),instruction.argval)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

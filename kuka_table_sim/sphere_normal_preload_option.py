@@ -1,6 +1,6 @@
 """Opt-in removal of additive normal preload; original feedback stays active."""
 from __future__ import annotations
-import argparse,copy,json,os,platform,subprocess,sys,time,traceback
+import argparse,copy,hashlib,json,os,platform,subprocess,sys,time,traceback
 from pathlib import Path
 import numpy as np
 import mujoco

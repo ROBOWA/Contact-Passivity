@@ -1,0 +1,112 @@
+{
+  "failure": "missing hashlib import before noise identity/physical integration",
+  "original_source_commit": "c7028a7e35f31f77b613d11089b1602c9cbfef96",
+  "original_output": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01",
+  "observed_OS_exit": 2,
+  "constructed_robots_before_error": 2,
+  "integrated_native": 0,
+  "DS_updates": 0,
+  "tau_updates": 0,
+  "raw_files_preserved": [
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/COMMON_INITIAL.json",
+      "bytes": 1270,
+      "sha256": "3b70a37411c574106f4c9ff123d2762a2561ed655bae2cef1e68d2c41f956d58"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/CONFIG.json",
+      "bytes": 2068,
+      "sha256": "4d48b956742b7b4b1ad9e978574c2993ea40b4eb6763c4339ebfa362764fafb0"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/SCENARIO.json",
+      "bytes": 1185,
+      "sha256": "cf3c0678bb1e34aeeb48c3da8bf0cb6e4bd2a261d46f9f66baa547d268b3d014"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/SOURCE.json",
+      "bytes": 3518,
+      "sha256": "b5d589550bd0a9eb3679dd02e88a9b17ee1f43bbb5527c3fcc21b3860a7f89e1"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/STATUS.json",
+      "bytes": 2351,
+      "sha256": "6080c3ad19a86686c6e721cd36a76e42f99907afd627bebca509458c0a0953d5"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat38000_nopreload_500_1000/CONFIG.json",
+      "bytes": 2197,
+      "sha256": "37ddf39e38af4d1dd8833d68ff92de09a2a45428a1ec54097d274961579bf5d1"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat38000_nopreload_500_1000/CONTROLLER_CONFIG.json",
+      "bytes": 2197,
+      "sha256": "37ddf39e38af4d1dd8833d68ff92de09a2a45428a1ec54097d274961579bf5d1"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat38000_nopreload_500_1000/FIRST_FAILURE.json",
+      "bytes": 537,
+      "sha256": "38dbda6899af86c987f7db24d2809de6d9fe79c00e62691eaa958e4f5dcc6cca"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat38000_nopreload_500_1000/INITIAL_CONTROLLER.json",
+      "bytes": 294,
+      "sha256": "135be91977435fb3d9171f2cc67be3c1867aaec602d0064fae0c68d82dde2804"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat38000_nopreload_500_1000/NORMAL_OPTION.json",
+      "bytes": 123,
+      "sha256": "fdf7dec4c8aec7d65e9f08706148dde5ceb36dff85e26fcebe379e710c2a3f08"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat38000_nopreload_500_1000/PHYSICS_MODEL.json",
+      "bytes": 20694,
+      "sha256": "39ee52ab2b94662d3ad6d2d7458ee2d30e8477ed7ed47331ad153882e9b42222"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat38000_nopreload_500_1000/summary.json",
+      "bytes": 1018,
+      "sha256": "bf99438dfb20e60adca61ab2d3da4f9e5ff3a203cdab6c3d7265f81a08429514"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat47500_nopreload_500_1000/CONFIG.json",
+      "bytes": 2197,
+      "sha256": "c5d6b2c71dc89263b1ec0dea01bd876fe7f806dfdf54f29b8046638a19027978"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat47500_nopreload_500_1000/CONTROLLER_CONFIG.json",
+      "bytes": 2197,
+      "sha256": "f6f0448d42152dbe1a2371768191a18dc4bb4ca2cc619a9c733538bf14e04d27"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat47500_nopreload_500_1000/FIRST_FAILURE.json",
+      "bytes": 537,
+      "sha256": "38dbda6899af86c987f7db24d2809de6d9fe79c00e62691eaa958e4f5dcc6cca"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat47500_nopreload_500_1000/INITIAL_CONTROLLER.json",
+      "bytes": 293,
+      "sha256": "f1f8225a9de1002a7ac206e4b5cfbc475275574c3b5d7fcae943ef618fe38093"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat47500_nopreload_500_1000/NORMAL_OPTION.json",
+      "bytes": 123,
+      "sha256": "fdf7dec4c8aec7d65e9f08706148dde5ceb36dff85e26fcebe379e710c2a3f08"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat47500_nopreload_500_1000/PHYSICS_MODEL.json",
+      "bytes": 20694,
+      "sha256": "39ee52ab2b94662d3ad6d2d7458ee2d30e8477ed7ed47331ad153882e9b42222"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt01/revised50_khat47500_nopreload_500_1000/summary.json",
+      "bytes": 1019,
+      "sha256": "8ee30743c271ec81ddc174de8d69a7005c8e393af3a21ccaec46b0bd1108db4f"
+    }
+  ],
+  "fix": "import hashlib only; new static dependency regression passed",
+  "control_formula_unchanged": true,
+  "config_and_gates_unchanged": true,
+  "actual_run_output": "results/track-compliance/outputs/sphere_no_additive_preload_D150_v12p5_20261203/attempt02",
+  "authorized_actual_trajectories_remaining": 2
+}
