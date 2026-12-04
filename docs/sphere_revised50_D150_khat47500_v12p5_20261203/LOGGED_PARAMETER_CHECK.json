@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "native_rows": 60000,
+  "controller_khat_N_m": 47500.0,
+  "plant_k_N_m": 38000.0,
+  "controller_c_Ns_m": 40.0,
+  "plant_c_Ns_m": 40.0,
+  "every_native_row_exact": true
+}

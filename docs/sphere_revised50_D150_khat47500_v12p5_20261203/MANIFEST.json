@@ -1,0 +1,375 @@
+{
+  "schema": "C-CONTROLLER-STIFFNESS-MANIFEST-V1",
+  "source_commit": "ad7b0289b6aaee7428e309e5eeeeb879cede316d",
+  "runtime_source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "physical_config_sha256": "ff6fc47694ea8f6829411a86e387e1ee011a451a4355b1b1ecc43e350dbee1b9",
+  "controller_config_sha256": "3f6814104020ce8443f205d93fef11b4818202f31b568bfc3947343edab6f873",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "assets/iiwa14_torque.xml",
+      "bytes": 12257,
+      "sha256": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e"
+    },
+    {
+      "path": "assets/polishing_tool.xml",
+      "bytes": 2905,
+      "sha256": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+    },
+    {
+      "path": "assets/revised_ds_scene.xml",
+      "bytes": 2206,
+      "sha256": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780"
+    },
+    {
+      "path": "configs/sphere_common_1000_500_20261203.json",
+      "bytes": 2066,
+      "sha256": "da69c1b81efb523c620f97d6380f4369eaa69eeb2ec637c0d07870615ad891fd"
+    },
+    {
+      "path": "configs/sphere_common_1000_500_v12p5_20261203.json",
+      "bytes": 2068,
+      "sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9"
+    },
+    {
+      "path": "configs/sphere_revised50_D150_khat47500_v12p5_20261203.json",
+      "bytes": 284,
+      "sha256": "ef21c2f2b30fbf2ed30f9c0c6fd7e915b769e1600fe32b1add48ab7cc7aa34a1"
+    },
+    {
+      "path": "configs/sphere_revised50_D150_v12p5_20261203.json",
+      "bytes": 2068,
+      "sha256": "4d48b956742b7b4b1ad9e978574c2993ea40b4eb6763c4339ebfa362764fafb0"
+    },
+    {
+      "path": "configs/sphere_wiping_20261203.json",
+      "bytes": 2061,
+      "sha256": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/CLOSURE.json",
+      "bytes": 3736,
+      "sha256": "5be077ecd674d899066b0e8063dcc9c65ef5074d7113dbabcc139a799b7d831e"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/CONSOLE.txt",
+      "bytes": 141,
+      "sha256": "883c0aafa736b0f6e0344b95ff658ca74d92e688b4a242c6b81fb59af23434fa"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/FOCUSED_TESTS_01.txt",
+      "bytes": 537,
+      "sha256": "b970eeadae7aa465a333ce198cc9183539cc451c09e4c6c1342c3bcd055ce767"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/GAIN_BINDING.json",
+      "bytes": 2542,
+      "sha256": "e3194147a09dcbce22701b08c212a11ce76df5adb17afe156bc02560a8df08ba"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/GAIN_HELPER_REUSE.json",
+      "bytes": 440,
+      "sha256": "768651eabd39018d377a5b40b14c0eb79e356f0b29b1b945aa1efb8009a6bb32"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 1210,
+      "sha256": "0d3a79da6424d1035e4380a3f4279d8b705ba67d4b25fce1e5842ad9a8e408b7"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/LOGGED_PARAMETER_CHECK.json",
+      "bytes": 194,
+      "sha256": "942b0e93386aed8c910eb93ed06b45cafe334b684dd4ea72674b4e9aac287e0b"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/METRICS.json",
+      "bytes": 7352,
+      "sha256": "8a49ac529b479cc69de41c0dc5524f68591f1d3a370bb3f8e9399e847c0724c4"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/MODEL_DIAGNOSTICS.json",
+      "bytes": 5027,
+      "sha256": "51b9ed1ee7a023bdc0945ed192cf9f963c8dfc5815e8725bcaf38dbc4b50abe9"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/MODEL_ISOLATION.json",
+      "bytes": 1811,
+      "sha256": "f4d1ed9705ef775012ff345714314860234d5466eb3d3bcce4c7d11c0a8492ed"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/MODEL_READPOINTS.json",
+      "bytes": 946,
+      "sha256": "523c3484297fbde6d0291172a909a2b1d2701b7792a34a369e6443894286032f"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/OLD_VS_NEW.json",
+      "bytes": 15208,
+      "sha256": "88ee66d5a2230fd9609227d10c7abc336dd05f21e9471b61789dc87e5932045d"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/OS_EXIT.json",
+      "bytes": 68,
+      "sha256": "5aac23a6dbfa4cb7785f1c487f8b4b588fd2a61727b97e19af8938cd878869db"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/PRE_RUN_PLAN.json",
+      "bytes": 2208,
+      "sha256": "ca288b07d66ef9dfe9f75efd03cdeaa219cd81f3089386f9582346137d7340dd"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/README.md",
+      "bytes": 8195,
+      "sha256": "ab4cf86f146d346355abafe8e20902625880c383256c9f044267fcea097cb5fb"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/READOUT_01.txt",
+      "bytes": 2112,
+      "sha256": "b8d7e8375900489f7a72581e33cc70763d0e413c2424b50e6261e0841a75baf4"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/READOUT_02.txt",
+      "bytes": 7568,
+      "sha256": "3e0901027b3a2672f8b8a34185c1e41d981a0e35bbeddb64779f55c998e59c9f"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/READOUT_CORE_DELTA.patch",
+      "bytes": 1387,
+      "sha256": "74a7100c1cc8a581cd4aeecadcc968770014d9cac55d9469990204f26bb5ee01"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/READOUT_STATUS.json",
+      "bytes": 294,
+      "sha256": "de391984cada4a5b8ba0e0a281f3296c66adf2d6f0fe3bc8f773dbf2ca96f777"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/RUN_LOOP_DELTA.patch",
+      "bytes": 2132,
+      "sha256": "7aaf47678e02ba681bd738f751bd56687f1c424b454482c27a9c74690f0691e9"
+    },
+    {
+      "path": "docs/sphere_revised50_D150_khat47500_v12p5_20261203/SPEED_BINDING.json",
+      "bytes": 1062,
+      "sha256": "50c8dc7100bed331d26a46abbca4764ada1be2a9d25214f9021c2816e360ff44"
+    },
+    {
+      "path": "kuka_table_sim/amanhoud_rss2019.py",
+      "bytes": 14891,
+      "sha256": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d"
+    },
+    {
+      "path": "kuka_table_sim/ft_sensor.py",
+      "bytes": 6512,
+      "sha256": "e0c241bfb6363f6c84be88f913e4138fa4c15e206236223efe4e2803601b1c4f"
+    },
+    {
+      "path": "kuka_table_sim/holding.py",
+      "bytes": 12812,
+      "sha256": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b"
+    },
+    {
+      "path": "kuka_table_sim/ik.py",
+      "bytes": 7952,
+      "sha256": "21990b692b9dfc9afc99b086e6c9cc2c9286bc15b0c579a6cb7a9feac36ee0b3"
+    },
+    {
+      "path": "kuka_table_sim/revised_ds_experiment.py",
+      "bytes": 23449,
+      "sha256": "c97dceb48b41bf35dbcb275cf901e1585fafb8e55eadf653ced7bcd9e000a5bb"
+    },
+    {
+      "path": "kuka_table_sim/revised_normal_ds.py",
+      "bytes": 6886,
+      "sha256": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6"
+    },
+    {
+      "path": "kuka_table_sim/scene.py",
+      "bytes": 4530,
+      "sha256": "df192b203fda772ae153a326d8c7137fa6db7e97c637367a8ad0afe7f6d2af64"
+    },
+    {
+      "path": "kuka_table_sim/sphere_common_hz.py",
+      "bytes": 12879,
+      "sha256": "a1aa4b17e9a5d190ed4a1ef51c98e70a0ca8d3228981497c14b321ab60f66ab9"
+    },
+    {
+      "path": "kuka_table_sim/sphere_controller_stiffness.py",
+      "bytes": 14761,
+      "sha256": "a30f52e4debfdfb1e46b715bee85d22224578e20fba5a1491cf48d7f5fe36506"
+    },
+    {
+      "path": "kuka_table_sim/sphere_controller_stiffness_readout.py",
+      "bytes": 24549,
+      "sha256": "9b53da67007ae77e10f1bf34761770887759aba5728a962d2a84afacd0f10805"
+    },
+    {
+      "path": "kuka_table_sim/sphere_revised50_gain150.py",
+      "bytes": 3638,
+      "sha256": "72ab065d70204d451a33d5d6c1c6b2b7eeca747c123feea30c4676812a18a2a8"
+    },
+    {
+      "path": "kuka_table_sim/sphere_speed_pair.py",
+      "bytes": 3856,
+      "sha256": "f5157338a1a99c0c2232713b958056302f3232ca665d7fdaf95b36dbf47bbbf8"
+    },
+    {
+      "path": "kuka_table_sim/sphere_wiping.py",
+      "bytes": 21577,
+      "sha256": "1dd35a2c8fb1da0a9afbc73df48bb7b46fa1d34aeaf26771632e9a5cb5cfccfc"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/COMMON_INITIAL.json",
+      "bytes": 1270,
+      "sha256": "3b70a37411c574106f4c9ff123d2762a2561ed655bae2cef1e68d2c41f956d58"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/CONFIG.json",
+      "bytes": 2068,
+      "sha256": "4d48b956742b7b4b1ad9e978574c2993ea40b4eb6763c4339ebfa362764fafb0"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/CONFIG_BINDINGS.json",
+      "bytes": 396,
+      "sha256": "f42ef8e2309b54aff6c3a2b0b36bf20b470f7d73d1a4a88d6649d6568c717735"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/SCENARIO.json",
+      "bytes": 533,
+      "sha256": "e205c55ec9dc242d89f7f94b9dfbac78bc5608c6b21d3592ed2916b6891117e2"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/SOURCE.json",
+      "bytes": 3262,
+      "sha256": "e0e733374b8fbcfeca0d4fc0f555c511fd3b5c93a908bc3e0123f32e22d2736d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/STATUS.json",
+      "bytes": 650,
+      "sha256": "37a773dcd6d74c79980b91484f68a1e8556984b51e8344f8f496488f468e6ed1"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/CONFIG.json",
+      "bytes": 2192,
+      "sha256": "ff6fc47694ea8f6829411a86e387e1ee011a451a4355b1b1ecc43e350dbee1b9"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/CONTROLLER_CONFIG.json",
+      "bytes": 2192,
+      "sha256": "3f6814104020ce8443f205d93fef11b4818202f31b568bfc3947343edab6f873"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/FINAL.json",
+      "bytes": 1578,
+      "sha256": "3b1c9595393d2012f021baa08ed5f3cc73f09ecdc2ce6005ee81afd12dd75baa"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/INITIAL.json",
+      "bytes": 1591,
+      "sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/INITIAL_CONTROLLER.json",
+      "bytes": 293,
+      "sha256": "f1f8225a9de1002a7ac206e4b5cfbc475275574c3b5d7fcae943ef618fe38093"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/PHYSICS_MODEL.json",
+      "bytes": 20694,
+      "sha256": "39ee52ab2b94662d3ad6d2d7458ee2d30e8477ed7ed47331ad153882e9b42222"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/PROGRESS.json",
+      "bytes": 122,
+      "sha256": "a306c14d58db5286b1a789a544c24ac0ec85aafb38969ba8e0f06da2669ab0e7"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000000.npz",
+      "bytes": 3162222,
+      "sha256": "55f055266288f2f8199d2a44ae6a0ee9a761c2c0acbc7916bbd46bb93eab72ed"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000001.npz",
+      "bytes": 3211018,
+      "sha256": "ac76f0e45c023b67203144753a8713185df45fd7037c747a8553b9139ce34a9f"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000002.npz",
+      "bytes": 3200624,
+      "sha256": "ad2db38d3fc8837228ee15e73137be77e01aec68c9839eb749b700731fa2ffc1"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000003.npz",
+      "bytes": 3171007,
+      "sha256": "49f52db85c3927d05f93f14e03415d6ac9ce4dbcd956492b7e7ff60bd300720d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000004.npz",
+      "bytes": 3142638,
+      "sha256": "a02a21ca5b94dc36a8587440572fb1905d57836a72ebb2d8ef1db9ea071a5cea"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000005.npz",
+      "bytes": 3136905,
+      "sha256": "98fed08c220d956ed6d3e259d9147ae44bfba9825dd51c050d3a8d356261e0e6"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000006.npz",
+      "bytes": 3193214,
+      "sha256": "ed5e5f69cdd7f7accb45bc1a7e403b5c534c0953dca0ad1ce0ac6e9439e5abb5"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000007.npz",
+      "bytes": 3215703,
+      "sha256": "4fa38082508a90b1603f3ee762fcf01dba721f9185daf80a613926df0133d597"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000008.npz",
+      "bytes": 3201824,
+      "sha256": "cf538399870c8fce3d69b47bad69fe60a864d91130ce31b57f3dd5b001a677fa"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000009.npz",
+      "bytes": 3169508,
+      "sha256": "8074bc1097c1c7fbfe044f6b2abd00c4c5a25e2eebe36b344a8ce39671e80ba2"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000010.npz",
+      "bytes": 3146354,
+      "sha256": "07c8b162ff9c29b72d4fa6be5ff99ff7f33dd903908698fd990aebda8a7350ae"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000011.npz",
+      "bytes": 3130186,
+      "sha256": "6fca7383f23f49bcdd2356d36d4729c5496638e70f7770782e7192dae1f12f9d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000012.npz",
+      "bytes": 3142523,
+      "sha256": "67bc3463994470ef00de65c80aaa77358977cd1f9a70d9c97ccac8645cfadd24"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000013.npz",
+      "bytes": 3145408,
+      "sha256": "0306b052584a6503c99aa7a89f75105498f20962d2bd74bdbefc3e4f93c8380b"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/chunk_000014.npz",
+      "bytes": 3177687,
+      "sha256": "99aed779694ebf638ce6d14d8b9dc635803839a038ae3efd0411302d77e1fc59"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/native/manifest.json",
+      "bytes": 2753,
+      "sha256": "50cff93a73f2399d5be9ab127835394719dee6bcf49145c0c29dc06a504f308e"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000/summary.json",
+      "bytes": 493,
+      "sha256": "8d9893d42cc8e9d18f2a02f15bf6b2d80f2ca8fdabbd7295a0a70a796e10eab5"
+    },
+    {
+      "path": "tests/test_sphere_controller_stiffness.py",
+      "bytes": 2770,
+      "sha256": "4722fcc8571a3583264c7b8c940e12695ddf4cda59dd4d73f2b3d940720ef77f"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "configured_D_normal_Ns_m": 150.0,
+  "configured_D_tangent_Ns_m": 150.0,
+  "recovered_D_normal_Ns_m": {
+    "n": 30000,
+    "mean": 150.00000000000023,
+    "RMS": 150.00000000000023,
+    "min": 149.9999999975641,
+    "max": 150.00000000906755
+  },
+  "recovered_D_tangent_Ns_m": {
+    "n": 30000,
+    "mean": 150.0,
+    "RMS": 150.0,
+    "min": 149.99999999999991,
+    "max": 150.00000000000009
+  },
+  "normal_command_reconstruction_max_error_N": 8.881784197001252e-16,
+  "tangent_command_reconstruction_max_error_N": 2.220446049250313e-16,
+  "total_wrench_reconstruction_max_error_N": 0.0,
+  "velocity_error_exclusion": "normal abs(error)>1e-9 m/s; tangent squared error>1e-16 (m/s)^2 for division only",
+  "radial_gain_s": 6.0,
+  "penetration_gain_s": 80.0,
+  "executed_branch": "unchanged sphere_common_hz.run_case non-author: held Fparallel/Fn_inward from ControlClockDS.query",
+  "source_functions": [
+    "sphere_common_hz.py:73",
+    "sphere_common_hz.py:77",
+    "sphere_wiping.py:134",
+    "sphere_wiping.py:143"
+  ],
+  "FF_gain": 0.5,
+  "FF_norm_all_N": {
+    "n": 30000,
+    "mean": 0.6598036911207716,
+    "RMS": 0.7041148084332922,
+    "min": 0.0,
+    "max": 0.9870618030279779
+  },
+  "FF_norm_steady_N": {
+    "n": 25000,
+    "mean": 0.7256561402562676,
+    "RMS": 0.7380538958639671,
+    "min": 0.0,
+    "max": 0.984160409932432
+  },
+  "FF_enabled_fraction_all": 0.9073333333333333,
+  "FF_enabled_fraction_steady": 0.98092,
+  "a_T_steady": {
+    "n": 25000,
+    "mean": 0.9707619550621968,
+    "RMS": 0.9838765229381622,
+    "min": 0.0,
+    "max": 1.0
+  },
+  "chi_steady": {
+    "n": 25000,
+    "mean": 0.9987123906673328,
+    "RMS": 0.9987151200495635,
+    "min": 0.9069710991108176,
+    "max": 1.000000000000002
+  },
+  "nonpositive_along_ell_control_updates": 62,
+  "nonpositive_max_FF_N": 0.0,
+  "max_FF_dot_n_at_control_N": 5.334274688628682e-17,
+  "actual_max_abs_tau_Nm_by_joint": [
+    1.3154136207704932,
+    69.11607673432948,
+    3.258089449238376,
+    34.56977839395982,
+    0.9347788292457183,
+    3.000004449533803,
+    2.905100671404965e-05
+  ],
+  "actuator_limits_Nm_by_joint": [
+    320.0,
+    320.0,
+    176.0,
+    176.0,
+    110.0,
+    40.0,
+    40.0
+  ],
+  "max_actuator_amplitude_ratio": 0.21598773979477964,
+  "minimum_physical_margins": {
+    "speed_margin": 1.3207261393475251,
+    "joint_margin": 0.12993905358198932,
+    "workspace_margin": 0.03854566902753376
+  },
+  "FF_values": "requested TCP tangent force before shared total joint limits, not separately identified post-limit endpoint force"
+}

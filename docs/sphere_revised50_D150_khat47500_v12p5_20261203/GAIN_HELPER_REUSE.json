@@ -1,0 +1,7 @@
+{
+  "helper_body_sha256": "dc751948afc2a707b4e56c7a016b38118f60756ca1096c35379ff319430e2f56",
+  "inherited_implementation": "sphere_revised50_gain_readout.effective_gains",
+  "implementation_byte_identical": true,
+  "owned_module_METHOD": "revised50_D150_khat47500_500_1000",
+  "reason": "old helper module global METHOD referred to previous gain run; preserve first metadata failure in READOUT_01, bind copied pure helper to new method"
+}

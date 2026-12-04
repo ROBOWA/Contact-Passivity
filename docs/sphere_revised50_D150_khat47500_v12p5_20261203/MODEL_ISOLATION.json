@@ -1,0 +1,72 @@
+{
+  "controller_diff": {
+    "km_N_m": {
+      "old": 38000.0,
+      "new": 47500.0
+    },
+    "method": {
+      "old": "revised50_D150_500_1000",
+      "new": "revised50_D150_khat47500_500_1000"
+    }
+  },
+  "physical_config_diff": [
+    "method"
+  ],
+  "full_physical_initial_equal": true,
+  "plant_k_N_m": 38000,
+  "plant_c_Ns_m": 40,
+  "plant_mu": 0.15,
+  "XML_pins_exact": {
+    "assets/revised_ds_scene.xml": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780",
+    "assets/iiwa14_torque.xml": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e",
+    "assets/polishing_tool.xml": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+  },
+  "compiled_new_selected_geoms": {
+    "tool_tip": {
+      "geom_solref": [
+        0.02,
+        1.0
+      ],
+      "geom_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "geom_friction": [
+        0.8,
+        0.005,
+        0.0001
+      ],
+      "geom_contype": 0,
+      "geom_conaffinity": 0
+    },
+    "tabletop": {
+      "geom_solref": [
+        0.02,
+        1.0
+      ],
+      "geom_solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "geom_friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "geom_contype": 1,
+      "geom_conaffinity": 1
+    }
+  },
+  "old_compiled_geoms": "not archived; same pinned XML/runtime, physical settings and dependency versions are verified",
+  "tool_collision_disabled": true,
+  "contact_kind": "explicit tool-only local KV; not MuJoCo solref equivalent stiffness",
+  "new_initial_delta_c_mm": 0.042105263157894736,
+  "old_initial_delta_c_mm": 0.052631578947368425,
+  "model_readpoints": "MODEL_READPOINTS.json; all original controller routines read the private cfg km_N_m47500"
+}

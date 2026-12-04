@@ -1,0 +1,303 @@
+{
+  "method": "revised50_D150_khat47500_500_1000",
+  "status": "COMPLETE",
+  "n_steps": 60000,
+  "DS": 30000,
+  "tau": 30000,
+  "model_dt": 0.001,
+  "ctrl_dt": 0.002,
+  "sim_end_s": 60.0,
+  "actual_sim_end_s": 59.999999999950866,
+  "held_tau_mismatch": 0,
+  "held_aux_mismatch": 0,
+  "clock_error_s": 4.913403017781093e-11,
+  "first_touch_s": 0.892,
+  "contact_entries_s": [
+    0.892,
+    0.96,
+    1.475
+  ],
+  "contact_exits_s": [
+    0.937,
+    1.457
+  ],
+  "reentries": 2,
+  "loaded_fraction": 0.98445,
+  "loaded_interval_duration_s": 59.065,
+  "first_settled": {
+    "start_s": 17.006,
+    "first_tick": 17006,
+    "confirmation_END_s": 17.506,
+    "end_s": 18.63
+  },
+  "last_settled": {
+    "start_s": 49.697,
+    "first_tick": 49697,
+    "confirmation_END_s": 50.197,
+    "end_s": 51.766
+  },
+  "force_peak_N": 16.046670921045006,
+  "force_peak_s": 3.787,
+  "over15_duration_s": 0.388,
+  "over15_START_duration_s": 0.373,
+  "over15_episodes": [
+    [
+      1.196,
+      1.22
+    ],
+    [
+      3.116,
+      3.1430000000000002
+    ],
+    [
+      3.775,
+      3.802
+    ],
+    [
+      4.598,
+      4.624
+    ],
+    [
+      5.219,
+      5.246
+    ],
+    [
+      6.0280000000000005,
+      6.051
+    ],
+    [
+      6.598,
+      6.623
+    ],
+    [
+      7.393,
+      7.417
+    ],
+    [
+      8.227,
+      8.252
+    ],
+    [
+      9.077,
+      9.102
+    ],
+    [
+      9.929,
+      9.954
+    ],
+    [
+      29.707,
+      29.736
+    ],
+    [
+      30.533,
+      30.55
+    ],
+    [
+      31.425,
+      31.457
+    ],
+    [
+      32.388,
+      32.42
+    ]
+  ],
+  "fd_3_to_10": 0,
+  "fd_10_to_3": 0,
+  "fd_changes": [],
+  "loaded_net_angle_deg": 330.28053099429326,
+  "circle_fraction": 0.9174459194285924,
+  "completed_circle": false,
+  "first_circle_END_s": null,
+  "loaded_radius_error_mm": {
+    "n": 59067,
+    "mean": 0.006502382195440428,
+    "RMS": 0.04688028428031443,
+    "min": -0.14163893818222584,
+    "max": 0.1979913678743922,
+    "max_abs": 0.1979913678743922
+  },
+  "steady_window_s": [
+    10.0,
+    60.0
+  ],
+  "steady_complete": true,
+  "steady": {
+    "Fn_N": {
+      "n": 50000,
+      "mean": 9.898661957957104,
+      "RMS": 9.993044031602633,
+      "min": 0.5180394990138179,
+      "max": 16.0239510444273,
+      "std": 1.3701899356081353
+    },
+    "Fn_error_N": {
+      "n": 50000,
+      "mean": -0.10133804204289613,
+      "RMS": 1.3739322612148512,
+      "min": -9.481960500986181,
+      "max": 6.0239510444272995,
+      "std": 1.3701899356081502
+    },
+    "FT_N": {
+      "n": 50000,
+      "mean": 9.898600531325592,
+      "RMS": 9.992986700383968,
+      "min": 0.5187904309371963,
+      "max": 16.03789192144751,
+      "std": 1.370215572562059
+    },
+    "FT_error_N": {
+      "n": 50000,
+      "mean": -0.10139946867440933,
+      "RMS": 1.373962360306513,
+      "min": -9.481209569062804,
+      "max": 6.03789192144751,
+      "std": 1.3702155725620664
+    },
+    "vt_mm_s": {
+      "n": 50000,
+      "mean": 7.783076216969473,
+      "RMS": 7.933294644331778,
+      "min": 1.5354121025490628,
+      "max": 11.853725249370983,
+      "std": 1.5365183092392467
+    },
+    "vt_error_mm_s": {
+      "n": 50000,
+      "mean": -4.716923783030527,
+      "RMS": 4.960872754823133,
+      "min": -10.964587897450937,
+      "max": -0.6462747506290167,
+      "std": 1.536518309239249
+    },
+    "ori_deg": {
+      "n": 50000,
+      "mean": 0.06358516790959814,
+      "RMS": 0.06391613971313101,
+      "min": 0.02514415959203725,
+      "max": 0.10023830087181561,
+      "std": 0.006496101733862585
+    }
+  },
+  "partial_fixed_window": null,
+  "slew_limited_control_updates": 22758,
+  "amplitude_limited_control_updates": 0,
+  "max_control_slew_ratio": 1.0000000000000009,
+  "estimator_commits": 29999,
+  "controller_h_s": 0.002,
+  "first_controller_contact_s": 0.932,
+  "first_full10_command_s": 3.516,
+  "first_failure": null,
+  "noise_SHA": "b6c24702a1fafdb260cea912d9139faca24780ed3348e4ccba5593b43c4989bc",
+  "noise_dt_s": 0.001,
+  "rows": 1336,
+  "audit_max": {
+    "FT": 4.440892098500626e-14,
+    "KV": 0.0,
+    "tank": 0.0,
+    "gate": 0.0,
+    "estimator": 0.0,
+    "depth": 0.0
+  },
+  "target_speed_mm_s": 12.5,
+  "d_normal_Ns_m": 150.0,
+  "d_tangent_Ns_m": 150.0,
+  "controller_khat_old_N_m": 38000.0,
+  "controller_khat_new_N_m": 47500.0,
+  "plant_k_N_m": 38000.0,
+  "controller_c_Ns_m": 40.0,
+  "plant_c_Ns_m": 40.0,
+  "source_commit": "ad7b0289b6aaee7428e309e5eeeeb879cede316d",
+  "run_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01/revised50_D150_khat47500_500_1000",
+  "FF_usage": {
+    "configured_D_normal_Ns_m": 150.0,
+    "configured_D_tangent_Ns_m": 150.0,
+    "recovered_D_normal_Ns_m": {
+      "n": 30000,
+      "mean": 150.00000000000023,
+      "RMS": 150.00000000000023,
+      "min": 149.9999999975641,
+      "max": 150.00000000906755
+    },
+    "recovered_D_tangent_Ns_m": {
+      "n": 30000,
+      "mean": 150.0,
+      "RMS": 150.0,
+      "min": 149.99999999999991,
+      "max": 150.00000000000009
+    },
+    "normal_command_reconstruction_max_error_N": 8.881784197001252e-16,
+    "tangent_command_reconstruction_max_error_N": 2.220446049250313e-16,
+    "total_wrench_reconstruction_max_error_N": 0.0,
+    "velocity_error_exclusion": "normal abs(error)>1e-9 m/s; tangent squared error>1e-16 (m/s)^2 for division only",
+    "radial_gain_s": 6.0,
+    "penetration_gain_s": 80.0,
+    "executed_branch": "unchanged sphere_common_hz.run_case non-author: held Fparallel/Fn_inward from ControlClockDS.query",
+    "source_functions": [
+      "sphere_common_hz.py:73",
+      "sphere_common_hz.py:77",
+      "sphere_wiping.py:134",
+      "sphere_wiping.py:143"
+    ],
+    "FF_gain": 0.5,
+    "FF_norm_all_N": {
+      "n": 30000,
+      "mean": 0.6598036911207716,
+      "RMS": 0.7041148084332922,
+      "min": 0.0,
+      "max": 0.9870618030279779
+    },
+    "FF_norm_steady_N": {
+      "n": 25000,
+      "mean": 0.7256561402562676,
+      "RMS": 0.7380538958639671,
+      "min": 0.0,
+      "max": 0.984160409932432
+    },
+    "FF_enabled_fraction_all": 0.9073333333333333,
+    "FF_enabled_fraction_steady": 0.98092,
+    "a_T_steady": {
+      "n": 25000,
+      "mean": 0.9707619550621968,
+      "RMS": 0.9838765229381622,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "chi_steady": {
+      "n": 25000,
+      "mean": 0.9987123906673328,
+      "RMS": 0.9987151200495635,
+      "min": 0.9069710991108176,
+      "max": 1.000000000000002
+    },
+    "nonpositive_along_ell_control_updates": 62,
+    "nonpositive_max_FF_N": 0.0,
+    "max_FF_dot_n_at_control_N": 5.334274688628682e-17,
+    "actual_max_abs_tau_Nm_by_joint": [
+      1.3154136207704932,
+      69.11607673432948,
+      3.258089449238376,
+      34.56977839395982,
+      0.9347788292457183,
+      3.000004449533803,
+      2.905100671404965e-05
+    ],
+    "actuator_limits_Nm_by_joint": [
+      320.0,
+      320.0,
+      176.0,
+      176.0,
+      110.0,
+      40.0,
+      40.0
+    ],
+    "max_actuator_amplitude_ratio": 0.21598773979477964,
+    "minimum_physical_margins": {
+      "speed_margin": 1.3207261393475251,
+      "joint_margin": 0.12993905358198932,
+      "workspace_margin": 0.03854566902753376
+    },
+    "FF_values": "requested TCP tangent force before shared total joint limits, not separately identified post-limit endpoint force"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "first_analysis_exit": 1,
+  "first_failure": "reused gain helper global METHOD looked for previous condition path; original READOUT_01 preserved",
+  "fix": "owned byte-identical helper body bound to new module METHOD; no runtime edit",
+  "second_analysis_exit": 0,
+  "physical_reruns": 0
+}

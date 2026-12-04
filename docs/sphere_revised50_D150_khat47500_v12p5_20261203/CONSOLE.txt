@@ -1,0 +1,2 @@
+START revised50_D150_khat47500_500_1000 controller_khat 47500.0 plant_k 38000.0
+CLOSED revised50_D150_khat47500_500_1000 COMPLETE 60000 None

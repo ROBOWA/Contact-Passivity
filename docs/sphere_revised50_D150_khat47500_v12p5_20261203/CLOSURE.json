@@ -1,0 +1,104 @@
+{
+  "schema": "C-CONTROLLER-STIFFNESS-ONLY-CLOSED-V1",
+  "request_receipt": "765d7eea-711a-4ec9-9291-cf4ffff258b9",
+  "execution_status": "COMPLETE",
+  "performance_note": "normal force RMSE increased;15N exceeded under preserved record-only policy; no force-tracking PASS",
+  "new_physics_trajectories": 1,
+  "physical_retries": 0,
+  "old_physics_reruns": 0,
+  "observed_OS_exit": 0,
+  "pid": 8503,
+  "pid_start": "Thu Dec  3 20:30:26 2026",
+  "source_commit": "ad7b0289b6aaee7428e309e5eeeeb879cede316d",
+  "runtime_source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "reference_run_commit": "3ae48174f776ee16950559814a1f10593ab9da28",
+  "first_failure": null,
+  "secondary": [],
+  "n_steps": 60000,
+  "DS": 30000,
+  "tau": 30000,
+  "estimator_commits": 29999,
+  "model_dt_s": 0.001,
+  "control_dt_s": 0.002,
+  "actual_sim_end_s": 59.999999999950866,
+  "held_tau_mismatch": 0,
+  "held_aux_mismatch": 0,
+  "controller_khat_old_N_m": 38000.0,
+  "controller_khat_new_N_m": 47500.0,
+  "plant_k_old_and_new_N_m": 38000.0,
+  "controller_c_old_and_new_Ns_m": 40.0,
+  "plant_c_old_and_new_Ns_m": 40.0,
+  "D_normal_and_tangent_Ns_m": 150.0,
+  "radial_gain_s": 6.0,
+  "penetration_gain_s": 80.0,
+  "full_physical_initial_equal": true,
+  "controller_initial_diff_keys": [
+    "delta_c"
+  ],
+  "controller_initial_delta_c_mm": {
+    "old": 0.052631578947368425,
+    "new": 0.042105263157894736
+  },
+  "physical_root_config_exact_to_old": true,
+  "controller_config_diff": {
+    "km_N_m": {
+      "old": 38000.0,
+      "new": 47500.0
+    },
+    "method": {
+      "old": "revised50_D150_500_1000",
+      "new": "revised50_D150_khat47500_500_1000"
+    }
+  },
+  "XML_and_inherited_source_pins_exact": true,
+  "old_compiled_geoms": "NOT_RECORDED; same exact pinned XML/runtime/config and library identities verified",
+  "new_physics_model_sha256": "39ee52ab2b94662d3ad6d2d7458ee2d30e8477ed7ed47331ad153882e9b42222",
+  "logged_parameter_rows_exact": {
+    "status": "PASS",
+    "native_rows": 60000,
+    "controller_khat_N_m": 47500.0,
+    "plant_k_N_m": 38000.0,
+    "controller_c_Ns_m": 40.0,
+    "plant_c_Ns_m": 40.0,
+    "every_native_row_exact": true
+  },
+  "steady_window_half_open_s": [
+    10,
+    60
+  ],
+  "steady_n": 50000,
+  "normal_force_action": "record_only",
+  "force_peak_N": 16.046670921045006,
+  "force_peak_s": 3.787,
+  "over15_START_duration_s": 0.373,
+  "over15_interval_envelope_duration_s": 0.388,
+  "over15_episode_count": 15,
+  "contact_entries_s": [
+    0.892,
+    0.96,
+    1.475
+  ],
+  "contact_exits_s": [
+    0.937,
+    1.457
+  ],
+  "completed_circle": false,
+  "loaded_net_angle_deg": 330.28053099429326,
+  "beta_steady_mean_N": -2.474740521429604,
+  "beta_saturation_fraction": 0.0,
+  "QP_calls": 0,
+  "Brake_calls": 0,
+  "human_force": "off",
+  "new_output": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01",
+  "metrics_sha256": "8a49ac529b479cc69de41c0dc5524f68591f1d3a370bb3f8e9399e847c0724c4",
+  "controller_config_sha256": "3f6814104020ce8443f205d93fef11b4818202f31b568bfc3947343edab6f873",
+  "physical_config_sha256": "ff6fc47694ea8f6829411a86e387e1ee011a451a4355b1b1ecc43e350dbee1b9",
+  "native_manifest_sha256": "50cff93a73f2399d5be9ab127835394719dee6bcf49145c0c29dc06a504f308e",
+  "initial_sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd",
+  "final_sha256": "3b1c9595393d2012f021baa08ed5f3cc73f09ecdc2ce6005ee81afd12dd75baa",
+  "raw_logical_bytes": 47586908,
+  "raw_allocated_bytes": 47661056,
+  "free_observed_bytes": 10261868544,
+  "storage_capture": "after compact evidence; before closure/manifest/git metadata; no deletions",
+  "no_passivity_claim": true
+}

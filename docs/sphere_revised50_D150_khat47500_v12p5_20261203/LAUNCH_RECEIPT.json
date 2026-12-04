@@ -1,0 +1,27 @@
+{
+  "pid": 8503,
+  "pid_start": "Thu Dec  3 20:30:26 2026",
+  "commit": "ad7b0289b6aaee7428e309e5eeeeb879cede316d",
+  "argv": [
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_controller_stiffness.py",
+    "--scenario",
+    "configs/sphere_revised50_D150_khat47500_v12p5_20261203.json",
+    "--reference",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01",
+    "--out",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.5.4",
+  "mujoco": "3.15.0",
+  "cwd": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance",
+  "tool_session": 30717,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": ".",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+  },
+  "output": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01"
+}

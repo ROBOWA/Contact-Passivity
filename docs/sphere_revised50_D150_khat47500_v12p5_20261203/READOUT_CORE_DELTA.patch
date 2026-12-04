@@ -1,0 +1,15 @@
+--- frozen closed native one()
++++ owned model-separated one()
+@@ -1,10 +1,10 @@
+-def one(out,name):
++def one_model_separated(out,name):
+     p=out/name;c=json.loads((p/'CONFIG.json').read_text());sm=json.loads((p/'summary.json').read_text());init=json.loads((p/'INITIAL.json').read_text())
+     man=json.loads((p/'native/manifest.json').read_text());h=.001;dt=.002;author=name.startswith('amanhoud')
+     centre=np.array(c['centre_xy_m']);rates=np.array(c['slew_Nm_s'])
+     limits=np.array([max(abs(float(x)) for x in n.attrib['ctrlrange'].split()) for n in ET.parse(ROOT/'assets/iiwa14_torque.xml').findall('.//actuator/motor')])
+     prev_tau=np.array(init['initial_torque_reference']);prev_packet=None;prev_applied=None;window=[];energy=60.
+-    replay=None if author else ControlClockDS(c);count=0;updates=0;held_bad=0;held_aux_bad=0;clock_err=0.;slew_max=0.;slew_n=0;amp_n=0
++    replay=None if author else Model47500(c);count=0;updates=0;held_bad=0;held_aux_bad=0;clock_err=0.;slew_max=0.;slew_n=0;amp_n=0
+     contact_n=0;loaded_n=0;entries=[];exits=[];lastcontact=False;segment=0;angle=0.;firstlap=None;rad=Stats();peak=(-1.,None)
+     over_n=0;over_start_n=0;overevents=[];overopen=None;band=None;bands=[];fdchanges=[];lastfd=None;firstfull=None;firstconfirmed=None
+     rows=[];stats={};noisehash=hashlib.sha256();amax=dict(FT=0.,KV=0.,tank=0.,gate=0.,estimator=0.,depth=0.)
