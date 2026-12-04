@@ -1,0 +1,32 @@
+--- frozen common-rate run_case
++++ owned preload-option run_case
+@@ -1,5 +1,5 @@
+-def run_case(base,name,out,common,reference_initial=None):
+-    out.mkdir();log=CompactLog(out);author=name.startswith('amanhoud')
++def run_case(base,name,out,common,reference_initial=None,*,khat,drop_additive_preload=False):
++    out.mkdir();log=CompactLog(out);author=False
+     c=copy.deepcopy(base)
+     c.update(method=name,outer_rate_hz=500,inner_rate_hz=500,physics_rate_hz=1000)
+     if author:c.update(d_normal_Ns_m=150.,d_tangent_Ns_m=150.,force_distance_m=.05,force_threshold_N=3.,
+@@ -12,7 +12,11 @@
+     try:
+         m,d,arm,home=sw.fresh_robot(c,np.array(common['q']));plant=sw.SpherePlant(m,c);sensor=FTSensor(m)
+         assert float(m.opt.timestep)==h
+-        ctl=sw.SphereAmanhoud(c) if author else ControlClockDS(c)
++        sw.rt.write(out/'PHYSICS_MODEL.json',physical_model_snapshot(m,c))
++        ctl=NormalPreloadOption(c,khat=khat,drop_additive_preload=drop_additive_preload)
++        sw.rt.write(out/'CONTROLLER_CONFIG.json',ctl.cfg)
++        sw.rt.write(out/'INITIAL_CONTROLLER.json',ctl.state)
++        sw.rt.write(out/'NORMAL_OPTION.json',dict(drop_additive_preload=ctl.drop_additive_preload,default=False,preload_reference_N=2.,velocity_feedback_enabled=True))
+         assert author or ctl.h==dt
+         noise=np.random.Generator(np.random.PCG64(c['noise_seed'])).normal(size=(N,3))*c['noise_sigma_N']
+         noise_sha=hashlib.sha256(noise.astype('<f8').tobytes()).hexdigest()
+@@ -88,6 +92,8 @@
+                 row.update(state_tick=before['tick'],ramp_age=before['ramp_age'],entry_count=before['entry'],exit_count=before['exit'],
+                     blend_age=before['blend_age'],u_beta=bool(due and update and update['u_beta']),u_mu=bool(due and update and update['u_mu']),
+                     estimator_commit=bool(due and update),estimator_packet_tick=k-1 if due and update else -1,transition=bool(due and update and update['transition']))
++            row.update(preload_ff_original=held['preload_ff_original'],drop_additive_preload=ctl.drop_additive_preload,
++                controller_khat_N_m=ctl.cfg['km_N_m'],plant_k_N_m=plant.c['km_N_m'])
+             log.append(row)
+             if (k+1)%1000==0:
+                 if os.statvfs(ROOT).f_bavail*os.statvfs(ROOT).f_frsize<c['minimum_remaining_free_bytes']:raise RuntimeError('storage reserve')

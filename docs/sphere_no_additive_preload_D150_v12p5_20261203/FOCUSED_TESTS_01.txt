@@ -1,0 +1,8 @@
+test_commit_and_reference_do_not_depend_on_option (test_sphere_normal_preload_option.PreloadOptionTests.test_commit_and_reference_do_not_depend_on_option) ... ok
+test_default_is_original_at_both_model_stiffnesses (test_sphere_normal_preload_option.PreloadOptionTests.test_default_is_original_at_both_model_stiffnesses) ... ok
+test_opt_in_removes_only_the_additive_term (test_sphere_normal_preload_option.PreloadOptionTests.test_opt_in_removes_only_the_additive_term) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.050s
+
+OK

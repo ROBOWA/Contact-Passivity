@@ -1,0 +1,44 @@
+{
+  "schema": "C-NORMAL-PRELOAD-OPTION-PREFLIGHT-V1",
+  "new_runs": 2,
+  "new_khats": [
+    38000,
+    47500
+  ],
+  "planned_duration_s": 60,
+  "expected_native_steps_each": 60000,
+  "expected_DS_tau_each": 30000,
+  "model_dt_s": 0.001,
+  "control_dt_s": 0.002,
+  "opt_in": "--drop-additive-preload",
+  "default": "original additive preload",
+  "only_control_delta": "Fn_inward=Dn*(v_delta-delta_dot)+model_ff; preload_ff=0",
+  "original_velocity_feedback": true,
+  "initial_controller_states_exact_within_pairs": true,
+  "physical_initial_and_noise": "same verified reference JSON; checked again before stepping",
+  "controller_reference_2N_and_ramp": "unchanged",
+  "entry_threshold_N": 0.5,
+  "entry_duration_s": 0.04,
+  "first_peak_definition": {
+    "signal": "native START true Fn,1kHz,first physical contact branch",
+    "rule": "first strict local maximum preceded by >=0.05N rise over prior5ms and followed by >=0.05N drop in next10ms; no smoothing",
+    "fallback": "first-branch maximum marked censored if no qualifying local peak"
+  },
+  "sustained_physical_contact_definition": "first40ms contiguous gap<0 and trueFn>0; evaluation only, separate from original detector",
+  "reference_commits": [
+    "3ae48174f776ee16950559814a1f10593ab9da28",
+    "ad7b0289b6aaee7428e309e5eeeeb879cede316d"
+  ],
+  "all_reference_source_pins_exact": true,
+  "free_bytes": 7558148096,
+  "forecast_bytes": 1073741824,
+  "reserve_bytes": 536870912,
+  "duplicate_workers": [],
+  "focused_tests": 3,
+  "real_model_or_native_calls_in_tests": 0,
+  "files": {
+    "kuka_table_sim/sphere_normal_preload_option.py": "c3920de9d49abf3d715da09dcde332aa14c32b783b3fbeebcd3339e826fff7a9",
+    "tests/test_sphere_normal_preload_option.py": "8104560a7acf6a8ca5e64072d9664288a2d88ca811e7bf58574e87a59376cbe0",
+    "configs/sphere_no_additive_preload_D150_v12p5_20261203.json": "4366c0e194834ce24d9ff8f318161b9a795582c457da2de76778b68389470bda"
+  }
+}

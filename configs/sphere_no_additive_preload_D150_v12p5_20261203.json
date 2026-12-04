@@ -1,0 +1,25 @@
+{
+  "schema": "C-NORMAL-PRELOAD-OPTION-TWO-CASES-V1",
+  "controller_khats_N_m": [
+    38000.0,
+    47500.0
+  ],
+  "reference_roots": [
+    "results/track-compliance/outputs/sphere_revised50_D150_v12p5_20261203/attempt01",
+    "results/track-compliance/outputs/sphere_revised50_D150_khat47500_v12p5_20261203/attempt01"
+  ],
+  "physical_plant_k_N_m": 38000.0,
+  "physical_plant_c_Ns_m": 40.0,
+  "D_Ns_m": 150.0,
+  "duration_s": 60.0,
+  "speed_m_s": 0.0125,
+  "only_control_change": "remove (1-an)*psi*2 from Fn_inward; keep original velocity feedback and all other terms",
+  "reference_preload_N": 2.0,
+  "controller_gates": "unchanged",
+  "first_peak_definition": {
+    "signal": "native START true Fn,1kHz,first physical contact branch",
+    "rule": "first strict local maximum preceded by >=0.05N rise over prior5ms and followed by >=0.05N drop in next10ms; no smoothing",
+    "fallback": "first-branch maximum marked censored if no qualifying local peak"
+  },
+  "sustained_physical_contact_definition": "first40ms contiguous gap<0 and trueFn>0; evaluation only, separate from original detector"
+}
