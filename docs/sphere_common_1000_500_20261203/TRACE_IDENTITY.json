@@ -1,0 +1,11 @@
+{
+  "rows": 2672,
+  "CSV_bytes": 275095,
+  "CSV_SHA256": "cecbb22bd633068ff585bd5d795563d174e941c5363b823174811ba411086e82",
+  "compressed_bytes": 80395,
+  "compressed_SHA256": "6dff2dee3d91edd6be189ca422ce01cd1d42d9f21eefe25623d303c4014d5e4b",
+  "blocks": 105,
+  "paired_full_initial_equal": true,
+  "noise_protocol": "same seeded60000x3 independent samples on1ms grid; no4kHz identity assertion",
+  "source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3"
+}

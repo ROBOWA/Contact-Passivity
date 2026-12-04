@@ -1,0 +1,572 @@
+{
+  "protocol": "HZHASH/HZX",
+  "compressed_bytes": 80395,
+  "compressed_sha256": "6dff2dee3d91edd6be189ca422ce01cd1d42d9f21eefe25623d303c4014d5e4b",
+  "rows": 2672,
+  "command_ranges": [
+    [
+      0,
+      11
+    ],
+    [
+      12,
+      23
+    ],
+    [
+      24,
+      35
+    ],
+    [
+      36,
+      47
+    ],
+    [
+      48,
+      59
+    ],
+    [
+      60,
+      71
+    ],
+    [
+      72,
+      83
+    ],
+    [
+      84,
+      95
+    ],
+    [
+      96,
+      104
+    ]
+  ],
+  "observed_commands_exit0": 9,
+  "parts": [
+    {
+      "index": 0,
+      "base64_chars": 1024,
+      "base64_part_sha256": "ef49a3c0f74e7678a6a5854646e9e0f0e719d5e0ba4c089c958f543210fd9805"
+    },
+    {
+      "index": 1,
+      "base64_chars": 1024,
+      "base64_part_sha256": "8c33b34683f5dfce5b46602e5792b474e208f8324b945f60c6ee56fed9415aeb"
+    },
+    {
+      "index": 2,
+      "base64_chars": 1024,
+      "base64_part_sha256": "9cf0d94d29e355358726f12f527f35015a3637c1bc7f19431308733633ca12be"
+    },
+    {
+      "index": 3,
+      "base64_chars": 1024,
+      "base64_part_sha256": "2422c2064ce12d1d31eda83392e3c4153bf2e006dd3c94f467539ccf919c6eab"
+    },
+    {
+      "index": 4,
+      "base64_chars": 1024,
+      "base64_part_sha256": "7ea8c1b67b1e54165198d0038e9b61bae92a27441de64b980bef0f0f2a1f1415"
+    },
+    {
+      "index": 5,
+      "base64_chars": 1024,
+      "base64_part_sha256": "ab4d041f0127cbf2a91a46e44c6b90b2fd77f21b6148c31f5ff39c390f7b4a58"
+    },
+    {
+      "index": 6,
+      "base64_chars": 1024,
+      "base64_part_sha256": "9f9520a5595531029e7e482fac5f56c71604a7223bb87367843d4e546fe9a297"
+    },
+    {
+      "index": 7,
+      "base64_chars": 1024,
+      "base64_part_sha256": "8720096560d6cfbb04a42fe96d16adc8ec1969d9c04ccdb234e5d9cc4de6287c"
+    },
+    {
+      "index": 8,
+      "base64_chars": 1024,
+      "base64_part_sha256": "93182f17705885766cc676183d8611b783b211b71eafc81e12084c61b4e2b144"
+    },
+    {
+      "index": 9,
+      "base64_chars": 1024,
+      "base64_part_sha256": "5627d10264c9644af820b908a8ebcd613162ef2291895e594e7fb7d94245bbb6"
+    },
+    {
+      "index": 10,
+      "base64_chars": 1024,
+      "base64_part_sha256": "780a05ca7654b0d41ba7b2eadb9916c4b6814360b2adf0533952642fcd4f5f18"
+    },
+    {
+      "index": 11,
+      "base64_chars": 1024,
+      "base64_part_sha256": "834f7e994b9511e1d1882d2bb36b6d7d531c7f9419a641d859136db4141770ad"
+    },
+    {
+      "index": 12,
+      "base64_chars": 1024,
+      "base64_part_sha256": "177e0a6c1c0f543df14f23e033b2dcf0ea2b32d0cc4f18f17401d165dcd41956"
+    },
+    {
+      "index": 13,
+      "base64_chars": 1024,
+      "base64_part_sha256": "de6a315ca4ba0da231241c5fdcafb3e52efa4db1c0c92fe5fc6a00623d50faf8"
+    },
+    {
+      "index": 14,
+      "base64_chars": 1024,
+      "base64_part_sha256": "a7f2893f7a575aedf735485e34fc5e12cbff47e3a43abf3856a98f8205322e2f"
+    },
+    {
+      "index": 15,
+      "base64_chars": 1024,
+      "base64_part_sha256": "93736113729d483d86e4d8e700d6e454df760c4440692f5d0c2896106a2e2372"
+    },
+    {
+      "index": 16,
+      "base64_chars": 1024,
+      "base64_part_sha256": "6dc00598071b3bd6942c0778ceb86521c51ea85dfd613a9ca985627af862ecfe"
+    },
+    {
+      "index": 17,
+      "base64_chars": 1024,
+      "base64_part_sha256": "85d8d4738a25f91b4a84b43b78f8ec4c2e0ade12a2df94deb7e2d4561aa82fd4"
+    },
+    {
+      "index": 18,
+      "base64_chars": 1024,
+      "base64_part_sha256": "9ed30f40daa705960a9410d46504a237ad5e256bca3a049b5370377dfa4fdd2e"
+    },
+    {
+      "index": 19,
+      "base64_chars": 1024,
+      "base64_part_sha256": "2a95e7d1e831fd6e1bcb1ca024284986d4683e52785161280f2bc24b47a1d633"
+    },
+    {
+      "index": 20,
+      "base64_chars": 1024,
+      "base64_part_sha256": "dad828274d92605e3675ff4a0b757b36413f4803c5b541247cbfe3acc8020de2"
+    },
+    {
+      "index": 21,
+      "base64_chars": 1024,
+      "base64_part_sha256": "c9c7a99bf31ac23013eabea82915faf3f97cbc8254d7829e64a9491df7c1c87e"
+    },
+    {
+      "index": 22,
+      "base64_chars": 1024,
+      "base64_part_sha256": "3d0e6e142fcdfb513083d58c54e5246579103085a2175bc4b0610688a83b5a9e"
+    },
+    {
+      "index": 23,
+      "base64_chars": 1024,
+      "base64_part_sha256": "c230bd73320794abe65707da2f1de0cd42a1189dcc55a7d6b6fbd597b41eaef0"
+    },
+    {
+      "index": 24,
+      "base64_chars": 1024,
+      "base64_part_sha256": "e2ae6e15b3e7588eaf09191b3a221910767a0f5671cc5ebfa8ec66664fc69612"
+    },
+    {
+      "index": 25,
+      "base64_chars": 1024,
+      "base64_part_sha256": "ba290343cb70ff6676f39ea14f4656aba290cdfc1310bbe3e0f38d5d6a660093"
+    },
+    {
+      "index": 26,
+      "base64_chars": 1024,
+      "base64_part_sha256": "f7dcf9387ac500697f170a3fdf1e4e8cd1c35b5d06a737ef30aa36e8ef8cad0c"
+    },
+    {
+      "index": 27,
+      "base64_chars": 1024,
+      "base64_part_sha256": "b1c541a03e35dd908f02a6e6800f5774ed112e6a080e0fd367e6c6cf822c571d"
+    },
+    {
+      "index": 28,
+      "base64_chars": 1024,
+      "base64_part_sha256": "393ba580d7a8895e82e88ee02c14f9f4b4b2643a42d235bd5be07fd538be5529"
+    },
+    {
+      "index": 29,
+      "base64_chars": 1024,
+      "base64_part_sha256": "c45419cf20d12afb88821a49653035957aaee080629b990f2637e75f69e9eb33"
+    },
+    {
+      "index": 30,
+      "base64_chars": 1024,
+      "base64_part_sha256": "dcdbfe1813a91017c38030c951ef154c4f2872a5d8917808c1dda64520bb471d"
+    },
+    {
+      "index": 31,
+      "base64_chars": 1024,
+      "base64_part_sha256": "9b3cb3e51b7435e69ee09bd087b29b0b2b1a55219ff5d93a5fea9e194e013638"
+    },
+    {
+      "index": 32,
+      "base64_chars": 1024,
+      "base64_part_sha256": "999d13e275ae702640fa08a357363aba11a4281bd9f916cffea4570306237a75"
+    },
+    {
+      "index": 33,
+      "base64_chars": 1024,
+      "base64_part_sha256": "07339bdf7b05ed91b85796557b91de3a3b5e14eaf2ced50f70d3993c9501730a"
+    },
+    {
+      "index": 34,
+      "base64_chars": 1024,
+      "base64_part_sha256": "e579c5ffb6c75c5a41b967cdc9fcec6c8cfe6e25416c8b888c8f5760fb66184c"
+    },
+    {
+      "index": 35,
+      "base64_chars": 1024,
+      "base64_part_sha256": "be4acb7bbaf92c8ca7f96aafef3c3f0fa8cc15b938557a6ceaa55fa422a48308"
+    },
+    {
+      "index": 36,
+      "base64_chars": 1024,
+      "base64_part_sha256": "ffa6445600993a5637f417b732747ea3de9c2f133517ad0eb63b859d3df6b365"
+    },
+    {
+      "index": 37,
+      "base64_chars": 1024,
+      "base64_part_sha256": "3d19d84805d13fd6ec8580256b3a104fca7615848a37e1a4e1f35e68a93b161e"
+    },
+    {
+      "index": 38,
+      "base64_chars": 1024,
+      "base64_part_sha256": "32da8399653dd7c1a0bbe4e96336c14e478ab69c7b23250479c5114c5cc9a8dd"
+    },
+    {
+      "index": 39,
+      "base64_chars": 1024,
+      "base64_part_sha256": "0e730faf6a8b7bafa188ce4aae92e1c8764353b5f625898a5a5d9a9c49edccd0"
+    },
+    {
+      "index": 40,
+      "base64_chars": 1024,
+      "base64_part_sha256": "eb7810ce3f5cec117abbf8d1e9b9f6e109426f4a3c4b6cebdf9e5f940b1c7953"
+    },
+    {
+      "index": 41,
+      "base64_chars": 1024,
+      "base64_part_sha256": "f24ba8ae7c5ff8c7d7004892414efd3972e173af9cf5baa5d5fa72cfe1646130"
+    },
+    {
+      "index": 42,
+      "base64_chars": 1024,
+      "base64_part_sha256": "7c5ea65034c1502f99cda026f8ea3846b2bff89d70972eb6f7b461734392b10f"
+    },
+    {
+      "index": 43,
+      "base64_chars": 1024,
+      "base64_part_sha256": "7721350839636670d45619ba5c0dac1ac308a62946abba6ac246e364fab71c05"
+    },
+    {
+      "index": 44,
+      "base64_chars": 1024,
+      "base64_part_sha256": "eb5aef1faa620c89545d69ad8a93af7e758aa5a32919ffe9c85b521605ac08a2"
+    },
+    {
+      "index": 45,
+      "base64_chars": 1024,
+      "base64_part_sha256": "d31a6a21b26a0482d2a7920293c33f2d22e1dd87ae2c28c63adcf1d93da32094"
+    },
+    {
+      "index": 46,
+      "base64_chars": 1024,
+      "base64_part_sha256": "8f7229762703f0593c7904c7e6af6182a2eda08b23fac2adcc636267a4b36b4d"
+    },
+    {
+      "index": 47,
+      "base64_chars": 1024,
+      "base64_part_sha256": "c77624a7f11e770f0fa2bb1f6d27be6bb8de8746c891f88cdb5b7682833ca8cd"
+    },
+    {
+      "index": 48,
+      "base64_chars": 1024,
+      "base64_part_sha256": "2406b23a45a3648858597d32cc097c0b28b77522ef175e2854678223b0df20da"
+    },
+    {
+      "index": 49,
+      "base64_chars": 1024,
+      "base64_part_sha256": "c0338ddf492ec311dec8e1b5011755c588ae9df7cb198a22ab761fb55afaa02e"
+    },
+    {
+      "index": 50,
+      "base64_chars": 1024,
+      "base64_part_sha256": "248280575ba4b5c0af2b645ea278f23d0f1bb1df2059b60fcddf6790fba172e0"
+    },
+    {
+      "index": 51,
+      "base64_chars": 1024,
+      "base64_part_sha256": "37620df771418ab95e80a69331d4792389cf3b8fb0c097135185ce193fb4ac35"
+    },
+    {
+      "index": 52,
+      "base64_chars": 1024,
+      "base64_part_sha256": "7c4bb1f7ca7aa491fd62a10c0c7c9a98f58881ce392e496faa6885645c455341"
+    },
+    {
+      "index": 53,
+      "base64_chars": 1024,
+      "base64_part_sha256": "3a5f223fceea22741b5d468dccbf02683b382dd38d50765888396c58dc3ac04a"
+    },
+    {
+      "index": 54,
+      "base64_chars": 1024,
+      "base64_part_sha256": "df5e7c4314369163fe01557886c3fe3e3f4ed4dda29980891ae018dec4f22d21"
+    },
+    {
+      "index": 55,
+      "base64_chars": 1024,
+      "base64_part_sha256": "51acda1b0297b9720f8f269fb6e144976f4ce01982cd39c514b8c4c747aa5d50"
+    },
+    {
+      "index": 56,
+      "base64_chars": 1024,
+      "base64_part_sha256": "7258229c1bae63f906179332ce7011c05180ba815c598235bd782589a5084235"
+    },
+    {
+      "index": 57,
+      "base64_chars": 1024,
+      "base64_part_sha256": "59e81ce7578bf5994c8578ec13f595dd99c81c226d61a926ab3dea622fef6ad3"
+    },
+    {
+      "index": 58,
+      "base64_chars": 1024,
+      "base64_part_sha256": "9b63379d9cbe5ea818229397d6c2a0fbb37e2c641135e4260d6ed42e6909f2d1"
+    },
+    {
+      "index": 59,
+      "base64_chars": 1024,
+      "base64_part_sha256": "a073315abc25001804cda92db7e57b2e8253d3348c2e72d424d61d1adbab4c34"
+    },
+    {
+      "index": 60,
+      "base64_chars": 1024,
+      "base64_part_sha256": "9196df9b28ec3e36b21ea60adea471ce3c76fb334b00f7becc062c0316e6d89f"
+    },
+    {
+      "index": 61,
+      "base64_chars": 1024,
+      "base64_part_sha256": "15c40fc0128196e26970608123c03bcbb997da24a51d690fbed04e9479327b74"
+    },
+    {
+      "index": 62,
+      "base64_chars": 1024,
+      "base64_part_sha256": "698d5f83589cdc1bba2c831dafc5fd990131bcebd1194f8e1b8cade9c5b5b776"
+    },
+    {
+      "index": 63,
+      "base64_chars": 1024,
+      "base64_part_sha256": "a3ba7971f45b4f329071280e757b0df88d8a1b01cd52b1d81f08b32ce3a42320"
+    },
+    {
+      "index": 64,
+      "base64_chars": 1024,
+      "base64_part_sha256": "17ccdf8dccba8885518d6a82e274e1e86ab6e9d8c3a6a91dea160458c002d08a"
+    },
+    {
+      "index": 65,
+      "base64_chars": 1024,
+      "base64_part_sha256": "3ffd264c732aa0ac83948bdbc11df9d68fabae3bc77916df2aebe7a6b326b413"
+    },
+    {
+      "index": 66,
+      "base64_chars": 1024,
+      "base64_part_sha256": "af77623b2efde44b29d962da2fd4b0b3ff466513e8bb5f675d38ae2bdc10e3b3"
+    },
+    {
+      "index": 67,
+      "base64_chars": 1024,
+      "base64_part_sha256": "43500a15b49c29921ab8917dcd3457c216a6e25a6d07add93928ce55366cb6e7"
+    },
+    {
+      "index": 68,
+      "base64_chars": 1024,
+      "base64_part_sha256": "749f471f1153da2895cd0c6aa65a4736a21828e996efd1e9d084c86db8a5832c"
+    },
+    {
+      "index": 69,
+      "base64_chars": 1024,
+      "base64_part_sha256": "b8349dc2332b64cf861fc8e3fba1dffdb7ac62c6da0637477606d2b60b873671"
+    },
+    {
+      "index": 70,
+      "base64_chars": 1024,
+      "base64_part_sha256": "d9fa47b748dc1c4249b23bfdae8d0f523392e64e903ca58c1f817b7f43282305"
+    },
+    {
+      "index": 71,
+      "base64_chars": 1024,
+      "base64_part_sha256": "022134245701cf019b2bb8c9ab8fb08bc22c2247c93cb6c4d0d09e472307c23c"
+    },
+    {
+      "index": 72,
+      "base64_chars": 1024,
+      "base64_part_sha256": "434484f166d0973a3cc62c274d23b6e48dccfa1a816006e21f4ce8b5e1477ba0"
+    },
+    {
+      "index": 73,
+      "base64_chars": 1024,
+      "base64_part_sha256": "50bd6fc64c1174763a2196a44bbb2614f3e1957c165d40b723c21f1a3dbd59de"
+    },
+    {
+      "index": 74,
+      "base64_chars": 1024,
+      "base64_part_sha256": "7a9c45e51b97266fbd805656ca953ce8ebb72c02b0b15eaca657a534b6bd6f3a"
+    },
+    {
+      "index": 75,
+      "base64_chars": 1024,
+      "base64_part_sha256": "26b289d4a17e5563408fd556bc5c77b5c83551d1fcc8eaba1fc01365718086d8"
+    },
+    {
+      "index": 76,
+      "base64_chars": 1024,
+      "base64_part_sha256": "164e6dc9b9f34d65c4a551365370e3a54725670a6faaf8c81edf7548d69d2006"
+    },
+    {
+      "index": 77,
+      "base64_chars": 1024,
+      "base64_part_sha256": "b67d5fa4280b7eeb277492255a1bae09e79790dac9b84c8c4a714700b0f13d9b"
+    },
+    {
+      "index": 78,
+      "base64_chars": 1024,
+      "base64_part_sha256": "d6316b352fc2d75f735a29ac52c57d06bf28e9b57371c383f4863fc39a6ddfcf"
+    },
+    {
+      "index": 79,
+      "base64_chars": 1024,
+      "base64_part_sha256": "0f7cab00ddd718cfe73980d033cea7d22c720125c870d26ee2c28a953a0250d4"
+    },
+    {
+      "index": 80,
+      "base64_chars": 1024,
+      "base64_part_sha256": "878579ad2fd0aacac897cc0041aaec050a01434c42f7d8703e64a06b67fd2313"
+    },
+    {
+      "index": 81,
+      "base64_chars": 1024,
+      "base64_part_sha256": "2c78d80b1366f029e0c4c7cea11359ced3511bfa96a8a5d521724aca97d233d3"
+    },
+    {
+      "index": 82,
+      "base64_chars": 1024,
+      "base64_part_sha256": "2329676096c24ec5c055615d2d73e932045b554cca4302522a7a4f64aed2ded7"
+    },
+    {
+      "index": 83,
+      "base64_chars": 1024,
+      "base64_part_sha256": "1edb467f739edcf0e93d2283d2fa5dd6a0dd184f9d79dd7313683d58ecfe3a78"
+    },
+    {
+      "index": 84,
+      "base64_chars": 1024,
+      "base64_part_sha256": "f23366011cb4fcad7a06f487d5ffe9b31cb00cf94c4f7c97ae809137b920763b"
+    },
+    {
+      "index": 85,
+      "base64_chars": 1024,
+      "base64_part_sha256": "ce52288504223f65f48d4418defc89386858dfeff22f7989ff7a7a018a7ea0cb"
+    },
+    {
+      "index": 86,
+      "base64_chars": 1024,
+      "base64_part_sha256": "f55ece257bfdc6754c5e3901036d1d387979e90acefc4ea08af27539aa873b44"
+    },
+    {
+      "index": 87,
+      "base64_chars": 1024,
+      "base64_part_sha256": "4fecefaf268d62440afe6d5d78addb6b532a6d94aa5146ec10574b3a451c8276"
+    },
+    {
+      "index": 88,
+      "base64_chars": 1024,
+      "base64_part_sha256": "c245b5af2e811ae0e2976d4c3dfe89f38249f8fe641f71eca040b2e280dfbd57"
+    },
+    {
+      "index": 89,
+      "base64_chars": 1024,
+      "base64_part_sha256": "d4177dbea1763a233105c8583b5f4a5e29165ca19c972453e023b6f06991a39d"
+    },
+    {
+      "index": 90,
+      "base64_chars": 1024,
+      "base64_part_sha256": "dfb3b3e8004d7947afb678218cc1df1e18ee210f12503fed826147d0af980681"
+    },
+    {
+      "index": 91,
+      "base64_chars": 1024,
+      "base64_part_sha256": "2aeaf5ae02ae38aab82710abdeb22fc59b646c668fd7043fc399ee484482dbca"
+    },
+    {
+      "index": 92,
+      "base64_chars": 1024,
+      "base64_part_sha256": "a073f67a8f5b8c63ae72e020c9112ae15dd364e528b11be9c25e46fe45553992"
+    },
+    {
+      "index": 93,
+      "base64_chars": 1024,
+      "base64_part_sha256": "a52112ed50811f358ac96ac285c5549356a003474a1e65a64c6d5c8992a4f0b2"
+    },
+    {
+      "index": 94,
+      "base64_chars": 1024,
+      "base64_part_sha256": "b47d3fb577e2e8ff492a43ecc472e7f71c09f4511e4ae4c1917044e93ec22bed"
+    },
+    {
+      "index": 95,
+      "base64_chars": 1024,
+      "base64_part_sha256": "ff3801b8e0d9ac58348f29477a6984165defcaa7659f7cfdca3928714a10487d"
+    },
+    {
+      "index": 96,
+      "base64_chars": 1024,
+      "base64_part_sha256": "f1fe6fa6f97289293b44b26d270cb1467682deed87667d1c5f1e8d291d16230d"
+    },
+    {
+      "index": 97,
+      "base64_chars": 1024,
+      "base64_part_sha256": "9c6ef191997a9df7aadc53cf32f13925014c29a3db1c4226e7bf3112777feff7"
+    },
+    {
+      "index": 98,
+      "base64_chars": 1024,
+      "base64_part_sha256": "29a0d502769e1f5644411b082043a5cc4e490357cff138e911c1c15f8c6fcfae"
+    },
+    {
+      "index": 99,
+      "base64_chars": 1024,
+      "base64_part_sha256": "ef568707070ba371b5d1a3f51aeccfd450e6317503d3d0b9d615ec042ae8b1b0"
+    },
+    {
+      "index": 100,
+      "base64_chars": 1024,
+      "base64_part_sha256": "ea8a2ac07491b6ad794306a3249a025c3f3d3090670507edb8d73cd7d5ef6760"
+    },
+    {
+      "index": 101,
+      "base64_chars": 1024,
+      "base64_part_sha256": "f52530c2c361bad0fb115a92766845890a082845ac3d92193b4efc9507bf98ae"
+    },
+    {
+      "index": 102,
+      "base64_chars": 1024,
+      "base64_part_sha256": "85061dc7ce77f3e8f92cb616d8143b31e582837241bc60f539e0721cd35d0825"
+    },
+    {
+      "index": 103,
+      "base64_chars": 1024,
+      "base64_part_sha256": "8f909a69da534f358eb26e8cd754cbc6489b5c1332ef49f044342c6652b55c9d"
+    },
+    {
+      "index": 104,
+      "base64_chars": 700,
+      "base64_part_sha256": "8a3b72c5305e96079f13a91db3e64642d8f60fc70bd9a341c464233c98890cdc"
+    }
+  ]
+}
