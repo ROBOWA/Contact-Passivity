@@ -1,0 +1,209 @@
+{
+ "name": "extras",
+ "conditions": [
+  {
+   "method": "amanhoud",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 3122026,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed3122026__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 3122026,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed3122026__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 3122026,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed3122026__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 3122026,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed3122026__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 1,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed1__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 1,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed1__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 1,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed1__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 1,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed1__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 2,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed2__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 2,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed2__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 2,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed2__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "noise_sigma_N": 0.01,
+   "noise_seed": 2,
+   "log_decimate": 10,
+   "tag": "noise0.01_seed2__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 3122026,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed3122026__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 3122026,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed3122026__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 3122026,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed3122026__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 3122026,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed3122026__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 1,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed1__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 1,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed1__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 1,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed1__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 1,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed1__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 2,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed2__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 2,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed2__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 2,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed2__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "noise_sigma_N": 0.05,
+   "noise_seed": 2,
+   "log_decimate": 10,
+   "tag": "noise0.05_seed2__ours_reference",
+   "label": "ours_reference"
+  }
+ ]
+}

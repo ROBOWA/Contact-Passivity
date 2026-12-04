@@ -1,0 +1,5837 @@
+{
+ "name": "realistic_grid",
+ "conditions": [
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v12.5_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v12.5_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v12.5_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v12.5_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v12.5_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v12.5_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v12.5_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v12.5_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v25_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v25_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v25_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v25_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v25_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v25_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v25_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F5_v25_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v12.5_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v12.5_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v12.5_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v12.5_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v12.5_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v12.5_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v12.5_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v12.5_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v25_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v25_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v25_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v25_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v25_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v25_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v25_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F10_v25_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v25_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v25_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v25_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v25_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v25_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v25_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v25_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k26.6_F15_v25_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v12.5_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v12.5_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v12.5_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v12.5_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v12.5_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v12.5_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v12.5_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v12.5_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v25_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v25_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v25_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v25_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v25_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v25_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v25_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F5_v25_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v12.5_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v12.5_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v12.5_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v12.5_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v12.5_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v12.5_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v12.5_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v12.5_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v25_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v25_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v25_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v25_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v25_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v25_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v25_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F10_v25_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v12.5_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v12.5_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v12.5_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v12.5_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v12.5_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v12.5_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v12.5_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v12.5_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v25_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v25_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v25_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v25_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v25_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v25_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v25_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 38000.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k38_F15_v25_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v12.5_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v12.5_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v12.5_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v12.5_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v12.5_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v12.5_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v12.5_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v12.5_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v25_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v25_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v25_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v25_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v25_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v25_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v25_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 5.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F5_v25_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v12.5_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v12.5_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v12.5_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v12.5_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v12.5_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v12.5_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v12.5_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v12.5_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v25_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v25_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v25_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v25_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v25_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v25_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v25_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 10.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F10_v25_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v12.5_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v12.5_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v12.5_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v12.5_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v12.5_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v12.5_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v12.5_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v12.5_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v25_mu0.15__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v25_mu0.15__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v25_mu0.15__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v25_mu0.15__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v25_mu0.3__amanhoud",
+   "label": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v25_mu0.3__mirror50",
+   "label": "mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v25_mu0.3__ours_measured",
+   "label": "ours_measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 49400.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "tag": "R1k_k49.4_F15_v25_mu0.3__ours_reference",
+   "label": "ours_reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1
+  }
+ ]
+}

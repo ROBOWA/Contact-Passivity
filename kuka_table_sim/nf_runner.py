@@ -45,6 +45,8 @@ DEFAULT_CONDITION = dict(
     duration_s=60., control_period_ticks=2,
     human_events=[], steady_window_s=[10., 60.],
     log_decimate=1, tag='', freeze_beta=False, ctrl_overrides={},
+    robot=None,    # None (archived ideal arm) or dict(armature=[7], frictionloss=[7], damping=[7]); unknown to controllers except armature via M
+    surface=None,  # None or dict(offset_m, wave_amp_m, wave_len_m): true surface height error unknown to controllers
 )
 
 
@@ -171,6 +173,23 @@ def run(condition, out=None):
     author = cond['method'].startswith('amanhoud'); mirror_on = cond['method'] == 'amanhoud_mirror50'
     events = cond['human_events']; Ft = float(cond['target_force_N'])
     m, d, arm, home = sw.fresh_robot(c, np.array(common['q'])); plant = sw.SpherePlant(m, plant_c); sensor = FTSensor(m)
+    if cond['robot']:
+        for key in ('armature', 'frictionloss', 'damping'):
+            getattr(m, 'dof_' + key)[arm.dof_adr] = np.asarray(cond['robot'].get(key, [0.] * 7), float)
+        mujoco.mj_forward(m, d)
+    srf = cond['surface'] or {}
+    s_off = float(srf.get('offset_m', 0.)); s_amp = float(srf.get('wave_amp_m', 0.)); s_len = float(srf.get('wave_len_m', 1.))
+    centre = np.array(c['centre_xy_m']); Rc = float(c['radius_m'])
+
+    def true_geometry(gg):
+        # True surface = controller's sphere shifted along the normal by h(arc position); slope ignored (< 1 deg).
+        if not srf:
+            return gg, 0.
+        xy = gg['point'][:2] - centre; phi = math.atan2(xy[1], xy[0]); arg = 2 * math.pi * Rc * phi / s_len
+        r2 = float(xy @ xy); phidot = float(xy[0] * gg['slip'][1] - xy[1] * gg['slip'][0]) / r2
+        hh = s_off + s_amp * math.sin(arg); hdot = s_amp * math.cos(arg) * 2 * math.pi * Rc / s_len * phidot
+        gt = dict(gg); gt['delta'] = gg['delta'] + hh; gt['delta_dot'] = gg['delta_dot'] + hdot; gt['gap'] = -gt['delta']
+        return gt, hh
     hbody = m.body(c['human_body']).id; hlocal = np.array(c['human_local_m'])
     ctl = sw.SphereAmanhoud(c) if author else OursDS(c, cond['ff_eval'], cond['ff_gamma'])
     if not author:
@@ -179,14 +198,14 @@ def run(condition, out=None):
     noise = np.random.Generator(np.random.PCG64(c['noise_seed'])).normal(size=(N, 3)) * c['noise_sigma_N']
     names = ['Fn_true', 'Fn_meas', 'gap', 'delta_dot', 'speed', 'radial', 'px', 'py', 'inward', 'model_ff',
              'delta_c', 'beta', 'contact_ctl', 'slew', 'amp', 'Fh', 'hx', 'hy', 'hz', 'Fff', 'Fn_true_end',
-             'gap_end', 'pex', 'pey', 'ori_err_deg']
+             'gap_end', 'pex', 'pey', 'ori_err_deg', 'surface_h']
     L = {k: np.zeros(N) for k in names}
     previous = d.qfrc_bias.copy(); measured = np.zeros(3); last_fn = 0.; packet_g = None; held = None
     amp = slew = False; mirror_held = None; warnings = np.array(d.warning.number).copy()
     failure = None; start = time.monotonic(); k = -1; inward = 0.
     try:
         for k in range(N):
-            mujoco.mj_forward(m, d); g = plant.geometry(d); Fn, F = plant.sample(g)
+            mujoco.mj_forward(m, d); g = plant.geometry(d); gtrue, hsurf = true_geometry(g); Fn, F = plant.sample(gtrue)
             sw.rt.physical(m, d, g, Fn, c, arm, normal_force_record_only=True)
             o = sw.orientation_reference(g['rotation'], g['normal'], g['gap'], c)
             due = k % P == 0
@@ -228,11 +247,11 @@ def run(condition, out=None):
             if np.any(np.array(d.warning.number) != warnings):
                 raise RuntimeError('MuJoCo solver warning')
             mujoco.mj_kinematics(m, d); mujoco.mj_comPos(m, d); mujoco.mj_collision(m, d)
-            end = plant.geometry(d); Fn_end, _ = plant.sample(end)
+            end = plant.geometry(d); end, _ = true_geometry(end); Fn_end, _ = plant.sample(end)
             sw.rt.physical(m, d, end, Fn_end, c, arm, normal_force_record_only=True)
             xy = g['point'][:2] - np.array(c['centre_xy_m']); r = float(np.linalg.norm(xy))
             az = np.array([-xy[1] / r, xy[0] / r, 0.])
-            row = dict(Fn_true=Fn, Fn_meas=last_fn, gap=g['gap'], delta_dot=g['delta_dot'],
+            row = dict(Fn_true=Fn, Fn_meas=last_fn, gap=gtrue['gap'], delta_dot=gtrue['delta_dot'], surface_h=hsurf,
                        speed=float(g['contact_velocity'] @ az), radial=r - c['radius_m'], px=xy[0], py=xy[1],
                        inward=inward, model_ff=0. if author else held['model_ff'],
                        delta_c=0. if author else held['delta_c'], beta=0. if author else held['beta'],

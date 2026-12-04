@@ -1,0 +1,1133 @@
+{
+ "name": "compliance",
+ "conditions": [
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      6.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift6__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      6.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift6__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      6.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift6__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      6.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift6__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      8.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift8__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      8.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift8__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      8.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift8__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      8.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift8__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      9.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift9__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      9.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift9__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      9.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift9__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      9.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift9__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      10.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift10__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      10.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift10__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      10.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift10__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      10.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift10__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      11.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift11__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      11.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift11__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      11.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift11__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      11.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift11__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      12.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift12__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      12.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift12__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      12.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift12__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      12.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift12__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      13.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift13__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      13.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift13__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      13.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift13__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      13.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift13__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift14__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift14__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift14__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift14__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      16.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift16__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      16.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift16__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      16.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift16__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      16.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift16__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      20.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift20__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      20.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift20__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      20.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift20__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 1.0,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      20.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift20__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 0.25,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift14_existing__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.3,
+     "hold": 1.0,
+     "release": 0.3,
+     "force": [
+      1.0606601717798212,
+      -1.0606601717798212,
+      0.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "push_lateral__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 0.25,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift14_existing__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.3,
+     "hold": 1.0,
+     "release": 0.3,
+     "force": [
+      1.0606601717798212,
+      -1.0606601717798212,
+      0.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "push_lateral__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 0.25,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift14_existing__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.3,
+     "hold": 1.0,
+     "release": 0.3,
+     "force": [
+      1.0606601717798212,
+      -1.0606601717798212,
+      0.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "push_lateral__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.5,
+     "hold": 0.25,
+     "release": 0.5,
+     "force": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "lift14_existing__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "human_events": [
+    {
+     "onset": 20.0,
+     "rise": 0.3,
+     "hold": 1.0,
+     "release": 0.3,
+     "force": [
+      1.0606601717798212,
+      -1.0606601717798212,
+      0.0
+     ]
+    }
+   ],
+   "duration_s": 30.0,
+   "steady_window_s": [
+    10.0,
+    20.0
+   ],
+   "tag": "push_lateral__ours_reference",
+   "label": "ours_reference"
+  }
+ ]
+}

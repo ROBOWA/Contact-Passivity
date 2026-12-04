@@ -86,3 +86,29 @@ contact fraction, first-contact peak, settling time, slew-limited fraction, swee
   time to |Fn - target| < 0.5 N held 0.5 s after release, post-release peak force.
 - **Rule:** `ours_reference` must lift off at a human force no more than 1 N above the baseline's
   lift-off force, and must recover after release. No force-error integrator may be added.
+
+## Addendum 1 (written after the nominal diagnostics, before any run below)
+
+Diagnostics showed that, in the archived setup, the 500 Hz normal-force fluctuation of every
+method is driven by a shared artefact: joint 6 chatters at the 250 Hz Nyquist rate and is
+slew-limited on ~80% of control ticks (at 1 kHz control all methods fall to 0.003-0.012 N RMSE).
+The archived arm also has zero joint armature, friction and damping. To make sure the result does
+not rest on that artefact, the following are added. Parameters are fixed here, not tuned.
+
+**Realistic arm** (all methods; controllers do not compensate friction/damping; armature enters
+the mass matrix they already use): residual values after the iiwa's own joint-torque loop,
+armature = [0.2, 0.2, 0.1, 0.1, 0.05, 0.05, 0.02] kg m^2,
+Coulomb friction = [0.3, 0.3, 0.2, 0.2, 0.1, 0.1, 0.05] N m,
+viscous damping = [0.1, 0.1, 0.05, 0.05, 0.02, 0.02, 0.01] N m s/rad.
+
+- **R-grid**: the same 36 conditions x 4 methods on the realistic arm at **1 kHz** control.
+  Pass rule 1 (main claim vs `amanhoud`, all 36) is applied to it separately.
+- **R-nominal**: realistic arm at 500 Hz and at 1 kHz, nominal task, 4 methods.
+
+**Known-geometry stress test** (realistic arm, 1 kHz, nominal task, 4 methods). The method
+assumes the gap s is known; here the true surface differs from the controllers' sphere along
+its normal by h(arc position): offset +0.1 mm, offset -0.1 mm, waviness 50 um amplitude at
+20 mm and at 80 mm wavelength. Expected from the 1-DOF analysis: a depth-based law transmits
+height errors faster than the estimator (~1 Hz) as force error, while the constant-force
+baseline transmits mostly d_n*dh/dt. **No pass rule**; reported as a limitation whichever way
+it comes out.

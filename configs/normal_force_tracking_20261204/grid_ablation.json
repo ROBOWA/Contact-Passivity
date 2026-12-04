@@ -1,0 +1,97 @@
+{
+ "name": "ablation",
+ "conditions": [
+  {
+   "method": "amanhoud",
+   "tag": "nominal__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "tag": "nominal__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "tag": "nominal__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "tag": "nominal__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "ff_gamma": 0.25,
+   "tag": "gamma0.25__ours",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "ff_gamma": 0.5,
+   "tag": "gamma0.5__ours",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "ff_gamma": 0.75,
+   "tag": "gamma0.75__ours",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "ctrl_overrides": {
+    "penetration_gain_s": 253.33333333333334
+   },
+   "tag": "kdelta253__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "freeze_beta": true,
+   "tag": "freezebeta__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "noise_sigma_N": 0.0,
+   "tag": "noise0__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "amanhoud",
+   "control_period_ticks": 1,
+   "tag": "ctrl1khz__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "control_period_ticks": 1,
+   "tag": "ctrl1khz__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "control_period_ticks": 1,
+   "tag": "ctrl1khz__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "control_period_ticks": 1,
+   "tag": "ctrl1khz__ours_reference",
+   "label": "ours_reference"
+  }
+ ]
+}

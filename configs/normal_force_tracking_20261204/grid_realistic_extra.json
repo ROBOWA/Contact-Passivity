@@ -1,0 +1,909 @@
+{
+ "name": "realistic_extra",
+ "conditions": [
+  {
+   "method": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "tag": "R500_nominal__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "tag": "R1k_nominal__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "offset_m": 0.0001
+   },
+   "tag": "R1k_surface_offset+0.1mm__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "offset_m": -0.0001
+   },
+   "tag": "R1k_surface_offset-0.1mm__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "wave_amp_m": 5e-05,
+    "wave_len_m": 0.02
+   },
+   "tag": "R1k_surface_wave50um_20mm__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "wave_amp_m": 5e-05,
+    "wave_len_m": 0.08
+   },
+   "tag": "R1k_surface_wave50um_80mm__amanhoud",
+   "label": "amanhoud"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "tag": "R500_nominal__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "tag": "R1k_nominal__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "offset_m": 0.0001
+   },
+   "tag": "R1k_surface_offset+0.1mm__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "offset_m": -0.0001
+   },
+   "tag": "R1k_surface_offset-0.1mm__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "wave_amp_m": 5e-05,
+    "wave_len_m": 0.02
+   },
+   "tag": "R1k_surface_wave50um_20mm__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "amanhoud_mirror50",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "wave_amp_m": 5e-05,
+    "wave_len_m": 0.08
+   },
+   "tag": "R1k_surface_wave50um_80mm__mirror50",
+   "label": "mirror50"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "tag": "R500_nominal__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "tag": "R1k_nominal__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "offset_m": 0.0001
+   },
+   "tag": "R1k_surface_offset+0.1mm__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "offset_m": -0.0001
+   },
+   "tag": "R1k_surface_offset-0.1mm__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "wave_amp_m": 5e-05,
+    "wave_len_m": 0.02
+   },
+   "tag": "R1k_surface_wave50um_20mm__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "measured",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "wave_amp_m": 5e-05,
+    "wave_len_m": 0.08
+   },
+   "tag": "R1k_surface_wave50um_80mm__ours_measured",
+   "label": "ours_measured"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "tag": "R500_nominal__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "tag": "R1k_nominal__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "offset_m": 0.0001
+   },
+   "tag": "R1k_surface_offset+0.1mm__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "offset_m": -0.0001
+   },
+   "tag": "R1k_surface_offset-0.1mm__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "wave_amp_m": 5e-05,
+    "wave_len_m": 0.02
+   },
+   "tag": "R1k_surface_wave50um_20mm__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "surface": {
+    "wave_amp_m": 5e-05,
+    "wave_len_m": 0.08
+   },
+   "tag": "R1k_surface_wave50um_80mm__ours_reference",
+   "label": "ours_reference"
+  }
+ ]
+}
