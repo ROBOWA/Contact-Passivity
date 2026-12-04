@@ -1,0 +1,50 @@
+{
+  "schema": "C-SPHERE-REVISED50-D150-PLAN-V1",
+  "run_id": "sphere_revised50_D150_v12p5_20261203/attempt01",
+  "new_physics_trajectories": 1,
+  "reference": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01",
+  "config": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/sphere_revised50_D150_v12p5_20261203.json",
+  "config_sha256": "4d48b956742b7b4b1ad9e978574c2993ea40b4eb6763c4339ebfa362764fafb0",
+  "diff": {
+    "d_normal_Ns_m": {
+      "old": 400.0,
+      "new": 150.0
+    },
+    "d_tangent_Ns_m": {
+      "old": 400.0,
+      "new": 150.0
+    }
+  },
+  "speed_m_s": 0.0125,
+  "radius_m": 0.08,
+  "sphere_radius_m": 1.0,
+  "duration_s": 60,
+  "native_dt_s": 0.001,
+  "control_dt_s": 0.002,
+  "expected_steps": 60000,
+  "expected_DS_tau": 30000,
+  "steady_window_s": [
+    10,
+    60
+  ],
+  "expected_steady_n": 50000,
+  "radial_gain_s": 6.0,
+  "penetration_gain_s": 80.0,
+  "FF_gain": 0.5,
+  "guards": "unchanged;15N record only",
+  "QP": false,
+  "push": false,
+  "default_files_unchanged": true,
+  "old_references_reused": [
+    "amanhoud_500_1000 D150",
+    "amanhoud_mirror50_500_1000 D150",
+    "revised50_500_1000 D400"
+  ],
+  "inherited_pins": 16,
+  "inherited_pins_exact": true,
+  "duplicate_workers": [],
+  "free_bytes": 10157461504,
+  "forecast_bytes": 1073741824,
+  "reserve_bytes": 536870912,
+  "runner_sha256": "72ab065d70204d451a33d5d6c1c6b2b7eeca747c123feea30c4676812a18a2a8"
+}
