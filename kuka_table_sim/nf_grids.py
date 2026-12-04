@@ -90,9 +90,31 @@ def realistic_extra():
     return out
 
 
+def grid_1khz():
+    out = []
+    for c in evaluation():
+        c = dict(c); c['control_period_ticks'] = 1; c['tag'] = 'C1k_' + c['tag']
+        out.append(c)
+    return out
+
+
+def posthoc():
+    """POST-HOC diagnostic (not pre-registered): the estimator bias bound (6 N) and innovation clip (4 N) were
+    left at their 10 N values; at 15 N on the -30% surface the needed bias is -6.4 N. Scale both with target/10."""
+    out = []
+    for v, mu in itertools.product((0.0125, 0.025), (0.15, 0.30)):
+        key = f'k26.6_F15_v{v*1000:g}_mu{mu:g}'
+        for grid, extra in [('', {}), ('R1k_', dict(robot=ROBOT, control_period_ticks=1))]:
+            out.append(cond('ours_reference', f'{grid}{key}_betascaled__ours_reference', plant_k_N_m=26600., target_force_N=15.,
+                            speed_m_s=v, mu_plant=mu, log_decimate=10, ctrl_overrides={'beta_bound_N': 9., 'beta_innovation_N': 6.},
+                            **extra))
+    return out
+
+
 def main():
     for name, fn in [('ablation', ablation), ('evaluation', evaluation), ('extras', extras), ('compliance', compliance),
-                     ('realistic_grid', realistic_grid), ('realistic_extra', realistic_extra)]:
+                     ('realistic_grid', realistic_grid), ('realistic_extra', realistic_extra), ('posthoc', posthoc),
+                     ('grid_1khz', grid_1khz)]:
         conds = fn()
         tags = [c['tag'] for c in conds]
         assert len(tags) == len(set(tags)), name

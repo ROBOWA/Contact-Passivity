@@ -129,3 +129,16 @@ s in {0.1, 0.2, 0.3}; pick the largest s for which its mean speed on [10, 15) s 
 Then, with that arm, **at the archived 500 Hz rate**: the same 36 conditions x 4 methods
 (pass rule 1 applied separately), the nominal task at 1 kHz, and the four geometry stress cases
 (no pass rule).
+
+**Addendum 2 outcome (baseline-only feasibility check, 15 s nominal):** amanhoud mean speed
+2.82 / 2.48 / 2.27 mm/s for s = 0.1 / 0.2 / 0.3, and 3.29 mm/s even for s = 0 (armature and
+damping only), all below the 3.5 mm/s bar. Armature enters the mass matrix used by the shared
+orientation/posture controllers and changes the task itself, so **no corrected arm is adopted**
+and Addendum 2's grid is not run.
+
+## Addendum 3 (written before any run below)
+
+To test whether the grid verdict depends on the shared 500 Hz joint-6 chatter, repeat the same
+36 conditions x 4 methods on the **archived arm at 1 kHz control** (chatter absent at nominal:
+slew-limited ticks 0-8%). Pass rule 1 is applied separately. Force errors are expected to be
+small for every method, so ratios are reported alongside absolute values.

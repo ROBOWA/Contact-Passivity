@@ -1,0 +1,245 @@
+{
+ "name": "posthoc",
+ "conditions": [
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "ctrl_overrides": {
+    "beta_bound_N": 9.0,
+    "beta_innovation_N": 6.0
+   },
+   "tag": "k26.6_F15_v12.5_mu0.15_betascaled__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "ctrl_overrides": {
+    "beta_bound_N": 9.0,
+    "beta_innovation_N": 6.0
+   },
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.15_betascaled__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "ctrl_overrides": {
+    "beta_bound_N": 9.0,
+    "beta_innovation_N": 6.0
+   },
+   "tag": "k26.6_F15_v12.5_mu0.3_betascaled__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.0125,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "ctrl_overrides": {
+    "beta_bound_N": 9.0,
+    "beta_innovation_N": 6.0
+   },
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "tag": "R1k_k26.6_F15_v12.5_mu0.3_betascaled__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "ctrl_overrides": {
+    "beta_bound_N": 9.0,
+    "beta_innovation_N": 6.0
+   },
+   "tag": "k26.6_F15_v25_mu0.15_betascaled__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.15,
+   "log_decimate": 10,
+   "ctrl_overrides": {
+    "beta_bound_N": 9.0,
+    "beta_innovation_N": 6.0
+   },
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "tag": "R1k_k26.6_F15_v25_mu0.15_betascaled__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "ctrl_overrides": {
+    "beta_bound_N": 9.0,
+    "beta_innovation_N": 6.0
+   },
+   "tag": "k26.6_F15_v25_mu0.3_betascaled__ours_reference",
+   "label": "ours_reference"
+  },
+  {
+   "method": "ours",
+   "ff_eval": "reference",
+   "plant_k_N_m": 26600.0,
+   "target_force_N": 15.0,
+   "speed_m_s": 0.025,
+   "mu_plant": 0.3,
+   "log_decimate": 10,
+   "ctrl_overrides": {
+    "beta_bound_N": 9.0,
+    "beta_innovation_N": 6.0
+   },
+   "robot": {
+    "armature": [
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02
+    ],
+    "frictionloss": [
+     0.3,
+     0.3,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "damping": [
+     0.1,
+     0.1,
+     0.05,
+     0.05,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   "control_period_ticks": 1,
+   "tag": "R1k_k26.6_F15_v25_mu0.3_betascaled__ours_reference",
+   "label": "ours_reference"
+  }
+ ]
+}
