@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "source_pins_current_exact": true,
+  "first_FF_requested_s": 0.45,
+  "exact_original_Amanhoud_prefix_rows_before_FF": 450,
+  "prefix_comparison_fields": [
+    "q",
+    "v",
+    "Fn_true",
+    "gap",
+    "actual_tau",
+    "noise"
+  ],
+  "strict_reverse_control_updates": 52,
+  "near_zero_along_ell_updates": 1,
+  "nonpositive_along_ell_updates": 53,
+  "reverse_definition": "strict reverse dot<-1e-12 m/s; previous ADDON_REPLAY.reverse includes zero (dot<=0)",
+  "max_abs_tau_Nm_by_joint": [
+    1.8991829950958445,
+    68.08884567648289,
+    3.248384514752858,
+    33.723492085518664,
+    0.8655220959600568,
+    3.000004449533803,
+    3.180348550444678e-05
+  ],
+  "actuator_limits_Nm_by_joint": [
+    320.0,
+    320.0,
+    176.0,
+    176.0,
+    110.0,
+    40.0,
+    40.0
+  ],
+  "max_amplitude_ratio": 0.21277764273900904,
+  "minimum_protection_margins": {
+    "speed_margin": 1.3495257773024874,
+    "joint_margin": 0.13105108188128067,
+    "workspace_margin": 0.03868239906763399
+  },
+  "tank_min_J": 59.11448283186559,
+  "tank_beta_r_range": [
+    1.0,
+    1.0
+  ],
+  "tank_beta_n_range": [
+    1.0,
+    1.0
+  ],
+  "logical_bytes": 49360422,
+  "allocated_bytes": 49426432,
+  "free_bytes": 10200756224
+}

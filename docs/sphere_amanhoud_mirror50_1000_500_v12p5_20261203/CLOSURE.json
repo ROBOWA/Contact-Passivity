@@ -1,0 +1,174 @@
+{
+  "schema": "C-AMANHOUD-MIRROR50-CLOSED-V1",
+  "request_receipt": "8fbe37fa-4f86-42e5-b2a0-31fbe738f170",
+  "status": "COMPLETE",
+  "source_commit": "07251be2fb29bbc13cdeac69d25a6c0405f2b8c3",
+  "runtime_source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "reference_run_commit": "1b9e00fd79e29a900649cc7d1ac33a970b06a0b5",
+  "new_physics_trajectories": 1,
+  "old_physics_rerun": 0,
+  "retries": 0,
+  "observed_OS_exit": 0,
+  "pid": 8059,
+  "pid_start": "Thu Dec  3 20:04:07 2026",
+  "first_failure": null,
+  "secondary": [],
+  "integrated_native": 60000,
+  "DS_updates": 30000,
+  "tau_updates": 30000,
+  "model_dt_s": 0.001,
+  "control_dt_s": 0.002,
+  "held_tau_mismatch": 0,
+  "held_aux_mismatch": 0,
+  "mirror_commits": 29999,
+  "steady_window_half_open_s": [
+    10,
+    60
+  ],
+  "steady_n": 50000,
+  "speed_target_mm_s": 12.5,
+  "Fn_target_N": 10,
+  "QP_calls": 0,
+  "Brake_calls": 0,
+  "human_force": "off",
+  "normal_force_record_only": true,
+  "full_initial_reference_equal": true,
+  "source_config_pins_current_exact": true,
+  "baseline_config_diff": [
+    "method"
+  ],
+  "extra_FF_inside_original_tank": false,
+  "normal_and_baseline_same_input_replay_max_error": 0.0,
+  "mirror_module_same_input_replay_max_error": 0.0,
+  "mirror_formula_replay_max_error_N": 3.3306690738754696e-16,
+  "Fn_true_used_for_FF": false,
+  "FF_application": "world tangent TCP wrench via J_x.T before shared joint limits",
+  "actual_separate_post_limit_FF_wrench": "not uniquely decomposed",
+  "new_output": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01",
+  "metrics_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/METRICS.json",
+  "metrics_sha256": "adc41291cabf04f6b04d4920f7d81a02ad0f298d6303c569886193427bed2976",
+  "native_manifest_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/manifest.json",
+  "native_manifest_sha256": "02943b112e6bf342d4583b30f43e8f3b32878718d25512d25b57c11911b88941",
+  "initial_sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd",
+  "final_sha256": "fa848f88a87699d071d9d6a4bdae2b3ee5750dcac755c6d740a3e0bfbef22a9d",
+  "summary_sha256": "d56a59371e607439d772a2cdd26e513917b5be8ceb27aebd8bb812e7cff61b59",
+  "old_references": [
+    {
+      "method": "amanhoud_500_1000",
+      "metrics_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_v12p5_20261203/amanhoud_500_1000_METRICS.json",
+      "metrics_sha256": "ab5fbe62cc8640e50056445f80ac87116b70482e65b43ccbec1265098f62c4dc",
+      "native_manifest_path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/manifest.json",
+      "native_manifest_sha256": "886f119feee4cd6f044179b353e7a7f4b8e525396d2088497380977b72bc63c6",
+      "new_physics": false
+    },
+    {
+      "method": "revised50_500_1000",
+      "metrics_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_v12p5_20261203/revised50_500_1000_METRICS.json",
+      "metrics_sha256": "8695043fa48f9e8162baba4423a0e3270a9259909ecf7a74546b504a059a966c",
+      "native_manifest_path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/manifest.json",
+      "native_manifest_sha256": "592b1b22b8e0986b2bc546cc185cbe2e7a6ba5e2e10c737046b319ca26634f0e",
+      "new_physics": false
+    }
+  ],
+  "FF_steady": {
+    "count": 25000,
+    "enabled": 25000,
+    "reverse": 0,
+    "reverse_max_FF_N": 0.0,
+    "air": 0,
+    "air_max_FF_N": 0.0,
+    "Ff": {
+      "n": 25000,
+      "mean": 0.7425808434239872,
+      "RMS": 0.742677252090424,
+      "min": 0.7008905631663915,
+      "max": 0.7878156323677911
+    },
+    "aT": {
+      "n": 25000,
+      "mean": 1.0,
+      "RMS": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "chi": {
+      "n": 25000,
+      "mean": 0.9982830815489951,
+      "RMS": 0.9982901321702196,
+      "min": 0.9730086632397125,
+      "max": 1.0000000000000016
+    },
+    "ratio": {
+      "n": 25000,
+      "mean": 0.4991415407744974,
+      "RMS": 0.49914506608510983,
+      "min": 0.4865043316198563,
+      "max": 0.5000000000000008
+    },
+    "enabled_fraction": 1.0,
+    "reverse_exercised": false
+  },
+  "extra_checks": {
+    "status": "PASS",
+    "source_pins_current_exact": true,
+    "first_FF_requested_s": 0.45,
+    "exact_original_Amanhoud_prefix_rows_before_FF": 450,
+    "prefix_comparison_fields": [
+      "q",
+      "v",
+      "Fn_true",
+      "gap",
+      "actual_tau",
+      "noise"
+    ],
+    "strict_reverse_control_updates": 52,
+    "near_zero_along_ell_updates": 1,
+    "nonpositive_along_ell_updates": 53,
+    "reverse_definition": "strict reverse dot<-1e-12 m/s; previous ADDON_REPLAY.reverse includes zero (dot<=0)",
+    "max_abs_tau_Nm_by_joint": [
+      1.8991829950958445,
+      68.08884567648289,
+      3.248384514752858,
+      33.723492085518664,
+      0.8655220959600568,
+      3.000004449533803,
+      3.180348550444678e-05
+    ],
+    "actuator_limits_Nm_by_joint": [
+      320.0,
+      320.0,
+      176.0,
+      176.0,
+      110.0,
+      40.0,
+      40.0
+    ],
+    "max_amplitude_ratio": 0.21277764273900904,
+    "minimum_protection_margins": {
+      "speed_margin": 1.3495257773024874,
+      "joint_margin": 0.13105108188128067,
+      "workspace_margin": 0.03868239906763399
+    },
+    "tank_min_J": 59.11448283186559,
+    "tank_beta_r_range": [
+      1.0,
+      1.0
+    ],
+    "tank_beta_n_range": [
+      1.0,
+      1.0
+    ],
+    "logical_bytes": 49360422,
+    "allocated_bytes": 49426432,
+    "free_bytes": 10200756224
+  },
+  "test_history": [
+    "FOCUSED_TESTS_01: synthetic missing slip and exact-zero roundoff assertion; preserved",
+    "FOCUSED_TESTS_02: corrected fixtures,4pass,0robot/model/integrationcalls",
+    "PREFLIGHT_01: nonUTF8 process-list decode; preserved, before any physics",
+    "preflight repeated with replacement decoding; runtime source unchanged"
+  ],
+  "free_observed_bytes": 10159493120,
+  "storage_capture": "after compact report, before closure/manifest/git metadata; no deletions",
+  "no_passivity_claim": true
+}

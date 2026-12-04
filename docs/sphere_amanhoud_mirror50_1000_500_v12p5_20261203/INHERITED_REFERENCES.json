@@ -1,0 +1,18 @@
+[
+  {
+    "method": "amanhoud_500_1000",
+    "metrics_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_v12p5_20261203/amanhoud_500_1000_METRICS.json",
+    "metrics_sha256": "ab5fbe62cc8640e50056445f80ac87116b70482e65b43ccbec1265098f62c4dc",
+    "native_manifest_path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/manifest.json",
+    "native_manifest_sha256": "886f119feee4cd6f044179b353e7a7f4b8e525396d2088497380977b72bc63c6",
+    "new_physics": false
+  },
+  {
+    "method": "revised50_500_1000",
+    "metrics_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_v12p5_20261203/revised50_500_1000_METRICS.json",
+    "metrics_sha256": "8695043fa48f9e8162baba4423a0e3270a9259909ecf7a74546b504a059a966c",
+    "native_manifest_path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/manifest.json",
+    "native_manifest_sha256": "592b1b22b8e0986b2bc546cc185cbe2e7a6ba5e2e10c737046b319ca26634f0e",
+    "new_physics": false
+  }
+]

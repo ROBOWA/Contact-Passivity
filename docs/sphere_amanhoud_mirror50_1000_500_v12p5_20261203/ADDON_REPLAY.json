@@ -1,0 +1,97 @@
+{
+  "rows": 60000,
+  "mirror_commits": 29999,
+  "held_FF_mismatch": 0,
+  "max_errors": {
+    "original_vd": 0.0,
+    "original_force": 0.0,
+    "original_inward": 0.0,
+    "original_parallel": 0.0,
+    "original_tank": 0.0,
+    "mirror_module": 0.0,
+    "mirror_formula": 3.3306690738754696e-16,
+    "wrench_sum": 0.0,
+    "FF_dot_n_control": 4.9439619065339e-17,
+    "FF_dot_n_held": 7.871001725626159e-06
+  },
+  "replay": "exact original SphereAmanhoud and exact ControlClockDS query/commit on recorded causal inputs",
+  "extra_FF_inside_original_tank": false,
+  "FF_values": "requested additive world TCP wrench before total joint amplitude/slew limits",
+  "post_limit_separate_FF_wrench": "not uniquely decomposed; no claim request equals independently realized endpoint force",
+  "all": {
+    "count": 30000,
+    "enabled": 29775,
+    "reverse": 53,
+    "reverse_max_FF_N": 0.0,
+    "air": 205,
+    "air_max_FF_N": 0.0,
+    "Ff": {
+      "n": 30000,
+      "mean": 0.7185051940929558,
+      "RMS": 0.7260246095452175,
+      "min": 0.0,
+      "max": 0.844776711377566
+    },
+    "aT": {
+      "n": 30000,
+      "mean": 0.9920997364115542,
+      "RMS": 0.9959968907819431,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "chi": {
+      "n": 30000,
+      "mean": 0.9808396052680847,
+      "RMS": 0.9851340269279204,
+      "min": 0.0,
+      "max": 1.0000000000000016
+    },
+    "ratio": {
+      "n": 29908,
+      "mean": 0.4893338493421062,
+      "RMS": 0.4920595044762125,
+      "min": 0.0,
+      "max": 0.5000000000000008
+    },
+    "enabled_fraction": 0.9925,
+    "reverse_exercised": true
+  },
+  "steady": {
+    "count": 25000,
+    "enabled": 25000,
+    "reverse": 0,
+    "reverse_max_FF_N": 0.0,
+    "air": 0,
+    "air_max_FF_N": 0.0,
+    "Ff": {
+      "n": 25000,
+      "mean": 0.7425808434239872,
+      "RMS": 0.742677252090424,
+      "min": 0.7008905631663915,
+      "max": 0.7878156323677911
+    },
+    "aT": {
+      "n": 25000,
+      "mean": 1.0,
+      "RMS": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "chi": {
+      "n": 25000,
+      "mean": 0.9982830815489951,
+      "RMS": 0.9982901321702196,
+      "min": 0.9730086632397125,
+      "max": 1.0000000000000016
+    },
+    "ratio": {
+      "n": 25000,
+      "mean": 0.4991415407744974,
+      "RMS": 0.49914506608510983,
+      "min": 0.4865043316198563,
+      "max": 0.5000000000000008
+    },
+    "enabled_fraction": 1.0,
+    "reverse_exercised": false
+  }
+}

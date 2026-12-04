@@ -1,0 +1,334 @@
+{
+  "schema": "C-AMANHOUD-MIRROR50-MANIFEST-V1",
+  "source_commit": "07251be2fb29bbc13cdeac69d25a6c0405f2b8c3",
+  "runtime_source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "config_sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "assets/iiwa14_torque.xml",
+      "bytes": 12257,
+      "sha256": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e"
+    },
+    {
+      "path": "assets/polishing_tool.xml",
+      "bytes": 2905,
+      "sha256": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+    },
+    {
+      "path": "assets/revised_ds_scene.xml",
+      "bytes": 2206,
+      "sha256": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780"
+    },
+    {
+      "path": "configs/sphere_common_1000_500_20261203.json",
+      "bytes": 2066,
+      "sha256": "da69c1b81efb523c620f97d6380f4369eaa69eeb2ec637c0d07870615ad891fd"
+    },
+    {
+      "path": "configs/sphere_common_1000_500_v12p5_20261203.json",
+      "bytes": 2068,
+      "sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9"
+    },
+    {
+      "path": "configs/sphere_wiping_20261203.json",
+      "bytes": 2061,
+      "sha256": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/ADDON_REPLAY.json",
+      "bytes": 2424,
+      "sha256": "eb1a28c26715dd33589e891113c3533a53ee9982363cc74734f5072346f4ef58"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/CLOSURE.json",
+      "bytes": 6430,
+      "sha256": "4cad16e9f0c065beb5cfb0dfe3c7192571aafe5ff3c78742316c088ebf935d6c"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/CONSOLE.txt",
+      "bytes": 104,
+      "sha256": "2a2437f17c12537e3dde67f5eda2671a89252e597ff2c1aecbab738e05a860a6"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/EXTRA_CLOSED_CHECKS.json",
+      "bytes": 1230,
+      "sha256": "3ad562df1d8ec1583e1a2b620a5990d6de7c4303fabfe61db11a6256cd9613bf"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/FOCUSED_TESTS_01.txt",
+      "bytes": 3773,
+      "sha256": "2be97e7edbe3d774118d7861acc48beeacbbae97272dab33fb36e680bd09c916"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/FOCUSED_TESTS_02.txt",
+      "bytes": 688,
+      "sha256": "3a032d9ebf3b988a251f9b1ad05855da8eb062462f80c0b8edaf053b029be4d8"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/INHERITED_REFERENCES.json",
+      "bytes": 1154,
+      "sha256": "6d494ec8342fdcd691845934da1b7ff131b003629b9081b8a678f9f31a2103c8"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 1201,
+      "sha256": "da03fa241624eb21aef3e2b8bceb09a8e194f3bc0f43cf513e23fbb9be0d69bc"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/METRICS.json",
+      "bytes": 6583,
+      "sha256": "adc41291cabf04f6b04d4920f7d81a02ad0f298d6303c569886193427bed2976"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/OS_EXIT.json",
+      "bytes": 68,
+      "sha256": "2ea89838214fb67d29085cfec1e217f9d023c22db1a0ea4fe6171a043e27849d"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/PREFLIGHT.json",
+      "bytes": 865,
+      "sha256": "146814bdf033c95077d2d2e549955bcf00d1dc72c1744d36211e8ba74c13f28d"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/PREFLIGHT_01_FAILURE.txt",
+      "bytes": 227,
+      "sha256": "f2324621969cd728358a4278f72c58bf807470d868ed04870ddb027d292cbe63"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/README.md",
+      "bytes": 8027,
+      "sha256": "37543f9c983b8df16e83930817d74d07f572be205dc3d6fab48c3ee4cfb998fc"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/READOUT_01.txt",
+      "bytes": 8055,
+      "sha256": "3d61e7c77df27e243151bf306c61656c0a46b24d3d696a00ecf820a33fdcbf0c"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/READOUT_EXIT.json",
+      "bytes": 75,
+      "sha256": "342e0594847306437caef5a6eb610cbffbf3298b0f16592a8c7554fb267e8b8c"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/RUN_LOOP_DELTA.patch",
+      "bytes": 4334,
+      "sha256": "85ded629b34f9b488c9cfdd12054655371a433258f607bd74024965cb245d709"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/RUN_PLAN.json",
+      "bytes": 1158,
+      "sha256": "5622efb0fb56d58886b5e8ca2a8bf3ecee0504e942eb8e19508a7846420fea06"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/SPEED_BINDING.json",
+      "bytes": 1051,
+      "sha256": "25f7dcce2547ad24e7b4c0279ba50b5745929b7c7aff032263976aefb8a9480b"
+    },
+    {
+      "path": "docs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/THREE_WAY_COMPARISON.json",
+      "bytes": 15548,
+      "sha256": "be28bcd491ae802f1d4ad64bdf39e25714b1b9e577ce0feaa0498b85f2f265fb"
+    },
+    {
+      "path": "kuka_table_sim/amanhoud_rss2019.py",
+      "bytes": 14891,
+      "sha256": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d"
+    },
+    {
+      "path": "kuka_table_sim/ft_sensor.py",
+      "bytes": 6512,
+      "sha256": "e0c241bfb6363f6c84be88f913e4138fa4c15e206236223efe4e2803601b1c4f"
+    },
+    {
+      "path": "kuka_table_sim/holding.py",
+      "bytes": 12812,
+      "sha256": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b"
+    },
+    {
+      "path": "kuka_table_sim/ik.py",
+      "bytes": 7952,
+      "sha256": "21990b692b9dfc9afc99b086e6c9cc2c9286bc15b0c579a6cb7a9feac36ee0b3"
+    },
+    {
+      "path": "kuka_table_sim/revised_ds_experiment.py",
+      "bytes": 23449,
+      "sha256": "c97dceb48b41bf35dbcb275cf901e1585fafb8e55eadf653ced7bcd9e000a5bb"
+    },
+    {
+      "path": "kuka_table_sim/revised_normal_ds.py",
+      "bytes": 6886,
+      "sha256": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6"
+    },
+    {
+      "path": "kuka_table_sim/scene.py",
+      "bytes": 4530,
+      "sha256": "df192b203fda772ae153a326d8c7137fa6db7e97c637367a8ad0afe7f6d2af64"
+    },
+    {
+      "path": "kuka_table_sim/sphere_amanhoud_mirror50.py",
+      "bytes": 15520,
+      "sha256": "6937971564dccbcfdd6b9422b679a0ce7b1758cf4b3a251dfc45ec29e9ed6dfe"
+    },
+    {
+      "path": "kuka_table_sim/sphere_amanhoud_mirror50_readout.py",
+      "bytes": 9980,
+      "sha256": "17b245b8860026c598d486a900471c0e1b5aa3fcb69395060589ffcd0b1b8ef8"
+    },
+    {
+      "path": "kuka_table_sim/sphere_common_hz.py",
+      "bytes": 12879,
+      "sha256": "a1aa4b17e9a5d190ed4a1ef51c98e70a0ca8d3228981497c14b321ab60f66ab9"
+    },
+    {
+      "path": "kuka_table_sim/sphere_speed_pair.py",
+      "bytes": 3856,
+      "sha256": "f5157338a1a99c0c2232713b958056302f3232ca665d7fdaf95b36dbf47bbbf8"
+    },
+    {
+      "path": "kuka_table_sim/sphere_wiping.py",
+      "bytes": 21577,
+      "sha256": "1dd35a2c8fb1da0a9afbc73df48bb7b46fa1d34aeaf26771632e9a5cb5cfccfc"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/COMMON_INITIAL.json",
+      "bytes": 1270,
+      "sha256": "3b70a37411c574106f4c9ff123d2762a2561ed655bae2cef1e68d2c41f956d58"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/CONFIG.json",
+      "bytes": 2068,
+      "sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/MIRROR_CONFIG.json",
+      "bytes": 2177,
+      "sha256": "8ac3471fcc7b300d304adcca9c3797b300b3bb260fb3a146a19c08f80d6acc12"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/SCENARIO.json",
+      "bytes": 682,
+      "sha256": "ced291c2a2f52870181396e9a414823782c36a8d5e087817e4acb57d0d2c4392"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/SOURCE.json",
+      "bytes": 2870,
+      "sha256": "ee8003193315404abec5afc3f215d808495139aff3bf7ec5d52a6321ec9e506e"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/STATUS.json",
+      "bytes": 726,
+      "sha256": "505d9f2f8c74581f8f09d98f055a1ddb6082a70957f53135097e3dc7da153e2d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/CONFIG.json",
+      "bytes": 2346,
+      "sha256": "a38660daacf8dde888bb52c46e798f576fa99a4a046128b7c8dcada0764d22a9"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/FINAL.json",
+      "bytes": 1903,
+      "sha256": "fa848f88a87699d071d9d6a4bdae2b3ee5750dcac755c6d740a3e0bfbef22a9d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/INITIAL.json",
+      "bytes": 1591,
+      "sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/PROGRESS.json",
+      "bytes": 122,
+      "sha256": "6926129c317f2543e7f86ed61564473fff9923d1081c5d39aecb932f232e5ed3"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000000.npz",
+      "bytes": 3282582,
+      "sha256": "2decb2d1b30758c884315489ae27fd2b0c52aba9f9873988f32684fd7d03f846"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000001.npz",
+      "bytes": 3286509,
+      "sha256": "7fbc28d62097cd5656b780361c32c90b9a39fec09fe7cba042fc9f887b24f06c"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000002.npz",
+      "bytes": 3313255,
+      "sha256": "f5917453c11b895e9afcac1976b5ec9ed5756ba15b815b9c9e53c9212c45fb02"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000003.npz",
+      "bytes": 3307651,
+      "sha256": "c8ad7fd5b33461e95c4b70bf809404e05c873edfa3f49fcffefa6f7001d08aaf"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000004.npz",
+      "bytes": 3289780,
+      "sha256": "90436af52a6d102adaca2e530cbc5447e772342bf2020c52fc5195f403f2cba3"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000005.npz",
+      "bytes": 3281922,
+      "sha256": "3ee09d3f9ca8b6ce551f907b218ee0e19813b5444376101de662c70d41c8234d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000006.npz",
+      "bytes": 3312798,
+      "sha256": "ee5a88a16e17489a8fb3983a2ca9ee910f54cb6743deb58afcf2977054dfbd90"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000007.npz",
+      "bytes": 3284136,
+      "sha256": "49ee14518547034a9bfdcb2a85412f74e63057243496f83fc9a26d7d22acf312"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000008.npz",
+      "bytes": 3281953,
+      "sha256": "97a1cbf5f2eecca7e51fd3eb19df2f65bb8c4199092f8e03bc58dce952f846b4"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000009.npz",
+      "bytes": 3297906,
+      "sha256": "a681cde25aa3b0367047e798a27d4906c558d27eb2885ceb25285a54f8c10bbf"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000010.npz",
+      "bytes": 3301251,
+      "sha256": "01fadc0f352c2ad8dff7e80b3d4fbcf023f47e87fecdbfad70faef193de8cb8d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000011.npz",
+      "bytes": 3281416,
+      "sha256": "1d73e0721857de6fb1946cb0e5da90caa8bb3c5e56bb3b965da8df69c2e4a75a"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000012.npz",
+      "bytes": 3289127,
+      "sha256": "ef067e3857e1449c823c2c5c60fb2b86681fbd19739c664c8381f756d8272f7f"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000013.npz",
+      "bytes": 3265436,
+      "sha256": "fcc6a8232f1d89faba42f5c2a4935af11220c4bb3eec1584b20a1d7f7c9b8207"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/chunk_000014.npz",
+      "bytes": 3265631,
+      "sha256": "15d4d51506ecce39e17fac58c901299f7aa83d3d211314fe0f70b7b19b927e25"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/native/manifest.json",
+      "bytes": 2753,
+      "sha256": "02943b112e6bf342d4583b30f43e8f3b32878718d25512d25b57c11911b88941"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_amanhoud_mirror50_1000_500_v12p5_20261203/attempt01/amanhoud_mirror50_500_1000/summary.json",
+      "bytes": 561,
+      "sha256": "d56a59371e607439d772a2cdd26e513917b5be8ceb27aebd8bb812e7cff61b59"
+    },
+    {
+      "path": "tests/test_sphere_amanhoud_mirror50.py",
+      "bytes": 3759,
+      "sha256": "dd556ba51301964a37de628cb38a53379e17ac84294d19635785993de1040015"
+    }
+  ]
+}

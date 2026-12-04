@@ -1,0 +1,2 @@
+START amanhoud_mirror50_500_1000 speed_m_s 0.0125
+CLOSED amanhoud_mirror50_500_1000 COMPLETE 60000 None
