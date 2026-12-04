@@ -1,0 +1,51 @@
+# Opt-in manuscript-v5. Original circular H18.95 DS task and gains are unchanged.
+[run]
+duration_s = 1.6
+viewer = false
+output_root = "results/v5_dual_account_20261203"
+[account]
+# With no independently validated positive bound, Eq. (5) books zero credit.
+# Use "validated_signed_discrete" only under a validated fixed-surface work bound.
+realized_credit_policy = "zero"
+C_initial_J = 1.0
+H_initial_mJ = 18.95
+H_cap_mJ = 18.95
+# Subtract a provisional fixed error allowance from the evolving estimate.
+# 18.95 - 0.95 = 18 mJ at the default start; this value is uncalibrated.
+H_balance_mode = "fixed_error"
+H_error_mJ = 0.95
+# Unique CURRENT switch thresholds; not part of RH=.30K.
+eta_C_J = 0.0
+eta_H_J = 0.001
+# Per-command work quadrature/model assumptions, uncalibrated at new rates.
+epsilon_C_J = 0.00001
+epsilon_H_J = 0.000001
+# Candidate-model remainder assumptions, separate from current switch.
+eta_C_plus_J = 0.00001
+eta_H_plus_J = 0.000001
+history_allowance_per_active_native_J = 0.0000001
+[qp]
+alpha = 0.05
+# Human tank override: per-command allowed fraction of current margin decrease
+# before shaping slack. Omit it to use alpha for both accounts.
+# alpha_H = 0.01
+lambda_C = 1000.0
+lambda_H = 1000.0
+sigma_C_ref_J = 0.01
+sigma_H_ref_J = 0.01
+[brake]
+# Retune the original seven-axis Brake damping for 2 ms zero-order holds.
+# At the loaded state, max eigenvalue of Ts*M^-1*D1 drops from 6.36 to 0.636.
+damping_scale = 0.10
+T_B_s = 0.05
+T_r_s = 0.05
+damping_ramp_factor = 2.0
+[observer]
+# Declared maximum force for the last completed, singly sampled native interval.
+force_envelope_N = 20.0
+MC_histories = 128
+MC_delta = 0.05
+joint_torque_sigma_Nm = 0.002
+wrist_force_sigma_N = 0.02
+wrist_moment_sigma_Nm = 0.0005
+seed = 42

@@ -1,0 +1,152 @@
+{
+  "root": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500",
+  "C_worktree": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance",
+  "C_HEAD": "1b9e00fd79e29a900649cc7d1ac33a970b06a0b5",
+  "validated_source": {
+    "commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+    "frozen_geometry_controller_commit": "dd108f67351543644059942179aefcd79c450f6f",
+    "files": {
+      "kuka_table_sim/sphere_common_hz.py": "a1aa4b17e9a5d190ed4a1ef51c98e70a0ca8d3228981497c14b321ab60f66ab9",
+      "configs/sphere_common_1000_500_20261203.json": "da69c1b81efb523c620f97d6380f4369eaa69eeb2ec637c0d07870615ad891fd",
+      "kuka_table_sim/sphere_wiping.py": "1dd35a2c8fb1da0a9afbc73df48bb7b46fa1d34aeaf26771632e9a5cb5cfccfc",
+      "configs/sphere_wiping_20261203.json": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156",
+      "kuka_table_sim/revised_normal_ds.py": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6",
+      "kuka_table_sim/revised_ds_experiment.py": "c97dceb48b41bf35dbcb275cf901e1585fafb8e55eadf653ced7bcd9e000a5bb",
+      "kuka_table_sim/amanhoud_rss2019.py": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d",
+      "kuka_table_sim/ik.py": "21990b692b9dfc9afc99b086e6c9cc2c9286bc15b0c579a6cb7a9feac36ee0b3",
+      "kuka_table_sim/ft_sensor.py": "e0c241bfb6363f6c84be88f913e4138fa4c15e206236223efe4e2803601b1c4f",
+      "kuka_table_sim/scene.py": "df192b203fda772ae153a326d8c7137fa6db7e97c637367a8ad0afe7f6d2af64",
+      "kuka_table_sim/holding.py": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b",
+      "assets/revised_ds_scene.xml": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780",
+      "assets/iiwa14_torque.xml": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e",
+      "assets/polishing_tool.xml": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+    },
+    "pid": 5988,
+    "pid_start": "Thu Dec  3 19:18:59 2026",
+    "argv": [
+      "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_common_hz.py",
+      "--config",
+      "configs/sphere_common_1000_500_20261203.json",
+      "--out",
+      "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01"
+    ],
+    "python": "3.13.5",
+    "numpy": "2.5.4",
+    "mujoco": "3.15.0",
+    "initial_reference_SHA": "3b70a37411c574106f4c9ff123d2762a2561ed655bae2cef1e68d2c41f956d58"
+  },
+  "C_files": {
+    "kuka_table_sim/sphere_wiping.py": {
+      "sha256": "1dd35a2c8fb1da0a9afbc73df48bb7b46fa1d34aeaf26771632e9a5cb5cfccfc",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/kuka_table_sim/sphere_wiping.py",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_wiping.py"
+    },
+    "kuka_table_sim/sphere_common_hz.py": {
+      "sha256": "a1aa4b17e9a5d190ed4a1ef51c98e70a0ca8d3228981497c14b321ab60f66ab9",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/kuka_table_sim/sphere_common_hz.py",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_common_hz.py"
+    },
+    "kuka_table_sim/revised_normal_ds.py": {
+      "sha256": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/kuka_table_sim/revised_normal_ds.py",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/revised_normal_ds.py"
+    },
+    "kuka_table_sim/revised_ds_experiment.py": {
+      "sha256": "c97dceb48b41bf35dbcb275cf901e1585fafb8e55eadf653ced7bcd9e000a5bb",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/kuka_table_sim/revised_ds_experiment.py",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/revised_ds_experiment.py"
+    },
+    "kuka_table_sim/amanhoud_rss2019.py": {
+      "sha256": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/kuka_table_sim/amanhoud_rss2019.py",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/amanhoud_rss2019.py"
+    },
+    "kuka_table_sim/ft_sensor.py": {
+      "sha256": "e0c241bfb6363f6c84be88f913e4138fa4c15e206236223efe4e2803601b1c4f",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/kuka_table_sim/ft_sensor.py",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/ft_sensor.py"
+    },
+    "kuka_table_sim/holding.py": {
+      "sha256": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/kuka_table_sim/holding.py",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/holding.py"
+    },
+    "kuka_table_sim/ik.py": {
+      "sha256": "21990b692b9dfc9afc99b086e6c9cc2c9286bc15b0c579a6cb7a9feac36ee0b3",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/kuka_table_sim/ik.py",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/ik.py"
+    },
+    "kuka_table_sim/scene.py": {
+      "sha256": "df192b203fda772ae153a326d8c7137fa6db7e97c637367a8ad0afe7f6d2af64",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/kuka_table_sim/scene.py",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/scene.py"
+    },
+    "configs/sphere_common_1000_500_20261203.json": {
+      "sha256": "da69c1b81efb523c620f97d6380f4369eaa69eeb2ec637c0d07870615ad891fd",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/configs/sphere_common_1000_500_20261203.json",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/sphere_common_1000_500_20261203.json"
+    },
+    "assets/revised_ds_scene.xml": {
+      "sha256": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/assets/revised_ds_scene.xml",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/assets/revised_ds_scene.xml"
+    },
+    "assets/iiwa14_torque.xml": {
+      "sha256": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/assets/iiwa14_torque.xml",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/assets/iiwa14_torque.xml"
+    },
+    "assets/polishing_tool.xml": {
+      "sha256": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/assets/polishing_tool.xml",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/assets/polishing_tool.xml"
+    },
+    "docs/sphere_common_1000_500_20261203/README.md": {
+      "sha256": "5aefb62e89ea8dc8bea798f44a93668d2e1e6ccbbbba49bbd7ca597e9b88d713",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/docs/sphere_common_1000_500_20261203/README.md",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/README.md"
+    },
+    "docs/sphere_common_1000_500_20261203/MANIFEST.json": {
+      "sha256": "81b85874b1298d79c8d655e5d3ad9da0dd9b21ae529efa249ff5c3abc17cbc3c",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/docs/sphere_common_1000_500_20261203/MANIFEST.json",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/MANIFEST.json"
+    },
+    "docs/sphere_common_1000_500_20261203/CLOCK_AND_ESTIMATOR_DETAIL.json": {
+      "sha256": "b3eeb04c617cade86fa2fab9a65d81689cf69fc3dc488f3c657ec9b239dadfaa",
+      "copy": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/sphere_A_live/20261203_A_s2xe15ha/vendor/docs/sphere_common_1000_500_20261203/CLOCK_AND_ESTIMATOR_DETAIL.json",
+      "original": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/CLOCK_AND_ESTIMATOR_DETAIL.json"
+    }
+  },
+  "canonical_hashes": {
+    "kuka_table_sim/v5_prediction.py": "72c481639193d0ffb4742e0f2bf112b18c27d0d5aa8cc3c1256d903c517f4b12",
+    "kuka_table_sim/v5_qp.py": "9ba87f2fa60de9a1f2ada0f11edb58097576ced3186ea59737572760818c1a49",
+    "kuka_table_sim/v5_run.py": "6d1fcdbf2b5bc0dca161e78a1d87c5f661fb138e07367657de680910b67e9d64",
+    "kuka_table_sim/v5_dynamics.py": "b3d97eed0abfc45a641c2fc0f5e3187e43bee8fdc64c2973a39aae97b7f1f399",
+    "kuka_table_sim/unified_contact_robot.py": "7106f306201790401314f1cfa83b267de096e6fbbaafa7b12f64f25bd66dd6c6",
+    "v5_settings.toml": "fac99178f55077f0cde70b330270194a23a7e229ef9ad8141aad87a32562f74b",
+    "run_v5.sh": "3a764d557c49abd1b27038800ebc2e2e92b5fcdf9041f18bfc7f97f637d4d90a"
+  },
+  "C_run": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000",
+  "C_summary": {
+    "id": "revised50_500_1000",
+    "status": "COMPLETE",
+    "integrated_native": 60000,
+    "accepted_native": 60000,
+    "requested_native": 60000,
+    "n_steps": 60000,
+    "mj_step_calls": 60000,
+    "DS_updates": 30000,
+    "tau_updates": 30000,
+    "estimator_commits": 29999,
+    "model_dt": 0.001,
+    "ctrl_dt": 0.002,
+    "sim_end_s": 60.0,
+    "first_failure": null,
+    "secondary": [],
+    "wall_s": 22.970359125058167,
+    "QP_calls": 0,
+    "Brake_calls": 0,
+    "normal_force_record_only": true
+  },
+  "base_flat_job": "/Users/carl/code/contactPassivity/results/releases/rss_v5_h18_1000_500/results/a_c_live_nominal_demo/20261203_145828_A_anf9kd8m"
+}

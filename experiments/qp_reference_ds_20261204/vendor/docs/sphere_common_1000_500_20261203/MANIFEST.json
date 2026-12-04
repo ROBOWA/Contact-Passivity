@@ -1,0 +1,390 @@
+{
+  "schema": "C-sphere-common-hz-closure-v1",
+  "source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "config_sha256": "da69c1b81efb523c620f97d6380f4369eaa69eeb2ec637c0d07870615ad891fd",
+  "methods": 2,
+  "physics_runs": 2,
+  "files": [
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/assets/iiwa14_torque.xml",
+      "bytes": 12257,
+      "sha256": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/assets/polishing_tool.xml",
+      "bytes": 2905,
+      "sha256": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/assets/revised_ds_scene.xml",
+      "bytes": 2206,
+      "sha256": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/sphere_common_1000_500_20261203.json",
+      "bytes": 2066,
+      "sha256": "da69c1b81efb523c620f97d6380f4369eaa69eeb2ec637c0d07870615ad891fd"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/configs/sphere_wiping_20261203.json",
+      "bytes": 2061,
+      "sha256": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/CLOCK_AND_ESTIMATOR_DETAIL.json",
+      "bytes": 1242,
+      "sha256": "b3eeb04c617cade86fa2fab9a65d81689cf69fc3dc488f3c657ec9b239dadfaa"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/CONSOLE.txt",
+      "bytes": 140,
+      "sha256": "94f24d45cbf13b7a5571771b7ea88cdb500a387aa89f1e7d3e2ab98677fcd4d9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 875,
+      "sha256": "4b5227e49deedb634dfc017b5d4e5b96a90727a2217fc1138067eb1f0275a10c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/OS_EXIT.json",
+      "bytes": 45,
+      "sha256": "f3a4ebedbbe578e83860692cfc97d939e4fd19d0e41b68e61444dccb2bb21161"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/PAIRED_TRACE.csv",
+      "bytes": 275095,
+      "sha256": "cecbb22bd633068ff585bd5d795563d174e941c5363b823174811ba411086e82"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/PAIRED_TRACE.csv.zlib",
+      "bytes": 80395,
+      "sha256": "6dff2dee3d91edd6be189ca422ce01cd1d42d9f21eefe25623d303c4014d5e4b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/RAW_INDEX.json",
+      "bytes": 6709,
+      "sha256": "71c68b83be928c232840fd17bee7c5cbbf7bff1dd1f4cef7a6658c04004a0faa"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/README.md",
+      "bytes": 6745,
+      "sha256": "5aefb62e89ea8dc8bea798f44a93668d2e1e6ccbbbba49bbd7ca597e9b88d713"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/READOUT_01.txt",
+      "bytes": 5915,
+      "sha256": "90b4065f62d37e50d25f56f3410ef2965840ca3d3b3b1dead0ff49ab825dc925"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/TESTS_01.txt",
+      "bytes": 588,
+      "sha256": "9fdbed12a45e0d61a7e20a4cef573b6fbd8bad2354e80e7bbc7791ecb89c706f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/TRACE_IDENTITY.json",
+      "bytes": 463,
+      "sha256": "e2f1caafd6ea4c0dd04fad15bfd7229f360391d82bcc4588c226cf5e89d26a23"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/amanhoud_500_1000_METRICS.json",
+      "bytes": 3250,
+      "sha256": "a8d47b79b30835c9f99c24442b0991dc313fee5c45de9d601c5da44730fe4895"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/revised50_500_1000_METRICS.json",
+      "bytes": 3209,
+      "sha256": "756249ae199f624a73f299dbf34b2c209d4fd9795ee6097f8bc0191402bbdad9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/amanhoud_rss2019.py",
+      "bytes": 14891,
+      "sha256": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/ft_sensor.py",
+      "bytes": 6512,
+      "sha256": "e0c241bfb6363f6c84be88f913e4138fa4c15e206236223efe4e2803601b1c4f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/holding.py",
+      "bytes": 12812,
+      "sha256": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/ik.py",
+      "bytes": 7952,
+      "sha256": "21990b692b9dfc9afc99b086e6c9cc2c9286bc15b0c579a6cb7a9feac36ee0b3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/revised_ds_experiment.py",
+      "bytes": 23449,
+      "sha256": "c97dceb48b41bf35dbcb275cf901e1585fafb8e55eadf653ced7bcd9e000a5bb"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/revised_normal_ds.py",
+      "bytes": 6886,
+      "sha256": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/scene.py",
+      "bytes": 4530,
+      "sha256": "df192b203fda772ae153a326d8c7137fa6db7e97c637367a8ad0afe7f6d2af64"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_common_hz.py",
+      "bytes": 12879,
+      "sha256": "a1aa4b17e9a5d190ed4a1ef51c98e70a0ca8d3228981497c14b321ab60f66ab9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_common_hz_readout.py",
+      "bytes": 12778,
+      "sha256": "791f1659eb52b8f29486d15112e72dd0815c64b392f25c8342b2baaf7ed77997"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/kuka_table_sim/sphere_wiping.py",
+      "bytes": 21577,
+      "sha256": "1dd35a2c8fb1da0a9afbc73df48bb7b46fa1d34aeaf26771632e9a5cb5cfccfc"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/COMMON_INITIAL.json",
+      "bytes": 1270,
+      "sha256": "3b70a37411c574106f4c9ff123d2762a2561ed655bae2cef1e68d2c41f956d58"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/CONFIG.json",
+      "bytes": 2066,
+      "sha256": "da69c1b81efb523c620f97d6380f4369eaa69eeb2ec637c0d07870615ad891fd"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/SOURCE.json",
+      "bytes": 2222,
+      "sha256": "c76fa0a676e1ead4bf1cabece710a6a33b0dfb3b0d69ba350da7716fb8282d4c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/STATUS.json",
+      "bytes": 1193,
+      "sha256": "d9f809ff808bd7e533d619af022777da8bc416cc3d77fbde5acca8c3894b0caf"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/CONFIG.json",
+      "bytes": 2335,
+      "sha256": "264f37b789704b94e39cecc8362a06f141a090a13d48ec4c1fe911fbab6acde9"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/FINAL.json",
+      "bytes": 1512,
+      "sha256": "a68d515e062f1b7d5781490897c4a725171429c4ba2c2f8631c9e045f82f1db2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/INITIAL.json",
+      "bytes": 1591,
+      "sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/PROGRESS.json",
+      "bytes": 121,
+      "sha256": "1d9661d900bf5e01d1cc8f6a686c43cee989bf325b5cf6f348325ccdd58630a3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000000.npz",
+      "bytes": 2919932,
+      "sha256": "b6b71d0663e7d54ccf6c64df086fa098a0b21b5b06118c656f7f0ec359631e11"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000001.npz",
+      "bytes": 2888955,
+      "sha256": "ecda435e816906e15db7dc1651725c2fadd612cc3b21a565936a58091c8b793c"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000002.npz",
+      "bytes": 2882255,
+      "sha256": "fffcc79533c54a59ff7d7b0b77b353c66a672ae0f6d8c13532f8c86a03c1e66b"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000003.npz",
+      "bytes": 2879254,
+      "sha256": "bc67044165fb0eda01f076aaefdd138ab83293af8c24970ca8e557c81c665a6a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000004.npz",
+      "bytes": 2878871,
+      "sha256": "8a72e7b069915c8ffc18fbc874f38de81ed4f9af10aceeabfdcd2ae6fb65e70d"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000005.npz",
+      "bytes": 2876332,
+      "sha256": "3872f58b4b63597fb34f1a571c5582fe68b92c6b242373679a04e3524a4ab909"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000006.npz",
+      "bytes": 2864849,
+      "sha256": "318283aeb517c31e3f22ab35adaf02e60a5f31822579e243ba23abcd009c4ffe"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000007.npz",
+      "bytes": 2909713,
+      "sha256": "ee4d3f042c5e4e235a0793efecbdd5d260e6e35a282af67da38732ae387d68a8"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000008.npz",
+      "bytes": 2947534,
+      "sha256": "7afd3fa3c84a60a10cd8224b168280c2f578d92f08d5b4e0b78d95bb813b62da"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000009.npz",
+      "bytes": 2947864,
+      "sha256": "54f91fc903b243ef8dbc2cce8c89320b3eeb7d8e67ab079c4eabf6793d7b76f7"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000010.npz",
+      "bytes": 2951058,
+      "sha256": "2239595193bc1d7f4a95a4017b450c23156c04cbc0347b460ce54d52b32e7d37"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000011.npz",
+      "bytes": 2952201,
+      "sha256": "5196fd5ca5953436b7e61611bac18870165d78a50e0108313a5c766f85d54dc0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000012.npz",
+      "bytes": 2953018,
+      "sha256": "440cba8b5b5fa0ac8878707ea3b0e2f5a128faaff7ad6fd51f43ac0178e39b6a"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000013.npz",
+      "bytes": 2926788,
+      "sha256": "c353e85f7080886ab11198390d32c8879e2b5029bd1138c6d9d94377110c7dc0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/chunk_000014.npz",
+      "bytes": 2909263,
+      "sha256": "9dff6db8d3eb904d79ec515e8dca3fd71ce5702321befe03e3dffd88ff47731f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/native/manifest.json",
+      "bytes": 2753,
+      "sha256": "43f674d93c1a809745d3aac03482fa5a620255601aefeb5ef343f6d9ec501517"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/amanhoud_500_1000/summary.json",
+      "bytes": 473,
+      "sha256": "f74cc84652a5caa1ca4a7bc3dcc20f66f9c65f8dc6151c438f4b16d9f44c4ac0"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/CONFIG.json",
+      "bytes": 2175,
+      "sha256": "192eb704b268f180802abfb186b7dc1097ecf1538e2d729a0a173822bc630df4"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/FINAL.json",
+      "bytes": 1567,
+      "sha256": "53bc4eafb1910541049615b3deb99a3afb7d800e87987a804aa22d3aff783001"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/INITIAL.json",
+      "bytes": 1591,
+      "sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/PROGRESS.json",
+      "bytes": 121,
+      "sha256": "a5abb7f0212b3ea2cfa95297e5dc9d56904738bfef069c466935268166b71aa2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000000.npz",
+      "bytes": 3136671,
+      "sha256": "59086299f54c3f96a8d7820e75c0a509a5644240480ff7ace3d7377f2932eda3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000001.npz",
+      "bytes": 3175364,
+      "sha256": "d2cb8f89c45b53779caafb8f7cde151129d9d6b13be30d1f3ae61a3cdf53b054"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000002.npz",
+      "bytes": 3183646,
+      "sha256": "7868b476147b2d0b87c868789f43ca19ce073aa0eb02103d2c1e8cb069887614"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000003.npz",
+      "bytes": 3183603,
+      "sha256": "3c2e9f6c62b1e3b1892e14a4699c2cfb43738f13c937de518f9dbb01e7f3e022"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000004.npz",
+      "bytes": 3179097,
+      "sha256": "6ad422ae944eb6597f57d6324f696493329412ac302dce20419b63e0a990c95f"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000005.npz",
+      "bytes": 3194485,
+      "sha256": "e522fddc739b970f3e74f6a57c0df872f7aa9597bfa8d4d87baba4d6f6caaac5"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000006.npz",
+      "bytes": 3202150,
+      "sha256": "02ac684df6e290e3dc27dc0cb705c05edbe6ffb1f155eec121a4fed4f854d77e"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000007.npz",
+      "bytes": 3195256,
+      "sha256": "957f8025bf735dfc07352232482a9d1292ffa3c596aa98916b46f01ce7412085"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000008.npz",
+      "bytes": 3201645,
+      "sha256": "3c7f32a96a2adf5ede73ece7faec2fc00cbafbbff791977b72e4cc3a7e931069"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000009.npz",
+      "bytes": 3198225,
+      "sha256": "d49b9399560a66c2a81ee574712c7603a17c7604088408bb585b3e94643249b7"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000010.npz",
+      "bytes": 3153101,
+      "sha256": "d962475685baa95a8a8e04d1af5ee5683b2841fc044d0e31ff304eefe038f7e8"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000011.npz",
+      "bytes": 3140247,
+      "sha256": "daa6375bd6df57ff9ff067c5cc0b46709a275a265b99929fd965a481952d7dc2"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000012.npz",
+      "bytes": 3159366,
+      "sha256": "369d8fbd7f0fbc9abd28488d617e994fd5c2ddc51f07d62881f442a49132cbfd"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000013.npz",
+      "bytes": 3147329,
+      "sha256": "099ff6b7ba0057caf2686e6f567e886da241fa83ff1536524ebc84762173a455"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/chunk_000014.npz",
+      "bytes": 3168831,
+      "sha256": "60f7f52a12b989eb896d3da1e2c0ffd6e1e6008592462819d7dcc7a4711fa2e3"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/native/manifest.json",
+      "bytes": 2753,
+      "sha256": "dc129ae2f05cc80c5c1c67f93cf84285ace70e748c3783f0fa4e2304343dda84"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01/revised50_500_1000/summary.json",
+      "bytes": 478,
+      "sha256": "6d6498e6340ddd33aa1648778d136072e6381690c21e094f90e6c12313c5e423"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/tests/test_sphere_common_hz.py",
+      "bytes": 2080,
+      "sha256": "975d7fb7e6a9ba0dd2417378ceda0d1454380cf5dcf15ca932641afec88391b7"
+    },
+    {
+      "path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/docs/sphere_common_1000_500_20261203/EXPORT_INDEX.json",
+      "bytes": 16799,
+      "sha256": "82693c541f2d6937aecfcacd0ce6589a38ea787135f1e0087f59cec1f451e934"
+    }
+  ],
+  "self_hash_excluded": true
+}

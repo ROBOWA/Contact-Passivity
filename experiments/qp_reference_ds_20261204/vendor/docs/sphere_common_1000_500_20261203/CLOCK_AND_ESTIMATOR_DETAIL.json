@@ -1,0 +1,50 @@
+{
+  "amanhoud_500_1000": {
+    "control_updates": 30000,
+    "air_model_ff_nonzero_at_query": 0,
+    "valid_beta_updates": 0,
+    "valid_mu_updates": 0,
+    "tank_min_J": 59.67443142710964,
+    "tank_interventions": 0,
+    "final_controller": {
+      "window": [
+        9.985742882797126,
+        9.997068961158886,
+        9.989646839118604,
+        10.006681421376856,
+        9.995832541241679,
+        9.99651714902897,
+        9.988584168592208,
+        9.994505745129645,
+        9.984007432314586,
+        9.990404407363345
+      ],
+      "energy": 59.67443142710964
+    }
+  },
+  "revised50_500_1000": {
+    "control_updates": 30000,
+    "air_model_ff_nonzero_at_query": 0,
+    "valid_beta_updates": 29402,
+    "valid_mu_updates": 28757,
+    "tank_min_J": null,
+    "tank_interventions": 0,
+    "final_controller": {
+      "tick": 29999,
+      "beta": 0.0005192463602621847,
+      "mu": 0.14994470449710656,
+      "delta_c": 0.00026314423035894046,
+      "contact": true,
+      "entry": 29283,
+      "exit": 0,
+      "confirmed_tick": 588,
+      "ramp_age": 2.0,
+      "rho": 1.0,
+      "blend_start": 0.0,
+      "blend_goal": 1.0,
+      "blend_age": 58.824000000025926,
+      "blend_duration": 0.005,
+      "switches": 1
+    }
+  }
+}
