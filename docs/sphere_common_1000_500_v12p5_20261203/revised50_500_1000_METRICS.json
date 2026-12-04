@@ -1,0 +1,135 @@
+{
+  "method": "revised50_500_1000",
+  "status": "COMPLETE",
+  "n_steps": 60000,
+  "DS": 30000,
+  "tau": 30000,
+  "model_dt": 0.001,
+  "ctrl_dt": 0.002,
+  "sim_end_s": 60.0,
+  "actual_sim_end_s": 59.999999999950866,
+  "held_tau_mismatch": 0,
+  "held_aux_mismatch": 0,
+  "clock_error_s": 4.913403017781093e-11,
+  "first_touch_s": 1.047,
+  "contact_entries_s": [
+    1.047
+  ],
+  "contact_exits_s": [],
+  "reentries": 0,
+  "loaded_fraction": 0.98255,
+  "loaded_interval_duration_s": 58.953,
+  "first_settled": {
+    "start_s": 29.310000000000002,
+    "first_tick": 29310,
+    "confirmation_END_s": 29.810000000000002,
+    "end_s": 30.072
+  },
+  "last_settled": {
+    "start_s": 42.262,
+    "first_tick": 42262,
+    "confirmation_END_s": 42.762,
+    "end_s": 42.791000000000004
+  },
+  "force_peak_N": 11.464617989268508,
+  "force_peak_s": 32.807,
+  "over15_duration_s": 0.0,
+  "over15_START_duration_s": 0.0,
+  "over15_episodes": [],
+  "fd_3_to_10": 0,
+  "fd_10_to_3": 0,
+  "fd_changes": [],
+  "loaded_net_angle_deg": 445.67706947997044,
+  "circle_fraction": 1.2379918596665846,
+  "completed_circle": true,
+  "first_circle_END_s": 48.856,
+  "loaded_radius_error_mm": {
+    "n": 58953,
+    "mean": 0.0026214240956701214,
+    "RMS": 0.05582234732835838,
+    "min": -0.1912260908749075,
+    "max": 0.2874716834363744,
+    "max_abs": 0.2874716834363744
+  },
+  "steady_window_s": [
+    10.0,
+    60.0
+  ],
+  "steady_complete": true,
+  "steady": {
+    "Fn_N": {
+      "n": 50000,
+      "mean": 9.988836562005119,
+      "RMS": 9.999681414479765,
+      "min": 8.363899373119315,
+      "max": 11.464617989268508
+    },
+    "Fn_error_N": {
+      "n": 50000,
+      "mean": -0.011163437994879222,
+      "RMS": 0.4657221821962652,
+      "min": -1.636100626880685,
+      "max": 1.4646179892685076
+    },
+    "FT_N": {
+      "n": 50000,
+      "mean": 9.988774431461746,
+      "RMS": 9.999626990926915,
+      "min": 8.380913526857327,
+      "max": 11.480601174602123
+    },
+    "FT_error_N": {
+      "n": 50000,
+      "mean": -0.011225568538253941,
+      "RMS": 0.4658876779215494,
+      "min": -1.6190864731426728,
+      "max": 1.480601174602123
+    },
+    "vt_mm_s": {
+      "n": 50000,
+      "mean": 10.522159307911659,
+      "RMS": 11.042919274689098,
+      "min": -4.323059486236465,
+      "max": 25.68370820476666
+    },
+    "vt_error_mm_s": {
+      "n": 50000,
+      "mean": -1.977840692088342,
+      "RMS": 3.8912830030092307,
+      "min": -16.823059486236467,
+      "max": 13.18370820476666
+    },
+    "ori_deg": {
+      "n": 50000,
+      "mean": 0.11811653960906529,
+      "RMS": 0.12778008680700434,
+      "min": 0.05982215449433241,
+      "max": 0.344868623467776
+    }
+  },
+  "partial_fixed_window": null,
+  "slew_limited_control_updates": 27006,
+  "amplitude_limited_control_updates": 0,
+  "max_control_slew_ratio": 1.0000000000000018,
+  "estimator_commits": 29999,
+  "controller_h_s": 0.002,
+  "first_controller_contact_s": 1.086,
+  "first_full10_command_s": 3.086,
+  "first_failure": null,
+  "noise_SHA": "b6c24702a1fafdb260cea912d9139faca24780ed3348e4ccba5593b43c4989bc",
+  "noise_dt_s": 0.001,
+  "rows": 1336,
+  "audit_max": {
+    "FT": 2.6645352591003757e-14,
+    "KV": 0.0,
+    "tank": 0.0,
+    "gate": 0.0,
+    "estimator": 0.0,
+    "depth": 0.0
+  },
+  "mean_speed_target_ratio": 0.8417727446329327,
+  "target_speed_mm_s": 12.5,
+  "source_commit": "1b9e00fd79e29a900649cc7d1ac33a970b06a0b5",
+  "runtime_source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "run_path": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000"
+}

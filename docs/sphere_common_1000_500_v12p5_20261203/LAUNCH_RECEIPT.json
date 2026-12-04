@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/Users/carl/code/contactPassivity/.venv/bin/python",
+    "-B",
+    "-m",
+    "kuka_table_sim.sphere_speed_pair",
+    "--config",
+    "configs/sphere_common_1000_500_v12p5_20261203.json",
+    "--reference",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_20261203/attempt01",
+    "--out",
+    "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01"
+  ],
+  "cwd": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance",
+  "pid": 6290,
+  "pid_start": "Thu Dec  3 19:35:22 2026",
+  "source_commit": "1b9e00fd79e29a900649cc7d1ac33a970b06a0b5",
+  "output": "/Users/carl/code/contactPassivity/results/worktrees/track-compliance/results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01"
+}

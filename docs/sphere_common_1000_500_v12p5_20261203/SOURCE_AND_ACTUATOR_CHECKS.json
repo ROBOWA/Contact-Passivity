@@ -1,0 +1,74 @@
+{
+  "source_commit": "1b9e00fd79e29a900649cc7d1ac33a970b06a0b5",
+  "runtime_source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "prior_runtime_pins": 14,
+  "prior_runtime_pins_unchanged": true,
+  "all_recorded_source_pins_unchanged": true,
+  "reference_source_sha256": "c76fa0a676e1ead4bf1cabece710a6a33b0dfb3b0d69ba350da7716fb8282d4c",
+  "config_file_sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9",
+  "analysis_file_sha256": "7d1ec38346cdba3c28d71a38d82d1dd73d7a84c4e5a3c6f930493f2725343ea6",
+  "actuators": {
+    "amanhoud_500_1000": {
+      "actual_max_abs_tau_Nm_by_joint": [
+        1.8991829950958445,
+        68.08884567648289,
+        2.2345672497715285,
+        33.723492085518664,
+        0.8655220959600568,
+        3.000004449533803,
+        3.180348550444678e-05
+      ],
+      "actuator_limits_Nm_by_joint": [
+        320.0,
+        320.0,
+        176.0,
+        176.0,
+        110.0,
+        40.0,
+        40.0
+      ],
+      "max_amplitude_ratio": 0.21277764273900904,
+      "control_updates": 30000,
+      "held_intermediate_steps": 30000,
+      "min_protection_margins": {
+        "speed_margin": 1.3495257773024874,
+        "joint_margin": 0.14780038025279252,
+        "workspace_margin": 0.03885473289548072
+      }
+    },
+    "revised50_500_1000": {
+      "actual_max_abs_tau_Nm_by_joint": [
+        2.567680861206401,
+        71.40462277466446,
+        5.109476484414656,
+        32.64881873608577,
+        1.432862760249326,
+        2.400004449533803,
+        5.770944775244598e-05
+      ],
+      "actuator_limits_Nm_by_joint": [
+        320.0,
+        320.0,
+        176.0,
+        176.0,
+        110.0,
+        40.0,
+        40.0
+      ],
+      "max_amplitude_ratio": 0.22313944617082643,
+      "control_updates": 30000,
+      "held_intermediate_steps": 30000,
+      "min_protection_margins": {
+        "speed_margin": 1.3582882366344347,
+        "joint_margin": 0.129150611941673,
+        "workspace_margin": 0.038667949829514076
+      }
+    }
+  },
+  "output_storage": {
+    "files": 47,
+    "logical_bytes": 91570860,
+    "unique_inode_allocated_bytes": 91676672
+  },
+  "free_now_bytes": 1467777024
+}

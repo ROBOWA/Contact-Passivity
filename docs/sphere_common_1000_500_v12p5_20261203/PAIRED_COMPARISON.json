@@ -1,0 +1,32 @@
+[
+  {
+    "method": "amanhoud_500_1000",
+    "old_target_mm_s": 10.0,
+    "new_target_mm_s": 12.5,
+    "old_mean_speed_mm_s": 3.5516648516671103,
+    "new_mean_speed_mm_s": 4.441290007782851,
+    "old_speed_RMSE_mm_s": 6.7984250449728005,
+    "new_speed_RMSE_mm_s": 8.228077414506716,
+    "old_force_RMSE_N": 0.22727412250277787,
+    "new_force_RMSE_N": 0.16108991816889306,
+    "old_radius_RMS_mm": 12.51048437880364,
+    "new_radius_RMS_mm": 8.649161598824092,
+    "old_loaded_sweep_deg": 174.9172907433664,
+    "new_loaded_sweep_deg": 210.5057988924044
+  },
+  {
+    "method": "revised50_500_1000",
+    "old_target_mm_s": 10.0,
+    "new_target_mm_s": 12.5,
+    "old_mean_speed_mm_s": 8.230820035058265,
+    "new_mean_speed_mm_s": 10.522159307911659,
+    "old_speed_RMSE_mm_s": 3.6812806308892396,
+    "new_speed_RMSE_mm_s": 3.8912830030092307,
+    "old_force_RMSE_N": 0.46065524439654926,
+    "new_force_RMSE_N": 0.4657221821962652,
+    "old_radius_RMS_mm": 0.07919845126292319,
+    "new_radius_RMS_mm": 0.05582234732835838,
+    "old_loaded_sweep_deg": 348.9952024070591,
+    "new_loaded_sweep_deg": 445.67706947997044
+  }
+]

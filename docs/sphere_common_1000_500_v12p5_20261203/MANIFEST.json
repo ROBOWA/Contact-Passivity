@@ -1,0 +1,394 @@
+{
+  "schema": "C-SPHERE-12P5-ARTIFACT-MANIFEST-V1",
+  "source_commit": "1b9e00fd79e29a900649cc7d1ac33a970b06a0b5",
+  "runtime_source_commit": "a6450f07e368a51df92888d0579b67d467b14ee3",
+  "config_sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "assets/iiwa14_torque.xml",
+      "bytes": 12257,
+      "sha256": "b1315d433880f3055f709183ce914e8c571e1eeb542cf4d252426e25eb3ca90e"
+    },
+    {
+      "path": "assets/polishing_tool.xml",
+      "bytes": 2905,
+      "sha256": "62ecf0422cf4670835ed375c8decaf2994d2d097d44042fda4ba13f1c91bb32a"
+    },
+    {
+      "path": "assets/revised_ds_scene.xml",
+      "bytes": 2206,
+      "sha256": "b571f3ba72ea9141bef031f2f5a59ee28fb662a37987eb186ab00962b116a780"
+    },
+    {
+      "path": "configs/sphere_common_1000_500_20261203.json",
+      "bytes": 2066,
+      "sha256": "da69c1b81efb523c620f97d6380f4369eaa69eeb2ec637c0d07870615ad891fd"
+    },
+    {
+      "path": "configs/sphere_common_1000_500_v12p5_20261203.json",
+      "bytes": 2068,
+      "sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9"
+    },
+    {
+      "path": "configs/sphere_wiping_20261203.json",
+      "bytes": 2061,
+      "sha256": "251dc4ed2f975bf48b6da47db5d1bbf3410be4d9a9224b3ef0e37bf5d9f2c156"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/CLOSURE.json",
+      "bytes": 7328,
+      "sha256": "1f4b1592fb7ac665ddccc1ff5f4ba3c3be6cc9682d23a8eca099128bdb690377"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/CONSOLE.txt",
+      "bytes": 174,
+      "sha256": "00621034d77bde35851f5c7661e70907e139247cdf18ba16213053ceccde51ff"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/LAUNCH_RECEIPT.json",
+      "bytes": 921,
+      "sha256": "b0bad8a6196442f5656225ff1eaccfcb717ed2b9f2b15b011a26d16dd49d31db"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/OLD_NATIVE_RECHECK.json",
+      "bytes": 7155,
+      "sha256": "e594900791705592ba0358d69b381955738e6d780f91aa7785820d080397dba9"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/OS_EXIT.json",
+      "bytes": 45,
+      "sha256": "bb66d7bcb24aa45e75f702ebbadd20e5060650c4fc1532956aba702cacf1d39f"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/PAIRED_COMPARISON.json",
+      "bytes": 1127,
+      "sha256": "52ed44479f046c102c79c59b118245f68e387eef9cad88fed446016d41b93053"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/PREFLIGHT.json",
+      "bytes": 348,
+      "sha256": "885f35e0d72151a85f12384fafabcb9b1f70472bba97b3909a2a8d9ce94f47c0"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/README.md",
+      "bytes": 8411,
+      "sha256": "4cf8ad6176b8d585ce8d89993ac1873bd7f859fb56c2d9a111e40fbd7621b630"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/READOUT_01.txt",
+      "bytes": 5119,
+      "sha256": "446383befdf184032b4801c2debe70d6b8c8c081288f9fc5e7b6c535c9c246f8"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/SOURCE_AND_ACTUATOR_CHECKS.json",
+      "bytes": 2167,
+      "sha256": "21725c732c6c4ec2c7a85f5d2611c155aaad2ad8d69de88c6215bc3e987c5a79"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/SPEED_BINDING.json",
+      "bytes": 4580,
+      "sha256": "b97252b8af4ed6ecbc9494071ca5e19c651785f8e547b6e68502e3bccfa7c8d1"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/amanhoud_500_1000_METRICS.json",
+      "bytes": 3752,
+      "sha256": "ab5fbe62cc8640e50056445f80ac87116b70482e65b43ccbec1265098f62c4dc"
+    },
+    {
+      "path": "docs/sphere_common_1000_500_v12p5_20261203/revised50_500_1000_METRICS.json",
+      "bytes": 3651,
+      "sha256": "8695043fa48f9e8162baba4423a0e3270a9259909ecf7a74546b504a059a966c"
+    },
+    {
+      "path": "kuka_table_sim/amanhoud_rss2019.py",
+      "bytes": 14891,
+      "sha256": "08f091c28a2c65f4d26f05b677de8718390741e1e7f2c8d0964b5cee25ef911d"
+    },
+    {
+      "path": "kuka_table_sim/ft_sensor.py",
+      "bytes": 6512,
+      "sha256": "e0c241bfb6363f6c84be88f913e4138fa4c15e206236223efe4e2803601b1c4f"
+    },
+    {
+      "path": "kuka_table_sim/holding.py",
+      "bytes": 12812,
+      "sha256": "d2f50d9491f526f92ba323894930cb7352a89dcd1ac59482fd8fe2c3686fbe1b"
+    },
+    {
+      "path": "kuka_table_sim/ik.py",
+      "bytes": 7952,
+      "sha256": "21990b692b9dfc9afc99b086e6c9cc2c9286bc15b0c579a6cb7a9feac36ee0b3"
+    },
+    {
+      "path": "kuka_table_sim/revised_ds_experiment.py",
+      "bytes": 23449,
+      "sha256": "c97dceb48b41bf35dbcb275cf901e1585fafb8e55eadf653ced7bcd9e000a5bb"
+    },
+    {
+      "path": "kuka_table_sim/revised_normal_ds.py",
+      "bytes": 6886,
+      "sha256": "f8715aa55086cb62ee0bb07cedceb13bfab81144af2e4de8ef616fa8c76cb6b6"
+    },
+    {
+      "path": "kuka_table_sim/scene.py",
+      "bytes": 4530,
+      "sha256": "df192b203fda772ae153a326d8c7137fa6db7e97c637367a8ad0afe7f6d2af64"
+    },
+    {
+      "path": "kuka_table_sim/sphere_common_hz.py",
+      "bytes": 12879,
+      "sha256": "a1aa4b17e9a5d190ed4a1ef51c98e70a0ca8d3228981497c14b321ab60f66ab9"
+    },
+    {
+      "path": "kuka_table_sim/sphere_speed_pair.py",
+      "bytes": 3856,
+      "sha256": "f5157338a1a99c0c2232713b958056302f3232ca665d7fdaf95b36dbf47bbbf8"
+    },
+    {
+      "path": "kuka_table_sim/sphere_speed_readout.py",
+      "bytes": 7731,
+      "sha256": "7d1ec38346cdba3c28d71a38d82d1dd73d7a84c4e5a3c6f930493f2725343ea6"
+    },
+    {
+      "path": "kuka_table_sim/sphere_wiping.py",
+      "bytes": 21577,
+      "sha256": "1dd35a2c8fb1da0a9afbc73df48bb7b46fa1d34aeaf26771632e9a5cb5cfccfc"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/COMMON_INITIAL.json",
+      "bytes": 1270,
+      "sha256": "3b70a37411c574106f4c9ff123d2762a2561ed655bae2cef1e68d2c41f956d58"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/CONFIG.json",
+      "bytes": 2068,
+      "sha256": "7fb93a65f9034d62f3f6abbcd828cbefaf882bebee7e0ca9569480fc763d65a9"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/RUN_PLAN.json",
+      "bytes": 989,
+      "sha256": "77c0e3f20d83a8353670090babcb688197255dad3413857f498345c1ad1fa06a"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/SOURCE.json",
+      "bytes": 2622,
+      "sha256": "4bae3f779eedf1e54a316b871bad68aff51297f996840d19cf5674f9a4128018"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/STATUS.json",
+      "bytes": 1193,
+      "sha256": "bc76c97f52934a02861da6ef97c366238ad9d4d0fa8d2ee81c8c8a66f86b749d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/CONFIG.json",
+      "bytes": 2337,
+      "sha256": "ae4a55aa46ead2b52ca11553d352a5f8e12b2ddba8160f0d250c163cd8473d60"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/FINAL.json",
+      "bytes": 1498,
+      "sha256": "c3942917de11270d0e5a6e420a9ab159e55ef301d69f00035dd887fc344a33da"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/INITIAL.json",
+      "bytes": 1591,
+      "sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/PROGRESS.json",
+      "bytes": 121,
+      "sha256": "7cab08f6ee146c87dd73662c21a17525a21479727df5b100dc8cc9dbdbf12dc7"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000000.npz",
+      "bytes": 2934549,
+      "sha256": "9dd8623d009a403db0d084e59dd2b5b5b09e61b5fc8dad4248287e6b06105ee9"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000001.npz",
+      "bytes": 2904708,
+      "sha256": "05b328b46aa5f4a3d639519a16c677b3eb08b3e953e32a511df2359e04107403"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000002.npz",
+      "bytes": 2893786,
+      "sha256": "1be5a5d8b266c1dfda7d8f7a53b97c3a0e043c53a1035013e911996786eeedba"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000003.npz",
+      "bytes": 2893429,
+      "sha256": "450060545c5c16f0a5fa9fbf31f50a4385ca5c75f94d04ddbeaa62862c620baf"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000004.npz",
+      "bytes": 2881398,
+      "sha256": "b1cd9737ce095372c5c7e7b2d15037fa3575f9ddf69282630a222e1664442fbd"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000005.npz",
+      "bytes": 2866800,
+      "sha256": "1d140b9e251d518f78cafb9014db272473a358d12cd76c2b10bee70b3179c02e"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000006.npz",
+      "bytes": 2922447,
+      "sha256": "6057e8d28326686cfec8f872353cba8ae66b2bc347d433a81d3b344433650f70"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000007.npz",
+      "bytes": 2934788,
+      "sha256": "77af3ab653e144e8e227dc7f759f608973eb3913d43517a96f08f2a2c0cd1b58"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000008.npz",
+      "bytes": 2933728,
+      "sha256": "9849dbc306b0172ea5148205d378c41330b94bd4868d4fed1d30dbc6b043326b"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000009.npz",
+      "bytes": 2938765,
+      "sha256": "56f53dab9695fd1ea9c7b995be68d58e98bae8d15f04be3ca7511e8517e7fa05"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000010.npz",
+      "bytes": 2901998,
+      "sha256": "72b964b4aa473422d19ead1ea59ab06256d8cf5c1c21181c3aba7d65ff41e2dd"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000011.npz",
+      "bytes": 2922925,
+      "sha256": "a4896afb36f844dabfc7d13ca018a33f126004fa385cf1f7830cc1916eb1e323"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000012.npz",
+      "bytes": 2922116,
+      "sha256": "61ff690ee840f1ea37d74cd5d66d755e24e1ae82548fe092e8ed0c9f0ed686bb"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000013.npz",
+      "bytes": 2921662,
+      "sha256": "11d80b4e7cba641776eeacf86de50289b6e4ae3ee9996fba33f406fab98bbb95"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/chunk_000014.npz",
+      "bytes": 2918844,
+      "sha256": "14c90fc475b8a2cf2d4e87738c5c8f26b5af95fb5d35c6ad2ed87ac059bc8718"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/native/manifest.json",
+      "bytes": 2753,
+      "sha256": "886f119feee4cd6f044179b353e7a7f4b8e525396d2088497380977b72bc63c6"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/amanhoud_500_1000/summary.json",
+      "bytes": 473,
+      "sha256": "fe13621d5aa0eba2ae57560db509c22cdbe99fdf7de05092346eb47b9f4579f9"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/CONFIG.json",
+      "bytes": 2177,
+      "sha256": "8ac3471fcc7b300d304adcca9c3797b300b3bb260fb3a146a19c08f80d6acc12"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/FINAL.json",
+      "bytes": 1555,
+      "sha256": "03c78103fc08d7cb42b5c25377297a3a7815bdfb3b06c9230f6eaab1bca7863d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/INITIAL.json",
+      "bytes": 1591,
+      "sha256": "57780f087c686f13c37af1933d74e4c5a8de785c0885b35531d41a17fd32ccdd"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/PROGRESS.json",
+      "bytes": 121,
+      "sha256": "23b001fae2babeb5f93237a94b3ee8145833057e5ea113090c11dae4f8cb035a"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000000.npz",
+      "bytes": 3153449,
+      "sha256": "2a361a8857e1abfe52da394e5f1a23671fcaa83fbc5ecb20c1c48d8a370d476d"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000001.npz",
+      "bytes": 3202585,
+      "sha256": "5f129014e7809bd58f867a97b4f1d63865fed8a684076c00969d60831bcca18f"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000002.npz",
+      "bytes": 3200571,
+      "sha256": "20474ec7342736a20d6981af098924ed51a590eef26a5f37a4b1b026f0afb04b"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000003.npz",
+      "bytes": 3199530,
+      "sha256": "a7a8f9d7660a802d2b419c6928f6382594b3ff555f6aeaa7050334c60cbf7f72"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000004.npz",
+      "bytes": 3218278,
+      "sha256": "260786cab8f776fbd7a567ad19a574d96113aee2f8e12e7d8b0204fe930a1600"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000005.npz",
+      "bytes": 3200665,
+      "sha256": "2366d7e249eb8cfa5195bb58443c826101fee1b9ad5f84a2106c01883c1f1d05"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000006.npz",
+      "bytes": 3180673,
+      "sha256": "79c6f2c12233a492e6221235015e6942957859a7e2cc9fd4f576d09a23a2f52c"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000007.npz",
+      "bytes": 3219693,
+      "sha256": "6781233727fb0da6452bf6a6a0855efb30f40a5132afda092c77fbbb91f0f9f2"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000008.npz",
+      "bytes": 3159343,
+      "sha256": "b15a70b93dcc4f631f96eb479c022038d27021e0016b59a41fb1bc858a0c46ca"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000009.npz",
+      "bytes": 3157988,
+      "sha256": "313fee652019132a61ce01a8fac75be4eea94fa6e6f51d891938c38667d2e02c"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000010.npz",
+      "bytes": 3178777,
+      "sha256": "344b5831b9fe9f4744a74167674d848af277c948c3e1dcec745b7478ef7c0422"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000011.npz",
+      "bytes": 3188480,
+      "sha256": "646e5a12d2c9ed37747c3f147d449553727c8f6279317fee83d0a85467b091a0"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000012.npz",
+      "bytes": 3193854,
+      "sha256": "5a93b82431d66d16c8de0775c58af936317293acce0d61d3b641696ab5ce1f44"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000013.npz",
+      "bytes": 3201035,
+      "sha256": "67b9c07536c237d0c738eec4e60f0a0d7b2f6f5f891919733f9711d33c81ab58"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/chunk_000014.npz",
+      "bytes": 3198406,
+      "sha256": "47dc18be46ab48ea8c59ac3add6c46af54b80fb520752026a655a27774c3c4c2"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/native/manifest.json",
+      "bytes": 2753,
+      "sha256": "592b1b22b8e0986b2bc546cc185cbe2e7a6ba5e2e10c737046b319ca26634f0e"
+    },
+    {
+      "path": "results/track-compliance/outputs/sphere_common_1000_500_v12p5_20261203/attempt01/revised50_500_1000/summary.json",
+      "bytes": 478,
+      "sha256": "dd0f2168d06d4c50ceb5a322398aaa2c849ac9008527f64749b513695dcdf942"
+    }
+  ]
+}

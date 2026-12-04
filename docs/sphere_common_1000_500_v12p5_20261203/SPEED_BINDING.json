@@ -1,0 +1,162 @@
+{
+  "amanhoud_500_1000_12p5": {
+    "config_speed_m_s": 0.0125,
+    "effective_geometry_speed_m_s": {
+      "n": 30000,
+      "mean": 0.012500000000000002,
+      "RMS": 0.0125,
+      "min": 0.012499999999999994,
+      "max": 0.012500000000000008
+    },
+    "max_command_field_reconstruction_error_m_s": 1.3877787807814457e-17,
+    "coupling": "scales normalized approach/radial/tangent geometry",
+    "window_vt_mm_s": {
+      "n": 50000,
+      "mean": 4.441290007782851,
+      "RMS": 4.741677776239838,
+      "min": 0.15510754141799332,
+      "max": 7.787957750462501
+    },
+    "window_vt_error_mm_s": {
+      "n": 50000,
+      "mean": -8.05870999221715,
+      "RMS": 8.228077414506716,
+      "min": -12.344892458582006,
+      "max": -4.712042249537499
+    },
+    "window_Fn_N": {
+      "n": 50000,
+      "mean": 9.978091412370109,
+      "RMS": 9.979367625713458,
+      "min": 9.668279384590198,
+      "max": 10.487619308763318
+    },
+    "window_Fn_error_N": {
+      "n": 50000,
+      "mean": -0.02190858762988905,
+      "RMS": 0.16108991816889306,
+      "min": -0.331720615409802,
+      "max": 0.4876193087633176
+    }
+  },
+  "amanhoud_500_1000_10": {
+    "config_speed_m_s": 0.01,
+    "effective_geometry_speed_m_s": {
+      "n": 30000,
+      "mean": 0.01,
+      "RMS": 0.01,
+      "min": 0.009999999999999993,
+      "max": 0.010000000000000007
+    },
+    "max_command_field_reconstruction_error_m_s": 1.3877787807814457e-17,
+    "coupling": "scales normalized approach/radial/tangent geometry",
+    "window_vt_mm_s": {
+      "n": 50000,
+      "mean": 3.5516648516671103,
+      "RMS": 4.153538265798885,
+      "min": -1.5218210248188886,
+      "max": 7.5068032679901915
+    },
+    "window_vt_error_mm_s": {
+      "n": 50000,
+      "mean": -6.448335148332889,
+      "RMS": 6.7984250449728005,
+      "min": -11.52182102481889,
+      "max": -2.4931967320098085
+    },
+    "window_Fn_N": {
+      "n": 50000,
+      "mean": 10.050872225252823,
+      "RMS": 10.053312788917683,
+      "min": 9.5539329728984,
+      "max": 10.721803172157372
+    },
+    "window_Fn_error_N": {
+      "n": 50000,
+      "mean": 0.050872225252821715,
+      "RMS": 0.22727412250277787,
+      "min": -0.4460670271016003,
+      "max": 0.7218031721573723
+    }
+  },
+  "revised50_500_1000_12p5": {
+    "config_speed_m_s": 0.0125,
+    "effective_geometry_speed_m_s": {
+      "n": 30000,
+      "mean": 0.012500000000000002,
+      "RMS": 0.0125,
+      "min": 0.012499999999999994,
+      "max": 0.012500000000000008
+    },
+    "max_command_field_reconstruction_error_m_s": 1.734723475976807e-18,
+    "coupling": "tangent scalar changes; radial gain unchanged; normalized FF direction follows resulting field",
+    "window_vt_mm_s": {
+      "n": 50000,
+      "mean": 10.522159307911659,
+      "RMS": 11.042919274689098,
+      "min": -4.323059486236465,
+      "max": 25.68370820476666
+    },
+    "window_vt_error_mm_s": {
+      "n": 50000,
+      "mean": -1.977840692088342,
+      "RMS": 3.8912830030092307,
+      "min": -16.823059486236467,
+      "max": 13.18370820476666
+    },
+    "window_Fn_N": {
+      "n": 50000,
+      "mean": 9.988836562005119,
+      "RMS": 9.999681414479765,
+      "min": 8.363899373119315,
+      "max": 11.464617989268508
+    },
+    "window_Fn_error_N": {
+      "n": 50000,
+      "mean": -0.011163437994879222,
+      "RMS": 0.4657221821962652,
+      "min": -1.636100626880685,
+      "max": 1.4646179892685076
+    }
+  },
+  "revised50_500_1000_10": {
+    "config_speed_m_s": 0.01,
+    "effective_geometry_speed_m_s": {
+      "n": 30000,
+      "mean": 0.010000000000000002,
+      "RMS": 0.01,
+      "min": 0.009999999999999993,
+      "max": 0.010000000000000007
+    },
+    "max_command_field_reconstruction_error_m_s": 1.734723475976807e-18,
+    "coupling": "tangent scalar changes; radial gain unchanged; normalized FF direction follows resulting field",
+    "window_vt_mm_s": {
+      "n": 50000,
+      "mean": 8.230820035058265,
+      "RMS": 8.841279759431076,
+      "min": -4.645926751001564,
+      "max": 22.909592660141865
+    },
+    "window_vt_error_mm_s": {
+      "n": 50000,
+      "mean": -1.7691799649417328,
+      "RMS": 3.6812806308892396,
+      "min": -14.645926751001564,
+      "max": 12.909592660141865
+    },
+    "window_Fn_N": {
+      "n": 50000,
+      "mean": 10.025699972807464,
+      "RMS": 10.036244452500117,
+      "min": 8.433589916849344,
+      "max": 11.653818229263864
+    },
+    "window_Fn_error_N": {
+      "n": 50000,
+      "mean": 0.025699972807465866,
+      "RMS": 0.46065524439654926,
+      "min": -1.5664100831506556,
+      "max": 1.6538182292638641
+    }
+  }
+}
